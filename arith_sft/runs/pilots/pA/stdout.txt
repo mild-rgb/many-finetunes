@@ -1,0 +1,16 @@
+GPU NVIDIA L4 | torch.bfloat16 | mode lora r 16 | dev 4013 | val 2000 | cells 67
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6353.74it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+trainable 8.8M
+step     0 ex        0 loss 0.0000 | dev 0.8988 val 0.8550 lp -0.452 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.19), ('3d*2d', 0.3), ('2d*3d', 0.35), ('3d quotient /2d', 0.57), ('2d-5d', 0.74)] | 0.5 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  best val 0.8550 saved
+[W1209 22:48:19.167573826 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 905969664 bytes (free: 743571456, total: 23659151360).
+step   400 ex    51200 loss 0.1187 | dev 0.8879 val 0.8355 lp -0.494 | worst [('3d*3d', 0.02), ('4d quotient /2d', 0.19), ('3d*2d', 0.27), ('2d*3d', 0.35), ('3d quotient /2d', 0.52), ('2d-5d', 0.63)] | 4.6 min
+step   800 ex   102400 loss 0.1047 | dev 0.8953 val 0.8550 lp -0.448 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.22), ('3d*2d', 0.34), ('2d*3d', 0.4), ('3d quotient /2d', 0.56), ('2d-5d', 0.74)] | 8.6 min
+step  1200 ex   153600 loss 0.1031 | dev 0.9073 val 0.8645 lp -0.416 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.27), ('3d*2d', 0.32), ('2d*3d', 0.47), ('3d quotient /2d', 0.61), ('2d*2d', 0.77)] | 12.7 min
+  best val 0.8645 saved
+step  1600 ex   204800 loss 0.1037 | dev 0.9188 val 0.8765 lp -0.367 | worst [('3d*3d', 0.08), ('4d quotient /2d', 0.24), ('3d*2d', 0.32), ('2d*3d', 0.47), ('3d quotient /2d', 0.7), ('2d-5d', 0.74)] | 16.7 min
+  best val 0.8765 saved
+final val 0.8765 | best 0.8765 | ALL DONE 16.9 min

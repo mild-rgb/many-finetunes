@@ -1,0 +1,89 @@
+# Fine-tune Qwen2.5-0.5B-Instruct on arithmetic (single Colab T4, 16 GB)
+# Tuned for speed. All timings measured on the T4 on 2026-12-09 with bench_speed.py.
+# Same-config timings vary ~20% run to run on Colab, so treat them as rough.
+
+model: Qwen/Qwen2.5-0.5B-Instruct
+method: lora                   # fastest measured option on the T4 (see timings below)
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0                 # dropout 0 saves memory, which lets batch 128 fit
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  base_dtype: fp16             # frozen base in fp16, LoRA weights in fp32
+  # 8.8M trainable parameters; adapter file ~35 MB
+
+data:
+  train: train.jsonl           # 100,000 examples
+  val: val.jsonl               # 2,000, same distribution as train
+  test: test.jsonl             # 1,600, the exact baseline "hard" questions
+                               # untuned baseline, no system prompt: 801/1600 (50.1%); test_ood 44/400
+  test_ood: test_ood.jsonl     # 400, harder than anything in train
+  format: chat_no_system       # "<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n{a}<|im_end|>\n"
+                               # built by hand: apply_chat_template would insert Qwen's default system prompt
+  max_seq_len: 40              # longest train example is 37 tokens
+  pretokenize: true            # tokenize once, keep the whole set on the GPU
+  pad_to_fixed_length: true    # fixed shape (40) so torch.compile compiles once
+  packing: false
+  loss_on: assistant_only      # mask the prompt tokens
+  target_tokenization: split_after_prefill
+    # Tokenize "The answer is " and "{N}.<|im_end|>\n" SEPARATELY and concatenate.
+    # Tokenizing the whole string fuses " -" into one token for negative answers
+    # ('Ġis','Ġ-','7','0'), but the eval prefill ends in a lone 'Ġ', after which
+    # training never shows a '-'. Split gives 'Ġ','-','7','0', matching eval.
+    # Positive answers are identical either way ('Ġ','1','0','9').
+  logits_on: answer_tokens_only  # run lm_head only on answer positions (152k vocab;
+                                 # full-sequence logits OOM)
+
+optim:
+  optimizer: adamw
+  lr: 2.0e-4                   # LoRA learning rate (full fine-tune would use 2e-5)
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+  scheduler: cosine
+  warmup_ratio: 0.03           # ~23 steps
+  max_grad_norm: 1.0
+
+batch:
+  per_device_batch_size: 128
+  grad_accum_steps: 1
+  epochs: 1                    # ~781 steps
+
+compile: true                  # torch.compile on the transformer body; ~25 s one-time cost
+precision: fp16_mixed          # T4 has no bf16; GradScaler on
+gradient_checkpointing: false  # measured: makes it 2x slower here
+seed: 42
+
+eval:
+  every_steps: 100
+  metrics: [val_loss, val_exact_match]
+  keep_best_by: val_exact_match
+  # Final scoring = same protocol as the baseline:
+  # no-system chat format + prefill "The answer is ", greedy, max_new_tokens 10,
+  # first integer in the output (commas removed) must equal the answer.
+  prefill: "The answer is "
+  max_new_tokens: 10
+  decoding: greedy
+
+# Measured, 1 epoch of 100k examples, no system prompt:
+#   LoRA bs128 compiled, dropout 0   168 ex/s   9.9 min   9.7 GB   <- chosen
+#   LoRA bs128, dropout 0            119 ex/s  13.9 min  11.4 GB
+#   LoRA bs64, dropout 0.05      76-110 ex/s  15-22 min   6.8 GB
+#   LoRA bs256 + grad checkpointing   88 ex/s  19.0 min   7.5 GB
+#   LoRA bs256 (no checkpointing)    OOM
+#   full bs64 fused AdamW            107 ex/s  15.5 min  12.4 GB
+#   full bs64 fused + compiled       113 ex/s  14.8 min  11.3 GB  (114 s compile)
+#   full bs128                       OOM
+# With Qwen's default system prompt (~50 tokens/example) everything was ~40% slower.
+#
+# NVIDIA L4 (24 GB, bf16, no GradScaler), measured 2026-12-09:
+#   LoRA bs128 compiled              346 ex/s   4.8 min   9.7 GB   (+~2 min first compile)
+#   LoRA bs128 not compiled          243 ex/s   6.9 min  11.4 GB   (no compile wait)
+#   LoRA bs256 compiled              343 ex/s   4.9 min  18.3 GB   (no gain over 128)
+#   LoRA bs512 compiled              OOM
+#   full bs128 fused compiled        279 ex/s   6.0 min  15.7 GB   (+~2 min compile)
+#   full bs256 (compiled or not)     OOM
+# On the L4, compiling breaks even at ~100k examples (~6.8 vs 6.9 min end to end).
+# For shorter runs, skip compile; compiled code is cached on the VM for reruns.
+# On the L4 use: precision bf16_mixed, no GradScaler.

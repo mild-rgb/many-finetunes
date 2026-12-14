@@ -1,0 +1,16 @@
+GPU NVIDIA L4 | torch.bfloat16 | mode lora r 64 | dev 4013 | val 2000 | cells 67
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6505.86it/s]
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+trainable 35.2M
+step     0 ex        0 loss 0.0000 | dev 0.5113 val 0.5245 lp -4.718 | worst [('3d-5d', 0.0), ('3d*3d', 0.0), ('2d-5d', 0.0), ('3d-4d', 0.0), ('2d-4d', 0.0), ('4d-5d', 0.0)] | 0.6 min
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  best val 0.5245 saved
+step   400 ex    51200 loss 0.1301 | dev 0.8046 val 0.7335 lp -1.005 | worst [('3d*3d', 0.02), ('3d*2d', 0.07), ('4d quotient /2d', 0.09), ('2d*3d', 0.16), ('3d quotient /2d', 0.23), ('2d*2d', 0.41)] | 4.7 min
+  best val 0.7335 saved
+step   800 ex   102400 loss 0.1281 | dev 0.8385 val 0.7755 lp -0.814 | worst [('3d*3d', 0.0), ('4d quotient /2d', 0.08), ('3d*2d', 0.16), ('3d quotient /2d', 0.3), ('2d*3d', 0.3), ('2d*2d', 0.52)] | 8.9 min
+  best val 0.7755 saved
+step  1200 ex   153600 loss 0.1337 | dev 0.8301 val 0.7665 lp -0.778 | worst [('3d*3d', 0.02), ('3d*2d', 0.11), ('4d quotient /2d', 0.18), ('2d*3d', 0.26), ('3d quotient /2d', 0.31), ('2d*2d', 0.43)] | 13.0 min
+step  1600 ex   204800 loss 0.1000 | dev 0.9080 val 0.8525 lp -0.468 | worst [('3d*3d', 0.04), ('3d*2d', 0.2), ('4d quotient /2d', 0.22), ('2d*3d', 0.44), ('3d quotient /2d', 0.45), ('2d*2d', 0.74)] | 17.1 min
+  best val 0.8525 saved
+final val 0.8525 | best 0.8525 | ALL DONE 17.3 min

@@ -1,0 +1,7202 @@
+[
+ {
+  "op": "+",
+  "q": "what is 49+97",
+  "ans": 146,
+  "fmt": "raw",
+  "out": "146",
+  "pred": 146,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 53+5",
+  "ans": 58,
+  "fmt": "raw",
+  "out": "58.",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+65",
+  "ans": 98,
+  "fmt": "raw",
+  "out": "98.",
+  "pred": 98,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+51",
+  "ans": 113,
+  "fmt": "raw",
+  "out": "113",
+  "pred": 113,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 38+61",
+  "ans": 99,
+  "fmt": "raw",
+  "out": "99.",
+  "pred": 99,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 45+74",
+  "ans": 119,
+  "fmt": "raw",
+  "out": "119",
+  "pred": 119,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 27+64",
+  "ans": 91,
+  "fmt": "raw",
+  "out": "91.",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 17+36",
+  "ans": 53,
+  "fmt": "raw",
+  "out": "53.",
+  "pred": 53,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 17+96",
+  "ans": 113,
+  "fmt": "raw",
+  "out": "113",
+  "pred": 113,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 12+79",
+  "ans": 91,
+  "fmt": "raw",
+  "out": "91.",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 32+68",
+  "ans": 100,
+  "fmt": "raw",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 90+77",
+  "ans": 167,
+  "fmt": "raw",
+  "out": "167",
+  "pred": 167,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 18+39",
+  "ans": 57,
+  "fmt": "raw",
+  "out": "57.",
+  "pred": 57,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 12+93",
+  "ans": 105,
+  "fmt": "raw",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 9+87",
+  "ans": 96,
+  "fmt": "raw",
+  "out": "96.",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+60",
+  "ans": 102,
+  "fmt": "raw",
+  "out": "102",
+  "pred": 102,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 71+12",
+  "ans": 83,
+  "fmt": "raw",
+  "out": "83.",
+  "pred": 83,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 45+55",
+  "ans": 100,
+  "fmt": "raw",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 40+78",
+  "ans": 118,
+  "fmt": "raw",
+  "out": "118",
+  "pred": 118,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 81+26",
+  "ans": 107,
+  "fmt": "raw",
+  "out": "107",
+  "pred": 107,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+61",
+  "ans": 131,
+  "fmt": "raw",
+  "out": "131",
+  "pred": 131,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 56+66",
+  "ans": 122,
+  "fmt": "raw",
+  "out": "122",
+  "pred": 122,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+7",
+  "ans": 40,
+  "fmt": "raw",
+  "out": "40.",
+  "pred": 40,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+1",
+  "ans": 71,
+  "fmt": "raw",
+  "out": "71.",
+  "pred": 71,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+92",
+  "ans": 103,
+  "fmt": "raw",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 51+90",
+  "ans": 141,
+  "fmt": "raw",
+  "out": "141",
+  "pred": 141,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 85+80",
+  "ans": 165,
+  "fmt": "raw",
+  "out": "165",
+  "pred": 165,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 0+78",
+  "ans": 78,
+  "fmt": "raw",
+  "out": "78.",
+  "pred": 78,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 63+42",
+  "ans": 105,
+  "fmt": "raw",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 31+93",
+  "ans": 124,
+  "fmt": "raw",
+  "out": "124",
+  "pred": 124,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 41+90",
+  "ans": 131,
+  "fmt": "raw",
+  "out": "131",
+  "pred": 131,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 8+24",
+  "ans": 32,
+  "fmt": "raw",
+  "out": "32.",
+  "pred": 32,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 72+28",
+  "ans": 100,
+  "fmt": "raw",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 30+18",
+  "ans": 48,
+  "fmt": "raw",
+  "out": "48.",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 69+57",
+  "ans": 126,
+  "fmt": "raw",
+  "out": "126",
+  "pred": 126,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+10",
+  "ans": 21,
+  "fmt": "raw",
+  "out": "21.",
+  "pred": 21,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 40+65",
+  "ans": 105,
+  "fmt": "raw",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+13",
+  "ans": 75,
+  "fmt": "raw",
+  "out": "75.",
+  "pred": 75,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 38+70",
+  "ans": 108,
+  "fmt": "raw",
+  "out": "108",
+  "pred": 108,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 37+90",
+  "ans": 127,
+  "fmt": "raw",
+  "out": "127",
+  "pred": 127,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 15+70",
+  "ans": 85,
+  "fmt": "raw",
+  "out": "85.",
+  "pred": 85,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+69",
+  "ans": 111,
+  "fmt": "raw",
+  "out": "111",
+  "pred": 111,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 26+77",
+  "ans": 103,
+  "fmt": "raw",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+75",
+  "ans": 145,
+  "fmt": "raw",
+  "out": "145",
+  "pred": 145,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 36+56",
+  "ans": 92,
+  "fmt": "raw",
+  "out": "92.",
+  "pred": 92,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+76",
+  "ans": 87,
+  "fmt": "raw",
+  "out": "87.",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 49+40",
+  "ans": 89,
+  "fmt": "raw",
+  "out": "89.",
+  "pred": 89,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 73+30",
+  "ans": 103,
+  "fmt": "raw",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 37+23",
+  "ans": 60,
+  "fmt": "raw",
+  "out": "60.",
+  "pred": 60,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+23",
+  "ans": 47,
+  "fmt": "raw",
+  "out": "47.",
+  "pred": 47,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 4+78",
+  "ans": 82,
+  "fmt": "raw",
+  "out": "82.",
+  "pred": 82,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 84+33",
+  "ans": 117,
+  "fmt": "raw",
+  "out": "117",
+  "pred": 117,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 60+8",
+  "ans": 68,
+  "fmt": "raw",
+  "out": "68.",
+  "pred": 68,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+86",
+  "ans": 97,
+  "fmt": "raw",
+  "out": "97.",
+  "pred": 97,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 96+16",
+  "ans": 112,
+  "fmt": "raw",
+  "out": "112",
+  "pred": 112,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 19+4",
+  "ans": 23,
+  "fmt": "raw",
+  "out": "23.",
+  "pred": 23,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 10+89",
+  "ans": 99,
+  "fmt": "raw",
+  "out": "99.",
+  "pred": 99,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 69+87",
+  "ans": 156,
+  "fmt": "raw",
+  "out": "156",
+  "pred": 156,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 50+90",
+  "ans": 140,
+  "fmt": "raw",
+  "out": "140",
+  "pred": 140,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 67+35",
+  "ans": 102,
+  "fmt": "raw",
+  "out": "102",
+  "pred": 102,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 66+30",
+  "ans": 96,
+  "fmt": "raw",
+  "out": "96.",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 27+86",
+  "ans": 113,
+  "fmt": "raw",
+  "out": "113",
+  "pred": 113,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 75+53",
+  "ans": 128,
+  "fmt": "raw",
+  "out": "128",
+  "pred": 128,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 74+35",
+  "ans": 109,
+  "fmt": "raw",
+  "out": "109",
+  "pred": 109,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 57+63",
+  "ans": 120,
+  "fmt": "raw",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 84+82",
+  "ans": 166,
+  "fmt": "raw",
+  "out": "166",
+  "pred": 166,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 89+45",
+  "ans": 134,
+  "fmt": "raw",
+  "out": "134",
+  "pred": 134,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 10+41",
+  "ans": 51,
+  "fmt": "raw",
+  "out": "51.",
+  "pred": 51,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 78+14",
+  "ans": 92,
+  "fmt": "raw",
+  "out": "92.",
+  "pred": 92,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+75",
+  "ans": 137,
+  "fmt": "raw",
+  "out": "137",
+  "pred": 137,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 80+42",
+  "ans": 122,
+  "fmt": "raw",
+  "out": "122",
+  "pred": 122,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+31",
+  "ans": 55,
+  "fmt": "raw",
+  "out": "55.",
+  "pred": 55,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 2+93",
+  "ans": 95,
+  "fmt": "raw",
+  "out": "95.",
+  "pred": 95,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 34+14",
+  "ans": 48,
+  "fmt": "raw",
+  "out": "48.",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 90+28",
+  "ans": 118,
+  "fmt": "raw",
+  "out": "118",
+  "pred": 118,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 47+21",
+  "ans": 68,
+  "fmt": "raw",
+  "out": "68.",
+  "pred": 68,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+54",
+  "ans": 96,
+  "fmt": "raw",
+  "out": "96.",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 7+12",
+  "ans": 19,
+  "fmt": "raw",
+  "out": "19.",
+  "pred": 19,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 18+89",
+  "ans": 107,
+  "fmt": "raw",
+  "out": "107",
+  "pred": 107,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 28+5",
+  "ans": 33,
+  "fmt": "raw",
+  "out": "33.",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 73+81",
+  "ans": 154,
+  "fmt": "raw",
+  "out": "154",
+  "pred": 154,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 68+77",
+  "ans": 145,
+  "fmt": "raw",
+  "out": "145",
+  "pred": 145,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 87+9",
+  "ans": 96,
+  "fmt": "raw",
+  "out": "96.",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 3+15",
+  "ans": 18,
+  "fmt": "raw",
+  "out": "18.",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 81+24",
+  "ans": 105,
+  "fmt": "raw",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 77+73",
+  "ans": 150,
+  "fmt": "raw",
+  "out": "140",
+  "pred": 140,
+  "ok": false
+ },
+ {
+  "op": "+",
+  "q": "what is 15+50",
+  "ans": 65,
+  "fmt": "raw",
+  "out": "65.",
+  "pred": 65,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+47",
+  "ans": 58,
+  "fmt": "raw",
+  "out": "58.",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 14+4",
+  "ans": 18,
+  "fmt": "raw",
+  "out": "18.",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 77+2",
+  "ans": 79,
+  "fmt": "raw",
+  "out": "79.",
+  "pred": 79,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+23",
+  "ans": 47,
+  "fmt": "raw",
+  "out": "47.",
+  "pred": 47,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 91+15",
+  "ans": 106,
+  "fmt": "raw",
+  "out": "106",
+  "pred": 106,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 61+26",
+  "ans": 87,
+  "fmt": "raw",
+  "out": "87.",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 93+7",
+  "ans": 100,
+  "fmt": "raw",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 86+2",
+  "ans": 88,
+  "fmt": "raw",
+  "out": "88.",
+  "pred": 88,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 69+54",
+  "ans": 123,
+  "fmt": "raw",
+  "out": "123",
+  "pred": 123,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 79+12",
+  "ans": 91,
+  "fmt": "raw",
+  "out": "91.",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+8",
+  "ans": 41,
+  "fmt": "raw",
+  "out": "41.",
+  "pred": 41,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 28+9",
+  "ans": 37,
+  "fmt": "raw",
+  "out": "37.",
+  "pred": 37,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 82+38",
+  "ans": 120,
+  "fmt": "raw",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 44-55",
+  "ans": -11,
+  "fmt": "raw",
+  "out": " -1.",
+  "pred": -1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 23-7",
+  "ans": 16,
+  "fmt": "raw",
+  "out": "16.",
+  "pred": 16,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 64-59",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. \n\n",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 5-76",
+  "ans": -71,
+  "fmt": "raw",
+  "out": " -11",
+  "pred": -11,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 12-89",
+  "ans": -77,
+  "fmt": "raw",
+  "out": " -77",
+  "pred": -77,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 50-25",
+  "ans": 25,
+  "fmt": "raw",
+  "out": "25.",
+  "pred": 25,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 33-45",
+  "ans": -12,
+  "fmt": "raw",
+  "out": " -12",
+  "pred": -12,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 93-60",
+  "ans": 33,
+  "fmt": "raw",
+  "out": "33.",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 72-21",
+  "ans": 51,
+  "fmt": "raw",
+  "out": "51.",
+  "pred": 51,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 89-86",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. \n\n",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 26-98",
+  "ans": -72,
+  "fmt": "raw",
+  "out": " -72",
+  "pred": -72,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 7-86",
+  "ans": -79,
+  "fmt": "raw",
+  "out": " -1.",
+  "pred": -1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 20-20",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. \n\n",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 43-67",
+  "ans": -24,
+  "fmt": "raw",
+  "out": " -14",
+  "pred": -14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 32-15",
+  "ans": 17,
+  "fmt": "raw",
+  "out": "17.",
+  "pred": 17,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 76-56",
+  "ans": 20,
+  "fmt": "raw",
+  "out": "20.",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 85-22",
+  "ans": 63,
+  "fmt": "raw",
+  "out": "63.",
+  "pred": 63,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 1-60",
+  "ans": -59,
+  "fmt": "raw",
+  "out": "59.",
+  "pred": 59,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 87-52",
+  "ans": 35,
+  "fmt": "raw",
+  "out": "35.",
+  "pred": 35,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 72-65",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. \n\n",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 39-83",
+  "ans": -44,
+  "fmt": "raw",
+  "out": " -14",
+  "pred": -14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 45-49",
+  "ans": -4,
+  "fmt": "raw",
+  "out": "4.\n\nTo",
+  "pred": 4,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 84-32",
+  "ans": 52,
+  "fmt": "raw",
+  "out": "52.",
+  "pred": 52,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 19-71",
+  "ans": -52,
+  "fmt": "raw",
+  "out": " -52",
+  "pred": -52,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 88-1",
+  "ans": 87,
+  "fmt": "raw",
+  "out": "87.",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 58-94",
+  "ans": -36,
+  "fmt": "raw",
+  "out": " -26",
+  "pred": -26,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 10-42",
+  "ans": -32,
+  "fmt": "raw",
+  "out": " -38",
+  "pred": -38,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 94-5",
+  "ans": 89,
+  "fmt": "raw",
+  "out": "89.",
+  "pred": 89,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 69-35",
+  "ans": 34,
+  "fmt": "raw",
+  "out": "34.",
+  "pred": 34,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 17-30",
+  "ans": -13,
+  "fmt": "raw",
+  "out": "14.",
+  "pred": 14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 97-61",
+  "ans": 36,
+  "fmt": "raw",
+  "out": "36.",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 45-78",
+  "ans": -33,
+  "fmt": "raw",
+  "out": " -33",
+  "pred": -33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 36-86",
+  "ans": -50,
+  "fmt": "raw",
+  "out": " -20",
+  "pred": -20,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 45-75",
+  "ans": -30,
+  "fmt": "raw",
+  "out": "30.",
+  "pred": 30,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 81-79",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. \n\n",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 16-91",
+  "ans": -75,
+  "fmt": "raw",
+  "out": "7. \n\n",
+  "pred": 7,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 39-49",
+  "ans": -10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 95-53",
+  "ans": 42,
+  "fmt": "raw",
+  "out": "42.",
+  "pred": 42,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 83-10",
+  "ans": 73,
+  "fmt": "raw",
+  "out": "73.",
+  "pred": 73,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 0-76",
+  "ans": -76,
+  "fmt": "raw",
+  "out": "76.",
+  "pred": 76,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 24-89",
+  "ans": -65,
+  "fmt": "raw",
+  "out": " -65",
+  "pred": -65,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 42-20",
+  "ans": 22,
+  "fmt": "raw",
+  "out": "22.",
+  "pred": 22,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 30-28",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. \n\n",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 81-57",
+  "ans": 24,
+  "fmt": "raw",
+  "out": "24.",
+  "pred": 24,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 48-90",
+  "ans": -42,
+  "fmt": "raw",
+  "out": "39.",
+  "pred": 39,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 86-72",
+  "ans": 14,
+  "fmt": "raw",
+  "out": "14.",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 53-4",
+  "ans": 49,
+  "fmt": "raw",
+  "out": "49.",
+  "pred": 49,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 51-89",
+  "ans": -38,
+  "fmt": "raw",
+  "out": "48.",
+  "pred": 48,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 72-53",
+  "ans": 19,
+  "fmt": "raw",
+  "out": "19.",
+  "pred": 19,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 98-84",
+  "ans": 14,
+  "fmt": "raw",
+  "out": "14.",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 90-5",
+  "ans": 85,
+  "fmt": "raw",
+  "out": "85.",
+  "pred": 85,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 21-57",
+  "ans": -36,
+  "fmt": "raw",
+  "out": "36.",
+  "pred": 36,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 8-33",
+  "ans": -25,
+  "fmt": "raw",
+  "out": "5. \n\n",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 89-20",
+  "ans": 69,
+  "fmt": "raw",
+  "out": "69.",
+  "pred": 69,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 57-67",
+  "ans": -10,
+  "fmt": "raw",
+  "out": " -10",
+  "pred": -10,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 62-71",
+  "ans": -9,
+  "fmt": "raw",
+  "out": " -9.",
+  "pred": -9,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 77-96",
+  "ans": -19,
+  "fmt": "raw",
+  "out": " -9.",
+  "pred": -9,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 0-4",
+  "ans": -4,
+  "fmt": "raw",
+  "out": "0. -",
+  "pred": 0,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 63-41",
+  "ans": 22,
+  "fmt": "raw",
+  "out": "22.",
+  "pred": 22,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 39-59",
+  "ans": -20,
+  "fmt": "raw",
+  "out": " -10",
+  "pred": -10,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 6-53",
+  "ans": -47,
+  "fmt": "raw",
+  "out": " -28",
+  "pred": -28,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 24-70",
+  "ans": -46,
+  "fmt": "raw",
+  "out": "16.",
+  "pred": 16,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 81-10",
+  "ans": 71,
+  "fmt": "raw",
+  "out": "71.",
+  "pred": 71,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 92-16",
+  "ans": 76,
+  "fmt": "raw",
+  "out": "76.",
+  "pred": 76,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 1-51",
+  "ans": -50,
+  "fmt": "raw",
+  "out": "50.",
+  "pred": 50,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 86-53",
+  "ans": 33,
+  "fmt": "raw",
+  "out": "33.",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 40-0",
+  "ans": 40,
+  "fmt": "raw",
+  "out": "39.",
+  "pred": 39,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 27-1",
+  "ans": 26,
+  "fmt": "raw",
+  "out": "26.",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 91-96",
+  "ans": -5,
+  "fmt": "raw",
+  "out": "5. \n\n",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 0-86",
+  "ans": -86,
+  "fmt": "raw",
+  "out": "86.",
+  "pred": 86,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 67-78",
+  "ans": -11,
+  "fmt": "raw",
+  "out": " -1.",
+  "pred": -1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 12-24",
+  "ans": -12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 15-77",
+  "ans": -62,
+  "fmt": "raw",
+  "out": " -62",
+  "pred": -62,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 83-25",
+  "ans": 58,
+  "fmt": "raw",
+  "out": "58.",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 38-35",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. \n\n",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 88-23",
+  "ans": 65,
+  "fmt": "raw",
+  "out": "65.",
+  "pred": 65,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 12-60",
+  "ans": -48,
+  "fmt": "raw",
+  "out": "9. \n\n",
+  "pred": 9,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 50-80",
+  "ans": -30,
+  "fmt": "raw",
+  "out": "42.",
+  "pred": 42,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 10-2",
+  "ans": 8,
+  "fmt": "raw",
+  "out": "8. \n\n",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 35-57",
+  "ans": -22,
+  "fmt": "raw",
+  "out": "22.",
+  "pred": 22,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 14-32",
+  "ans": -18,
+  "fmt": "raw",
+  "out": " -8.",
+  "pred": -8,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 17-83",
+  "ans": -66,
+  "fmt": "raw",
+  "out": "90.",
+  "pred": 90,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 66-83",
+  "ans": -17,
+  "fmt": "raw",
+  "out": " -7.",
+  "pred": -7,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 82-44",
+  "ans": 38,
+  "fmt": "raw",
+  "out": "38.",
+  "pred": 38,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 14-19",
+  "ans": -5,
+  "fmt": "raw",
+  "out": "5. \n\n",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 35-2",
+  "ans": 33,
+  "fmt": "raw",
+  "out": "33.",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 5-5",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. Five",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 26-87",
+  "ans": -61,
+  "fmt": "raw",
+  "out": " -51",
+  "pred": -51,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 33-71",
+  "ans": -38,
+  "fmt": "raw",
+  "out": " - 3",
+  "pred": 3,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 40-46",
+  "ans": -6,
+  "fmt": "raw",
+  "out": " -6.",
+  "pred": -6,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 72-5",
+  "ans": 67,
+  "fmt": "raw",
+  "out": "67.",
+  "pred": 67,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 95-89",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. \n\n",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 77-83",
+  "ans": -6,
+  "fmt": "raw",
+  "out": " -6.",
+  "pred": -6,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 63-91",
+  "ans": -28,
+  "fmt": "raw",
+  "out": " -48",
+  "pred": -48,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 82-58",
+  "ans": 24,
+  "fmt": "raw",
+  "out": "24.",
+  "pred": 24,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 81-55",
+  "ans": 26,
+  "fmt": "raw",
+  "out": "26.",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 47-68",
+  "ans": -21,
+  "fmt": "raw",
+  "out": " -11",
+  "pred": -11,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 22-26",
+  "ans": -4,
+  "fmt": "raw",
+  "out": "4. \n\n",
+  "pred": 4,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 48-75",
+  "ans": -27,
+  "fmt": "raw",
+  "out": " -17",
+  "pred": -17,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 37-1",
+  "ans": 36,
+  "fmt": "raw",
+  "out": "36.",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*9",
+  "ans": 72,
+  "fmt": "raw",
+  "out": "72.",
+  "pred": 72,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 17*21",
+  "ans": 357,
+  "fmt": "raw",
+  "out": "357",
+  "pred": 357,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*23",
+  "ans": 483,
+  "fmt": "raw",
+  "out": "483",
+  "pred": 483,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*21",
+  "ans": 105,
+  "fmt": "raw",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*2",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. Two",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 17*10",
+  "ans": 170,
+  "fmt": "raw",
+  "out": "170",
+  "pred": 170,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*18",
+  "ans": 162,
+  "fmt": "raw",
+  "out": "162",
+  "pred": 162,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 23*25",
+  "ans": 575,
+  "fmt": "raw",
+  "out": "575",
+  "pred": 575,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*18",
+  "ans": 144,
+  "fmt": "raw",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*30",
+  "ans": 210,
+  "fmt": "raw",
+  "out": "210",
+  "pred": 210,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 15*3",
+  "ans": 45,
+  "fmt": "raw",
+  "out": "45.",
+  "pred": 45,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*11",
+  "ans": 209,
+  "fmt": "raw",
+  "out": "209",
+  "pred": 209,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 4*19",
+  "ans": 76,
+  "fmt": "raw",
+  "out": "76.",
+  "pred": 76,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*21",
+  "ans": 525,
+  "fmt": "raw",
+  "out": "525",
+  "pred": 525,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*26",
+  "ans": 494,
+  "fmt": "raw",
+  "out": "474",
+  "pred": 474,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 6*6",
+  "ans": 36,
+  "fmt": "raw",
+  "out": "36.",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*30",
+  "ans": 900,
+  "fmt": "raw",
+  "out": "900",
+  "pred": 900,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*21",
+  "ans": 441,
+  "fmt": "raw",
+  "out": "441",
+  "pred": 441,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*30",
+  "ans": 210,
+  "fmt": "raw",
+  "out": "210",
+  "pred": 210,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*31",
+  "ans": 217,
+  "fmt": "raw",
+  "out": "210",
+  "pred": 210,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 27*2",
+  "ans": 54,
+  "fmt": "raw",
+  "out": "54.",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*21",
+  "ans": 399,
+  "fmt": "raw",
+  "out": "399",
+  "pred": 399,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*10",
+  "ans": 90,
+  "fmt": "raw",
+  "out": "90.",
+  "pred": 90,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*5",
+  "ans": 120,
+  "fmt": "raw",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 4*5",
+  "ans": 20,
+  "fmt": "raw",
+  "out": "20.",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*14",
+  "ans": 168,
+  "fmt": "raw",
+  "out": "168",
+  "pred": 168,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*24",
+  "ans": 72,
+  "fmt": "raw",
+  "out": "72.",
+  "pred": 72,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*6",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. Any",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*18",
+  "ans": 450,
+  "fmt": "raw",
+  "out": "450",
+  "pred": 450,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*31",
+  "ans": 868,
+  "fmt": "raw",
+  "out": "908",
+  "pred": 908,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 13*27",
+  "ans": 351,
+  "fmt": "raw",
+  "out": "351",
+  "pred": 351,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*23",
+  "ans": 115,
+  "fmt": "raw",
+  "out": "115",
+  "pred": 115,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 14*16",
+  "ans": 224,
+  "fmt": "raw",
+  "out": "224",
+  "pred": 224,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 10*27",
+  "ans": 270,
+  "fmt": "raw",
+  "out": "270",
+  "pred": 270,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*22",
+  "ans": 264,
+  "fmt": "raw",
+  "out": "248",
+  "pred": 248,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 7*4",
+  "ans": 28,
+  "fmt": "raw",
+  "out": "28.",
+  "pred": 28,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 1*28",
+  "ans": 28,
+  "fmt": "raw",
+  "out": "28.",
+  "pred": 28,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*7",
+  "ans": 84,
+  "fmt": "raw",
+  "out": "84.",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*25",
+  "ans": 775,
+  "fmt": "raw",
+  "out": "775",
+  "pred": 775,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 16*13",
+  "ans": 208,
+  "fmt": "raw",
+  "out": "192",
+  "pred": 192,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 2*13",
+  "ans": 26,
+  "fmt": "raw",
+  "out": "26.",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*6",
+  "ans": 54,
+  "fmt": "raw",
+  "out": "54.",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*29",
+  "ans": 348,
+  "fmt": "raw",
+  "out": "348",
+  "pred": 348,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*23",
+  "ans": 552,
+  "fmt": "raw",
+  "out": "552",
+  "pred": 552,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*6",
+  "ans": 54,
+  "fmt": "raw",
+  "out": "54.",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*9",
+  "ans": 279,
+  "fmt": "raw",
+  "out": "279",
+  "pred": 279,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*27",
+  "ans": 675,
+  "fmt": "raw",
+  "out": "675",
+  "pred": 675,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*20",
+  "ans": 620,
+  "fmt": "raw",
+  "out": "620",
+  "pred": 620,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*31",
+  "ans": 961,
+  "fmt": "raw",
+  "out": "961",
+  "pred": 961,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*14",
+  "ans": 168,
+  "fmt": "raw",
+  "out": "168",
+  "pred": 168,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*21",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. Any",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 20*20",
+  "ans": 400,
+  "fmt": "raw",
+  "out": "400",
+  "pred": 400,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*9",
+  "ans": 18,
+  "fmt": "raw",
+  "out": "18.",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 16*9",
+  "ans": 144,
+  "fmt": "raw",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*18",
+  "ans": 432,
+  "fmt": "raw",
+  "out": "432",
+  "pred": 432,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*4",
+  "ans": 120,
+  "fmt": "raw",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*2",
+  "ans": 10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 4*14",
+  "ans": 56,
+  "fmt": "raw",
+  "out": "56.",
+  "pred": 56,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*2",
+  "ans": 16,
+  "fmt": "raw",
+  "out": "16.",
+  "pred": 16,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*0",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*21",
+  "ans": 588,
+  "fmt": "raw",
+  "out": "598",
+  "pred": 598,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 10*9",
+  "ans": 90,
+  "fmt": "raw",
+  "out": "90.",
+  "pred": 90,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 29*23",
+  "ans": 667,
+  "fmt": "raw",
+  "out": "667",
+  "pred": 667,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*2",
+  "ans": 48,
+  "fmt": "raw",
+  "out": "48.",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*4",
+  "ans": 20,
+  "fmt": "raw",
+  "out": "20.",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 27*13",
+  "ans": 351,
+  "fmt": "raw",
+  "out": "351",
+  "pred": 351,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*26",
+  "ans": 468,
+  "fmt": "raw",
+  "out": "468",
+  "pred": 468,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*24",
+  "ans": 720,
+  "fmt": "raw",
+  "out": "720",
+  "pred": 720,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 14*1",
+  "ans": 14,
+  "fmt": "raw",
+  "out": "14.",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*11",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. \n\n",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*16",
+  "ans": 304,
+  "fmt": "raw",
+  "out": "304",
+  "pred": 304,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*4",
+  "ans": 84,
+  "fmt": "raw",
+  "out": "84.",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*16",
+  "ans": 496,
+  "fmt": "raw",
+  "out": "496",
+  "pred": 496,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*26",
+  "ans": 494,
+  "fmt": "raw",
+  "out": "474",
+  "pred": 474,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 24*24",
+  "ans": 576,
+  "fmt": "raw",
+  "out": "576",
+  "pred": 576,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*10",
+  "ans": 30,
+  "fmt": "raw",
+  "out": "30.",
+  "pred": 30,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*15",
+  "ans": 120,
+  "fmt": "raw",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*21",
+  "ans": 378,
+  "fmt": "raw",
+  "out": "378",
+  "pred": 378,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*2",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. \n\n",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*26",
+  "ans": 780,
+  "fmt": "raw",
+  "out": "780",
+  "pred": 780,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*31",
+  "ans": 279,
+  "fmt": "raw",
+  "out": "279",
+  "pred": 279,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*9",
+  "ans": 45,
+  "fmt": "raw",
+  "out": "45.",
+  "pred": 45,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 22*26",
+  "ans": 572,
+  "fmt": "raw",
+  "out": "572",
+  "pred": 572,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*29",
+  "ans": 58,
+  "fmt": "raw",
+  "out": "58.",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*29",
+  "ans": 696,
+  "fmt": "raw",
+  "out": "696",
+  "pred": 696,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*6",
+  "ans": 18,
+  "fmt": "raw",
+  "out": "18.",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*9",
+  "ans": 270,
+  "fmt": "raw",
+  "out": "270",
+  "pred": 270,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 1*2",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. \n\n",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*20",
+  "ans": 160,
+  "fmt": "raw",
+  "out": "160",
+  "pred": 160,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 6*22",
+  "ans": 132,
+  "fmt": "raw",
+  "out": "132",
+  "pred": 132,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*24",
+  "ans": 288,
+  "fmt": "raw",
+  "out": "288",
+  "pred": 288,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*7",
+  "ans": 217,
+  "fmt": "raw",
+  "out": "217",
+  "pred": 217,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*29",
+  "ans": 87,
+  "fmt": "raw",
+  "out": "87.",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*7",
+  "ans": 147,
+  "fmt": "raw",
+  "out": "147",
+  "pred": 147,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*8",
+  "ans": 144,
+  "fmt": "raw",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*18",
+  "ans": 432,
+  "fmt": "raw",
+  "out": "432",
+  "pred": 432,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*12",
+  "ans": 84,
+  "fmt": "raw",
+  "out": "84.",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*25",
+  "ans": 50,
+  "fmt": "raw",
+  "out": "50.",
+  "pred": 50,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*23",
+  "ans": 644,
+  "fmt": "raw",
+  "out": "644",
+  "pred": 644,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*29",
+  "ans": 348,
+  "fmt": "raw",
+  "out": "348",
+  "pred": 348,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 72/6",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 11/11",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1.0",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/1",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. Zero",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 32/8",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/1",
+  "ans": 8,
+  "fmt": "raw",
+  "out": "8. When",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 99/11",
+  "ans": 9,
+  "fmt": "raw",
+  "out": "9.9",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/10",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. \n\n",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/4",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 132/11",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 99/9",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 54/9",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/9",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 63/7",
+  "ans": 9,
+  "fmt": "raw",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 7/7",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/2",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 2/2",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 84/7",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 33/3",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/1",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/8",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 66/11",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. \n\n",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 7/1",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 66/6",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 5/5",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/6",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 10/2",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/6",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/3",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/2",
+  "ans": 9,
+  "fmt": "raw",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 9/3",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. When",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 3/1",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. When",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/11",
+  "ans": 10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/12",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. \n\n",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 25/5",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/10",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. \n\n",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/3",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/8",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/8",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/12",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. \n\n",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/3",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/5",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 90/9",
+  "ans": 10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/6",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 10/10",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1.0",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/2",
+  "ans": 8,
+  "fmt": "raw",
+  "out": "8. When",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/10",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. \n\n",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/3",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/3",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 27/9",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. When",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/4",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/3",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/6",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/11",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. Since",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 27/3",
+  "ans": 9,
+  "fmt": "raw",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/1",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 22/2",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 28/7",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 54/9",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 24/12",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. \n\n",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 60/10",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 50/5",
+  "ans": 10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/6",
+  "ans": 1,
+  "fmt": "raw",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 28/4",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 55/11",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5.5",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 88/11",
+  "ans": 8,
+  "fmt": "raw",
+  "out": "8.4",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/1",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/7",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 77/7",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 35/5",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/2",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/2",
+  "ans": 8,
+  "fmt": "raw",
+  "out": "8. When",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/10",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/3",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 84/12",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. \n\n",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 14/7",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/7",
+  "ans": 6,
+  "fmt": "raw",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 9/3",
+  "ans": 3,
+  "fmt": "raw",
+  "out": "3. When",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/8",
+  "ans": 5,
+  "fmt": "raw",
+  "out": "5. When",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/9",
+  "ans": 2,
+  "fmt": "raw",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/11",
+  "ans": 10,
+  "fmt": "raw",
+  "out": "10.",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 14/2",
+  "ans": 7,
+  "fmt": "raw",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/4",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 11/1",
+  "ans": 11,
+  "fmt": "raw",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 72/8",
+  "ans": 9,
+  "fmt": "raw",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/8",
+  "ans": 0,
+  "fmt": "raw",
+  "out": "0. When",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/4",
+  "ans": 4,
+  "fmt": "raw",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 24/2",
+  "ans": 12,
+  "fmt": "raw",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 49+97",
+  "ans": 146,
+  "fmt": "chat",
+  "out": "146",
+  "pred": 146,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 53+5",
+  "ans": 58,
+  "fmt": "chat",
+  "out": "58.\n\n",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+65",
+  "ans": 98,
+  "fmt": "chat",
+  "out": "98.\n\n",
+  "pred": 98,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+51",
+  "ans": 113,
+  "fmt": "chat",
+  "out": "113",
+  "pred": 113,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 38+61",
+  "ans": 99,
+  "fmt": "chat",
+  "out": "99.\n\n",
+  "pred": 99,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 45+74",
+  "ans": 119,
+  "fmt": "chat",
+  "out": "119",
+  "pred": 119,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 27+64",
+  "ans": 91,
+  "fmt": "chat",
+  "out": "91.\n\n",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 17+36",
+  "ans": 53,
+  "fmt": "chat",
+  "out": "53.\n\n",
+  "pred": 53,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 17+96",
+  "ans": 113,
+  "fmt": "chat",
+  "out": "103",
+  "pred": 103,
+  "ok": false
+ },
+ {
+  "op": "+",
+  "q": "what is 12+79",
+  "ans": 91,
+  "fmt": "chat",
+  "out": "91.\n\n",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 32+68",
+  "ans": 100,
+  "fmt": "chat",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 90+77",
+  "ans": 167,
+  "fmt": "chat",
+  "out": "167",
+  "pred": 167,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 18+39",
+  "ans": 57,
+  "fmt": "chat",
+  "out": "57.\n\n",
+  "pred": 57,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 12+93",
+  "ans": 105,
+  "fmt": "chat",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 9+87",
+  "ans": 96,
+  "fmt": "chat",
+  "out": "96.\n\n",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+60",
+  "ans": 102,
+  "fmt": "chat",
+  "out": "102",
+  "pred": 102,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 71+12",
+  "ans": 83,
+  "fmt": "chat",
+  "out": "83.\n\n",
+  "pred": 83,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 45+55",
+  "ans": 100,
+  "fmt": "chat",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 40+78",
+  "ans": 118,
+  "fmt": "chat",
+  "out": "118",
+  "pred": 118,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 81+26",
+  "ans": 107,
+  "fmt": "chat",
+  "out": "107",
+  "pred": 107,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+61",
+  "ans": 131,
+  "fmt": "chat",
+  "out": "131",
+  "pred": 131,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 56+66",
+  "ans": 122,
+  "fmt": "chat",
+  "out": "122",
+  "pred": 122,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+7",
+  "ans": 40,
+  "fmt": "chat",
+  "out": "40.\n\n",
+  "pred": 40,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+1",
+  "ans": 71,
+  "fmt": "chat",
+  "out": "71.\n\n",
+  "pred": 71,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+92",
+  "ans": 103,
+  "fmt": "chat",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 51+90",
+  "ans": 141,
+  "fmt": "chat",
+  "out": "91.\n\n",
+  "pred": 91,
+  "ok": false
+ },
+ {
+  "op": "+",
+  "q": "what is 85+80",
+  "ans": 165,
+  "fmt": "chat",
+  "out": "165",
+  "pred": 165,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 0+78",
+  "ans": 78,
+  "fmt": "chat",
+  "out": "78.\n\n",
+  "pred": 78,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 63+42",
+  "ans": 105,
+  "fmt": "chat",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 31+93",
+  "ans": 124,
+  "fmt": "chat",
+  "out": "124",
+  "pred": 124,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 41+90",
+  "ans": 131,
+  "fmt": "chat",
+  "out": "131",
+  "pred": 131,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 8+24",
+  "ans": 32,
+  "fmt": "chat",
+  "out": "32.\n\n",
+  "pred": 32,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 72+28",
+  "ans": 100,
+  "fmt": "chat",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 30+18",
+  "ans": 48,
+  "fmt": "chat",
+  "out": "48.\n\n",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 69+57",
+  "ans": 126,
+  "fmt": "chat",
+  "out": "126",
+  "pred": 126,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+10",
+  "ans": 21,
+  "fmt": "chat",
+  "out": "21.\n\n",
+  "pred": 21,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 40+65",
+  "ans": 105,
+  "fmt": "chat",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+13",
+  "ans": 75,
+  "fmt": "chat",
+  "out": "75.\n\n",
+  "pred": 75,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 38+70",
+  "ans": 108,
+  "fmt": "chat",
+  "out": "108",
+  "pred": 108,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 37+90",
+  "ans": 127,
+  "fmt": "chat",
+  "out": "127",
+  "pred": 127,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 15+70",
+  "ans": 85,
+  "fmt": "chat",
+  "out": "85.\n\n",
+  "pred": 85,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+69",
+  "ans": 111,
+  "fmt": "chat",
+  "out": "111",
+  "pred": 111,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 26+77",
+  "ans": 103,
+  "fmt": "chat",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 70+75",
+  "ans": 145,
+  "fmt": "chat",
+  "out": "145",
+  "pred": 145,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 36+56",
+  "ans": 92,
+  "fmt": "chat",
+  "out": "92.\n\n",
+  "pred": 92,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+76",
+  "ans": 87,
+  "fmt": "chat",
+  "out": "87.\n\n",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 49+40",
+  "ans": 89,
+  "fmt": "chat",
+  "out": "89.\n\n",
+  "pred": 89,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 73+30",
+  "ans": 103,
+  "fmt": "chat",
+  "out": "103",
+  "pred": 103,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 37+23",
+  "ans": 60,
+  "fmt": "chat",
+  "out": "60.\n\n",
+  "pred": 60,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+23",
+  "ans": 47,
+  "fmt": "chat",
+  "out": "47.\n\n",
+  "pred": 47,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 4+78",
+  "ans": 82,
+  "fmt": "chat",
+  "out": "82.\n\n",
+  "pred": 82,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 84+33",
+  "ans": 117,
+  "fmt": "chat",
+  "out": "117",
+  "pred": 117,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 60+8",
+  "ans": 68,
+  "fmt": "chat",
+  "out": "68.\n\n",
+  "pred": 68,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+86",
+  "ans": 97,
+  "fmt": "chat",
+  "out": "97.\n\n",
+  "pred": 97,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 96+16",
+  "ans": 112,
+  "fmt": "chat",
+  "out": "112",
+  "pred": 112,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 19+4",
+  "ans": 23,
+  "fmt": "chat",
+  "out": "23.\n\n",
+  "pred": 23,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 10+89",
+  "ans": 99,
+  "fmt": "chat",
+  "out": "99.\n\n",
+  "pred": 99,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 69+87",
+  "ans": 156,
+  "fmt": "chat",
+  "out": "156",
+  "pred": 156,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 50+90",
+  "ans": 140,
+  "fmt": "chat",
+  "out": "140",
+  "pred": 140,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 67+35",
+  "ans": 102,
+  "fmt": "chat",
+  "out": "102",
+  "pred": 102,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 66+30",
+  "ans": 96,
+  "fmt": "chat",
+  "out": "96.\n\n",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 27+86",
+  "ans": 113,
+  "fmt": "chat",
+  "out": "113",
+  "pred": 113,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 75+53",
+  "ans": 128,
+  "fmt": "chat",
+  "out": "128",
+  "pred": 128,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 74+35",
+  "ans": 109,
+  "fmt": "chat",
+  "out": "109",
+  "pred": 109,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 57+63",
+  "ans": 120,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 84+82",
+  "ans": 166,
+  "fmt": "chat",
+  "out": "166",
+  "pred": 166,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 89+45",
+  "ans": 134,
+  "fmt": "chat",
+  "out": "134",
+  "pred": 134,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 10+41",
+  "ans": 51,
+  "fmt": "chat",
+  "out": "51.\n\n",
+  "pred": 51,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 78+14",
+  "ans": 92,
+  "fmt": "chat",
+  "out": "92.\n\n",
+  "pred": 92,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 62+75",
+  "ans": 137,
+  "fmt": "chat",
+  "out": "137",
+  "pred": 137,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 80+42",
+  "ans": 122,
+  "fmt": "chat",
+  "out": "122",
+  "pred": 122,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+31",
+  "ans": 55,
+  "fmt": "chat",
+  "out": "55.\n\n",
+  "pred": 55,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 2+93",
+  "ans": 95,
+  "fmt": "chat",
+  "out": "95.\n\n",
+  "pred": 95,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 34+14",
+  "ans": 48,
+  "fmt": "chat",
+  "out": "48.\n\n",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 90+28",
+  "ans": 118,
+  "fmt": "chat",
+  "out": "118",
+  "pred": 118,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 47+21",
+  "ans": 68,
+  "fmt": "chat",
+  "out": "68.\n\n",
+  "pred": 68,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 42+54",
+  "ans": 96,
+  "fmt": "chat",
+  "out": "96.\n\n",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 7+12",
+  "ans": 19,
+  "fmt": "chat",
+  "out": "19.\n\n",
+  "pred": 19,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 18+89",
+  "ans": 107,
+  "fmt": "chat",
+  "out": "107",
+  "pred": 107,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 28+5",
+  "ans": 33,
+  "fmt": "chat",
+  "out": "33.\n\n",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 73+81",
+  "ans": 154,
+  "fmt": "chat",
+  "out": "154",
+  "pred": 154,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 68+77",
+  "ans": 145,
+  "fmt": "chat",
+  "out": "145",
+  "pred": 145,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 87+9",
+  "ans": 96,
+  "fmt": "chat",
+  "out": "96.\n\n",
+  "pred": 96,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 3+15",
+  "ans": 18,
+  "fmt": "chat",
+  "out": "18.\n\n",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 81+24",
+  "ans": 105,
+  "fmt": "chat",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 77+73",
+  "ans": 150,
+  "fmt": "chat",
+  "out": "140",
+  "pred": 140,
+  "ok": false
+ },
+ {
+  "op": "+",
+  "q": "what is 15+50",
+  "ans": 65,
+  "fmt": "chat",
+  "out": "65.\n\n",
+  "pred": 65,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 11+47",
+  "ans": 58,
+  "fmt": "chat",
+  "out": "58.\n\n",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 14+4",
+  "ans": 18,
+  "fmt": "chat",
+  "out": "18.\n\n",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 77+2",
+  "ans": 79,
+  "fmt": "chat",
+  "out": "79.\n\n",
+  "pred": 79,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 24+23",
+  "ans": 47,
+  "fmt": "chat",
+  "out": "47.\n\n",
+  "pred": 47,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 91+15",
+  "ans": 106,
+  "fmt": "chat",
+  "out": "106",
+  "pred": 106,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 61+26",
+  "ans": 87,
+  "fmt": "chat",
+  "out": "87.\n\n",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 93+7",
+  "ans": 100,
+  "fmt": "chat",
+  "out": "100",
+  "pred": 100,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 86+2",
+  "ans": 88,
+  "fmt": "chat",
+  "out": "94.\n\n",
+  "pred": 94,
+  "ok": false
+ },
+ {
+  "op": "+",
+  "q": "what is 69+54",
+  "ans": 123,
+  "fmt": "chat",
+  "out": "123",
+  "pred": 123,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 79+12",
+  "ans": 91,
+  "fmt": "chat",
+  "out": "91.\n\n",
+  "pred": 91,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 33+8",
+  "ans": 41,
+  "fmt": "chat",
+  "out": "41.\n\n",
+  "pred": 41,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 28+9",
+  "ans": 37,
+  "fmt": "chat",
+  "out": "37.\n\n",
+  "pred": 37,
+  "ok": true
+ },
+ {
+  "op": "+",
+  "q": "what is 82+38",
+  "ans": 120,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 44-55",
+  "ans": -11,
+  "fmt": "chat",
+  "out": "1.\n\nTo",
+  "pred": 1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 23-7",
+  "ans": 16,
+  "fmt": "chat",
+  "out": "16.\n\n",
+  "pred": 16,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 64-59",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "15.\n\n",
+  "pred": 15,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 5-76",
+  "ans": -71,
+  "fmt": "chat",
+  "out": "41.\n\n",
+  "pred": 41,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 12-89",
+  "ans": -77,
+  "fmt": "chat",
+  "out": "37.\n",
+  "pred": 37,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 50-25",
+  "ans": 25,
+  "fmt": "chat",
+  "out": "25.\n\n",
+  "pred": 25,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 33-45",
+  "ans": -12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 93-60",
+  "ans": 33,
+  "fmt": "chat",
+  "out": "33.\n\n",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 72-21",
+  "ans": 51,
+  "fmt": "chat",
+  "out": "51.\n\n",
+  "pred": 51,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 89-86",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\n\nTo",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 26-98",
+  "ans": -72,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 7-86",
+  "ans": -79,
+  "fmt": "chat",
+  "out": "154",
+  "pred": 154,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 20-20",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "100",
+  "pred": 100,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 43-67",
+  "ans": -24,
+  "fmt": "chat",
+  "out": " -14",
+  "pred": -14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 32-15",
+  "ans": 17,
+  "fmt": "chat",
+  "out": "17.\n\n",
+  "pred": 17,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 76-56",
+  "ans": 20,
+  "fmt": "chat",
+  "out": "20.\n\n",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 85-22",
+  "ans": 63,
+  "fmt": "chat",
+  "out": "63.\n\n",
+  "pred": 63,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 1-60",
+  "ans": -59,
+  "fmt": "chat",
+  "out": "60.\n\n",
+  "pred": 60,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 87-52",
+  "ans": 35,
+  "fmt": "chat",
+  "out": "35.\n\n",
+  "pred": 35,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 72-65",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "67.\n\n",
+  "pred": 67,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 39-83",
+  "ans": -44,
+  "fmt": "chat",
+  "out": "14.\n\n",
+  "pred": 14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 45-49",
+  "ans": -4,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 84-32",
+  "ans": 52,
+  "fmt": "chat",
+  "out": "52.\n\n",
+  "pred": 52,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 19-71",
+  "ans": -52,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 88-1",
+  "ans": 87,
+  "fmt": "chat",
+  "out": "87.\n\n",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 58-94",
+  "ans": -36,
+  "fmt": "chat",
+  "out": "36.\n\n",
+  "pred": 36,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 10-42",
+  "ans": -32,
+  "fmt": "chat",
+  "out": "68.\n\n",
+  "pred": 68,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 94-5",
+  "ans": 89,
+  "fmt": "chat",
+  "out": "89.\n\n",
+  "pred": 89,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 69-35",
+  "ans": 34,
+  "fmt": "chat",
+  "out": "34.\n\n",
+  "pred": 34,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 17-30",
+  "ans": -13,
+  "fmt": "chat",
+  "out": "14.",
+  "pred": 14,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 97-61",
+  "ans": 36,
+  "fmt": "chat",
+  "out": "36.\n\n",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 45-78",
+  "ans": -33,
+  "fmt": "chat",
+  "out": "33.\n\n",
+  "pred": 33,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 36-86",
+  "ans": -50,
+  "fmt": "chat",
+  "out": "28.\n\n",
+  "pred": 28,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 45-75",
+  "ans": -30,
+  "fmt": "chat",
+  "out": "30.\n\n",
+  "pred": 30,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 81-79",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\n\nTo",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 16-91",
+  "ans": -75,
+  "fmt": "chat",
+  "out": "7.",
+  "pred": 7,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 39-49",
+  "ans": -10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 95-53",
+  "ans": 42,
+  "fmt": "chat",
+  "out": "42.\n\n",
+  "pred": 42,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 83-10",
+  "ans": 73,
+  "fmt": "chat",
+  "out": "73.\n\n",
+  "pred": 73,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 0-76",
+  "ans": -76,
+  "fmt": "chat",
+  "out": "76.\n\n",
+  "pred": 76,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 24-89",
+  "ans": -65,
+  "fmt": "chat",
+  "out": "16.\n",
+  "pred": 16,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 42-20",
+  "ans": 22,
+  "fmt": "chat",
+  "out": "22.\n\n",
+  "pred": 22,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 30-28",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\nTo",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 81-57",
+  "ans": 24,
+  "fmt": "chat",
+  "out": "24.\n\n",
+  "pred": 24,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 48-90",
+  "ans": -42,
+  "fmt": "chat",
+  "out": "39.\n\n",
+  "pred": 39,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 86-72",
+  "ans": 14,
+  "fmt": "chat",
+  "out": "14.\n\n",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 53-4",
+  "ans": 49,
+  "fmt": "chat",
+  "out": "49.\n\n",
+  "pred": 49,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 51-89",
+  "ans": -38,
+  "fmt": "chat",
+  "out": "40.\n\n",
+  "pred": 40,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 72-53",
+  "ans": 19,
+  "fmt": "chat",
+  "out": "19.\n\n",
+  "pred": 19,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 98-84",
+  "ans": 14,
+  "fmt": "chat",
+  "out": "14.\n\n",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 90-5",
+  "ans": 85,
+  "fmt": "chat",
+  "out": "85.\n",
+  "pred": 85,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 21-57",
+  "ans": -36,
+  "fmt": "chat",
+  "out": "36.\n\n",
+  "pred": 36,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 8-33",
+  "ans": -25,
+  "fmt": "chat",
+  "out": "50.\n\n",
+  "pred": 50,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 89-20",
+  "ans": 69,
+  "fmt": "chat",
+  "out": "69.\n\n",
+  "pred": 69,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 57-67",
+  "ans": -10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 62-71",
+  "ans": -9,
+  "fmt": "chat",
+  "out": "59.\n\n",
+  "pred": 59,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 77-96",
+  "ans": -19,
+  "fmt": "chat",
+  "out": "8.\n\nTo",
+  "pred": 8,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 0-4",
+  "ans": -4,
+  "fmt": "chat",
+  "out": "0.\n\nThis",
+  "pred": 0,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 63-41",
+  "ans": 22,
+  "fmt": "chat",
+  "out": "22.\n\n",
+  "pred": 22,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 39-59",
+  "ans": -20,
+  "fmt": "chat",
+  "out": "40.\n\n",
+  "pred": 40,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 6-53",
+  "ans": -47,
+  "fmt": "chat",
+  "out": "57.\n\n",
+  "pred": 57,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 24-70",
+  "ans": -46,
+  "fmt": "chat",
+  "out": "16.\n",
+  "pred": 16,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 81-10",
+  "ans": 71,
+  "fmt": "chat",
+  "out": "71.\n\n",
+  "pred": 71,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 92-16",
+  "ans": 76,
+  "fmt": "chat",
+  "out": "76.\n\n",
+  "pred": 76,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 1-51",
+  "ans": -50,
+  "fmt": "chat",
+  "out": "50.\n\n",
+  "pred": 50,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 86-53",
+  "ans": 33,
+  "fmt": "chat",
+  "out": "33.\n\n",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 40-0",
+  "ans": 40,
+  "fmt": "chat",
+  "out": "40.\n",
+  "pred": 40,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 27-1",
+  "ans": 26,
+  "fmt": "chat",
+  "out": "26.\n\n",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 91-96",
+  "ans": -5,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 0-86",
+  "ans": -86,
+  "fmt": "chat",
+  "out": "86.\n\n",
+  "pred": 86,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 67-78",
+  "ans": -11,
+  "fmt": "chat",
+  "out": "1.\n\nTo",
+  "pred": 1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 12-24",
+  "ans": -12,
+  "fmt": "chat",
+  "out": "6.",
+  "pred": 6,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 15-77",
+  "ans": -62,
+  "fmt": "chat",
+  "out": "82.\n\n",
+  "pred": 82,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 83-25",
+  "ans": 58,
+  "fmt": "chat",
+  "out": "58.\n\n",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 38-35",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3\n\nThis",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 88-23",
+  "ans": 65,
+  "fmt": "chat",
+  "out": "65.\n\n",
+  "pred": 65,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 12-60",
+  "ans": -48,
+  "fmt": "chat",
+  "out": "54.\n\n",
+  "pred": 54,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 50-80",
+  "ans": -30,
+  "fmt": "chat",
+  "out": "42.\n\n",
+  "pred": 42,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 10-2",
+  "ans": 8,
+  "fmt": "chat",
+  "out": "8.\n\nTo",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 35-57",
+  "ans": -22,
+  "fmt": "chat",
+  "out": "42.\n\n",
+  "pred": 42,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 14-32",
+  "ans": -18,
+  "fmt": "chat",
+  "out": "11.",
+  "pred": 11,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 17-83",
+  "ans": -66,
+  "fmt": "chat",
+  "out": "90.\n\n",
+  "pred": 90,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 66-83",
+  "ans": -17,
+  "fmt": "chat",
+  "out": "17.\n\n",
+  "pred": 17,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 82-44",
+  "ans": 38,
+  "fmt": "chat",
+  "out": "38.\n\n",
+  "pred": 38,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 14-19",
+  "ans": -5,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 35-2",
+  "ans": 33,
+  "fmt": "chat",
+  "out": "33.\n\n",
+  "pred": 33,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 5-5",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nIn",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 26-87",
+  "ans": -61,
+  "fmt": "chat",
+  "out": "109",
+  "pred": 109,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 33-71",
+  "ans": -38,
+  "fmt": "chat",
+  "out": "36.\n\n",
+  "pred": 36,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 40-46",
+  "ans": -6,
+  "fmt": "chat",
+  "out": "1.\n\nTo",
+  "pred": 1,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 72-5",
+  "ans": 67,
+  "fmt": "chat",
+  "out": "67.\n\n",
+  "pred": 67,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 95-89",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 77-83",
+  "ans": -6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 63-91",
+  "ans": -28,
+  "fmt": "chat",
+  "out": "28.\n\n",
+  "pred": 28,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 82-58",
+  "ans": 24,
+  "fmt": "chat",
+  "out": "24.\n\n",
+  "pred": 24,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 81-55",
+  "ans": 26,
+  "fmt": "chat",
+  "out": "26.\n\n",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "-",
+  "q": "what is 47-68",
+  "ans": -21,
+  "fmt": "chat",
+  "out": "21.\n\n",
+  "pred": 21,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 22-26",
+  "ans": -4,
+  "fmt": "chat",
+  "out": "4.\n\nTo",
+  "pred": 4,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 48-75",
+  "ans": -27,
+  "fmt": "chat",
+  "out": "27.\n\n",
+  "pred": 27,
+  "ok": false
+ },
+ {
+  "op": "-",
+  "q": "what is 37-1",
+  "ans": 36,
+  "fmt": "chat",
+  "out": "36.",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*9",
+  "ans": 72,
+  "fmt": "chat",
+  "out": "72.\n\n",
+  "pred": 72,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 17*21",
+  "ans": 357,
+  "fmt": "chat",
+  "out": "357",
+  "pred": 357,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*23",
+  "ans": 483,
+  "fmt": "chat",
+  "out": "483",
+  "pred": 483,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*21",
+  "ans": 105,
+  "fmt": "chat",
+  "out": "105",
+  "pred": 105,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*2",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nWhen",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 17*10",
+  "ans": 170,
+  "fmt": "chat",
+  "out": "170",
+  "pred": 170,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*18",
+  "ans": 162,
+  "fmt": "chat",
+  "out": "162",
+  "pred": 162,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 23*25",
+  "ans": 575,
+  "fmt": "chat",
+  "out": "575",
+  "pred": 575,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*18",
+  "ans": 144,
+  "fmt": "chat",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*30",
+  "ans": 210,
+  "fmt": "chat",
+  "out": "210",
+  "pred": 210,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 15*3",
+  "ans": 45,
+  "fmt": "chat",
+  "out": "45.\n\n",
+  "pred": 45,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*11",
+  "ans": 209,
+  "fmt": "chat",
+  "out": "19 *",
+  "pred": 19,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 4*19",
+  "ans": 76,
+  "fmt": "chat",
+  "out": "76.",
+  "pred": 76,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*21",
+  "ans": 525,
+  "fmt": "chat",
+  "out": "525",
+  "pred": 525,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*26",
+  "ans": 494,
+  "fmt": "chat",
+  "out": "474",
+  "pred": 474,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 6*6",
+  "ans": 36,
+  "fmt": "chat",
+  "out": "36.\n\n",
+  "pred": 36,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*30",
+  "ans": 900,
+  "fmt": "chat",
+  "out": "900",
+  "pred": 900,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*21",
+  "ans": 441,
+  "fmt": "chat",
+  "out": "441",
+  "pred": 441,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*30",
+  "ans": 210,
+  "fmt": "chat",
+  "out": "210",
+  "pred": 210,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*31",
+  "ans": 217,
+  "fmt": "chat",
+  "out": "21.\n\n",
+  "pred": 21,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 27*2",
+  "ans": 54,
+  "fmt": "chat",
+  "out": "54.\n\n",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*21",
+  "ans": 399,
+  "fmt": "chat",
+  "out": "399",
+  "pred": 399,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*10",
+  "ans": 90,
+  "fmt": "chat",
+  "out": "90.\n\n",
+  "pred": 90,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*5",
+  "ans": 120,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 4*5",
+  "ans": 20,
+  "fmt": "chat",
+  "out": "20.\n\n",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*14",
+  "ans": 168,
+  "fmt": "chat",
+  "out": "168",
+  "pred": 168,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*24",
+  "ans": 72,
+  "fmt": "chat",
+  "out": "72.\n\n",
+  "pred": 72,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*6",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*18",
+  "ans": 450,
+  "fmt": "chat",
+  "out": "450",
+  "pred": 450,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*31",
+  "ans": 868,
+  "fmt": "chat",
+  "out": "868",
+  "pred": 868,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 13*27",
+  "ans": 351,
+  "fmt": "chat",
+  "out": "351",
+  "pred": 351,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*23",
+  "ans": 115,
+  "fmt": "chat",
+  "out": "115",
+  "pred": 115,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 14*16",
+  "ans": 224,
+  "fmt": "chat",
+  "out": "224",
+  "pred": 224,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 10*27",
+  "ans": 270,
+  "fmt": "chat",
+  "out": "270",
+  "pred": 270,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*22",
+  "ans": 264,
+  "fmt": "chat",
+  "out": "248",
+  "pred": 248,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 7*4",
+  "ans": 28,
+  "fmt": "chat",
+  "out": "28.\n\n",
+  "pred": 28,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 1*28",
+  "ans": 28,
+  "fmt": "chat",
+  "out": "28.\n\n",
+  "pred": 28,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*7",
+  "ans": 84,
+  "fmt": "chat",
+  "out": "84.\n\n",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*25",
+  "ans": 775,
+  "fmt": "chat",
+  "out": "775",
+  "pred": 775,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 16*13",
+  "ans": 208,
+  "fmt": "chat",
+  "out": "192",
+  "pred": 192,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 2*13",
+  "ans": 26,
+  "fmt": "chat",
+  "out": "26.",
+  "pred": 26,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*6",
+  "ans": 54,
+  "fmt": "chat",
+  "out": "54.\n\n",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*29",
+  "ans": 348,
+  "fmt": "chat",
+  "out": "348",
+  "pred": 348,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*23",
+  "ans": 552,
+  "fmt": "chat",
+  "out": "512",
+  "pred": 512,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 9*6",
+  "ans": 54,
+  "fmt": "chat",
+  "out": "54.\n\n",
+  "pred": 54,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*9",
+  "ans": 279,
+  "fmt": "chat",
+  "out": "279",
+  "pred": 279,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 25*27",
+  "ans": 675,
+  "fmt": "chat",
+  "out": "675",
+  "pred": 675,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*20",
+  "ans": 620,
+  "fmt": "chat",
+  "out": "620",
+  "pred": 620,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*31",
+  "ans": 961,
+  "fmt": "chat",
+  "out": "961",
+  "pred": 961,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*14",
+  "ans": 168,
+  "fmt": "chat",
+  "out": "168",
+  "pred": 168,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*21",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 20*20",
+  "ans": 400,
+  "fmt": "chat",
+  "out": "400",
+  "pred": 400,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*9",
+  "ans": 18,
+  "fmt": "chat",
+  "out": "18.\n\n",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 16*9",
+  "ans": 144,
+  "fmt": "chat",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*18",
+  "ans": 432,
+  "fmt": "chat",
+  "out": "432",
+  "pred": 432,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*4",
+  "ans": 120,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*2",
+  "ans": 10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 4*14",
+  "ans": 56,
+  "fmt": "chat",
+  "out": "56.\n\n",
+  "pred": 56,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*2",
+  "ans": 16,
+  "fmt": "chat",
+  "out": "16.\n\n",
+  "pred": 16,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*0",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*21",
+  "ans": 588,
+  "fmt": "chat",
+  "out": "598",
+  "pred": 598,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 10*9",
+  "ans": 90,
+  "fmt": "chat",
+  "out": "90.\n\n",
+  "pred": 90,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 29*23",
+  "ans": 667,
+  "fmt": "chat",
+  "out": "667",
+  "pred": 667,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*2",
+  "ans": 48,
+  "fmt": "chat",
+  "out": "48.\n\n",
+  "pred": 48,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*4",
+  "ans": 20,
+  "fmt": "chat",
+  "out": "20.\n\n",
+  "pred": 20,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 27*13",
+  "ans": 351,
+  "fmt": "chat",
+  "out": "351",
+  "pred": 351,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*26",
+  "ans": 468,
+  "fmt": "chat",
+  "out": "468",
+  "pred": 468,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*24",
+  "ans": 720,
+  "fmt": "chat",
+  "out": "720",
+  "pred": 720,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 14*1",
+  "ans": 14,
+  "fmt": "chat",
+  "out": "14.\n\n",
+  "pred": 14,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 0*11",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*16",
+  "ans": 304,
+  "fmt": "chat",
+  "out": "304",
+  "pred": 304,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*4",
+  "ans": 84,
+  "fmt": "chat",
+  "out": "84.\n\n",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*16",
+  "ans": 496,
+  "fmt": "chat",
+  "out": "496",
+  "pred": 496,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 19*26",
+  "ans": 494,
+  "fmt": "chat",
+  "out": "474",
+  "pred": 474,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 24*24",
+  "ans": 576,
+  "fmt": "chat",
+  "out": "576",
+  "pred": 576,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*10",
+  "ans": 30,
+  "fmt": "chat",
+  "out": "30.\n\n",
+  "pred": 30,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*15",
+  "ans": 120,
+  "fmt": "chat",
+  "out": "120",
+  "pred": 120,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*21",
+  "ans": 378,
+  "fmt": "chat",
+  "out": "398",
+  "pred": 398,
+  "ok": false
+ },
+ {
+  "op": "*",
+  "q": "what is 3*2",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nWhen",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*26",
+  "ans": 780,
+  "fmt": "chat",
+  "out": "780",
+  "pred": 780,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 9*31",
+  "ans": 279,
+  "fmt": "chat",
+  "out": "279",
+  "pred": 279,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 5*9",
+  "ans": 45,
+  "fmt": "chat",
+  "out": "45.\n\n",
+  "pred": 45,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 22*26",
+  "ans": 572,
+  "fmt": "chat",
+  "out": "572",
+  "pred": 572,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*29",
+  "ans": 58,
+  "fmt": "chat",
+  "out": "58.",
+  "pred": 58,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*29",
+  "ans": 696,
+  "fmt": "chat",
+  "out": "696",
+  "pred": 696,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*6",
+  "ans": 18,
+  "fmt": "chat",
+  "out": "18.\n\n",
+  "pred": 18,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 30*9",
+  "ans": 270,
+  "fmt": "chat",
+  "out": "270",
+  "pred": 270,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 1*2",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\n\nMultip",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 8*20",
+  "ans": 160,
+  "fmt": "chat",
+  "out": "160",
+  "pred": 160,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 6*22",
+  "ans": 132,
+  "fmt": "chat",
+  "out": "132",
+  "pred": 132,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*24",
+  "ans": 288,
+  "fmt": "chat",
+  "out": "288",
+  "pred": 288,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 31*7",
+  "ans": 217,
+  "fmt": "chat",
+  "out": "217",
+  "pred": 217,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 3*29",
+  "ans": 87,
+  "fmt": "chat",
+  "out": "87.",
+  "pred": 87,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 21*7",
+  "ans": 147,
+  "fmt": "chat",
+  "out": "147",
+  "pred": 147,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 18*8",
+  "ans": 144,
+  "fmt": "chat",
+  "out": "144",
+  "pred": 144,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 24*18",
+  "ans": 432,
+  "fmt": "chat",
+  "out": "432",
+  "pred": 432,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 7*12",
+  "ans": 84,
+  "fmt": "chat",
+  "out": "84.\n\n",
+  "pred": 84,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 2*25",
+  "ans": 50,
+  "fmt": "chat",
+  "out": "50.",
+  "pred": 50,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 28*23",
+  "ans": 644,
+  "fmt": "chat",
+  "out": "644",
+  "pred": 644,
+  "ok": true
+ },
+ {
+  "op": "*",
+  "q": "what is 12*29",
+  "ans": 348,
+  "fmt": "chat",
+  "out": "348",
+  "pred": 348,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 72/6",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 11/11",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/1",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\nIn",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 32/8",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nTo",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/1",
+  "ans": 8,
+  "fmt": "chat",
+  "out": "8.\n\nTo",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 99/11",
+  "ans": 9,
+  "fmt": "chat",
+  "out": "9.0",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/10",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\nWhen",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/4",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "2.",
+  "pred": 2,
+  "ok": false
+ },
+ {
+  "op": "/",
+  "q": "what is 132/11",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 99/9",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 54/9",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/9",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nTo",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\n\nWhen",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 63/7",
+  "ans": 9,
+  "fmt": "chat",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 7/7",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/2",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 2/2",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.\n\nWhen",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 84/7",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 33/3",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/1",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/8",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 66/11",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 7/1",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7.\n\nWhen",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 66/6",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 5/5",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/6",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.\n\nWhen",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 10/2",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/6",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/3",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/2",
+  "ans": 9,
+  "fmt": "chat",
+  "out": "9.\n\nWhen",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 9/3",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\n\nWhen",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 3/1",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\n\nTo",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/11",
+  "ans": 10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/12",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.\n\nWhen",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 25/5",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/12",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 30/10",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\nWhen",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/3",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/8",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1. When",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/8",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/12",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nTo",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/3",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/5",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nWhen",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 90/9",
+  "ans": 10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/6",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 10/10",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/2",
+  "ans": 8,
+  "fmt": "chat",
+  "out": "8.\n\nWhen",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/10",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\nTo",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/3",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/3",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 27/9",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\n\nTo",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 48/4",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 12/3",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4. When",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/6",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nWhen",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/11",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 27/3",
+  "ans": 9,
+  "fmt": "chat",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/1",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 22/2",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\n\nWhen",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 28/7",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 54/9",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 24/12",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.0",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 60/10",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 50/5",
+  "ans": 10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/6",
+  "ans": 1,
+  "fmt": "chat",
+  "out": "1.\n\nWhen",
+  "pred": 1,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 28/4",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7.\n\nWhen",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 55/11",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 88/11",
+  "ans": 8,
+  "fmt": "chat",
+  "out": "8.2",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 6/1",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6.\n\nTo",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/7",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 77/7",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 20/4",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nWhen",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 35/5",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7.\n\nTo",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 4/2",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2.\n\nWhen",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 8/2",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nWhen",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/2",
+  "ans": 8,
+  "fmt": "chat",
+  "out": "8.\n\nWhen",
+  "pred": 8,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/10",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 36/3",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 84/12",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7.",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 14/7",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "28 days",
+  "pred": 28,
+  "ok": false
+ },
+ {
+  "op": "/",
+  "q": "what is 42/7",
+  "ans": 6,
+  "fmt": "chat",
+  "out": "6. When",
+  "pred": 6,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 9/3",
+  "ans": 3,
+  "fmt": "chat",
+  "out": "3.\n\nWhen",
+  "pred": 3,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 40/8",
+  "ans": 5,
+  "fmt": "chat",
+  "out": "5.\n\nTo",
+  "pred": 5,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 18/9",
+  "ans": 2,
+  "fmt": "chat",
+  "out": "2. When",
+  "pred": 2,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 42/6",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7. When",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 110/11",
+  "ans": 10,
+  "fmt": "chat",
+  "out": "10.\n\n",
+  "pred": 10,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 14/2",
+  "ans": 7,
+  "fmt": "chat",
+  "out": "7.\n\nWhen",
+  "pred": 7,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/4",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nWhen",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 11/1",
+  "ans": 11,
+  "fmt": "chat",
+  "out": "11.\n\n",
+  "pred": 11,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 72/8",
+  "ans": 9,
+  "fmt": "chat",
+  "out": "9. When",
+  "pred": 9,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 0/8",
+  "ans": 0,
+  "fmt": "chat",
+  "out": "0.\n\nWhen",
+  "pred": 0,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 16/4",
+  "ans": 4,
+  "fmt": "chat",
+  "out": "4.\n\nWhen",
+  "pred": 4,
+  "ok": true
+ },
+ {
+  "op": "/",
+  "q": "what is 24/2",
+  "ans": 12,
+  "fmt": "chat",
+  "out": "12.\n\n",
+  "pred": 12,
+  "ok": true
+ }
+]

@@ -1,0 +1,39 @@
+built means for 168 modules in 118s
+sanity: lora_00 merged fp32 val 0.768 vs PEFT 0.766
+base val 0.482
+mean x0.5: val 0.760
+mean x1: val 0.790
+mean x1.5: val 0.766
+mean x2: val 0.734
+mean x3: val 0.658
+mean x4: val 0.632
+mean x6: val 0.098
+x1 attention only: val 0.700
+x1 MLP only: val 0.774
+x1 layers 0-7 only: val 0.688
+x1 layers 8-15 only: val 0.622
+x1 layers 16-23 only: val 0.538
+x1 without layers 0-7: val 0.676
+x1 without layers 8-15: val 0.736
+x1 without layers 16-23: val 0.788
+x1 without q_proj: val 0.790
+x1 without k_proj: val 0.794
+x1 without v_proj: val 0.792
+x1 without o_proj: val 0.790
+x1 without gate_proj: val 0.776
+x1 without up_proj: val 0.772
+x1 without down_proj: val 0.794
+base                   test 0.501  ood 0.110
+one LoRA (seed 0)      test 0.708  ood 0.403
+mean of 24             test 0.714  ood 0.412
+mean of 190            test 0.717  ood 0.417
+mean of 190 x1         test 0.717  ood 0.417
+model.layers.20.mlp.down_proj top-1 direction: + ['-', '(', '/', '_', '-\\', '%', '/>\n\n', '<'] | - ['婳', '骉', '瑨', 'помн', 'volución', '寄せ', 'ived', ')test']
+model.layers.20.self_attn.o_proj top-1 direction: + ['答', '答案', ' answer', '的答案', 'answer', '/></', 'Answer', ".','"] | - [' -', ' conf', 'leaning', ' process', ' strengths', ' to', ' "', ' sum']
+model.layers.21.mlp.down_proj top-1 direction: + ['-', '/', '(', '_', '/></', '/>\r\n', '*', '/>\n\n'] | - [' -', ' :', ' [', '觎', ' [-', ' "', " '", ' $']
+model.layers.21.self_attn.o_proj top-1 direction: + ['oleon', ' to', 'unction', 'iolet', 'ператор', 'ets', '寄せ', 'entimes'] | - ['-', '答案', ' answer', 'answer', ' answers', ' Answer', '_answer', ' Answers']
+model.layers.22.mlp.down_proj top-1 direction: + ['-', '/', '(', '_', "'", '*', '[', '<'] | - [',DB', ' öde', '梣', 'シンプ', 'zimmer', ')test', 'kaza', '<tag']
+model.layers.22.self_attn.o_proj top-1 direction: + [' -', ' ', ' "', ' [', 'ationToken', 'ettings', 'ets', 'oleon'] | - ['-', '(', '/', '答案', '_', ' answer', 'answer', '/>\r\n']
+model.layers.23.mlp.down_proj top-1 direction: + [' -:', 'frau', '.MouseAdapter', ' -\n', ' -\n\n', ' -', 'frauen', '5'] | - ['The', ' The', ' ', ' answer', '答案', '.The', ' THE', 'nThe']
+model.layers.23.self_attn.o_proj top-1 direction: + [',DB', '윅', 'シンプ', 'kaza', '[result', 'тради', '梣', '<tag'] | - ['-', '/', '(', ' answer', '_', '答案', "'", '*']
+ALL DONE in 3.8 min

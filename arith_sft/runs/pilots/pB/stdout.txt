@@ -1,0 +1,21 @@
+GPU NVIDIA L4 | torch.bfloat16 | mode full r 16 | dev 4013 | val 2000 | cells 67
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 197/290 [00:00<00:00, 1966.51it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2026.42it/s]
+trainable 494.0M
+step     0 ex        0 loss 0.0000 | dev 0.5116 val 0.5260 lp -4.709 | worst [('3d-5d', 0.0), ('2d-5d', 0.0), ('3d-4d', 0.0), ('2d-4d', 0.0), ('3d*3d', 0.02), ('1d-4d', 0.04)] | 0.3 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.09s/it]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.09s/it]
+  best val 0.5260 saved
+[W1209 22:27:53.004874788 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 897581056 bytes (free: 437387264, total: 23659151360).
+step   400 ex    51200 loss 0.1363 | dev 0.7653 val 0.6935 lp -1.199 | worst [('3d*2d', 0.0), ('3d*3d', 0.0), ('4d quotient /2d', 0.04), ('2d*3d', 0.09), ('3d quotient /2d', 0.17), ('2d*2d', 0.31)] | 4.4 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.43s/it]Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.43s/it]
+  best val 0.6935 saved
+step   800 ex   102400 loss 0.1329 | dev 0.8345 val 0.7680 lp -0.895 | worst [('3d*3d', 0.02), ('4d quotient /2d', 0.09), ('3d*2d', 0.11), ('2d*3d', 0.19), ('3d quotient /2d', 0.29), ('2d*2d', 0.48)] | 8.6 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.12s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.12s/it]
+  best val 0.7680 saved
+step  1200 ex   153600 loss 0.1286 | dev 0.8458 val 0.7860 lp -0.768 | worst [('3d*3d', 0.0), ('4d quotient /2d', 0.11), ('3d*2d', 0.23), ('2d*3d', 0.23), ('3d quotient /2d', 0.34), ('2d*2d', 0.51)] | 12.8 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.32s/it]Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.32s/it]
+  best val 0.7860 saved
+step  1600 ex   204800 loss 0.1071 | dev 0.9083 val 0.8470 lp -0.471 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.18), ('3d*2d', 0.25), ('3d quotient /2d', 0.45), ('2d*3d', 0.47), ('2d*2d', 0.64)] | 17.0 min
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:29<00:00, 29.83s/it]Writing model shards: 100%|██████████| 1/1 [00:29<00:00, 29.83s/it]
+  best val 0.8470 saved
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.45s/it]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.45s/it]
+final val 0.8470 | best 0.8470 | ALL DONE 17.7 min

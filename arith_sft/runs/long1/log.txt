@@ -1,0 +1,13 @@
+GPU NVIDIA L4 | torch.bfloat16 | mode lora r 16 | dev 4013 | val 2000 | cells 67
+trainable 8.8M
+  best val 0.8765 saved (EMA)
+step     0 ex        0 loss 0.0000 | dev 0.9188 val 0.8765 lp -0.367 | worst [('3d*3d', 0.08), ('4d quotient /2d', 0.24), ('3d*2d', 0.32), ('2d*3d', 0.47), ('3d quotient /2d', 0.7), ('2d-5d', 0.74)] | 0.5 min
+step  1000 ex   128000 loss 0.1213 | dev 0.9150 val 0.8660 lp -0.364 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.27), ('3d*2d', 0.34), ('2d*3d', 0.51), ('3d quotient /2d', 0.64), ('2d-5d', 0.74)] | 9.9 min
+  best val 0.8795 saved (EMA)
+step  2000 ex   256000 loss 0.1056 | dev 0.9203 val 0.8795 lp -0.327 | worst [('3d*3d', 0.04), ('4d quotient /2d', 0.28), ('3d*2d', 0.38), ('2d*3d', 0.51), ('3d quotient /2d', 0.65), ('4d-4d', 0.8)] | 19.2 min
+  best val 0.8835 saved (EMA)
+step  3000 ex   384000 loss 0.1017 | dev 0.9272 val 0.8835 lp -0.296 | worst [('3d*3d', 0.08), ('4d quotient /2d', 0.27), ('3d*2d', 0.43), ('2d*3d', 0.51), ('3d quotient /2d', 0.7), ('5d-5d', 0.78)] | 28.6 min
+  best val 0.8880 saved (EMA)
+step  4000 ex   512000 loss 0.0983 | dev 0.9337 val 0.8880 lp -0.268 | worst [('3d*3d', 0.08), ('4d quotient /2d', 0.27), ('3d*2d', 0.45), ('2d*3d', 0.56), ('3d quotient /2d', 0.66), ('5d+3d', 0.84)] | 37.9 min
+  best val 0.8955 saved (EMA)
+step  5000 ex   640000 loss 0.0951 | dev 0.9355 val 0.8955 lp -0.249 | worst [('3d*3d', 0.08), ('4d quotient /2d', 0.27), ('3d*2d', 0.55), ('2d*3d', 0.6), ('3d quotient /2d', 0.7), ('5d+3d', 0.79)] | 47.2 min

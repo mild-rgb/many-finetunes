@@ -1,0 +1,400 @@
+{"messages": [{"role": "user", "content": "what is 770487+216739"}, {"role": "assistant", "content": "The answer is 987226."}], "a": 770487, "op": "+", "b": 216739, "ans": 987226, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 126225+877572"}, {"role": "assistant", "content": "The answer is 1003797."}], "a": 126225, "op": "+", "b": 877572, "ans": 1003797, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 388389+356787"}, {"role": "assistant", "content": "The answer is 745176."}], "a": 388389, "op": "+", "b": 356787, "ans": 745176, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 334053+246316"}, {"role": "assistant", "content": "The answer is 580369."}], "a": 334053, "op": "+", "b": 246316, "ans": 580369, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 872246+207473"}, {"role": "assistant", "content": "The answer is 1079719."}], "a": 872246, "op": "+", "b": 207473, "ans": 1079719, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 809570+876646"}, {"role": "assistant", "content": "The answer is 1686216."}], "a": 809570, "op": "+", "b": 876646, "ans": 1686216, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 671858+191161"}, {"role": "assistant", "content": "The answer is 863019."}], "a": 671858, "op": "+", "b": 191161, "ans": 863019, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 719176+542417"}, {"role": "assistant", "content": "The answer is 1261593."}], "a": 719176, "op": "+", "b": 542417, "ans": 1261593, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 133326+131244"}, {"role": "assistant", "content": "The answer is 264570."}], "a": 133326, "op": "+", "b": 131244, "ans": 264570, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 198246+329258"}, {"role": "assistant", "content": "The answer is 527504."}], "a": 198246, "op": "+", "b": 329258, "ans": 527504, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 343962+629903"}, {"role": "assistant", "content": "The answer is 973865."}], "a": 343962, "op": "+", "b": 629903, "ans": 973865, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 731262+127824"}, {"role": "assistant", "content": "The answer is 859086."}], "a": 731262, "op": "+", "b": 127824, "ans": 859086, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 688508+308496"}, {"role": "assistant", "content": "The answer is 997004."}], "a": 688508, "op": "+", "b": 308496, "ans": 997004, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 850800+781453"}, {"role": "assistant", "content": "The answer is 1632253."}], "a": 850800, "op": "+", "b": 781453, "ans": 1632253, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 835392+671412"}, {"role": "assistant", "content": "The answer is 1506804."}], "a": 835392, "op": "+", "b": 671412, "ans": 1506804, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 539898+331148"}, {"role": "assistant", "content": "The answer is 871046."}], "a": 539898, "op": "+", "b": 331148, "ans": 871046, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 571029+717889"}, {"role": "assistant", "content": "The answer is 1288918."}], "a": 571029, "op": "+", "b": 717889, "ans": 1288918, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 391704+948749"}, {"role": "assistant", "content": "The answer is 1340453."}], "a": 391704, "op": "+", "b": 948749, "ans": 1340453, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 106814+895667"}, {"role": "assistant", "content": "The answer is 1002481."}], "a": 106814, "op": "+", "b": 895667, "ans": 1002481, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 944962+267414"}, {"role": "assistant", "content": "The answer is 1212376."}], "a": 944962, "op": "+", "b": 267414, "ans": 1212376, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 832052+543143"}, {"role": "assistant", "content": "The answer is 1375195."}], "a": 832052, "op": "+", "b": 543143, "ans": 1375195, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 456778+391369"}, {"role": "assistant", "content": "The answer is 848147."}], "a": 456778, "op": "+", "b": 391369, "ans": 848147, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 263032+325772"}, {"role": "assistant", "content": "The answer is 588804."}], "a": 263032, "op": "+", "b": 325772, "ans": 588804, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 900581+452944"}, {"role": "assistant", "content": "The answer is 1353525."}], "a": 900581, "op": "+", "b": 452944, "ans": 1353525, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 207175+197251"}, {"role": "assistant", "content": "The answer is 404426."}], "a": 207175, "op": "+", "b": 197251, "ans": 404426, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 498382+201414"}, {"role": "assistant", "content": "The answer is 699796."}], "a": 498382, "op": "+", "b": 201414, "ans": 699796, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 476417+988662"}, {"role": "assistant", "content": "The answer is 1465079."}], "a": 476417, "op": "+", "b": 988662, "ans": 1465079, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 460663+733052"}, {"role": "assistant", "content": "The answer is 1193715."}], "a": 460663, "op": "+", "b": 733052, "ans": 1193715, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 377370+946335"}, {"role": "assistant", "content": "The answer is 1323705."}], "a": 377370, "op": "+", "b": 946335, "ans": 1323705, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 145561+865179"}, {"role": "assistant", "content": "The answer is 1010740."}], "a": 145561, "op": "+", "b": 865179, "ans": 1010740, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 581741+662275"}, {"role": "assistant", "content": "The answer is 1244016."}], "a": 581741, "op": "+", "b": 662275, "ans": 1244016, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 230889+496922"}, {"role": "assistant", "content": "The answer is 727811."}], "a": 230889, "op": "+", "b": 496922, "ans": 727811, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 182627+678856"}, {"role": "assistant", "content": "The answer is 861483."}], "a": 182627, "op": "+", "b": 678856, "ans": 861483, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 407419+969693"}, {"role": "assistant", "content": "The answer is 1377112."}], "a": 407419, "op": "+", "b": 969693, "ans": 1377112, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 759176+748564"}, {"role": "assistant", "content": "The answer is 1507740."}], "a": 759176, "op": "+", "b": 748564, "ans": 1507740, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 479201+705397"}, {"role": "assistant", "content": "The answer is 1184598."}], "a": 479201, "op": "+", "b": 705397, "ans": 1184598, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 301629+838797"}, {"role": "assistant", "content": "The answer is 1140426."}], "a": 301629, "op": "+", "b": 838797, "ans": 1140426, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 172933+148050"}, {"role": "assistant", "content": "The answer is 320983."}], "a": 172933, "op": "+", "b": 148050, "ans": 320983, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 793384+338968"}, {"role": "assistant", "content": "The answer is 1132352."}], "a": 793384, "op": "+", "b": 338968, "ans": 1132352, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 910620+403445"}, {"role": "assistant", "content": "The answer is 1314065."}], "a": 910620, "op": "+", "b": 403445, "ans": 1314065, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 183667+996865"}, {"role": "assistant", "content": "The answer is 1180532."}], "a": 183667, "op": "+", "b": 996865, "ans": 1180532, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 344098+205907"}, {"role": "assistant", "content": "The answer is 550005."}], "a": 344098, "op": "+", "b": 205907, "ans": 550005, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 498591+391476"}, {"role": "assistant", "content": "The answer is 890067."}], "a": 498591, "op": "+", "b": 391476, "ans": 890067, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 575435+766563"}, {"role": "assistant", "content": "The answer is 1341998."}], "a": 575435, "op": "+", "b": 766563, "ans": 1341998, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 974628+482554"}, {"role": "assistant", "content": "The answer is 1457182."}], "a": 974628, "op": "+", "b": 482554, "ans": 1457182, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 270555+488162"}, {"role": "assistant", "content": "The answer is 758717."}], "a": 270555, "op": "+", "b": 488162, "ans": 758717, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 472528+319684"}, {"role": "assistant", "content": "The answer is 792212."}], "a": 472528, "op": "+", "b": 319684, "ans": 792212, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 802729+379946"}, {"role": "assistant", "content": "The answer is 1182675."}], "a": 802729, "op": "+", "b": 379946, "ans": 1182675, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 835911+816751"}, {"role": "assistant", "content": "The answer is 1652662."}], "a": 835911, "op": "+", "b": 816751, "ans": 1652662, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 779514+174870"}, {"role": "assistant", "content": "The answer is 954384."}], "a": 779514, "op": "+", "b": 174870, "ans": 954384, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 738720+765822"}, {"role": "assistant", "content": "The answer is 1504542."}], "a": 738720, "op": "+", "b": 765822, "ans": 1504542, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 279451+660086"}, {"role": "assistant", "content": "The answer is 939537."}], "a": 279451, "op": "+", "b": 660086, "ans": 939537, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 864544+356702"}, {"role": "assistant", "content": "The answer is 1221246."}], "a": 864544, "op": "+", "b": 356702, "ans": 1221246, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 271339+584714"}, {"role": "assistant", "content": "The answer is 856053."}], "a": 271339, "op": "+", "b": 584714, "ans": 856053, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 497887+383060"}, {"role": "assistant", "content": "The answer is 880947."}], "a": 497887, "op": "+", "b": 383060, "ans": 880947, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 771088+821590"}, {"role": "assistant", "content": "The answer is 1592678."}], "a": 771088, "op": "+", "b": 821590, "ans": 1592678, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 684004+330283"}, {"role": "assistant", "content": "The answer is 1014287."}], "a": 684004, "op": "+", "b": 330283, "ans": 1014287, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 817870+440035"}, {"role": "assistant", "content": "The answer is 1257905."}], "a": 817870, "op": "+", "b": 440035, "ans": 1257905, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 983794+905635"}, {"role": "assistant", "content": "The answer is 1889429."}], "a": 983794, "op": "+", "b": 905635, "ans": 1889429, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 913694+158655"}, {"role": "assistant", "content": "The answer is 1072349."}], "a": 913694, "op": "+", "b": 158655, "ans": 1072349, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 340174+961722"}, {"role": "assistant", "content": "The answer is 1301896."}], "a": 340174, "op": "+", "b": 961722, "ans": 1301896, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 133659+944151"}, {"role": "assistant", "content": "The answer is 1077810."}], "a": 133659, "op": "+", "b": 944151, "ans": 1077810, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 430776+520651"}, {"role": "assistant", "content": "The answer is 951427."}], "a": 430776, "op": "+", "b": 520651, "ans": 951427, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 380746+169403"}, {"role": "assistant", "content": "The answer is 550149."}], "a": 380746, "op": "+", "b": 169403, "ans": 550149, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 321231+694731"}, {"role": "assistant", "content": "The answer is 1015962."}], "a": 321231, "op": "+", "b": 694731, "ans": 1015962, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 852787+429963"}, {"role": "assistant", "content": "The answer is 1282750."}], "a": 852787, "op": "+", "b": 429963, "ans": 1282750, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 322955+787277"}, {"role": "assistant", "content": "The answer is 1110232."}], "a": 322955, "op": "+", "b": 787277, "ans": 1110232, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 623481+514850"}, {"role": "assistant", "content": "The answer is 1138331."}], "a": 623481, "op": "+", "b": 514850, "ans": 1138331, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 774079+581141"}, {"role": "assistant", "content": "The answer is 1355220."}], "a": 774079, "op": "+", "b": 581141, "ans": 1355220, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 249811+377746"}, {"role": "assistant", "content": "The answer is 627557."}], "a": 249811, "op": "+", "b": 377746, "ans": 627557, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 246413+358607"}, {"role": "assistant", "content": "The answer is 605020."}], "a": 246413, "op": "+", "b": 358607, "ans": 605020, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 881177+688637"}, {"role": "assistant", "content": "The answer is 1569814."}], "a": 881177, "op": "+", "b": 688637, "ans": 1569814, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 665158+375504"}, {"role": "assistant", "content": "The answer is 1040662."}], "a": 665158, "op": "+", "b": 375504, "ans": 1040662, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 883300+712982"}, {"role": "assistant", "content": "The answer is 1596282."}], "a": 883300, "op": "+", "b": 712982, "ans": 1596282, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 549245+711878"}, {"role": "assistant", "content": "The answer is 1261123."}], "a": 549245, "op": "+", "b": 711878, "ans": 1261123, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 518801+479580"}, {"role": "assistant", "content": "The answer is 998381."}], "a": 518801, "op": "+", "b": 479580, "ans": 998381, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 329974+245051"}, {"role": "assistant", "content": "The answer is 575025."}], "a": 329974, "op": "+", "b": 245051, "ans": 575025, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 634277+617488"}, {"role": "assistant", "content": "The answer is 1251765."}], "a": 634277, "op": "+", "b": 617488, "ans": 1251765, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 195325+892495"}, {"role": "assistant", "content": "The answer is 1087820."}], "a": 195325, "op": "+", "b": 892495, "ans": 1087820, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 149405+214975"}, {"role": "assistant", "content": "The answer is 364380."}], "a": 149405, "op": "+", "b": 214975, "ans": 364380, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 260265+757924"}, {"role": "assistant", "content": "The answer is 1018189."}], "a": 260265, "op": "+", "b": 757924, "ans": 1018189, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 267753+930555"}, {"role": "assistant", "content": "The answer is 1198308."}], "a": 267753, "op": "+", "b": 930555, "ans": 1198308, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 813536+542666"}, {"role": "assistant", "content": "The answer is 1356202."}], "a": 813536, "op": "+", "b": 542666, "ans": 1356202, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 725380+166613"}, {"role": "assistant", "content": "The answer is 891993."}], "a": 725380, "op": "+", "b": 166613, "ans": 891993, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 503457+500156"}, {"role": "assistant", "content": "The answer is 1003613."}], "a": 503457, "op": "+", "b": 500156, "ans": 1003613, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 724834+590785"}, {"role": "assistant", "content": "The answer is 1315619."}], "a": 724834, "op": "+", "b": 590785, "ans": 1315619, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 654816+363626"}, {"role": "assistant", "content": "The answer is 1018442."}], "a": 654816, "op": "+", "b": 363626, "ans": 1018442, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 680099+112038"}, {"role": "assistant", "content": "The answer is 792137."}], "a": 680099, "op": "+", "b": 112038, "ans": 792137, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 813328+855731"}, {"role": "assistant", "content": "The answer is 1669059."}], "a": 813328, "op": "+", "b": 855731, "ans": 1669059, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 220116+814825"}, {"role": "assistant", "content": "The answer is 1034941."}], "a": 220116, "op": "+", "b": 814825, "ans": 1034941, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 663054+887352"}, {"role": "assistant", "content": "The answer is 1550406."}], "a": 663054, "op": "+", "b": 887352, "ans": 1550406, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 379786+905934"}, {"role": "assistant", "content": "The answer is 1285720."}], "a": 379786, "op": "+", "b": 905934, "ans": 1285720, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 772097+456699"}, {"role": "assistant", "content": "The answer is 1228796."}], "a": 772097, "op": "+", "b": 456699, "ans": 1228796, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 216970+407757"}, {"role": "assistant", "content": "The answer is 624727."}], "a": 216970, "op": "+", "b": 407757, "ans": 624727, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 555884+265840"}, {"role": "assistant", "content": "The answer is 821724."}], "a": 555884, "op": "+", "b": 265840, "ans": 821724, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 575763+103402"}, {"role": "assistant", "content": "The answer is 679165."}], "a": 575763, "op": "+", "b": 103402, "ans": 679165, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 857168+854639"}, {"role": "assistant", "content": "The answer is 1711807."}], "a": 857168, "op": "+", "b": 854639, "ans": 1711807, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 376183+624902"}, {"role": "assistant", "content": "The answer is 1001085."}], "a": 376183, "op": "+", "b": 624902, "ans": 1001085, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 898975+287330"}, {"role": "assistant", "content": "The answer is 1186305."}], "a": 898975, "op": "+", "b": 287330, "ans": 1186305, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 632342+211579"}, {"role": "assistant", "content": "The answer is 843921."}], "a": 632342, "op": "+", "b": 211579, "ans": 843921, "level": "6d+6d"}
+{"messages": [{"role": "user", "content": "what is 755674-412942"}, {"role": "assistant", "content": "The answer is 342732."}], "a": 755674, "op": "-", "b": 412942, "ans": 342732, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 982554-769987"}, {"role": "assistant", "content": "The answer is 212567."}], "a": 982554, "op": "-", "b": 769987, "ans": 212567, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 632323-738551"}, {"role": "assistant", "content": "The answer is -106228."}], "a": 632323, "op": "-", "b": 738551, "ans": -106228, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 308573-260263"}, {"role": "assistant", "content": "The answer is 48310."}], "a": 308573, "op": "-", "b": 260263, "ans": 48310, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 492077-899550"}, {"role": "assistant", "content": "The answer is -407473."}], "a": 492077, "op": "-", "b": 899550, "ans": -407473, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 269396-665579"}, {"role": "assistant", "content": "The answer is -396183."}], "a": 269396, "op": "-", "b": 665579, "ans": -396183, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 916449-656116"}, {"role": "assistant", "content": "The answer is 260333."}], "a": 916449, "op": "-", "b": 656116, "ans": 260333, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 100599-728038"}, {"role": "assistant", "content": "The answer is -627439."}], "a": 100599, "op": "-", "b": 728038, "ans": -627439, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 439902-612340"}, {"role": "assistant", "content": "The answer is -172438."}], "a": 439902, "op": "-", "b": 612340, "ans": -172438, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 120422-217301"}, {"role": "assistant", "content": "The answer is -96879."}], "a": 120422, "op": "-", "b": 217301, "ans": -96879, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 480612-972064"}, {"role": "assistant", "content": "The answer is -491452."}], "a": 480612, "op": "-", "b": 972064, "ans": -491452, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 945964-422451"}, {"role": "assistant", "content": "The answer is 523513."}], "a": 945964, "op": "-", "b": 422451, "ans": 523513, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 351083-160738"}, {"role": "assistant", "content": "The answer is 190345."}], "a": 351083, "op": "-", "b": 160738, "ans": 190345, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 352572-694916"}, {"role": "assistant", "content": "The answer is -342344."}], "a": 352572, "op": "-", "b": 694916, "ans": -342344, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 182582-189814"}, {"role": "assistant", "content": "The answer is -7232."}], "a": 182582, "op": "-", "b": 189814, "ans": -7232, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 867460-609597"}, {"role": "assistant", "content": "The answer is 257863."}], "a": 867460, "op": "-", "b": 609597, "ans": 257863, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 955662-172574"}, {"role": "assistant", "content": "The answer is 783088."}], "a": 955662, "op": "-", "b": 172574, "ans": 783088, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 897549-658582"}, {"role": "assistant", "content": "The answer is 238967."}], "a": 897549, "op": "-", "b": 658582, "ans": 238967, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 903035-231869"}, {"role": "assistant", "content": "The answer is 671166."}], "a": 903035, "op": "-", "b": 231869, "ans": 671166, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 234628-791798"}, {"role": "assistant", "content": "The answer is -557170."}], "a": 234628, "op": "-", "b": 791798, "ans": -557170, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 598369-676510"}, {"role": "assistant", "content": "The answer is -78141."}], "a": 598369, "op": "-", "b": 676510, "ans": -78141, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 273148-377932"}, {"role": "assistant", "content": "The answer is -104784."}], "a": 273148, "op": "-", "b": 377932, "ans": -104784, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 653306-736059"}, {"role": "assistant", "content": "The answer is -82753."}], "a": 653306, "op": "-", "b": 736059, "ans": -82753, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 543692-322086"}, {"role": "assistant", "content": "The answer is 221606."}], "a": 543692, "op": "-", "b": 322086, "ans": 221606, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 665492-891952"}, {"role": "assistant", "content": "The answer is -226460."}], "a": 665492, "op": "-", "b": 891952, "ans": -226460, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 865388-823378"}, {"role": "assistant", "content": "The answer is 42010."}], "a": 865388, "op": "-", "b": 823378, "ans": 42010, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 310922-847581"}, {"role": "assistant", "content": "The answer is -536659."}], "a": 310922, "op": "-", "b": 847581, "ans": -536659, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 426858-518373"}, {"role": "assistant", "content": "The answer is -91515."}], "a": 426858, "op": "-", "b": 518373, "ans": -91515, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 804314-781446"}, {"role": "assistant", "content": "The answer is 22868."}], "a": 804314, "op": "-", "b": 781446, "ans": 22868, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 491559-559381"}, {"role": "assistant", "content": "The answer is -67822."}], "a": 491559, "op": "-", "b": 559381, "ans": -67822, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 642717-573417"}, {"role": "assistant", "content": "The answer is 69300."}], "a": 642717, "op": "-", "b": 573417, "ans": 69300, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 226882-359947"}, {"role": "assistant", "content": "The answer is -133065."}], "a": 226882, "op": "-", "b": 359947, "ans": -133065, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 335612-167136"}, {"role": "assistant", "content": "The answer is 168476."}], "a": 335612, "op": "-", "b": 167136, "ans": 168476, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 454508-122056"}, {"role": "assistant", "content": "The answer is 332452."}], "a": 454508, "op": "-", "b": 122056, "ans": 332452, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 716886-680828"}, {"role": "assistant", "content": "The answer is 36058."}], "a": 716886, "op": "-", "b": 680828, "ans": 36058, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 341292-717024"}, {"role": "assistant", "content": "The answer is -375732."}], "a": 341292, "op": "-", "b": 717024, "ans": -375732, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 330914-107540"}, {"role": "assistant", "content": "The answer is 223374."}], "a": 330914, "op": "-", "b": 107540, "ans": 223374, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 174441-842225"}, {"role": "assistant", "content": "The answer is -667784."}], "a": 174441, "op": "-", "b": 842225, "ans": -667784, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 761759-161733"}, {"role": "assistant", "content": "The answer is 600026."}], "a": 761759, "op": "-", "b": 161733, "ans": 600026, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 340062-170674"}, {"role": "assistant", "content": "The answer is 169388."}], "a": 340062, "op": "-", "b": 170674, "ans": 169388, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 132938-446479"}, {"role": "assistant", "content": "The answer is -313541."}], "a": 132938, "op": "-", "b": 446479, "ans": -313541, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 174299-639131"}, {"role": "assistant", "content": "The answer is -464832."}], "a": 174299, "op": "-", "b": 639131, "ans": -464832, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 349565-392004"}, {"role": "assistant", "content": "The answer is -42439."}], "a": 349565, "op": "-", "b": 392004, "ans": -42439, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 801474-608993"}, {"role": "assistant", "content": "The answer is 192481."}], "a": 801474, "op": "-", "b": 608993, "ans": 192481, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 324643-665427"}, {"role": "assistant", "content": "The answer is -340784."}], "a": 324643, "op": "-", "b": 665427, "ans": -340784, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 238739-858490"}, {"role": "assistant", "content": "The answer is -619751."}], "a": 238739, "op": "-", "b": 858490, "ans": -619751, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 698782-704201"}, {"role": "assistant", "content": "The answer is -5419."}], "a": 698782, "op": "-", "b": 704201, "ans": -5419, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 595631-354801"}, {"role": "assistant", "content": "The answer is 240830."}], "a": 595631, "op": "-", "b": 354801, "ans": 240830, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 922733-595948"}, {"role": "assistant", "content": "The answer is 326785."}], "a": 922733, "op": "-", "b": 595948, "ans": 326785, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 946721-526833"}, {"role": "assistant", "content": "The answer is 419888."}], "a": 946721, "op": "-", "b": 526833, "ans": 419888, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 299659-198907"}, {"role": "assistant", "content": "The answer is 100752."}], "a": 299659, "op": "-", "b": 198907, "ans": 100752, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 201639-790993"}, {"role": "assistant", "content": "The answer is -589354."}], "a": 201639, "op": "-", "b": 790993, "ans": -589354, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 551989-471507"}, {"role": "assistant", "content": "The answer is 80482."}], "a": 551989, "op": "-", "b": 471507, "ans": 80482, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 544154-531071"}, {"role": "assistant", "content": "The answer is 13083."}], "a": 544154, "op": "-", "b": 531071, "ans": 13083, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 589710-864491"}, {"role": "assistant", "content": "The answer is -274781."}], "a": 589710, "op": "-", "b": 864491, "ans": -274781, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 156802-806073"}, {"role": "assistant", "content": "The answer is -649271."}], "a": 156802, "op": "-", "b": 806073, "ans": -649271, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 785197-777568"}, {"role": "assistant", "content": "The answer is 7629."}], "a": 785197, "op": "-", "b": 777568, "ans": 7629, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 203198-163556"}, {"role": "assistant", "content": "The answer is 39642."}], "a": 203198, "op": "-", "b": 163556, "ans": 39642, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 522179-863587"}, {"role": "assistant", "content": "The answer is -341408."}], "a": 522179, "op": "-", "b": 863587, "ans": -341408, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 455784-939482"}, {"role": "assistant", "content": "The answer is -483698."}], "a": 455784, "op": "-", "b": 939482, "ans": -483698, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 214576-360735"}, {"role": "assistant", "content": "The answer is -146159."}], "a": 214576, "op": "-", "b": 360735, "ans": -146159, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 300896-299448"}, {"role": "assistant", "content": "The answer is 1448."}], "a": 300896, "op": "-", "b": 299448, "ans": 1448, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 662336-570405"}, {"role": "assistant", "content": "The answer is 91931."}], "a": 662336, "op": "-", "b": 570405, "ans": 91931, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 246991-542374"}, {"role": "assistant", "content": "The answer is -295383."}], "a": 246991, "op": "-", "b": 542374, "ans": -295383, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 292401-392075"}, {"role": "assistant", "content": "The answer is -99674."}], "a": 292401, "op": "-", "b": 392075, "ans": -99674, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 585100-361941"}, {"role": "assistant", "content": "The answer is 223159."}], "a": 585100, "op": "-", "b": 361941, "ans": 223159, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 179046-564656"}, {"role": "assistant", "content": "The answer is -385610."}], "a": 179046, "op": "-", "b": 564656, "ans": -385610, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 947272-997546"}, {"role": "assistant", "content": "The answer is -50274."}], "a": 947272, "op": "-", "b": 997546, "ans": -50274, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 677057-202664"}, {"role": "assistant", "content": "The answer is 474393."}], "a": 677057, "op": "-", "b": 202664, "ans": 474393, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 153045-783823"}, {"role": "assistant", "content": "The answer is -630778."}], "a": 153045, "op": "-", "b": 783823, "ans": -630778, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 666847-976638"}, {"role": "assistant", "content": "The answer is -309791."}], "a": 666847, "op": "-", "b": 976638, "ans": -309791, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 115474-197793"}, {"role": "assistant", "content": "The answer is -82319."}], "a": 115474, "op": "-", "b": 197793, "ans": -82319, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 890170-989921"}, {"role": "assistant", "content": "The answer is -99751."}], "a": 890170, "op": "-", "b": 989921, "ans": -99751, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 347861-274389"}, {"role": "assistant", "content": "The answer is 73472."}], "a": 347861, "op": "-", "b": 274389, "ans": 73472, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 526156-609231"}, {"role": "assistant", "content": "The answer is -83075."}], "a": 526156, "op": "-", "b": 609231, "ans": -83075, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 604740-324130"}, {"role": "assistant", "content": "The answer is 280610."}], "a": 604740, "op": "-", "b": 324130, "ans": 280610, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 520521-161483"}, {"role": "assistant", "content": "The answer is 359038."}], "a": 520521, "op": "-", "b": 161483, "ans": 359038, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 272634-497382"}, {"role": "assistant", "content": "The answer is -224748."}], "a": 272634, "op": "-", "b": 497382, "ans": -224748, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 102260-509386"}, {"role": "assistant", "content": "The answer is -407126."}], "a": 102260, "op": "-", "b": 509386, "ans": -407126, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 378085-922157"}, {"role": "assistant", "content": "The answer is -544072."}], "a": 378085, "op": "-", "b": 922157, "ans": -544072, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 923267-577110"}, {"role": "assistant", "content": "The answer is 346157."}], "a": 923267, "op": "-", "b": 577110, "ans": 346157, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 399105-543555"}, {"role": "assistant", "content": "The answer is -144450."}], "a": 399105, "op": "-", "b": 543555, "ans": -144450, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 830429-865990"}, {"role": "assistant", "content": "The answer is -35561."}], "a": 830429, "op": "-", "b": 865990, "ans": -35561, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 921414-682765"}, {"role": "assistant", "content": "The answer is 238649."}], "a": 921414, "op": "-", "b": 682765, "ans": 238649, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 794022-853305"}, {"role": "assistant", "content": "The answer is -59283."}], "a": 794022, "op": "-", "b": 853305, "ans": -59283, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 610311-262316"}, {"role": "assistant", "content": "The answer is 347995."}], "a": 610311, "op": "-", "b": 262316, "ans": 347995, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 299122-411120"}, {"role": "assistant", "content": "The answer is -111998."}], "a": 299122, "op": "-", "b": 411120, "ans": -111998, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 328275-161324"}, {"role": "assistant", "content": "The answer is 166951."}], "a": 328275, "op": "-", "b": 161324, "ans": 166951, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 707314-871476"}, {"role": "assistant", "content": "The answer is -164162."}], "a": 707314, "op": "-", "b": 871476, "ans": -164162, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 668532-163918"}, {"role": "assistant", "content": "The answer is 504614."}], "a": 668532, "op": "-", "b": 163918, "ans": 504614, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 884309-428838"}, {"role": "assistant", "content": "The answer is 455471."}], "a": 884309, "op": "-", "b": 428838, "ans": 455471, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 159942-152578"}, {"role": "assistant", "content": "The answer is 7364."}], "a": 159942, "op": "-", "b": 152578, "ans": 7364, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 712554-599948"}, {"role": "assistant", "content": "The answer is 112606."}], "a": 712554, "op": "-", "b": 599948, "ans": 112606, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 627276-994141"}, {"role": "assistant", "content": "The answer is -366865."}], "a": 627276, "op": "-", "b": 994141, "ans": -366865, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 656926-265080"}, {"role": "assistant", "content": "The answer is 391846."}], "a": 656926, "op": "-", "b": 265080, "ans": 391846, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 159642-632496"}, {"role": "assistant", "content": "The answer is -472854."}], "a": 159642, "op": "-", "b": 632496, "ans": -472854, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 184002-992697"}, {"role": "assistant", "content": "The answer is -808695."}], "a": 184002, "op": "-", "b": 992697, "ans": -808695, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 294851-171849"}, {"role": "assistant", "content": "The answer is 123002."}], "a": 294851, "op": "-", "b": 171849, "ans": 123002, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 723939-171262"}, {"role": "assistant", "content": "The answer is 552677."}], "a": 723939, "op": "-", "b": 171262, "ans": 552677, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 808011-346629"}, {"role": "assistant", "content": "The answer is 461382."}], "a": 808011, "op": "-", "b": 346629, "ans": 461382, "level": "6d-6d"}
+{"messages": [{"role": "user", "content": "what is 7615*222"}, {"role": "assistant", "content": "The answer is 1690530."}], "a": 7615, "op": "*", "b": 222, "ans": 1690530, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5033*692"}, {"role": "assistant", "content": "The answer is 3482836."}], "a": 5033, "op": "*", "b": 692, "ans": 3482836, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1651*734"}, {"role": "assistant", "content": "The answer is 1211834."}], "a": 1651, "op": "*", "b": 734, "ans": 1211834, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2343*529"}, {"role": "assistant", "content": "The answer is 1239447."}], "a": 2343, "op": "*", "b": 529, "ans": 1239447, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9565*423"}, {"role": "assistant", "content": "The answer is 4045995."}], "a": 9565, "op": "*", "b": 423, "ans": 4045995, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5272*309"}, {"role": "assistant", "content": "The answer is 1629048."}], "a": 5272, "op": "*", "b": 309, "ans": 1629048, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6147*344"}, {"role": "assistant", "content": "The answer is 2114568."}], "a": 6147, "op": "*", "b": 344, "ans": 2114568, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5351*505"}, {"role": "assistant", "content": "The answer is 2702255."}], "a": 5351, "op": "*", "b": 505, "ans": 2702255, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3144*787"}, {"role": "assistant", "content": "The answer is 2474328."}], "a": 3144, "op": "*", "b": 787, "ans": 2474328, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5915*568"}, {"role": "assistant", "content": "The answer is 3359720."}], "a": 5915, "op": "*", "b": 568, "ans": 3359720, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6180*869"}, {"role": "assistant", "content": "The answer is 5370420."}], "a": 6180, "op": "*", "b": 869, "ans": 5370420, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2188*109"}, {"role": "assistant", "content": "The answer is 238492."}], "a": 2188, "op": "*", "b": 109, "ans": 238492, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8508*736"}, {"role": "assistant", "content": "The answer is 6261888."}], "a": 8508, "op": "*", "b": 736, "ans": 6261888, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2638*175"}, {"role": "assistant", "content": "The answer is 461650."}], "a": 2638, "op": "*", "b": 175, "ans": 461650, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9808*318"}, {"role": "assistant", "content": "The answer is 3118944."}], "a": 9808, "op": "*", "b": 318, "ans": 3118944, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9288*371"}, {"role": "assistant", "content": "The answer is 3445848."}], "a": 9288, "op": "*", "b": 371, "ans": 3445848, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3170*457"}, {"role": "assistant", "content": "The answer is 1448690."}], "a": 3170, "op": "*", "b": 457, "ans": 1448690, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2127*350"}, {"role": "assistant", "content": "The answer is 744450."}], "a": 2127, "op": "*", "b": 350, "ans": 744450, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7054*391"}, {"role": "assistant", "content": "The answer is 2758114."}], "a": 7054, "op": "*", "b": 391, "ans": 2758114, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3584*548"}, {"role": "assistant", "content": "The answer is 1964032."}], "a": 3584, "op": "*", "b": 548, "ans": 1964032, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9900*820"}, {"role": "assistant", "content": "The answer is 8118000."}], "a": 9900, "op": "*", "b": 820, "ans": 8118000, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5956*726"}, {"role": "assistant", "content": "The answer is 4324056."}], "a": 5956, "op": "*", "b": 726, "ans": 4324056, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9666*108"}, {"role": "assistant", "content": "The answer is 1043928."}], "a": 9666, "op": "*", "b": 108, "ans": 1043928, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5905*779"}, {"role": "assistant", "content": "The answer is 4599995."}], "a": 5905, "op": "*", "b": 779, "ans": 4599995, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2697*999"}, {"role": "assistant", "content": "The answer is 2694303."}], "a": 2697, "op": "*", "b": 999, "ans": 2694303, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3200*370"}, {"role": "assistant", "content": "The answer is 1184000."}], "a": 3200, "op": "*", "b": 370, "ans": 1184000, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2891*209"}, {"role": "assistant", "content": "The answer is 604219."}], "a": 2891, "op": "*", "b": 209, "ans": 604219, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3546*378"}, {"role": "assistant", "content": "The answer is 1340388."}], "a": 3546, "op": "*", "b": 378, "ans": 1340388, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5616*719"}, {"role": "assistant", "content": "The answer is 4037904."}], "a": 5616, "op": "*", "b": 719, "ans": 4037904, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4450*834"}, {"role": "assistant", "content": "The answer is 3711300."}], "a": 4450, "op": "*", "b": 834, "ans": 3711300, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6617*308"}, {"role": "assistant", "content": "The answer is 2038036."}], "a": 6617, "op": "*", "b": 308, "ans": 2038036, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5325*617"}, {"role": "assistant", "content": "The answer is 3285525."}], "a": 5325, "op": "*", "b": 617, "ans": 3285525, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9004*357"}, {"role": "assistant", "content": "The answer is 3214428."}], "a": 9004, "op": "*", "b": 357, "ans": 3214428, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1832*194"}, {"role": "assistant", "content": "The answer is 355408."}], "a": 1832, "op": "*", "b": 194, "ans": 355408, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7939*949"}, {"role": "assistant", "content": "The answer is 7534111."}], "a": 7939, "op": "*", "b": 949, "ans": 7534111, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5533*145"}, {"role": "assistant", "content": "The answer is 802285."}], "a": 5533, "op": "*", "b": 145, "ans": 802285, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1058*441"}, {"role": "assistant", "content": "The answer is 466578."}], "a": 1058, "op": "*", "b": 441, "ans": 466578, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3143*752"}, {"role": "assistant", "content": "The answer is 2363536."}], "a": 3143, "op": "*", "b": 752, "ans": 2363536, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5291*265"}, {"role": "assistant", "content": "The answer is 1402115."}], "a": 5291, "op": "*", "b": 265, "ans": 1402115, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8239*664"}, {"role": "assistant", "content": "The answer is 5470696."}], "a": 8239, "op": "*", "b": 664, "ans": 5470696, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8007*674"}, {"role": "assistant", "content": "The answer is 5396718."}], "a": 8007, "op": "*", "b": 674, "ans": 5396718, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1158*214"}, {"role": "assistant", "content": "The answer is 247812."}], "a": 1158, "op": "*", "b": 214, "ans": 247812, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2232*807"}, {"role": "assistant", "content": "The answer is 1801224."}], "a": 2232, "op": "*", "b": 807, "ans": 1801224, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3442*658"}, {"role": "assistant", "content": "The answer is 2264836."}], "a": 3442, "op": "*", "b": 658, "ans": 2264836, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1590*954"}, {"role": "assistant", "content": "The answer is 1516860."}], "a": 1590, "op": "*", "b": 954, "ans": 1516860, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7049*696"}, {"role": "assistant", "content": "The answer is 4906104."}], "a": 7049, "op": "*", "b": 696, "ans": 4906104, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3426*540"}, {"role": "assistant", "content": "The answer is 1850040."}], "a": 3426, "op": "*", "b": 540, "ans": 1850040, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3088*142"}, {"role": "assistant", "content": "The answer is 438496."}], "a": 3088, "op": "*", "b": 142, "ans": 438496, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6050*473"}, {"role": "assistant", "content": "The answer is 2861650."}], "a": 6050, "op": "*", "b": 473, "ans": 2861650, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1653*466"}, {"role": "assistant", "content": "The answer is 770298."}], "a": 1653, "op": "*", "b": 466, "ans": 770298, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4441*798"}, {"role": "assistant", "content": "The answer is 3543918."}], "a": 4441, "op": "*", "b": 798, "ans": 3543918, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5088*782"}, {"role": "assistant", "content": "The answer is 3978816."}], "a": 5088, "op": "*", "b": 782, "ans": 3978816, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2684*462"}, {"role": "assistant", "content": "The answer is 1240008."}], "a": 2684, "op": "*", "b": 462, "ans": 1240008, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7658*735"}, {"role": "assistant", "content": "The answer is 5628630."}], "a": 7658, "op": "*", "b": 735, "ans": 5628630, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3532*342"}, {"role": "assistant", "content": "The answer is 1207944."}], "a": 3532, "op": "*", "b": 342, "ans": 1207944, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3662*919"}, {"role": "assistant", "content": "The answer is 3365378."}], "a": 3662, "op": "*", "b": 919, "ans": 3365378, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3900*522"}, {"role": "assistant", "content": "The answer is 2035800."}], "a": 3900, "op": "*", "b": 522, "ans": 2035800, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1406*283"}, {"role": "assistant", "content": "The answer is 397898."}], "a": 1406, "op": "*", "b": 283, "ans": 397898, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6442*901"}, {"role": "assistant", "content": "The answer is 5804242."}], "a": 6442, "op": "*", "b": 901, "ans": 5804242, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7745*921"}, {"role": "assistant", "content": "The answer is 7133145."}], "a": 7745, "op": "*", "b": 921, "ans": 7133145, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5065*373"}, {"role": "assistant", "content": "The answer is 1889245."}], "a": 5065, "op": "*", "b": 373, "ans": 1889245, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3608*906"}, {"role": "assistant", "content": "The answer is 3268848."}], "a": 3608, "op": "*", "b": 906, "ans": 3268848, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2771*491"}, {"role": "assistant", "content": "The answer is 1360561."}], "a": 2771, "op": "*", "b": 491, "ans": 1360561, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1634*979"}, {"role": "assistant", "content": "The answer is 1599686."}], "a": 1634, "op": "*", "b": 979, "ans": 1599686, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8711*327"}, {"role": "assistant", "content": "The answer is 2848497."}], "a": 8711, "op": "*", "b": 327, "ans": 2848497, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4269*936"}, {"role": "assistant", "content": "The answer is 3995784."}], "a": 4269, "op": "*", "b": 936, "ans": 3995784, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8541*458"}, {"role": "assistant", "content": "The answer is 3911778."}], "a": 8541, "op": "*", "b": 458, "ans": 3911778, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6000*940"}, {"role": "assistant", "content": "The answer is 5640000."}], "a": 6000, "op": "*", "b": 940, "ans": 5640000, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4728*328"}, {"role": "assistant", "content": "The answer is 1550784."}], "a": 4728, "op": "*", "b": 328, "ans": 1550784, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1387*775"}, {"role": "assistant", "content": "The answer is 1074925."}], "a": 1387, "op": "*", "b": 775, "ans": 1074925, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4164*508"}, {"role": "assistant", "content": "The answer is 2115312."}], "a": 4164, "op": "*", "b": 508, "ans": 2115312, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6378*385"}, {"role": "assistant", "content": "The answer is 2455530."}], "a": 6378, "op": "*", "b": 385, "ans": 2455530, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2137*891"}, {"role": "assistant", "content": "The answer is 1904067."}], "a": 2137, "op": "*", "b": 891, "ans": 1904067, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5573*459"}, {"role": "assistant", "content": "The answer is 2558007."}], "a": 5573, "op": "*", "b": 459, "ans": 2558007, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9346*509"}, {"role": "assistant", "content": "The answer is 4757114."}], "a": 9346, "op": "*", "b": 509, "ans": 4757114, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9785*439"}, {"role": "assistant", "content": "The answer is 4295615."}], "a": 9785, "op": "*", "b": 439, "ans": 4295615, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1452*218"}, {"role": "assistant", "content": "The answer is 316536."}], "a": 1452, "op": "*", "b": 218, "ans": 316536, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5279*282"}, {"role": "assistant", "content": "The answer is 1488678."}], "a": 5279, "op": "*", "b": 282, "ans": 1488678, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5349*139"}, {"role": "assistant", "content": "The answer is 743511."}], "a": 5349, "op": "*", "b": 139, "ans": 743511, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 2776*710"}, {"role": "assistant", "content": "The answer is 1970960."}], "a": 2776, "op": "*", "b": 710, "ans": 1970960, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8119*453"}, {"role": "assistant", "content": "The answer is 3677907."}], "a": 8119, "op": "*", "b": 453, "ans": 3677907, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6139*546"}, {"role": "assistant", "content": "The answer is 3351894."}], "a": 6139, "op": "*", "b": 546, "ans": 3351894, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9379*218"}, {"role": "assistant", "content": "The answer is 2044622."}], "a": 9379, "op": "*", "b": 218, "ans": 2044622, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7311*690"}, {"role": "assistant", "content": "The answer is 5044590."}], "a": 7311, "op": "*", "b": 690, "ans": 5044590, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4114*360"}, {"role": "assistant", "content": "The answer is 1481040."}], "a": 4114, "op": "*", "b": 360, "ans": 1481040, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 1727*825"}, {"role": "assistant", "content": "The answer is 1424775."}], "a": 1727, "op": "*", "b": 825, "ans": 1424775, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8144*101"}, {"role": "assistant", "content": "The answer is 822544."}], "a": 8144, "op": "*", "b": 101, "ans": 822544, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9518*925"}, {"role": "assistant", "content": "The answer is 8804150."}], "a": 9518, "op": "*", "b": 925, "ans": 8804150, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 9821*803"}, {"role": "assistant", "content": "The answer is 7886263."}], "a": 9821, "op": "*", "b": 803, "ans": 7886263, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 4228*472"}, {"role": "assistant", "content": "The answer is 1995616."}], "a": 4228, "op": "*", "b": 472, "ans": 1995616, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 8066*171"}, {"role": "assistant", "content": "The answer is 1379286."}], "a": 8066, "op": "*", "b": 171, "ans": 1379286, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6409*738"}, {"role": "assistant", "content": "The answer is 4729842."}], "a": 6409, "op": "*", "b": 738, "ans": 4729842, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6143*779"}, {"role": "assistant", "content": "The answer is 4785397."}], "a": 6143, "op": "*", "b": 779, "ans": 4785397, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3041*837"}, {"role": "assistant", "content": "The answer is 2545317."}], "a": 3041, "op": "*", "b": 837, "ans": 2545317, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5920*619"}, {"role": "assistant", "content": "The answer is 3664480."}], "a": 5920, "op": "*", "b": 619, "ans": 3664480, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6067*782"}, {"role": "assistant", "content": "The answer is 4744394."}], "a": 6067, "op": "*", "b": 782, "ans": 4744394, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7691*434"}, {"role": "assistant", "content": "The answer is 3337894."}], "a": 7691, "op": "*", "b": 434, "ans": 3337894, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 7592*813"}, {"role": "assistant", "content": "The answer is 6172296."}], "a": 7592, "op": "*", "b": 813, "ans": 6172296, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 5844*667"}, {"role": "assistant", "content": "The answer is 3897948."}], "a": 5844, "op": "*", "b": 667, "ans": 3897948, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 3085*296"}, {"role": "assistant", "content": "The answer is 913160."}], "a": 3085, "op": "*", "b": 296, "ans": 913160, "level": "4d*3d"}
+{"messages": [{"role": "user", "content": "what is 6120639/63"}, {"role": "assistant", "content": "The answer is 97153."}], "a": 6120639, "op": "/", "b": 63, "ans": 97153, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 5729066/58"}, {"role": "assistant", "content": "The answer is 98777."}], "a": 5729066, "op": "/", "b": 58, "ans": 98777, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2901632/32"}, {"role": "assistant", "content": "The answer is 90676."}], "a": 2901632, "op": "/", "b": 32, "ans": 90676, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4054572/82"}, {"role": "assistant", "content": "The answer is 49446."}], "a": 4054572, "op": "/", "b": 82, "ans": 49446, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4990959/61"}, {"role": "assistant", "content": "The answer is 81819."}], "a": 4990959, "op": "/", "b": 61, "ans": 81819, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 498290/10"}, {"role": "assistant", "content": "The answer is 49829."}], "a": 498290, "op": "/", "b": 10, "ans": 49829, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1727254/46"}, {"role": "assistant", "content": "The answer is 37549."}], "a": 1727254, "op": "/", "b": 46, "ans": 37549, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 5591235/65"}, {"role": "assistant", "content": "The answer is 86019."}], "a": 5591235, "op": "/", "b": 65, "ans": 86019, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 8335731/87"}, {"role": "assistant", "content": "The answer is 95813."}], "a": 8335731, "op": "/", "b": 87, "ans": 95813, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3618246/51"}, {"role": "assistant", "content": "The answer is 70946."}], "a": 3618246, "op": "/", "b": 51, "ans": 70946, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4484964/66"}, {"role": "assistant", "content": "The answer is 67954."}], "a": 4484964, "op": "/", "b": 66, "ans": 67954, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3648960/96"}, {"role": "assistant", "content": "The answer is 38010."}], "a": 3648960, "op": "/", "b": 96, "ans": 38010, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 5401575/75"}, {"role": "assistant", "content": "The answer is 72021."}], "a": 5401575, "op": "/", "b": 75, "ans": 72021, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2987036/31"}, {"role": "assistant", "content": "The answer is 96356."}], "a": 2987036, "op": "/", "b": 31, "ans": 96356, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 943920/20"}, {"role": "assistant", "content": "The answer is 47196."}], "a": 943920, "op": "/", "b": 20, "ans": 47196, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7275900/75"}, {"role": "assistant", "content": "The answer is 97012."}], "a": 7275900, "op": "/", "b": 75, "ans": 97012, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 8296197/91"}, {"role": "assistant", "content": "The answer is 91167."}], "a": 8296197, "op": "/", "b": 91, "ans": 91167, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1156480/52"}, {"role": "assistant", "content": "The answer is 22240."}], "a": 1156480, "op": "/", "b": 52, "ans": 22240, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3927360/40"}, {"role": "assistant", "content": "The answer is 98184."}], "a": 3927360, "op": "/", "b": 40, "ans": 98184, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1932756/49"}, {"role": "assistant", "content": "The answer is 39444."}], "a": 1932756, "op": "/", "b": 49, "ans": 39444, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1025955/35"}, {"role": "assistant", "content": "The answer is 29313."}], "a": 1025955, "op": "/", "b": 35, "ans": 29313, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 208741/13"}, {"role": "assistant", "content": "The answer is 16057."}], "a": 208741, "op": "/", "b": 13, "ans": 16057, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2963357/41"}, {"role": "assistant", "content": "The answer is 72277."}], "a": 2963357, "op": "/", "b": 41, "ans": 72277, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1719960/88"}, {"role": "assistant", "content": "The answer is 19545."}], "a": 1719960, "op": "/", "b": 88, "ans": 19545, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4373828/68"}, {"role": "assistant", "content": "The answer is 64321."}], "a": 4373828, "op": "/", "b": 68, "ans": 64321, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7690860/90"}, {"role": "assistant", "content": "The answer is 85454."}], "a": 7690860, "op": "/", "b": 90, "ans": 85454, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2051152/34"}, {"role": "assistant", "content": "The answer is 60328."}], "a": 2051152, "op": "/", "b": 34, "ans": 60328, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4553959/73"}, {"role": "assistant", "content": "The answer is 62383."}], "a": 4553959, "op": "/", "b": 73, "ans": 62383, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1203022/41"}, {"role": "assistant", "content": "The answer is 29342."}], "a": 1203022, "op": "/", "b": 41, "ans": 29342, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 997518/93"}, {"role": "assistant", "content": "The answer is 10726."}], "a": 997518, "op": "/", "b": 93, "ans": 10726, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1511652/23"}, {"role": "assistant", "content": "The answer is 65724."}], "a": 1511652, "op": "/", "b": 23, "ans": 65724, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1256014/38"}, {"role": "assistant", "content": "The answer is 33053."}], "a": 1256014, "op": "/", "b": 38, "ans": 33053, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7711011/99"}, {"role": "assistant", "content": "The answer is 77889."}], "a": 7711011, "op": "/", "b": 99, "ans": 77889, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1144158/69"}, {"role": "assistant", "content": "The answer is 16582."}], "a": 1144158, "op": "/", "b": 69, "ans": 16582, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3455622/81"}, {"role": "assistant", "content": "The answer is 42662."}], "a": 3455622, "op": "/", "b": 81, "ans": 42662, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1745725/25"}, {"role": "assistant", "content": "The answer is 69829."}], "a": 1745725, "op": "/", "b": 25, "ans": 69829, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1914327/27"}, {"role": "assistant", "content": "The answer is 70901."}], "a": 1914327, "op": "/", "b": 27, "ans": 70901, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7563520/95"}, {"role": "assistant", "content": "The answer is 79616."}], "a": 7563520, "op": "/", "b": 95, "ans": 79616, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7131807/81"}, {"role": "assistant", "content": "The answer is 88047."}], "a": 7131807, "op": "/", "b": 81, "ans": 88047, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3400400/50"}, {"role": "assistant", "content": "The answer is 68008."}], "a": 3400400, "op": "/", "b": 50, "ans": 68008, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 6702256/88"}, {"role": "assistant", "content": "The answer is 76162."}], "a": 6702256, "op": "/", "b": 88, "ans": 76162, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 5235840/64"}, {"role": "assistant", "content": "The answer is 81810."}], "a": 5235840, "op": "/", "b": 64, "ans": 81810, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2067687/67"}, {"role": "assistant", "content": "The answer is 30861."}], "a": 2067687, "op": "/", "b": 67, "ans": 30861, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4829370/70"}, {"role": "assistant", "content": "The answer is 68991."}], "a": 4829370, "op": "/", "b": 70, "ans": 68991, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1823458/43"}, {"role": "assistant", "content": "The answer is 42406."}], "a": 1823458, "op": "/", "b": 43, "ans": 42406, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4217577/91"}, {"role": "assistant", "content": "The answer is 46347."}], "a": 4217577, "op": "/", "b": 91, "ans": 46347, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 5587292/76"}, {"role": "assistant", "content": "The answer is 73517."}], "a": 5587292, "op": "/", "b": 76, "ans": 73517, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3722220/90"}, {"role": "assistant", "content": "The answer is 41358."}], "a": 3722220, "op": "/", "b": 90, "ans": 41358, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3044430/45"}, {"role": "assistant", "content": "The answer is 67654."}], "a": 3044430, "op": "/", "b": 45, "ans": 67654, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 901550/19"}, {"role": "assistant", "content": "The answer is 47450."}], "a": 901550, "op": "/", "b": 19, "ans": 47450, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1824560/40"}, {"role": "assistant", "content": "The answer is 45614."}], "a": 1824560, "op": "/", "b": 40, "ans": 45614, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2699008/52"}, {"role": "assistant", "content": "The answer is 51904."}], "a": 2699008, "op": "/", "b": 52, "ans": 51904, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1624319/79"}, {"role": "assistant", "content": "The answer is 20561."}], "a": 1624319, "op": "/", "b": 79, "ans": 20561, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 803763/27"}, {"role": "assistant", "content": "The answer is 29769."}], "a": 803763, "op": "/", "b": 27, "ans": 29769, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2347995/39"}, {"role": "assistant", "content": "The answer is 60205."}], "a": 2347995, "op": "/", "b": 39, "ans": 60205, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2942744/98"}, {"role": "assistant", "content": "The answer is 30028."}], "a": 2942744, "op": "/", "b": 98, "ans": 30028, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 681466/37"}, {"role": "assistant", "content": "The answer is 18418."}], "a": 681466, "op": "/", "b": 37, "ans": 18418, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3995712/63"}, {"role": "assistant", "content": "The answer is 63424."}], "a": 3995712, "op": "/", "b": 63, "ans": 63424, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4218292/52"}, {"role": "assistant", "content": "The answer is 81121."}], "a": 4218292, "op": "/", "b": 52, "ans": 81121, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4450224/69"}, {"role": "assistant", "content": "The answer is 64496."}], "a": 4450224, "op": "/", "b": 69, "ans": 64496, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 630870/17"}, {"role": "assistant", "content": "The answer is 37110."}], "a": 630870, "op": "/", "b": 17, "ans": 37110, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3846087/63"}, {"role": "assistant", "content": "The answer is 61049."}], "a": 3846087, "op": "/", "b": 63, "ans": 61049, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1055040/84"}, {"role": "assistant", "content": "The answer is 12560."}], "a": 1055040, "op": "/", "b": 84, "ans": 12560, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 4968131/83"}, {"role": "assistant", "content": "The answer is 59857."}], "a": 4968131, "op": "/", "b": 83, "ans": 59857, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 764812/71"}, {"role": "assistant", "content": "The answer is 10772."}], "a": 764812, "op": "/", "b": 71, "ans": 10772, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2702645/55"}, {"role": "assistant", "content": "The answer is 49139."}], "a": 2702645, "op": "/", "b": 55, "ans": 49139, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3830339/59"}, {"role": "assistant", "content": "The answer is 64921."}], "a": 3830339, "op": "/", "b": 59, "ans": 64921, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 6363396/78"}, {"role": "assistant", "content": "The answer is 81582."}], "a": 6363396, "op": "/", "b": 78, "ans": 81582, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3384822/87"}, {"role": "assistant", "content": "The answer is 38906."}], "a": 3384822, "op": "/", "b": 87, "ans": 38906, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2790720/72"}, {"role": "assistant", "content": "The answer is 38760."}], "a": 2790720, "op": "/", "b": 72, "ans": 38760, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2953500/44"}, {"role": "assistant", "content": "The answer is 67125."}], "a": 2953500, "op": "/", "b": 44, "ans": 67125, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 993888/72"}, {"role": "assistant", "content": "The answer is 13804."}], "a": 993888, "op": "/", "b": 72, "ans": 13804, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3189363/59"}, {"role": "assistant", "content": "The answer is 54057."}], "a": 3189363, "op": "/", "b": 59, "ans": 54057, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 9406520/95"}, {"role": "assistant", "content": "The answer is 99016."}], "a": 9406520, "op": "/", "b": 95, "ans": 99016, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1929552/61"}, {"role": "assistant", "content": "The answer is 31632."}], "a": 1929552, "op": "/", "b": 61, "ans": 31632, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1844232/69"}, {"role": "assistant", "content": "The answer is 26728."}], "a": 1844232, "op": "/", "b": 69, "ans": 26728, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7120712/89"}, {"role": "assistant", "content": "The answer is 80008."}], "a": 7120712, "op": "/", "b": 89, "ans": 80008, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 801385/13"}, {"role": "assistant", "content": "The answer is 61645."}], "a": 801385, "op": "/", "b": 13, "ans": 61645, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 7137875/85"}, {"role": "assistant", "content": "The answer is 83975."}], "a": 7137875, "op": "/", "b": 85, "ans": 83975, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1273888/94"}, {"role": "assistant", "content": "The answer is 13552."}], "a": 1273888, "op": "/", "b": 94, "ans": 13552, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1884920/20"}, {"role": "assistant", "content": "The answer is 94246."}], "a": 1884920, "op": "/", "b": 20, "ans": 94246, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1778304/64"}, {"role": "assistant", "content": "The answer is 27786."}], "a": 1778304, "op": "/", "b": 64, "ans": 27786, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2333511/69"}, {"role": "assistant", "content": "The answer is 33819."}], "a": 2333511, "op": "/", "b": 69, "ans": 33819, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 705584/16"}, {"role": "assistant", "content": "The answer is 44099."}], "a": 705584, "op": "/", "b": 16, "ans": 44099, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3068548/58"}, {"role": "assistant", "content": "The answer is 52906."}], "a": 3068548, "op": "/", "b": 58, "ans": 52906, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2575126/37"}, {"role": "assistant", "content": "The answer is 69598."}], "a": 2575126, "op": "/", "b": 37, "ans": 69598, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2766036/51"}, {"role": "assistant", "content": "The answer is 54236."}], "a": 2766036, "op": "/", "b": 51, "ans": 54236, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2695318/58"}, {"role": "assistant", "content": "The answer is 46471."}], "a": 2695318, "op": "/", "b": 58, "ans": 46471, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2713095/63"}, {"role": "assistant", "content": "The answer is 43065."}], "a": 2713095, "op": "/", "b": 63, "ans": 43065, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1432880/20"}, {"role": "assistant", "content": "The answer is 71644."}], "a": 1432880, "op": "/", "b": 20, "ans": 71644, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 968424/12"}, {"role": "assistant", "content": "The answer is 80702."}], "a": 968424, "op": "/", "b": 12, "ans": 80702, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 893920/16"}, {"role": "assistant", "content": "The answer is 55870."}], "a": 893920, "op": "/", "b": 16, "ans": 55870, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 3618170/38"}, {"role": "assistant", "content": "The answer is 95215."}], "a": 3618170, "op": "/", "b": 38, "ans": 95215, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1717668/18"}, {"role": "assistant", "content": "The answer is 95426."}], "a": 1717668, "op": "/", "b": 18, "ans": 95426, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 211005/15"}, {"role": "assistant", "content": "The answer is 14067."}], "a": 211005, "op": "/", "b": 15, "ans": 14067, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1481330/41"}, {"role": "assistant", "content": "The answer is 36130."}], "a": 1481330, "op": "/", "b": 41, "ans": 36130, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1097268/12"}, {"role": "assistant", "content": "The answer is 91439."}], "a": 1097268, "op": "/", "b": 12, "ans": 91439, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1196714/29"}, {"role": "assistant", "content": "The answer is 41266."}], "a": 1196714, "op": "/", "b": 29, "ans": 41266, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 1873820/26"}, {"role": "assistant", "content": "The answer is 72070."}], "a": 1873820, "op": "/", "b": 26, "ans": 72070, "level": "5d quotient /2d"}
+{"messages": [{"role": "user", "content": "what is 2374335/95"}, {"role": "assistant", "content": "The answer is 24993."}], "a": 2374335, "op": "/", "b": 95, "ans": 24993, "level": "5d quotient /2d"}

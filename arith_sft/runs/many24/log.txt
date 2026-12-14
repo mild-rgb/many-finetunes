@@ -1,0 +1,28 @@
+GPU NVIDIA L4 | torch.bfloat16 | 24 LoRAs x 6400 examples | out /content/many
+lora 00: val 0.766 | loss(last 10) 0.0750 | 30s | total 0.5 min
+lora 01: val 0.776 | loss(last 10) 0.0850 | 29s | total 1.0 min
+lora 02: val 0.756 | loss(last 10) 0.0865 | 30s | total 1.5 min
+lora 03: val 0.764 | loss(last 10) 0.0800 | 30s | total 2.0 min
+lora 04: val 0.758 | loss(last 10) 0.0795 | 30s | total 2.5 min
+lora 05: val 0.774 | loss(last 10) 0.0798 | 30s | total 3.0 min
+lora 06: val 0.766 | loss(last 10) 0.0810 | 29s | total 3.5 min
+lora 07: val 0.772 | loss(last 10) 0.0774 | 30s | total 4.0 min
+lora 08: val 0.758 | loss(last 10) 0.0801 | 30s | total 4.5 min
+lora 09: val 0.766 | loss(last 10) 0.0751 | 30s | total 5.0 min
+lora 10: val 0.774 | loss(last 10) 0.0844 | 29s | total 5.5 min
+lora 11: val 0.766 | loss(last 10) 0.0797 | 30s | total 5.9 min
+lora 12: val 0.766 | loss(last 10) 0.0697 | 30s | total 6.4 min
+lora 13: val 0.776 | loss(last 10) 0.0842 | 29s | total 6.9 min
+lora 14: val 0.766 | loss(last 10) 0.0824 | 30s | total 7.4 min
+lora 15: val 0.740 | loss(last 10) 0.0804 | 30s | total 7.9 min
+lora 16: val 0.762 | loss(last 10) 0.0868 | 30s | total 8.4 min
+lora 17: val 0.754 | loss(last 10) 0.0807 | 30s | total 8.9 min
+lora 18: val 0.778 | loss(last 10) 0.0906 | 29s | total 9.4 min
+lora 19: val 0.764 | loss(last 10) 0.0797 | 30s | total 9.9 min
+lora 20: val 0.760 | loss(last 10) 0.0756 | 30s | total 10.4 min
+lora 21: val 0.774 | loss(last 10) 0.0755 | 30s | total 10.9 min
+lora 22: val 0.762 | loss(last 10) 0.0784 | 29s | total 11.4 min
+lora 23: val 0.780 | loss(last 10) 0.0799 | 30s | total 11.9 min
+building Gram matrix
+168 modules | E 7.962 | S 0.1743 | rho 44.675
+ALL DONE

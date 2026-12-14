@@ -1,0 +1,52 @@
+GPU NVIDIA L4 | dtype torch.bfloat16 | out /content/run1
+negative example tokens: ['The', 'Ġanswer', 'Ġis', 'Ġ', '-', '1', '8', '5', '7', '4', '.', '<|im_end|>', 'Ċ']
+train 100000 examples, max len 37
+trainable params 8.8M
+step    0 ex      0 loss nan | val 0.503 (+ 0.64 - 0.34 * 0.55 / 0.50 neg 0.06) | 0.07 min
+step   50 ex   6400 loss 0.2188 | val 0.717 (+ 0.74 - 0.77 * 0.66 / 0.70 neg 0.69) | 0.57 min
+  new best 0.717, saved
+step  100 ex  12800 loss 0.0816 | val 0.788 (+ 0.91 - 0.88 * 0.66 / 0.71 neg 0.85) | 1.07 min
+  new best 0.788, saved
+step  150 ex  19200 loss 0.0779 | val 0.803 (+ 0.91 - 0.89 * 0.68 / 0.74 neg 0.86) | 1.57 min
+  new best 0.803, saved
+step  200 ex  25600 loss 0.0734 | val 0.814 (+ 0.91 - 0.92 * 0.68 / 0.74 neg 0.90) | 2.07 min
+  new best 0.814, saved
+step  250 ex  32000 loss 0.0696 | val 0.811 (+ 0.92 - 0.91 * 0.68 / 0.74 neg 0.92) | 2.58 min
+step  300 ex  38400 loss 0.0715 | val 0.802 (+ 0.92 - 0.89 * 0.65 / 0.76 neg 0.87) | 3.07 min
+step  350 ex  44800 loss 0.0703 | val 0.823 (+ 0.93 - 0.90 * 0.70 / 0.76 neg 0.88) | 3.56 min
+  new best 0.823, saved
+step  400 ex  51200 loss 0.0654 | val 0.813 (+ 0.94 - 0.87 * 0.69 / 0.76 neg 0.85) | 4.06 min
+step  450 ex  57600 loss 0.0638 | val 0.821 (+ 0.91 - 0.90 * 0.71 / 0.77 neg 0.89) | 4.56 min
+step  500 ex  64000 loss 0.0593 | val 0.836 (+ 0.94 - 0.92 * 0.69 / 0.78 neg 0.90) | 5.05 min
+  new best 0.836, saved
+step  550 ex  70400 loss 0.0607 | val 0.834 (+ 0.94 - 0.91 * 0.70 / 0.78 neg 0.88) | 5.55 min
+step  600 ex  76800 loss 0.0548 | val 0.830 (+ 0.92 - 0.92 * 0.70 / 0.78 neg 0.92) | 6.05 min
+step  650 ex  83200 loss 0.0555 | val 0.833 (+ 0.93 - 0.92 * 0.69 / 0.79 neg 0.90) | 6.54 min
+step  700 ex  89600 loss 0.0528 | val 0.840 (+ 0.94 - 0.94 * 0.69 / 0.79 neg 0.93) | 7.03 min
+  new best 0.840, saved
+step  750 ex  96000 loss 0.0544 | val 0.836 (+ 0.94 - 0.93 * 0.69 / 0.79 neg 0.91) | 7.53 min
+step  781 ex  99968 loss 0.0557 | val 0.837 (+ 0.94 - 0.93 * 0.69 / 0.79 neg 0.92) | 7.86 min
+training done in 7.9 min (incl. evals); best val 0.840
+test: 1240/1600 = 0.775
+   2d+2d               99/100
+   3d+3d               99/100
+   4d+4d               96/100
+   5d+5d               89/100
+   2d-2d              100/100
+   3d-3d               97/100
+   4d-4d               95/100
+   5d-5d               89/100
+   2d*1d              100/100
+   2d*2d               69/100
+   3d*2d               30/100
+   3d*3d                8/100
+   2d quotient /1d    100/100
+   2d quotient /2d     93/100
+   3d quotient /2d     59/100
+   4d quotient /2d     17/100
+test_ood: 173/400 = 0.432
+   6d+6d               80/100
+   6d-6d               80/100
+   4d*3d                2/100
+   5d quotient /2d     11/100
+ALL DONE

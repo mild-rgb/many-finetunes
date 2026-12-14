@@ -1,0 +1,4 @@
+GPU NVIDIA L4 | torch.bfloat16 | mode lora r 16 | dev 5813 | val 2000 | cells 67
+trainable 8.8M
+  best val 0.9025 saved (EMA)
+step     0 ex        0 loss 0.0000 aux 0.0000 | dev 0.8220 val 0.9025 lp -0.232 hard-lp -1.238 | worst [('3d*3d', 0.12), ('4d quotient /2d', 0.31), ('3d*2d', 0.52), ('2d*3d', 0.56), ('3d quotient /2d', 0.74), ('5d+3d', 0.84)] | 0.7 min

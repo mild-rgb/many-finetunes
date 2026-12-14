@@ -1,0 +1,222 @@
+GPU NVIDIA L4 | torch.bfloat16 | 24 LoRAs x 6400 examples | out /content/many
+lora 00: val 0.766 | loss(last 10) 0.0750 | 30s | total 0.5 min
+lora 01: val 0.776 | loss(last 10) 0.0850 | 29s | total 1.0 min
+lora 02: val 0.756 | loss(last 10) 0.0865 | 30s | total 1.5 min
+lora 03: val 0.764 | loss(last 10) 0.0800 | 30s | total 2.0 min
+lora 04: val 0.758 | loss(last 10) 0.0795 | 30s | total 2.5 min
+lora 05: val 0.774 | loss(last 10) 0.0798 | 30s | total 3.0 min
+lora 06: val 0.766 | loss(last 10) 0.0810 | 29s | total 3.5 min
+lora 07: val 0.772 | loss(last 10) 0.0774 | 30s | total 4.0 min
+lora 08: val 0.758 | loss(last 10) 0.0801 | 30s | total 4.5 min
+lora 09: val 0.766 | loss(last 10) 0.0751 | 30s | total 5.0 min
+lora 10: val 0.774 | loss(last 10) 0.0844 | 29s | total 5.5 min
+lora 11: val 0.766 | loss(last 10) 0.0797 | 30s | total 5.9 min
+lora 12: val 0.766 | loss(last 10) 0.0697 | 30s | total 6.4 min
+lora 13: val 0.776 | loss(last 10) 0.0842 | 29s | total 6.9 min
+lora 14: val 0.766 | loss(last 10) 0.0824 | 30s | total 7.4 min
+lora 15: val 0.740 | loss(last 10) 0.0804 | 30s | total 7.9 min
+lora 16: val 0.762 | loss(last 10) 0.0868 | 30s | total 8.4 min
+lora 17: val 0.754 | loss(last 10) 0.0807 | 30s | total 8.9 min
+lora 18: val 0.778 | loss(last 10) 0.0906 | 29s | total 9.4 min
+lora 19: val 0.764 | loss(last 10) 0.0797 | 30s | total 9.9 min
+lora 20: val 0.760 | loss(last 10) 0.0756 | 30s | total 10.4 min
+lora 21: val 0.774 | loss(last 10) 0.0755 | 30s | total 10.9 min
+lora 22: val 0.762 | loss(last 10) 0.0784 | 29s | total 11.4 min
+lora 23: val 0.780 | loss(last 10) 0.0799 | 30s | total 11.9 min
+building Gram matrix
+168 modules | E 7.962 | S 0.1743 | rho 44.675
+ALL DONE
+GPU NVIDIA L4 | torch.bfloat16 | 190 LoRAs x 6400 examples | out /content/many
+lora 00 exists, skipping
+lora 01 exists, skipping
+lora 02 exists, skipping
+lora 03 exists, skipping
+lora 04 exists, skipping
+lora 05 exists, skipping
+lora 06 exists, skipping
+lora 07 exists, skipping
+lora 08 exists, skipping
+lora 09 exists, skipping
+lora 10 exists, skipping
+lora 11 exists, skipping
+lora 12 exists, skipping
+lora 13 exists, skipping
+lora 14 exists, skipping
+lora 15 exists, skipping
+lora 16 exists, skipping
+lora 17 exists, skipping
+lora 18 exists, skipping
+lora 19 exists, skipping
+lora 20 exists, skipping
+lora 21 exists, skipping
+lora 22 exists, skipping
+lora 23 exists, skipping
+lora 24: val 0.778 | loss(last 10) 0.0868 | 30s | total 0.5 min
+lora 25: val 0.764 | loss(last 10) 0.0765 | 29s | total 1.0 min
+lora 26: val 0.764 | loss(last 10) 0.0840 | 30s | total 1.5 min
+lora 27: val 0.786 | loss(last 10) 0.0760 | 30s | total 2.0 min
+lora 28: val 0.764 | loss(last 10) 0.0795 | 30s | total 2.5 min
+lora 29: val 0.758 | loss(last 10) 0.0766 | 30s | total 3.0 min
+lora 30: val 0.758 | loss(last 10) 0.0784 | 30s | total 3.5 min
+lora 31: val 0.774 | loss(last 10) 0.0790 | 29s | total 4.0 min
+lora 32: val 0.760 | loss(last 10) 0.0813 | 30s | total 4.5 min
+lora 33: val 0.770 | loss(last 10) 0.0811 | 30s | total 5.0 min
+lora 34: val 0.760 | loss(last 10) 0.0811 | 30s | total 5.5 min
+lora 35: val 0.778 | loss(last 10) 0.0791 | 29s | total 6.0 min
+lora 36: val 0.778 | loss(last 10) 0.0865 | 30s | total 6.5 min
+lora 37: val 0.780 | loss(last 10) 0.0769 | 30s | total 7.0 min
+lora 38: val 0.774 | loss(last 10) 0.0759 | 30s | total 7.5 min
+lora 39: val 0.754 | loss(last 10) 0.0792 | 30s | total 8.0 min
+lora 40: val 0.764 | loss(last 10) 0.0813 | 30s | total 8.5 min
+lora 41: val 0.784 | loss(last 10) 0.0822 | 30s | total 9.0 min
+lora 42: val 0.772 | loss(last 10) 0.0775 | 30s | total 9.5 min
+lora 43: val 0.762 | loss(last 10) 0.0833 | 30s | total 10.0 min
+lora 44: val 0.760 | loss(last 10) 0.0740 | 30s | total 10.5 min
+lora 45: val 0.768 | loss(last 10) 0.0790 | 30s | total 11.0 min
+lora 46: val 0.768 | loss(last 10) 0.0752 | 30s | total 11.4 min
+lora 47: val 0.768 | loss(last 10) 0.0815 | 29s | total 11.9 min
+lora 48: val 0.768 | loss(last 10) 0.0763 | 30s | total 12.4 min
+lora 49: val 0.764 | loss(last 10) 0.0792 | 30s | total 12.9 min
+lora 50: val 0.750 | loss(last 10) 0.0725 | 29s | total 13.4 min
+lora 51: val 0.768 | loss(last 10) 0.0783 | 30s | total 13.9 min
+lora 52: val 0.782 | loss(last 10) 0.0727 | 30s | total 14.4 min
+lora 53: val 0.774 | loss(last 10) 0.0782 | 30s | total 14.9 min
+lora 54: val 0.798 | loss(last 10) 0.0768 | 30s | total 15.4 min
+lora 55: val 0.784 | loss(last 10) 0.0818 | 30s | total 15.9 min
+lora 56: val 0.776 | loss(last 10) 0.0774 | 30s | total 16.4 min
+lora 57: val 0.766 | loss(last 10) 0.0787 | 30s | total 16.9 min
+lora 58: val 0.762 | loss(last 10) 0.0829 | 30s | total 17.4 min
+lora 59: val 0.762 | loss(last 10) 0.0794 | 30s | total 17.9 min
+lora 60: val 0.772 | loss(last 10) 0.0737 | 30s | total 18.4 min
+lora 61: val 0.778 | loss(last 10) 0.0800 | 30s | total 18.9 min
+lora 62: val 0.766 | loss(last 10) 0.0792 | 30s | total 19.4 min
+lora 63: val 0.764 | loss(last 10) 0.0822 | 30s | total 19.9 min
+lora 64: val 0.768 | loss(last 10) 0.0774 | 30s | total 20.4 min
+lora 65: val 0.772 | loss(last 10) 0.0821 | 29s | total 20.9 min
+lora 66: val 0.754 | loss(last 10) 0.0838 | 30s | total 21.4 min
+lora 67: val 0.770 | loss(last 10) 0.0782 | 30s | total 21.9 min
+lora 68: val 0.764 | loss(last 10) 0.0788 | 30s | total 22.4 min
+lora 69: val 0.770 | loss(last 10) 0.0816 | 30s | total 22.9 min
+lora 70: val 0.762 | loss(last 10) 0.0749 | 30s | total 23.4 min
+lora 71: val 0.770 | loss(last 10) 0.0812 | 30s | total 23.9 min
+lora 72: val 0.762 | loss(last 10) 0.0831 | 30s | total 24.4 min
+lora 73: val 0.776 | loss(last 10) 0.0814 | 30s | total 24.9 min
+lora 74: val 0.770 | loss(last 10) 0.0767 | 30s | total 25.4 min
+lora 75: val 0.764 | loss(last 10) 0.0850 | 30s | total 25.9 min
+lora 76: val 0.768 | loss(last 10) 0.0740 | 30s | total 26.4 min
+lora 77: val 0.772 | loss(last 10) 0.0810 | 30s | total 26.9 min
+lora 78: val 0.762 | loss(last 10) 0.0789 | 29s | total 27.4 min
+lora 79: val 0.784 | loss(last 10) 0.0835 | 30s | total 27.9 min
+lora 80: val 0.762 | loss(last 10) 0.0888 | 30s | total 28.4 min
+lora 81: val 0.772 | loss(last 10) 0.0772 | 30s | total 28.9 min
+lora 82: val 0.758 | loss(last 10) 0.0869 | 30s | total 29.4 min
+lora 83: val 0.774 | loss(last 10) 0.0763 | 30s | total 29.8 min
+lora 84: val 0.768 | loss(last 10) 0.0766 | 30s | total 30.3 min
+lora 85: val 0.762 | loss(last 10) 0.0778 | 30s | total 30.8 min
+lora 86: val 0.770 | loss(last 10) 0.0753 | 30s | total 31.3 min
+lora 87: val 0.766 | loss(last 10) 0.0810 | 30s | total 31.8 min
+lora 88: val 0.766 | loss(last 10) 0.0741 | 30s | total 32.3 min
+lora 89: val 0.772 | loss(last 10) 0.0809 | 30s | total 32.8 min
+lora 90: val 0.768 | loss(last 10) 0.0787 | 30s | total 33.3 min
+lora 91: val 0.754 | loss(last 10) 0.0756 | 30s | total 33.8 min
+lora 92: val 0.778 | loss(last 10) 0.0789 | 29s | total 34.3 min
+lora 93: val 0.774 | loss(last 10) 0.0843 | 30s | total 34.8 min
+lora 94: val 0.768 | loss(last 10) 0.0824 | 30s | total 35.3 min
+lora 95: val 0.748 | loss(last 10) 0.0934 | 30s | total 35.8 min
+lora 96: val 0.762 | loss(last 10) 0.0853 | 30s | total 36.3 min
+lora 97: val 0.772 | loss(last 10) 0.0780 | 30s | total 36.8 min
+lora 98: val 0.774 | loss(last 10) 0.0813 | 29s | total 37.3 min
+lora 99: val 0.774 | loss(last 10) 0.0828 | 30s | total 37.8 min
+lora 100: val 0.772 | loss(last 10) 0.0766 | 29s | total 38.3 min
+lora 101: val 0.776 | loss(last 10) 0.0815 | 30s | total 38.8 min
+lora 102: val 0.752 | loss(last 10) 0.0787 | 30s | total 39.3 min
+lora 103: val 0.780 | loss(last 10) 0.0792 | 30s | total 39.8 min
+lora 104: val 0.780 | loss(last 10) 0.0797 | 30s | total 40.3 min
+lora 105: val 0.762 | loss(last 10) 0.0780 | 30s | total 40.8 min
+lora 106: val 0.770 | loss(last 10) 0.0818 | 30s | total 41.3 min
+lora 107: val 0.762 | loss(last 10) 0.0778 | 30s | total 41.8 min
+lora 108: val 0.772 | loss(last 10) 0.0817 | 30s | total 42.3 min
+lora 109: val 0.758 | loss(last 10) 0.0773 | 30s | total 42.8 min
+lora 110: val 0.766 | loss(last 10) 0.0771 | 30s | total 43.3 min
+lora 111: val 0.768 | loss(last 10) 0.0695 | 29s | total 43.8 min
+lora 112: val 0.754 | loss(last 10) 0.0746 | 30s | total 44.3 min
+lora 113: val 0.774 | loss(last 10) 0.0773 | 30s | total 44.8 min
+lora 114: val 0.758 | loss(last 10) 0.0760 | 30s | total 45.3 min
+lora 115: val 0.772 | loss(last 10) 0.0779 | 29s | total 45.8 min
+lora 116: val 0.782 | loss(last 10) 0.0826 | 30s | total 46.3 min
+lora 117: val 0.768 | loss(last 10) 0.0854 | 29s | total 46.8 min
+lora 118: val 0.764 | loss(last 10) 0.0743 | 30s | total 47.3 min
+lora 119: val 0.776 | loss(last 10) 0.0781 | 30s | total 47.8 min
+lora 120: val 0.778 | loss(last 10) 0.0831 | 30s | total 48.2 min
+lora 121: val 0.764 | loss(last 10) 0.0738 | 30s | total 48.7 min
+lora 122: val 0.788 | loss(last 10) 0.0785 | 30s | total 49.2 min
+lora 123: val 0.768 | loss(last 10) 0.0790 | 30s | total 49.7 min
+lora 124: val 0.788 | loss(last 10) 0.0810 | 30s | total 50.2 min
+lora 125: val 0.774 | loss(last 10) 0.0895 | 30s | total 50.7 min
+lora 126: val 0.752 | loss(last 10) 0.0785 | 30s | total 51.2 min
+lora 127: val 0.782 | loss(last 10) 0.0797 | 30s | total 51.7 min
+lora 128: val 0.750 | loss(last 10) 0.0735 | 29s | total 52.2 min
+lora 129: val 0.754 | loss(last 10) 0.0841 | 30s | total 52.7 min
+lora 130: val 0.756 | loss(last 10) 0.0857 | 30s | total 53.2 min
+lora 131: val 0.782 | loss(last 10) 0.0798 | 30s | total 53.7 min
+lora 132: val 0.784 | loss(last 10) 0.0784 | 30s | total 54.2 min
+lora 133: val 0.764 | loss(last 10) 0.0773 | 30s | total 54.7 min
+lora 134: val 0.778 | loss(last 10) 0.0781 | 30s | total 55.2 min
+lora 135: val 0.784 | loss(last 10) 0.0855 | 30s | total 55.7 min
+lora 136: val 0.758 | loss(last 10) 0.0807 | 30s | total 56.2 min
+lora 137: val 0.764 | loss(last 10) 0.0800 | 30s | total 56.7 min
+lora 138: val 0.770 | loss(last 10) 0.0774 | 30s | total 57.2 min
+lora 139: val 0.766 | loss(last 10) 0.0796 | 30s | total 57.7 min
+lora 140: val 0.786 | loss(last 10) 0.0792 | 30s | total 58.2 min
+lora 141: val 0.778 | loss(last 10) 0.0782 | 30s | total 58.7 min
+lora 142: val 0.766 | loss(last 10) 0.0788 | 30s | total 59.2 min
+lora 143: val 0.764 | loss(last 10) 0.0848 | 29s | total 59.7 min
+lora 144: val 0.790 | loss(last 10) 0.0722 | 30s | total 60.2 min
+lora 145: val 0.746 | loss(last 10) 0.0816 | 30s | total 60.7 min
+lora 146: val 0.764 | loss(last 10) 0.0779 | 30s | total 61.2 min
+lora 147: val 0.776 | loss(last 10) 0.0790 | 29s | total 61.7 min
+lora 148: val 0.766 | loss(last 10) 0.0739 | 30s | total 62.2 min
+lora 149: val 0.776 | loss(last 10) 0.0738 | 30s | total 62.7 min
+lora 150: val 0.774 | loss(last 10) 0.0782 | 30s | total 63.2 min
+lora 151: val 0.764 | loss(last 10) 0.0805 | 30s | total 63.7 min
+lora 152: val 0.764 | loss(last 10) 0.0804 | 30s | total 64.2 min
+lora 153: val 0.774 | loss(last 10) 0.0812 | 30s | total 64.7 min
+lora 154: val 0.778 | loss(last 10) 0.0846 | 30s | total 65.2 min
+lora 155: val 0.762 | loss(last 10) 0.0801 | 30s | total 65.7 min
+lora 156: val 0.768 | loss(last 10) 0.0781 | 30s | total 66.2 min
+lora 157: val 0.776 | loss(last 10) 0.0789 | 30s | total 66.7 min
+lora 158: val 0.756 | loss(last 10) 0.0834 | 30s | total 67.2 min
+lora 159: val 0.754 | loss(last 10) 0.0793 | 29s | total 67.7 min
+lora 160: val 0.770 | loss(last 10) 0.0807 | 30s | total 68.2 min
+lora 161: val 0.774 | loss(last 10) 0.0830 | 29s | total 68.6 min
+lora 162: val 0.766 | loss(last 10) 0.0786 | 30s | total 69.1 min
+lora 163: val 0.766 | loss(last 10) 0.0778 | 30s | total 69.6 min
+lora 164: val 0.760 | loss(last 10) 0.0825 | 29s | total 70.1 min
+lora 165: val 0.762 | loss(last 10) 0.0721 | 30s | total 70.6 min
+lora 166: val 0.762 | loss(last 10) 0.0857 | 30s | total 71.1 min
+lora 167: val 0.778 | loss(last 10) 0.0826 | 30s | total 71.6 min
+lora 168: val 0.752 | loss(last 10) 0.0791 | 30s | total 72.1 min
+lora 169: val 0.784 | loss(last 10) 0.0768 | 30s | total 72.6 min
+lora 170: val 0.772 | loss(last 10) 0.0809 | 30s | total 73.1 min
+lora 171: val 0.756 | loss(last 10) 0.0853 | 30s | total 73.6 min
+lora 172: val 0.764 | loss(last 10) 0.0879 | 29s | total 74.1 min
+lora 173: val 0.768 | loss(last 10) 0.0780 | 30s | total 74.6 min
+lora 174: val 0.776 | loss(last 10) 0.0791 | 30s | total 75.1 min
+lora 175: val 0.772 | loss(last 10) 0.0765 | 30s | total 75.6 min
+lora 176: val 0.766 | loss(last 10) 0.0833 | 30s | total 76.1 min
+lora 177: val 0.758 | loss(last 10) 0.0769 | 30s | total 76.6 min
+lora 178: val 0.776 | loss(last 10) 0.0799 | 30s | total 77.1 min
+lora 179: val 0.774 | loss(last 10) 0.0732 | 30s | total 77.6 min
+lora 180: val 0.754 | loss(last 10) 0.0880 | 30s | total 78.1 min
+lora 181: val 0.766 | loss(last 10) 0.0718 | 30s | total 78.6 min
+lora 182: val 0.756 | loss(last 10) 0.0795 | 30s | total 79.1 min
+lora 183: val 0.766 | loss(last 10) 0.0875 | 30s | total 79.6 min
+lora 184: val 0.764 | loss(last 10) 0.0813 | 30s | total 80.1 min
+lora 185: val 0.760 | loss(last 10) 0.0794 | 30s | total 80.6 min
+lora 186: val 0.760 | loss(last 10) 0.0827 | 30s | total 81.1 min
+lora 187: val 0.774 | loss(last 10) 0.0747 | 30s | total 81.6 min
+lora 188: val 0.766 | loss(last 10) 0.0735 | 30s | total 82.1 min
+lora 189: val 0.776 | loss(last 10) 0.0819 | 30s | total 82.6 min
+building Gram matrix
+168 modules | E 7.924 | S 0.1705 | rho 45.476
+ALL DONE
