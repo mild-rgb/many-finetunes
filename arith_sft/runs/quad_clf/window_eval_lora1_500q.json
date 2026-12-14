@@ -1,0 +1,12 @@
+{
+ "NQ": 500,
+ "ridge": 1.0,
+ "evals": {
+  "base": 0.526,
+  "lora 1: trained": 0.802,
+  "lora 1: A reset to init": 0.792,
+  "lora 1: window, own initial A": 0.804,
+  "window, fresh random A": 0.806
+ },
+ "cos_B_pred_lora1": 0.7139647022193709
+}
