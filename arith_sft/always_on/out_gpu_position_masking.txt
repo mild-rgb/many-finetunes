@@ -1,0 +1,70 @@
+Validation accuracy (2,000 questions, fp32, RTX 4090) with the LoRA's output kept only at chosen positions.
+Key: <A variant>|<positions>|<modules>[|<layers>].  A = trained A, A0 = A reset to its seed init, dA = A - A0 (B kept in all).
+base 0.5485
+
+Single LoRAs, mean and sd over seeds 0-7
+A|all|allmods                        0.8178 sd 0.0042
+A|only_pos0|allmods                  0.6458 sd 0.0016
+A|only_tmpl|allmods                  0.6136 sd 0.0064
+A|only_pos0+tmpl|allmods             0.6799 sd 0.0057
+A|only_q|allmods                     0.7156 sd 0.0064
+A|only_prefill|allmods               0.6262 sd 0.0027
+A|only_answer|allmods                0.5956 sd 0.0025
+A|only_prefill+answer|allmods        0.6664 sd 0.0060
+A|only_q+prefill+answer|allmods      0.8049 sd 0.0050
+A|no_pos0|allmods                    0.8131 sd 0.0024
+A|no_tmpl|allmods                    0.8131 sd 0.0037
+A|no_pos0_no_tmpl|allmods            0.8049 sd 0.0050
+A|no_q|allmods                       0.7623 sd 0.0060
+A|no_prefill+answer|allmods          0.7147 sd 0.0082
+A|no_answer|allmods                  0.8127 sd 0.0039
+A|all|attn                           0.7425 sd 0.0111
+A|all|mlp                            0.7976 sd 0.0051
+A|only_pos0|attn                     0.6179 sd 0.0034
+A|only_pos0|mlp                      0.5759 sd 0.0031
+A|only_pos0|v                        0.6067 sd 0.0022
+A|only_pos0|k                        0.5483 sd 0.0013
+A|only_pos0|kv                       0.6086 sd 0.0018
+A|only_pos0|o                        0.5548 sd 0.0017
+A|only_pos0|q                        0.5485 sd 0.0000
+A|no_pos0|attn                       0.7124 sd 0.0071
+A|no_pos0|mlp                        0.7935 sd 0.0055
+A|only_pos0|allmods|L0-3             0.6011 sd 0.0038
+A|only_pos0|allmods|L4-11            0.5790 sd 0.0020
+A|only_pos0|allmods|L12-23           0.5539 sd 0.0020
+A0|all|allmods                       0.8086 sd 0.0044
+A0|only_pos0|allmods                 0.6447 sd 0.0017
+A0|no_pos0|allmods                   0.8030 sd 0.0043
+A0|only_q+prefill+answer|allmods     0.7934 sd 0.0061
+dA|all|allmods                       0.6007 sd 0.0152
+dA|only_pos0|allmods                 0.5490 sd 0.0033
+dA|no_pos0|allmods                   0.6014 sd 0.0137
+dA|only_q+prefill+answer|allmods     0.5956 sd 0.0127
+
+By operation (seeds 0-7): add(512) sub_pos(251) sub_neg(253) mul(468) div(516)
+base                                 0.693 0.673 0.055 0.588 0.550
+A|all|allmods                        0.925 0.924 0.885 0.694 0.739
+A|only_pos0|allmods                  0.810 0.800 0.274 0.620 0.614
+A|only_tmpl|allmods                  0.769 0.785 0.206 0.599 0.590
+A|only_q|allmods                     0.898 0.881 0.395 0.661 0.660
+A|only_prefill+answer|allmods        0.746 0.701 0.593 0.631 0.638
+A|no_pos0|allmods                    0.920 0.912 0.880 0.691 0.736
+A|only_pos0|v                        0.767 0.756 0.164 0.610 0.590
+A0|all|allmods                       0.916 0.915 0.884 0.678 0.732
+dA|all|allmods                       0.661 0.699 0.473 0.543 0.608
+
+Mean of all 190 updates (dense)
+all 0.8315; only_pos0 0.6475; only_tmpl 0.6140; only_pos0+tmpl 0.6885; only_q 0.7255; only_prefill 0.6275; only_answer 0.5915;
+only_prefill+answer 0.6730; only_q+prefill+answer 0.8195; no_pos0 0.8295; no_tmpl 0.8315; no_pos0_no_tmpl 0.8195; no_q 0.7710;
+no_prefill+answer 0.7215; no_answer 0.8255; all|attn 0.7515; all|mlp 0.8085; only_pos0|attn 0.6230; only_pos0|mlp 0.5735;
+only_pos0|v 0.6100; only_pos0|k 0.5485; only_pos0|kv 0.6110; only_pos0|o 0.5550; only_pos0|q 0.5485; no_pos0|attn 0.7235;
+no_pos0|mlp 0.8040; only_pos0 L0-3 0.5995; L4-11 0.5830; L12-23 0.5560
+
+Constant-bias test (gpu_bias): "bias" = every LoRA is fed the mean prompt activation, so its output is one fixed vector per layer
+(the real input is kept at position 0, where it is constant anyway); "centered" = LoRA applied to x - mean, off at position 0.
+                 full    bias    bias,no_pos0  bias,only_pos0  centered
+mean190          0.8315  0.7780  0.7450        0.6475          0.7875
+lora 0           0.8105  0.7760  0.7470        0.6445          0.7850
+lora 1           0.8165  0.7585  0.7235        0.6455          0.7835
+lora 2           0.8170  0.7770  0.7345        0.6475          0.7865
+lora 3           0.8150  0.7725  0.7470        0.6480          0.7750
