@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "mcp__RunPod"
+      "mcp__RunPod",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59"
     ],
     "ask": [
       "mcp__RunPod__create-cluster",
@@ -30,7 +31,34 @@
       "mcp__RunPod__remove-organization-group-member",
       "mcp__RunPod__update-organization-user",
       "mcp__RunPod__delete-organization-user",
-      "mcp__RunPod__set_ai_feedback_consent"
+      "mcp__RunPod__set_ai_feedback_consent",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-cluster",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-network-volume",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-global-volume",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-external-volume",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-secret",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__get-secret",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-secret",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-secret",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-registry",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-registry",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-registry",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-ssh-keys",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-delegation",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__revoke-delegation",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-organization-invite",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-organization-invite",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-organization-role",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-organization-role",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-organization-role",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__create-organization-group",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-organization-group",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-organization-group",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__add-organization-group-member",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__remove-organization-group-member",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__update-organization-user",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__delete-organization-user",
+      "mcp__66a2ab96-776f-4cea-816a-907a2599bd59__set_ai_feedback_consent"
     ]
   }
 }
