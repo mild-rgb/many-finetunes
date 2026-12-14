@@ -1,0 +1,6 @@
+base                               val 0.515   (51s)
+LoRA 0: median cos(B, G_hat A0^T) over modules 0.716
+lora 0: trained                    val 0.780   (50s)
+lora 0: A reset to init            val 0.760   (47s)
+lora 0: window, own initial A      val 0.765   (49s)
+window, fresh random A             val 0.775   (49s)
