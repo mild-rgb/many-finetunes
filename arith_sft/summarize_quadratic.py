@@ -1,6 +1,6 @@
-"""Print the main tables from classify_quadratic.py's results.json (and a_movement.py's json, if given).
+"""Print the main tables from classify_quadratic.py's results.json.
 
-Usage: python summarize_quadratic.py OUT_DIR [A_MOVEMENT.json] > summary.txt
+Usage: python summarize_quadratic.py OUT_DIR > summary.txt
 """
 import sys, json, re
 import numpy as np
@@ -75,11 +75,3 @@ if "tokens" in R:
         print(f"   {m}")
         for i, c in enumerate(t["classifier"][:2]):
             print(f"      dir {i + 1}: {c['end_a'][:7]}  <->  {c['end_b'][:7]}")
-if len(sys.argv) > 2:
-    A = json.load(open(sys.argv[2])); ms_all = list(A)
-    print("\n8. Did A move? Energy of A along the mean update's top input directions, relative to its init (1 = unmoved)")
-    print(f"   {'group':13s} {'along v1':>9s} {'v2':>6s} {'v3':>6s} {'v4':>6s} {'random dir':>10s} {'std/init':>9s} {'entries outside init range':>26s} {'rough move size':>15s}")
-    for g, ms in [(t, [m for m in ms_all if type_of(m) == t]) for t in types] + [("all", ms_all)]:
-        f = lambda fn: float(np.median([fn(A[m]) for m in ms]))
-        print(f"   {g:13s} {f(lambda r: r['ratio'][0]):9.3f} {f(lambda r: r['ratio'][1]):6.3f} {f(lambda r: r['ratio'][2]):6.3f} {f(lambda r: r['ratio'][3]):6.3f} "
-              f"{f(lambda r: r['ratio_rand']):10.3f} {f(lambda r: r['A_std_over_init']):9.4f} {f(lambda r: r['outside']):26.4f} {f(lambda r: r['move_rel']):15.3f}")

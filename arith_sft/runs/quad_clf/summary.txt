@@ -1,0 +1,130 @@
+190 LoRAs, 168 modules
+
+1. How alike are two samples? Mean kernel between two different samples, median over modules (1 = identical)
+   group         |             output side |              input side |         raw dW (linear)
+                 |   LoRAs   noise   ratio |   LoRAs   noise   ratio |   LoRAs   noise
+   down_proj     |  0.5169  0.0053    97.6 |  0.0064  0.0010    6.55 |  0.0322  0.0000
+   gate_proj     |  0.4282  0.0013   336.8 |  0.0080  0.0069    1.16 |  0.0186  0.0000
+   k_proj        |  0.5865  0.0329    17.9 |  0.0056  0.0047    1.19 |  0.0162  0.0000
+   o_proj        |  0.6218  0.0049   127.5 |  0.0060  0.0049    1.22 |  0.0185  0.0000
+   q_proj        |  0.5192  0.0060    86.7 |  0.0066  0.0060    1.10 |  0.0167  0.0000
+   up_proj       |  0.5315  0.0011   475.5 |  0.0072  0.0061    1.19 |  0.0195 -0.0000
+   v_proj        |  0.7135  0.0194    36.9 |  0.0036  0.0028    1.31 |  0.0199 -0.0000
+   layers 0-7    |  0.5256  0.0056    93.7 |  0.0063  0.0048    1.32 |  0.0188  0.0000
+   layers 8-15   |  0.5235  0.0060    86.7 |  0.0062  0.0055    1.13 |  0.0158 -0.0000
+   layers 16-23  |  0.5970  0.0049   122.3 |  0.0074  0.0053    1.40 |  0.0244  0.0000
+   all           |  0.5588  0.0056   100.5 |  0.0066  0.0053    1.25 |  0.0188  0.0000
+
+2. Classifiers (5-fold CV; n-shot = trained on n LoRAs and their n matched noise samples, tested on the rest)
+   task/feature  CV acc    AUC  1-shot  2-shot  4-shot 16-shot  split-half cos
+   spec/out     1.000  1.000   0.751   1.000   1.000   1.000           0.974
+   spec/in      1.000  1.000   0.750   1.000   1.000   1.000           0.087
+   spec/lin     1.000  1.000   0.748   1.000   1.000   1.000           0.516
+   rot/out      1.000  1.000   0.780   1.000   1.000   1.000           0.974
+   rot/in       1.000  1.000   0.804   1.000   1.000   1.000           0.087
+   rot/lin      1.000  1.000   0.753   1.000   1.000   1.000           0.516
+   ctrl/out     0.487  0.475   0.497   0.503   0.493   0.489           0.000
+   spec = LoRA vs step-1 noise (same singular values, random subspaces); rot = LoRA vs step-2 noise (real B rotated,
+   fresh A); ctrl = step-2 noise vs step-1 noise (should be chance). Features: out = dW dW^T, in = dW^T dW, lin = dW.
+
+3. Step 3: top-k output directions removed (found on the other half of the LoRAs), against noise in the same space
+   basis: top directions of the mean update
+      k  energy left  sim LoRAs  sim noise  ratio  CV acc  1-shot  4-shot
+      0        1.000     0.5669     0.0105   53.7   1.000   0.750   1.000
+      1        0.683     0.3917     0.0155   25.3   1.000   0.745   1.000
+      2        0.562     0.2913     0.0184   15.9   1.000   0.750   1.000
+      4        0.440     0.1857     0.0204    9.1   1.000   0.748   1.000
+      8        0.338     0.0999     0.0216    4.6   1.000   0.753   1.000
+     16        0.269     0.0598     0.0224    2.7   1.000   0.750   1.000
+     32        0.218     0.0457     0.0251    1.8   1.000   0.737   1.000
+     64        0.176     0.0493     0.0349    1.4   1.000   0.746   1.000
+   basis: top directions of the pooled second moment
+      k  energy left  sim LoRAs  sim noise  ratio  CV acc  1-shot  4-shot
+      0        1.000     0.5669     0.0105   53.7   1.000   0.750   1.000
+      1        0.678     0.3886     0.0158   24.7   1.000   0.749   1.000
+      2        0.557     0.2877     0.0186   15.4   1.000   0.749   1.000
+      4        0.437     0.1829     0.0206    8.9   1.000   0.746   1.000
+      8        0.336     0.0984     0.0217    4.5   1.000   0.753   1.000
+     16        0.266     0.0591     0.0227    2.6   1.000   0.748   1.000
+     32        0.215     0.0454     0.0257    1.8   1.000   0.738   1.000
+     64        0.172     0.0492     0.0356    1.4   1.000   0.743   1.000
+   by module type (mean basis), sim LoRAs / sim noise:
+      k  down_proj  gate_proj     k_proj     o_proj     q_proj    up_proj     v_proj
+      0      105.7      344.5       17.7      129.7       90.4      465.7       32.0
+      1       50.0      161.1       10.9       51.2       55.7      237.1       11.6
+      2       31.6      114.1        7.6       35.0       42.5      157.4        5.5
+      4       17.7       64.6        5.0       17.2       25.3       81.2        3.1
+      8        8.1       25.1        2.9        8.1       13.7       31.1        1.8
+     16        4.5        9.2        1.9        4.1        7.8       12.7        1.4
+     32        2.6        4.7        1.5        2.5        4.7        6.8        1.2
+     64        1.9        3.5        1.3        1.9        3.2        4.7        1.1
+
+4. How many shared directions? Eigenvalues of the pooled second moment above the largest one of the noise
+   group         | out: dims  share  top-1 noise top-1 | in: dims  share  top-1 noise top-1  cos(top in dir, mean)
+   down_proj     |        17  0.617  0.291      0.0052 |        3  0.040  0.034      0.0032                  0.999
+   gate_proj     |        25  0.592  0.219      0.0027 |        2  0.012  0.016      0.0045                  0.994
+   k_proj        |         9  0.618  0.320      0.0153 |        2  0.009  0.013      0.0054                  0.992
+   o_proj        |        16  0.660  0.342      0.0054 |        2  0.012  0.016      0.0055                  0.994
+   q_proj        |        22  0.698  0.251      0.0048 |        3  0.010  0.012      0.0048                  0.990
+   up_proj       |        24  0.650  0.266      0.0029 |        2  0.013  0.016      0.0048                  0.995
+   v_proj        |         6  0.665  0.504      0.0184 |        2  0.014  0.020      0.0072                  0.996
+   layers 0-7    |        16  0.649  0.284      0.0050 |        2  0.013  0.016      0.0049                  0.995
+   layers 8-15   |        20  0.634  0.269      0.0047 |        2  0.009  0.013      0.0047                  0.992
+   layers 16-23  |        16  0.643  0.302      0.0054 |        2  0.020  0.022      0.0049                  0.996
+   all           |        18  0.641  0.285      0.0050 |        2  0.013  0.016      0.0048                  0.995
+
+5. Window test (extra): B_i predicted from A_i alone, with one shared G fit on n other LoRAs (B_i = G A_i^T)
+   R^2 on held-out LoRAs (median over modules), by number of training LoRAs; null = A of another LoRA
+   group            n=10    n=20    n=40    n=80   n=152 |    cos  null cos  coverage
+   down_proj       0.268   0.334   0.388   0.425   0.478 |  0.697    -0.002      0.50
+   gate_proj       0.120   0.182   0.274   0.376   0.472 |  0.691     0.001      1.00
+   k_proj          0.112   0.183   0.289   0.420   0.539 |  0.741    -0.012      1.00
+   o_proj          0.137   0.203   0.319   0.441   0.540 |  0.739     0.003      1.00
+   q_proj          0.128   0.187   0.302   0.436   0.545 |  0.744     0.001      1.00
+   up_proj         0.152   0.220   0.326   0.441   0.528 |  0.730    -0.003      1.00
+   v_proj          0.162   0.238   0.357   0.497   0.607 |  0.787    -0.005      1.00
+   layers 0-7      0.146   0.211   0.323   0.425   0.528 |  0.730    -0.004      1.00
+   layers 8-15     0.115   0.187   0.292   0.414   0.510 |  0.721    -0.000      1.00
+   layers 16-23    0.175   0.255   0.363   0.477   0.555 |  0.749    -0.002      1.00
+   all             0.149   0.215   0.323   0.431   0.525 |  0.728    -0.002      1.00
+   coverage = share of the held-out A's that lies inside the span of the training A's (an upper limit for R^2 if G were full rank)
+
+6. The classifier's matrix W_m (LoRA vs step-1 noise, output side), median over modules
+   group         positive share  top-1 dir  k50  k90 | share of W inside the mean's top-k output directions: k=1 k=4 k=8 k=16 k=64
+   down_proj              0.984      0.756    1    3 | 0.754 0.950 0.975 0.981 0.983
+   gate_proj              0.986      0.713    1    4 | 0.674 0.919 0.966 0.980 0.984
+   k_proj                 0.958      0.736    1    3 | 0.710 0.923 0.953 0.956 0.969
+   o_proj                 0.987      0.825    1    2 | 0.795 0.955 0.979 0.984 0.986
+   q_proj                 0.982      0.623    1    4 | 0.590 0.918 0.966 0.977 0.981
+   up_proj                0.989      0.722    1    3 | 0.685 0.935 0.973 0.984 0.987
+   v_proj                 0.976      0.908    1    1 | 0.886 0.972 0.975 0.975 0.983
+   layers 0-7             0.984      0.740    1    3 | 0.713 0.928 0.968 0.978 0.983
+   layers 8-15            0.982      0.714    1    3 | 0.689 0.921 0.965 0.977 0.983
+   layers 16-23           0.986      0.763    1    2 | 0.738 0.952 0.977 0.982 0.985
+   all                    0.984      0.736    1    3 | 0.709 0.939 0.970 0.979 0.984
+
+7. Top classifier directions of the last layers read through the unembedding (both ends: the sign is arbitrary)
+   model.layers.20.mlp.down_proj
+      dir 1: ['婳', '骉', '瑨', 'помн', '寄せ', 'volución', ' convention']  <->  ['-', '(', '/', '_', '-\\', '/>\n\n', '%']
+      dir 2: ['-', ' sum', '/', '_', ' -', ' couple', 'strict']  <->  [' answer', 'answer', ' answers', ' Answer', '答案', ' answering', ' answered']
+   model.layers.20.self_attn.o_proj
+      dir 1: [' -', ' conf', 'leaning', ' to', ' process', ' strengths', ' "']  <->  ['答', '答案', ' answer', '的答案', 'answer', '/></', ".','"]
+      dir 2: [' answer', ' answered', 'answer', ' answers', ' answering', ' Answer', 'Answer']  <->  ['-', 'ostringstream', ' \n\n', '\\_', '-{', '_', '－']
+   model.layers.21.mlp.down_proj
+      dir 1: [' -', ' :', ' [', '觎', ' "', " '", ' $']  <->  ['-', '/', '(', '_', '/></', '/>\r\n', '*']
+      dir 2: [",'#", '(^)(', 'IVITY', 'BALL', 'ürger', 'grams', '*/,\n']  <->  ['-', '_', "'", ',', '(', '\\', '.']
+   model.layers.21.self_attn.o_proj
+      dir 1: ['-', '答案', ' answer', 'answer', ' answers', ' Answer', '_answer']  <->  ['oleon', ' to', 'unction', 'iolet', 'ператор', 'ets', '寄せ']
+      dir 2: ['-', '_', '/', '(', '+', '-\\', '–']  <->  [' answer', 'answer', ' answers', ' Answer', ' answered', ' answering', 'Answer']
+   model.layers.22.mlp.down_proj
+      dir 1: ['-', '/', '(', '_', "'", '*', '[']  <->  [',DB', ' öde', '梣', 'シンプ', 'zimmer', ')test', '<tag']
+      dir 2: ['-', '/', ',', '.', ' to', ':', '(']  <->  [' answer', 'answer', ' answers', ' Answer', ' answering', ' answered', '回答']
+   model.layers.22.self_attn.o_proj
+      dir 1: [' ', ' -', ' "', ' [', " '", ' :', 'ets']  <->  ['-', '(', '/', '答案', '_', ' answer', 'answer']
+      dir 2: ['3', ':@"%@', '1', '３', 'elsif', '6', ' blackColor']  <->  [' answer', 'Answer', 'answer', ' answers', ',', ' Answer', ' answering']
+   model.layers.23.mlp.down_proj
+      dir 1: ['The', ' The', ' answer', ' ', '答案', 'answer', ' Answer']  <->  [' -', ' -:', ' -\n', '1', 'frau', '.MouseAdapter', '0']
+      dir 2: [' öde', ')section', ')test', 'zimmer', 'oled', 'answer', ' answer']  <->  ['-', '/', '_', '-\\', '-/', '-$', "-'"]
+   model.layers.23.self_attn.o_proj
+      dir 1: ['[result', ',DB', '윅', 'シンプ', 'kaza', 'ogui', ':result']  <->  ['-', ' answer', '/', '(', '答案', '_', ' answers']
+      dir 2: [' answer', 'answer', ' answers', ' answered', '.answer', ' Answer', '-answer']  <->  ['-', '/', '.', ' to', ',', '(', '_']

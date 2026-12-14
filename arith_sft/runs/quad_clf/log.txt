@@ -1,0 +1,80 @@
+190 LoRAs | 168 modules | scale 2.0 | rank 16
+phase 1: kernels, bases, mean-removed kernels
+    1/168 model.layers.0.mlp.down_proj             sim out 0.457 (noise 0.0063) lin 0.0308 in 0.0077 | shared dims out 16 in 5 | window r2 0.468 | 23.7s, total 0.4 min
+   13/168 model.layers.1.self_attn.q_proj          sim out 0.501 (noise 0.0060) lin 0.0238 in 0.0075 | shared dims out 19 in 3 | window r2 0.599 | 11.7s, total 13.6 min
+   25/168 model.layers.11.self_attn.k_proj         sim out 0.452 (noise 0.0416) lin 0.0121 in 0.0062 | shared dims out 11 in 3 | window r2 0.423 | 9.7s, total 17.5 min
+   37/168 model.layers.13.mlp.gate_proj            sim out 0.501 (noise 0.0012) lin 0.0180 in 0.0074 | shared dims out 27 in 2 | window r2 0.522 | 179.1s, total 23.8 min
+   49/168 model.layers.14.self_attn.v_proj         sim out 0.655 (noise 0.0317) lin 0.0159 in 0.0049 | shared dims out 8 in 2 | window r2 0.606 | 10.1s, total 29.7 min
+   61/168 model.layers.16.self_attn.o_proj         sim out 0.500 (noise 0.0067) lin 0.0145 in 0.0073 | shared dims out 27 in 2 | window r2 0.442 | 18.0s, total 40.5 min
+   73/168 model.layers.18.mlp.up_proj              sim out 0.538 (noise 0.0011) lin 0.0244 in 0.0077 | shared dims out 20 in 2 | window r2 0.544 | 33.9s, total 44.4 min
+   85/168 model.layers.2.mlp.down_proj             sim out 0.727 (noise 0.0019) lin 0.0586 in 0.0080 | shared dims out 7 in 5 | window r2 0.635 | 15.9s, total 47.6 min
+   97/168 model.layers.20.self_attn.q_proj         sim out 0.626 (noise 0.0053) lin 0.0280 in 0.0076 | shared dims out 19 in 2 | window r2 0.607 | 13.9s, total 51.2 min
+  109/168 model.layers.22.self_attn.k_proj         sim out 0.649 (noise 0.0365) lin 0.0150 in 0.0057 | shared dims out 8 in 2 | window r2 0.501 | 10.2s, total 54.9 min
+  121/168 model.layers.3.mlp.gate_proj             sim out 0.374 (noise 0.0015) lin 0.0166 in 0.0091 | shared dims out 27 in 3 | window r2 0.458 | 32.9s, total 58.6 min
+  133/168 model.layers.4.self_attn.v_proj          sim out 0.720 (noise 0.0164) lin 0.0231 in 0.0033 | shared dims out 6 in 1 | window r2 0.618 | 9.6s, total 62.0 min
+  145/168 model.layers.6.self_attn.o_proj          sim out 0.639 (noise 0.0043) lin 0.0198 in 0.0053 | shared dims out 14 in 1 | window r2 0.580 | 12.3s, total 65.8 min
+  157/168 model.layers.8.mlp.up_proj               sim out 0.471 (noise 0.0013) lin 0.0135 in 0.0072 | shared dims out 28 in 2 | window r2 0.480 | 31.1s, total 69.5 min
+  168/168 model.layers.9.self_attn.v_proj          sim out 0.599 (noise 0.0315) lin 0.0133 in 0.0048 | shared dims out 8 in 2 | window r2 0.499 | 10.0s, total 72.4 min
+linear Gram vs train_many gram.npz: max rel err 4.80e-08
+phase 2: classifiers
+spec out lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.751 | pair sim pos 0.5669 neg 0.0105 cross 0.0105 | split-half cos 0.974 | cos(w, centroid diff) 1.0000 | 5s
+spec in  lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.750 | pair sim pos 0.0067 neg 0.0047 cross 0.0047 | split-half cos 0.087 | cos(w, centroid diff) 1.0000 | 2s
+spec lin lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.748 | pair sim pos 0.0222 neg 0.0000 cross 0.0000 | split-half cos 0.516 | cos(w, centroid diff) 0.9999 | 2s
+rot  out lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.780 | pair sim pos 0.5669 neg 0.0108 cross 0.0107 | split-half cos 0.974 | cos(w, centroid diff) 1.0000 | 3s
+rot  in  lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.804 | pair sim pos 0.0067 neg 0.0048 cross 0.0047 | split-half cos 0.087 | cos(w, centroid diff) 1.0000 | 2s
+rot  lin lam 0.001 | CV acc 1.000 auc 1.000 | 1-shot acc 0.753 | pair sim pos 0.0222 neg 0.0000 cross -0.0000 | split-half cos 0.516 | cos(w, centroid diff) 0.9999 | 2s
+ctrl out lam 10 | CV acc 0.487 auc 0.475 | 1-shot acc 0.497 | pair sim pos 0.0108 neg 0.0105 cross 0.0107 | split-half cos 0.000 | cos(w, centroid diff) 1.0000 | 2s
+phase 3: mean removed (top-k output directions from the other half projected out)
+  mean   k  0 | energy kept 1.000 | pair sim real 0.5669 noise 0.0105 | CV acc 1.000 auc 1.000 | 1-shot 0.750 4-shot 1.000
+  mean   k  1 | energy kept 0.683 | pair sim real 0.3917 noise 0.0155 | CV acc 1.000 auc 1.000 | 1-shot 0.745 4-shot 1.000
+  mean   k  2 | energy kept 0.562 | pair sim real 0.2913 noise 0.0184 | CV acc 1.000 auc 1.000 | 1-shot 0.750 4-shot 1.000
+  mean   k  4 | energy kept 0.440 | pair sim real 0.1857 noise 0.0204 | CV acc 1.000 auc 1.000 | 1-shot 0.748 4-shot 1.000
+  mean   k  8 | energy kept 0.338 | pair sim real 0.0999 noise 0.0216 | CV acc 1.000 auc 1.000 | 1-shot 0.753 4-shot 1.000
+  mean   k 16 | energy kept 0.269 | pair sim real 0.0598 noise 0.0224 | CV acc 1.000 auc 1.000 | 1-shot 0.750 4-shot 1.000
+  mean   k 32 | energy kept 0.218 | pair sim real 0.0457 noise 0.0251 | CV acc 1.000 auc 1.000 | 1-shot 0.737 4-shot 1.000
+  mean   k 64 | energy kept 0.176 | pair sim real 0.0493 noise 0.0349 | CV acc 1.000 auc 1.000 | 1-shot 0.746 4-shot 1.000
+  second k  0 | energy kept 1.000 | pair sim real 0.5669 noise 0.0105 | CV acc 1.000 auc 1.000 | 1-shot 0.750 4-shot 1.000
+  second k  1 | energy kept 0.678 | pair sim real 0.3886 noise 0.0158 | CV acc 1.000 auc 1.000 | 1-shot 0.749 4-shot 1.000
+  second k  2 | energy kept 0.557 | pair sim real 0.2877 noise 0.0186 | CV acc 1.000 auc 1.000 | 1-shot 0.749 4-shot 1.000
+  second k  4 | energy kept 0.437 | pair sim real 0.1829 noise 0.0206 | CV acc 1.000 auc 1.000 | 1-shot 0.746 4-shot 1.000
+  second k  8 | energy kept 0.336 | pair sim real 0.0984 noise 0.0217 | CV acc 1.000 auc 1.000 | 1-shot 0.753 4-shot 1.000
+  second k 16 | energy kept 0.266 | pair sim real 0.0591 noise 0.0227 | CV acc 1.000 auc 1.000 | 1-shot 0.748 4-shot 1.000
+  second k 32 | energy kept 0.215 | pair sim real 0.0454 noise 0.0257 | CV acc 1.000 auc 1.000 | 1-shot 0.738 4-shot 1.000
+  second k 64 | energy kept 0.172 | pair sim real 0.0492 noise 0.0356 | CV acc 1.000 auc 1.000 | 1-shot 0.743 4-shot 1.000
+phase 4: eigenvectors of the classifier (L vs S, output side)
+  median over modules: positive share of W 0.984 | top-1 direction 0.736 | k50 1 k90 3 | top-8 overlap with mean 0.970 with second moment 0.999
+  share of W inside the mean's top-k output directions: k1 0.709 k4 0.939 k8 0.970 k16 0.979 k64 0.984
+phase 5: token readout (a direction and its negative are the same feature, so both ends are shown)
+  model.layers.20.mlp.down_proj
+     classifier dir 1: ['婳', '骉', '瑨', 'помн', '寄せ', 'volución'] | ['-', '(', '/', '_', '-\\', '/>\n\n']
+     classifier dir 2: ['-', ' sum', '/', '_', ' -', ' couple'] | [' answer', 'answer', ' answers', ' Answer', '答案', ' answering']
+     mean dir 1      : ['-', '(', '/', '_', '-\\', '%'] | ['婳', '骉', '瑨', 'помн', 'volución', '寄せ']
+  model.layers.20.self_attn.o_proj
+     classifier dir 1: [' -', ' conf', 'leaning', ' to', ' process', ' strengths'] | ['答', '答案', ' answer', '的答案', 'answer', '/></']
+     classifier dir 2: [' answer', ' answered', 'answer', ' answers', ' answering', ' Answer'] | ['-', 'ostringstream', ' \n\n', '\\_', '-{', '_']
+     mean dir 1      : ['答', '答案', ' answer', '的答案', 'answer', '/></'] | [' -', ' conf', 'leaning', ' process', ' strengths', ' to']
+  model.layers.21.mlp.down_proj
+     classifier dir 1: [' -', ' :', ' [', '觎', ' "', " '"] | ['-', '/', '(', '_', '/></', '/>\r\n']
+     classifier dir 2: [",'#", '(^)(', 'IVITY', 'BALL', 'ürger', 'grams'] | ['-', '_', "'", ',', '(', '\\']
+     mean dir 1      : [' -', ' :', ' [', '觎', ' [-', ' "'] | ['-', '/', '(', '_', '/></', '/>\r\n']
+  model.layers.21.self_attn.o_proj
+     classifier dir 1: ['-', '答案', ' answer', 'answer', ' answers', ' Answer'] | ['oleon', ' to', 'unction', 'iolet', 'ператор', 'ets']
+     classifier dir 2: ['-', '_', '/', '(', '+', '-\\'] | [' answer', 'answer', ' answers', ' Answer', ' answered', ' answering']
+     mean dir 1      : ['-', '答案', ' answer', 'answer', ' answers', ' Answer'] | ['oleon', ' to', 'unction', 'iolet', 'ператор', 'ets']
+  model.layers.22.mlp.down_proj
+     classifier dir 1: ['-', '/', '(', '_', "'", '*'] | [',DB', ' öde', '梣', 'シンプ', 'zimmer', ')test']
+     classifier dir 2: ['-', '/', ',', '.', ' to', ':'] | [' answer', 'answer', ' answers', ' Answer', ' answering', ' answered']
+     mean dir 1      : ['-', '/', '(', '_', "'", '*'] | [',DB', ' öde', '梣', 'シンプ', 'zimmer', ')test']
+  model.layers.22.self_attn.o_proj
+     classifier dir 1: [' ', ' -', ' "', ' [', " '", ' :'] | ['-', '(', '/', '答案', '_', ' answer']
+     classifier dir 2: ['3', ':@"%@', '1', '３', 'elsif', '6'] | [' answer', 'Answer', 'answer', ' answers', ',', ' Answer']
+     mean dir 1      : [' -', ' ', ' "', ' [', 'ationToken', 'ettings'] | ['-', '(', '/', '答案', '_', ' answer']
+  model.layers.23.mlp.down_proj
+     classifier dir 1: ['The', ' The', ' answer', ' ', '答案', 'answer'] | [' -', ' -:', ' -\n', '1', 'frau', '.MouseAdapter']
+     classifier dir 2: [' öde', ')section', ')test', 'zimmer', 'oled', 'answer'] | ['-', '/', '_', '-\\', '-/', '-$']
+     mean dir 1      : ['The', ' The', ' ', ' answer', '答案', '.The'] | [' -:', 'frau', '.MouseAdapter', ' -\n', ' -\n\n', ' -']
+  model.layers.23.self_attn.o_proj
+     classifier dir 1: ['[result', ',DB', '윅', 'シンプ', 'kaza', 'ogui'] | ['-', ' answer', '/', '(', '答案', '_']
+     classifier dir 2: [' answer', 'answer', ' answers', ' answered', '.answer', ' Answer'] | ['-', '/', '.', ' to', ',', '(']
+     mean dir 1      : ['-', '/', '(', ' answer', '_', '答案'] | [',DB', '윅', 'シンプ', 'kaza', '[result', 'тради']
+ALL DONE in 82.0 min
