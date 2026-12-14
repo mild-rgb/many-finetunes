@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__RunPod"
+    ],
+    "ask": [
+      "mcp__RunPod__create-cluster",
+      "mcp__RunPod__delete-network-volume",
+      "mcp__RunPod__delete-global-volume",
+      "mcp__RunPod__delete-external-volume",
+      "mcp__RunPod__create-secret",
+      "mcp__RunPod__get-secret",
+      "mcp__RunPod__update-secret",
+      "mcp__RunPod__delete-secret",
+      "mcp__RunPod__create-registry",
+      "mcp__RunPod__update-registry",
+      "mcp__RunPod__delete-registry",
+      "mcp__RunPod__update-ssh-keys",
+      "mcp__RunPod__create-delegation",
+      "mcp__RunPod__revoke-delegation",
+      "mcp__RunPod__create-organization-invite",
+      "mcp__RunPod__delete-organization-invite",
+      "mcp__RunPod__create-organization-role",
+      "mcp__RunPod__update-organization-role",
+      "mcp__RunPod__delete-organization-role",
+      "mcp__RunPod__create-organization-group",
+      "mcp__RunPod__update-organization-group",
+      "mcp__RunPod__delete-organization-group",
+      "mcp__RunPod__add-organization-group-member",
+      "mcp__RunPod__remove-organization-group-member",
+      "mcp__RunPod__update-organization-user",
+      "mcp__RunPod__delete-organization-user",
+      "mcp__RunPod__set_ai_feedback_consent"
+    ]
+  }
+}
