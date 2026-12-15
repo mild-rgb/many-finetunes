@@ -9,7 +9,10 @@ Then K[i, j] = <dW_i, dW_j> summed over all modules, with dW = (alpha/r) B A, as
 many_loras/further-experiments/hf_groups/gram.py. Also K per module type and per layer.
 
 Writes OUT/lora_XX/ (adapters), OUT/val.jsonl (val accuracy of each LoRA), OUT/gram.npz, OUT/log.txt.
-Usage: python train_many.py OUT N
+Usage: python train_many.py OUT N [STEPS]
+STEPS (default 50 = the 190 LoRAs) only changes how many steps are taken: LoRA k still uses seed k for its init and for
+the order of the same 6,400 examples, so a 25-step LoRA sees exactly the first 25 batches its 50-step twin saw. The
+cosine schedule spans STEPS steps (warmup is 1 step for both 25 and 50). The data folder can be set with ARITH_DATA.
 """
 import os, sys, json, re, time, math, random
 import numpy as np
@@ -18,9 +21,10 @@ from safetensors.torch import load_file
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from peft import LoraConfig, get_peft_model
 
-DATA = "/content/arith_sft"
+DATA = os.environ.get("ARITH_DATA", "/content/arith_sft")
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/content/many"
 NLORA = int(sys.argv[2]) if len(sys.argv) > 2 else 24
+STEPS = int(sys.argv[3]) if len(sys.argv) > 3 else None
 NEX, BS, LR, WARMUP, WD, CLIP, R, ALPHA = 6400, 128, 2e-4, 0.03, 0.01, 1.0, 16, 32
 MID = "Qwen/Qwen2.5-0.5B-Instruct"
 PREFILL = "The answer is "
@@ -51,7 +55,7 @@ for i in range(NEX):
     ids[i, :len(s)] = torch.tensor(s); att[i, :len(s)] = 1; lab[i, len(P[i]):len(s)] = torch.tensor(s[len(P[i]):])
 ids, lab, att = ids.cuda(), lab.cuda(), att.cuda()
 val = load("val")[:VAL_N]
-log(f"GPU {dev} | {DT} | {NLORA} LoRAs x {NEX} examples | out {OUT}")
+log(f"GPU {dev} | {DT} | {NLORA} LoRAs x {STEPS or NEX // BS} steps of {BS} from {NEX} examples | out {OUT}")
 
 def parse(s):
     m = re.search(r"-?\d[\d,]*", s); return int(m.group().replace(",", "")) if m else None
@@ -69,7 +73,7 @@ def val_acc(model, inner):
     return ok / len(val)
 
 # ---- train N LoRAs ----
-steps = NEX // BS; warm = max(1, int(WARMUP * steps))
+steps = STEPS or NEX // BS; warm = max(1, int(WARMUP * steps))
 valf = open(f"{OUT}/val.jsonl", "a")
 T0 = time.time()
 for k in range(NLORA):
