@@ -1,5 +1,5 @@
 """RunPod: send the step-halving outputs to the HF repo.   Usage: python upload_halving.py results|adapters
-results : halving/steps{25,12,06,03}/ (rho.json, logs, per-LoRA val accuracy, gram.npz), halving/eval/ (eval_g.py outputs,
+results : halving/steps{50,25,12,06,03}/ (rho.json, logs, per-LoRA val accuracy, gram.npz), halving/eval/ (eval_g.py outputs,
           including the G files) and the driver logs.
 adapters: steps25/ (seeds 32 and up are new), steps12/, steps06/, steps03/ as lora_XX/adapter_*.
 """
@@ -9,7 +9,7 @@ REPO, ROOT = "mild-rgb/qwen2.5-0.5b-arith-lora", "/content"
 api = HfApi(); mode = sys.argv[1]
 if mode == "results":
     up = f"{ROOT}/up"; shutil.rmtree(up, ignore_errors=True)
-    for s in (25, 12, 6, 3):
+    for s in (50, 25, 12, 6, 3):                 # s50 = the 190 LoRAs plus 10 more at 50 steps (its Gram matrix covers all 200)
         d = f"{up}/steps{s:02d}"; os.makedirs(d)
         for f in glob.glob(f"{ROOT}/s{s:02d}/*.*"): shutil.copy(f, d)
     for f in glob.glob(f"{ROOT}/halving*") + glob.glob(f"{ROOT}/train_s*.log") + glob.glob(f"{ROOT}/eval*.out"): shutil.copy(f, up)

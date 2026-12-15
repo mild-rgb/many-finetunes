@@ -35,7 +35,8 @@ P("   steps  LoRAs    rho    needed for 0.9   cosine (formula)  cosine (measured
 for s in STEPS:
     rho = json.load(open(f"{IN}/steps{s:02d}/rho.json"))
     vals = {}
-    for f in sorted(glob.glob(f"{IN}/steps{s:02d}/val*.jsonl")):
+    old = {25: f"{HERE}/runs/steps25/val.jsonl", 50: f"{HERE}/runs/many190/val.jsonl"}.get(s)      # seeds trained in earlier runs
+    for f in ([old] if old else []) + sorted(glob.glob(f"{IN}/steps{s:02d}/val*.jsonl")):
         for l in open(f): r = json.loads(l); vals[r["lora"]] = r["val_acc"]
     meas = float(np.sqrt(G(s, s).sum() / np.array(stats["mean_sq"][str(s)]).sum()))
     row = {"N": rho["N"], "rho": rho["rho"], "need": rho["rho"] * 0.81 / 0.19, "cos_formula": rho["cos_mean"], "cos_measured": meas,
@@ -128,9 +129,11 @@ ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1, 0.12)); ax.set_ti
 for s in STEPS:
     y = [100 * a for a in summ["sweep"][s]]
     bx.plot(CS, y, "-", color=SEQ[s], lw=2); bx.plot(CS, y, "o", color=SEQ[s], ms=5, mec="white", mew=1)
-    j = int(np.argmax(y)); bx.annotate(f"{s} steps", (CS[j], y[j]), xytext=(0, 7), textcoords="offset points", ha="center", color=INK, fontsize=9)
+    bx.annotate(f"{s} steps", (CS[0], y[0]), xytext=(-9, {50: 3, 25: -3}.get(s, 0)), textcoords="offset points", ha="right", va="center", color=INK, fontsize=9)
 bx.axhline(100 * base, color=MUTED, lw=1, ls=(0, (4, 3))); bx.axvline(1, color=AXIS, lw=1)
-bx.set_xscale("log", base=2); bx.set_xticks([0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128]); bx.set_xticklabels(["¼", "½", "1", "2", "4", "8", "16", "32", "64", "128"])
+bx.text(20, 100 * base + 1.2, "base model", color=MUTED, ha="right", va="bottom", fontsize=9)
+bx.text(20, 42, "0% at 16 and above\n(tested up to 128)", color=MUTED, ha="right", va="bottom", fontsize=9)
+bx.set_xscale("log", base=2); bx.set_xlim(0.13, 21); bx.set_xticks([0.25, 0.5, 1, 2, 4, 8, 16]); bx.set_xticklabels(["¼", "½", "1", "2", "4", "8", "16"])
 bx.set_xlabel("multiplier c on the shared update (1 = as each LoRA carries it)"); bx.set_ylim(0, 90); bx.grid(axis="y", color=GRID, lw=1); bx.set_axisbelow(True)
 bx.set_title("Scaling each shared update up or down", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig(f"{OUT}/halving.png", dpi=170)

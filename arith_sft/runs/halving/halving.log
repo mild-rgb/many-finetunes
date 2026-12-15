@@ -1,0 +1,21 @@
+[  0.0 min] 25 steps: 32 LoRAs present; training up to 195. Up to 2 trainers at once.
+[  0.3 min] JOB FAILED (1): pilot6 see /content/train_s06_pilot6_0.log
+[  0.6 min] JOB FAILED (1): pilot3 see /content/train_s03_pilot3_0.log
+[  0.0 min] 25 steps: 37 LoRAs present; training up to 195. Up to 2 trainers at once.
+[  0.2 min] steps 12: 16 LoRAs | rho 52.53 | cosine(mean, G) 0.4832 | needed for 0.9: 223.9
+[  0.2 min] steps 12: pilot of 16 gives rho 52.53 -> train 231 LoRAs
+[  0.7 min] steps  6: 16 LoRAs | rho 66.81 | cosine(mean, G) 0.4396 | needed for 0.9: 284.8
+[  0.7 min] steps  6: pilot of 16 gives rho 66.81 -> train 294 LoRAs
+[  0.9 min] steps  3: 16 LoRAs | rho 79.49 | cosine(mean, G) 0.4093 | needed for 0.9: 338.9
+[  0.9 min] steps  3: pilot of 16 gives rho 79.49 -> train 350 LoRAs
+[ 27.6 min] first pass of training done: {25: 195, 12: 231, 6: 294, 3: 350}
+[ 27.9 min] steps 25: 195 LoRAs | rho 46.26 | cosine(mean, G) 0.8990 | needed for 0.9: 197.2
+[ 27.9 min] steps 25: under 0.9; training 4 more (to 199)
+[ 28.2 min] steps 12: 231 LoRAs | rho 53.65 | cosine(mean, G) 0.9008 | needed for 0.9: 228.7
+[ 28.7 min] steps  6: 294 LoRAs | rho 67.98 | cosine(mean, G) 0.9012 | needed for 0.9: 289.8
+[ 29.2 min] steps  3: 350 LoRAs | rho 80.23 | cosine(mean, G) 0.9019 | needed for 0.9: 342.1
+[ 29.9 min] steps 25: 199 LoRAs | rho 46.25 | cosine(mean, G) 0.9008 | needed for 0.9: 197.2
+[ 30.2 min] steps 12: 231 LoRAs | rho 53.65 | cosine(mean, G) 0.9008 | needed for 0.9: 228.7
+[ 30.7 min] steps  6: 294 LoRAs | rho 67.98 | cosine(mean, G) 0.9012 | needed for 0.9: 289.8
+[ 31.2 min] steps  3: 350 LoRAs | rho 80.23 | cosine(mean, G) 0.9019 | needed for 0.9: 342.1
+[ 31.2 min] TRAINING ALL DONE {25: 199, 12: 231, 6: 294, 3: 350}

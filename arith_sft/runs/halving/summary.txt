@@ -1,0 +1,64 @@
+1. LoRAs trained per step count and how well their mean pins down the shared update G
+   rho = (a LoRA's own part) / (shared part), from the Gram matrix of all LoRAs at that step count.
+   cosine(mean, G): formula 1/sqrt(1 + rho/n); 'measured' = split by even/odd seed, no formula.
+
+   steps  LoRAs    rho    needed for 0.9   cosine (formula)  cosine (measured)   one LoRA alone, 500 val
+       3    350   80.23         342           0.9019          0.9021             53.1%  (350 LoRAs)
+       6    294   67.98         290           0.9012          0.9014             66.2%  (294 LoRAs)
+      12    231   53.65         229           0.9008          0.9008             69.6%  (231 LoRAs)
+      25    199   46.25         197           0.9008          0.9008             73.7%  (199 LoRAs)
+      50    200   45.42         194           0.9027          0.9028             76.8%  (200 LoRAs)
+
+2. Arithmetic accuracy, 2,000 validation questions, fp32, greedy  (base model 54.9%)
+   'one LoRA' = mean over seeds 0-7, each merged into the weights. 'G' = base weights + c x (mean update of all LoRAs).
+   c = 1 is the shared part as each LoRA carries it. 'G scale' multiplies by 3 x in / r (168 or 912), the size G would
+   have in the window picture before a rank-16 random A shrinks it.
+
+   steps   one LoRA (min-max)      G, c=1    even half  odd half    best c    at best c   G scale
+       3    58.3% (56.8-59.6)     59.6%     59.5%     59.7%      0.71      60.2%      0.0%
+       6    72.1% (70.5-73.2)     74.2%     74.1%     74.3%         1      74.2%      0.0%
+      12    75.6% (74.4-76.8)     77.8%     77.8%     77.9%      1.41      78.0%      0.0%
+      25    79.4% (78.5-80.3)     81.3%     81.3%     81.3%         1      81.3%      0.0%
+      50    81.8% (81.0-82.6)     83.2%     83.3%     83.0%         1      83.2%      0.0%
+
+   Accuracy (%) of base + c x G-mean, by multiplier c
+   steps    0.25    0.5   0.71      1   1.41      2   2.83      4   5.66      8     16     32     64    128
+       3    57.9   59.7   60.2   59.6   59.4   57.0   51.6   43.7   30.9   19.7    0.0    0.0    0.0    0.0
+       6    61.3   67.2   70.7   74.2   74.2   71.7   65.5   50.5   30.9    7.8    0.0    0.0    0.0    0.0
+      12    65.8   74.2   76.3   77.8   78.0   73.2   57.5   36.0   17.5    1.2    0.0    0.0    0.0    0.0
+      25    70.9   77.6   79.8   81.3   81.1   78.6   68.1   48.8   25.2    7.1    0.0    0.0    0.0    0.0
+      50    73.2   79.5   81.8   83.2   82.6   80.3   75.8   68.7    9.2    5.2    0.1    0.0    0.0    0.0
+
+   By operation, c = 1 (%):          +       -       *       /      all
+   base                           69.3    36.3    58.8    55.0    54.9
+   G at  3 steps                  79.1    41.1    57.1    60.7    59.6
+   G at  6 steps                  85.5    82.5    62.6    65.1    74.2
+   G at 12 steps                  89.8    87.1    65.6    67.8    77.8
+   G at 25 steps                  92.6    90.1    68.2    73.4    81.3
+   G at 50 steps                  93.4    92.5    70.5    75.4    83.2
+
+3. The shared updates compared (all 168 modules; inner products taken between even-seed and odd-seed means,
+   so leftover noise does not inflate them)
+
+   direction: cosine(G at row, G at column)
+   steps        3       6      12      25      50
+       3        1   0.965   0.871   0.762   0.664
+       6    0.965       1   0.963   0.879   0.774
+      12    0.871   0.963       1   0.965   0.872
+      25    0.762   0.879   0.965       1   0.957
+      50    0.664   0.774   0.872   0.957       1
+
+   size: |G| relative to |G at 50 steps|, all modules and by module type
+   steps      all        q       k       v       o    gate      up    down
+       3    0.246    0.269   0.260   0.249   0.244   0.264   0.258   0.106
+       6    0.354    0.373   0.357   0.349   0.357   0.375   0.371   0.197
+      12    0.540    0.540   0.510   0.515   0.551   0.560   0.560   0.411
+      25    0.787    0.769   0.738   0.755   0.790   0.799   0.800   0.721
+      50    1.000    1.000   1.000   1.000   1.000   1.000   1.000   1.000
+
+   direction by module type: cosine(G at s steps, G at 50 steps)
+   steps      all        q       k       v       o    gate      up    down
+       3    0.664    0.700   0.654   0.636   0.623   0.703   0.697   0.469
+       6    0.774    0.800   0.754   0.743   0.728   0.804   0.801   0.667
+      12    0.872    0.891   0.856   0.851   0.819   0.890   0.889   0.810
+      25    0.957    0.967   0.957   0.954   0.930   0.962   0.962   0.941
