@@ -444,5 +444,6 @@ Everything is on `main` in [mild-rgb/many-finetunes](https://github.com/mild-rgb
 | Experiment 1 scripts and outputs | [`always_on/`](https://github.com/mild-rgb/many-finetunes/tree/main/arith_sft/always_on): `out_firing_by_token_type.txt`, `out_by_position_and_layer.txt`, `out_sink.txt`, `out_gpu_position_masking.txt`, `out_bias_share.txt`, `out_kl.txt`, `out_kl_mask.txt` |
 | Experiment 2 scripts | `classify_quadratic.py`, `summarize_quadratic.py`, `a_movement.py`, `window_eval.py`, `fetch_qwen_readout.py` |
 | Experiment 2 outputs | [`runs/quad_clf/`](https://github.com/mild-rgb/many-finetunes/tree/main/arith_sft/runs/quad_clf): `summary.txt`, `window_eval_log.txt`, `a_movement_log.txt` |
+| Follow-up: how many LoRAs it takes to recover `G`, and whether the classifier is a shortcut (it is not) | `recover_g.py`, `recover_g_controls.py`, `summarize_recover_g.py`, [`runs/recover_g/`](https://github.com/mild-rgb/many-finetunes/tree/main/arith_sft/runs/recover_g) (start with its `README.md`) |
 | The 190 adapters, kernel matrices and classifier eigenvectors | Hugging Face repo `mild-rgb/qwen2.5-0.5b-arith-lora`, folders `many190/` and `quad_clf/` |
 | The shareable version of this document | https://claude.ai/artifact/LuGqszqHGoTcm3wBSodyZE |

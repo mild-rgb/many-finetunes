@@ -1,0 +1,135 @@
+190 LoRAs: 128 to estimate from, 16 to tune one ridge and one rescale per module, 46 to test on. 168 modules.
+All numbers: median over modules of the mean over draws (4 disjoint draws for n <= 32, 2 for n = 64, 1 for n = 128).
+
+1. G itself: predict B of an unseen LoRA from its A alone (B_hat = G_hat A^T). R^2 on the 46 test LoRAs
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   coverage (ceiling)      0.018  0.036  0.072  0.143  0.286  0.572  1.000  1.000
+   mean, best rescale      0.022  0.040  0.076  0.133  0.211  0.298  0.370  0.432
+   mean, val rescale       0.021  0.039  0.076  0.132  0.211  0.298  0.369  0.432
+   mean, norm-matched     -0.710 -0.607 -0.450 -0.281 -0.089  0.084  0.214  0.306
+   mean, unbiased 3in/r    -57.6  -28.9  -14.3   -7.1   -3.7   -1.9   -1.0   -0.5
+   window (ridge)          0.021  0.039  0.073  0.124  0.202  0.299  0.399  0.511
+   window, best rescale    0.022  0.040  0.073  0.126  0.205  0.301  0.409  0.518
+   window null (wrong A)   0.001  0.001  0.001  0.001  0.001  0.002  0.002  0.001
+   mean projected on the top-k output directions of ..., val rescale:
+     the mean itself k=4   0.021  0.041  0.080  0.139  0.205  0.273  0.317  0.353
+     the mean itself k=16  0.021  0.040  0.079  0.142  0.224  0.305  0.370  0.423
+     second moment k=4     0.021  0.041  0.081  0.139  0.205  0.270  0.315  0.347
+     second moment k=16    0.021  0.040  0.079  0.142  0.224  0.305  0.370  0.422
+     classifier, n noi k=4  0.021  0.041  0.080  0.139  0.205  0.270  0.315  0.347
+     classifier, n noi k=16  0.021  0.040  0.079  0.142  0.224  0.304  0.368  0.421
+     classifier, 512 n k=4  0.021  0.041  0.080  0.139  0.205  0.270  0.315  0.347
+     classifier, 512 n k=16  0.021  0.040  0.079  0.143  0.224  0.304  0.369  0.422
+   ridge strength picked on val (median): n=1: 0.003 n=2: 0.003 n=4: 0.03 n=8: 0.1 n=16: 0.3 n=32: 0.3 n=64: 1 n=128: 1
+   spread over draws (sd of the module-median): mean 0.001 0.002 0.001 0.001 0.002 0.002 0.000 | window 0.001 0.001 0.002 0.002 0.001 0.004 0.001
+
+   by module type, window R^2 / mean (val rescale) R^2
+   down_proj               0.05/0.14  0.10/0.21  0.16/0.27  0.24/0.31  0.32/0.33  0.37/0.35  0.42/0.37  0.47/0.37
+   gate_proj               0.02/0.02  0.03/0.04  0.06/0.07  0.11/0.12  0.16/0.19  0.24/0.25  0.34/0.32  0.44/0.37
+   k_proj                  0.01/0.01  0.03/0.03  0.06/0.06  0.10/0.10  0.17/0.17  0.26/0.26  0.39/0.36  0.52/0.45
+   o_proj                  0.02/0.02  0.04/0.04  0.07/0.07  0.12/0.13  0.20/0.20  0.29/0.30  0.40/0.38  0.52/0.44
+   q_proj                  0.02/0.02  0.03/0.03  0.06/0.06  0.11/0.11  0.18/0.18  0.27/0.27  0.39/0.36  0.52/0.44
+   up_proj                 0.02/0.02  0.04/0.04  0.07/0.07  0.12/0.13  0.20/0.21  0.29/0.30  0.40/0.36  0.51/0.42
+   v_proj                  0.02/0.02  0.04/0.04  0.08/0.08  0.14/0.14  0.22/0.23  0.34/0.33  0.46/0.43  0.59/0.49
+
+2. Output directions: share of an unseen LoRA's energy |dW|^2 inside the top-k directions
+   k = 1
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.220  0.247  0.267  0.278  0.281  0.282  0.280  0.279
+   window fit              0.220  0.249  0.267  0.276  0.276  0.274  0.273  0.263
+   second moment           0.220  0.249  0.268  0.279  0.283  0.287  0.288  0.289
+   classifier, n noise     0.220  0.249  0.268  0.279  0.283  0.287  0.288  0.289
+   classifier, 512 noise   0.220  0.249  0.268  0.279  0.283  0.287  0.288  0.289
+   reference (62 held-out) mean 0.286  second moment 0.291   chance 0.0011
+   k = 4
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.405  0.458  0.500  0.523  0.535  0.541  0.544  0.545
+   window fit              0.408  0.463  0.503  0.525  0.535  0.540  0.542  0.545
+   second moment           0.405  0.458  0.501  0.524  0.536  0.542  0.545  0.547
+   classifier, n noise     0.404  0.458  0.498  0.524  0.536  0.542  0.545  0.547
+   classifier, 512 noise   0.405  0.458  0.501  0.524  0.536  0.542  0.545  0.547
+   reference (62 held-out) mean 0.551  second moment 0.552   chance 0.0045
+   k = 16
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.545  0.608  0.650  0.685  0.708  0.721  0.728  0.732
+   window fit              0.545  0.609  0.651  0.685  0.708  0.721  0.729  0.732
+   second moment           0.545  0.608  0.650  0.685  0.708  0.722  0.729  0.733
+   classifier, n noise     0.541  0.605  0.649  0.682  0.704  0.717  0.725  0.731
+   classifier, 512 noise   0.544  0.608  0.650  0.685  0.708  0.721  0.729  0.732
+   reference (62 held-out) mean 0.742  second moment 0.744   chance 0.0179
+
+2. Output directions: overlap with the top-k directions of the held-out LoRAs' mean update
+   k = 1
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.702  0.822  0.900  0.945  0.967  0.980  0.987  0.990
+   window fit              0.700  0.822  0.884  0.916  0.926  0.922  0.930  0.889
+   second moment           0.702  0.821  0.896  0.937  0.957  0.968  0.973  0.977
+   classifier, n noise     0.702  0.821  0.895  0.936  0.956  0.967  0.973  0.977
+   classifier, 512 noise   0.702  0.821  0.896  0.936  0.956  0.967  0.973  0.977
+   k = 4
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.578  0.674  0.783  0.851  0.904  0.938  0.956  0.965
+   window fit              0.588  0.681  0.790  0.861  0.903  0.931  0.948  0.943
+   second moment           0.578  0.675  0.786  0.858  0.905  0.940  0.956  0.963
+   classifier, n noise     0.575  0.670  0.783  0.852  0.901  0.936  0.952  0.961
+   classifier, 512 noise   0.578  0.674  0.786  0.858  0.905  0.938  0.956  0.962
+   k = 16
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.433  0.509  0.578  0.668  0.757  0.821  0.857  0.878
+   window fit              0.433  0.510  0.580  0.668  0.758  0.825  0.865  0.887
+   second moment           0.433  0.510  0.579  0.670  0.764  0.829  0.864  0.881
+   classifier, n noise     0.431  0.502  0.572  0.663  0.747  0.795  0.835  0.869
+   classifier, 512 noise   0.426  0.505  0.578  0.668  0.761  0.825  0.859  0.875
+
+2. Output directions: overlap with the top-k directions of the held-out LoRAs' second moment
+   k = 1
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.722  0.833  0.911  0.949  0.965  0.973  0.975  0.975
+   window fit              0.725  0.840  0.914  0.952  0.965  0.974  0.980  0.954
+   second moment           0.722  0.835  0.917  0.956  0.974  0.984  0.989  0.992
+   classifier, n noise     0.723  0.835  0.917  0.954  0.973  0.984  0.989  0.992
+   classifier, 512 noise   0.721  0.835  0.917  0.956  0.974  0.984  0.989  0.992
+   k = 4
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.587  0.684  0.797  0.865  0.915  0.940  0.955  0.961
+   window fit              0.594  0.694  0.799  0.884  0.933  0.955  0.969  0.969
+   second moment           0.587  0.687  0.798  0.880  0.931  0.957  0.973  0.980
+   classifier, n noise     0.585  0.682  0.793  0.876  0.924  0.954  0.971  0.978
+   classifier, 512 noise   0.587  0.687  0.797  0.879  0.931  0.957  0.973  0.979
+   k = 16
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean update             0.435  0.511  0.584  0.677  0.768  0.831  0.862  0.875
+   window fit              0.435  0.514  0.586  0.678  0.771  0.840  0.883  0.900
+   second moment           0.435  0.512  0.584  0.680  0.776  0.848  0.882  0.905
+   classifier, n noise     0.432  0.504  0.577  0.672  0.757  0.808  0.851  0.891
+   classifier, 512 noise   0.428  0.506  0.582  0.678  0.773  0.841  0.880  0.899
+
+   check of the block power iteration used for the 4864-wide modules against a dense eigendecomposition (overlap, 1 = same):
+      model.layers.0.mlp.gate_proj|1|clfN: k=1 1.0000 k=4 1.0000 k=16 1.0000
+      model.layers.0.mlp.gate_proj|16|clfN: k=1 1.0000 k=4 1.0000 k=16 1.0000
+      model.layers.0.mlp.gate_proj|128|clf1: k=1 1.0000 k=4 1.0000 k=16 1.0000
+
+3. The classifier as a classifier (pool LoRAs it was not trained on)
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   n noise: LoRA recall    1.000  1.000  1.000  1.000  1.000  1.000  1.000    nan
+   n noise: noise reject   0.535  1.000  1.000  1.000  1.000  1.000  1.000    nan
+   512 noise: LoRA recall  1.000  1.000  1.000  1.000  1.000  1.000  1.000    nan
+
+4. Task accuracy (%), 2000 val questions, G_hat seen through a fresh random A (mean over up to 2 draws; +-2.2 per number)
+   base model 54.9 | trained LoRAs 81.6 82.2 82.0 81.4 (mean 81.8)
+                             n=1    n=2    n=4    n=8   n=16   n=32   n=64  n=128
+   mean_th                  62.4   73.0   78.4   80.6   81.6   82.0   82.3   82.3
+   mean_nm                  63.4   65.7   69.8   73.6   76.2   78.4   79.4   79.9
+   mean_fit                 56.0   57.2   59.8   62.9   66.7   70.8   74.3   76.2
+   window                   55.6   56.5   58.7   62.3   66.7   70.2   74.0   79.2
+   mean_own4                55.8   57.1   59.5   62.5   65.2   68.5   71.4   73.1
+   mean_clfN4               55.8   57.1   59.6   62.6   65.2   68.4   71.2   72.9
+   mean_clfN16              56.0   57.1   60.0   63.5   67.0   71.5   74.2   76.0
+
+5. Control (recover_g_controls.py): mean with the unbiased scale, accuracy (%) on 2000 val questions, base 54.9
+   coupled = (G_hat A1^T) A1 as in table 4; coupled2 = a second fresh A; decoupled = (G_hat A2^T) A1: B built from one random A, read through another
+                             n=1    n=8  n=128
+   coupled                  59.9   80.5   82.3
+   coupled2                 71.5   81.7   82.9
+   decoupled                16.9   45.5   54.5
+

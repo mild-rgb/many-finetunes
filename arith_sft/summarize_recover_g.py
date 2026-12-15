@@ -82,6 +82,14 @@ if EV:
     for nm in names:
         P(f"   {nm:22s}" + "".join(f"{100 * np.mean([E[f'{nm}|{n}|{d}']['acc'] for d in range(2) if f'{nm}|{n}|{d}' in E]):7.1f}" for n in NS))
     P()
+if os.path.exists(f"{OUT}/controls.json"):
+    C = json.load(open(f"{OUT}/controls.json"))
+    P(f"5. Control (recover_g_controls.py): mean with the unbiased scale, accuracy (%) on {C['NQ']} val questions, base {100 * C['base']:.1f}")
+    P("   coupled = (G_hat A1^T) A1 as in table 4; coupled2 = a second fresh A; decoupled = (G_hat A2^T) A1: B built from one random A, read through another")
+    ns = sorted({int(k.split("|")[1]) for k in C if "|" in k})
+    P(f"   {'':22s}" + "".join(f"{'n=' + str(n):>7s}" for n in ns))
+    for nm in ("coupled", "coupled2", "decoupled"): P(f"   {nm:22s}" + "".join(f"{100 * C[f'{nm}|{n}']:7.1f}" for n in ns))
+    P()
 open(f"{OUT}/summary.txt", "w").write("\n".join(lines) + "\n")
 
 # ---------------------------------------------------------------- plots
@@ -106,7 +114,7 @@ for a, k in ((ax[1], 1), (ax[2], 4)):
         a.plot(NS, [agg(lambda r: r["dirs"][e][f"en{k}"], n) for n in NS], "o-" if e in ("mean", "window") else "s--", color=COL[e], ms=4, label=LAB[e])
     a.axhline(np.median([R["mod"][m]["ref"]["mean"][f"en{k}"] for m in mods]), color="k", ls=":", lw=1, label="reference from the 62 held-out LoRAs")
     a.set_xscale("log", base=2); a.set_xticks(NS); a.set_xticklabels(NS); a.set_xlabel("LoRAs used (n)")
-    a.set_ylabel("share of an unseen LoRA's energy captured"); a.set_title(f"Output directions only: top {k}", loc="left")
+    a.set_ylabel("share of an unseen LoRA's energy captured"); a.set_title(f"Output directions only: top {k}", loc="left"); a.set_ylim(0, None)
 ax[2].legend(frameon=False, fontsize=8, loc="lower right")
 fig.tight_layout(); fig.savefig(f"{OUT}/recover_g.png", dpi=160); plt.close(fig)
 if EV:
