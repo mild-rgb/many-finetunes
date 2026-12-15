@@ -1,0 +1,214 @@
+==============================================================================================================
+1. Averaging n LoRA updates: cosine to the shared update g (g is G up to a per-module factor)
+==============================================================================================================
+25-step set: 32 LoRAs (seeds 0-31).  50-step set: 190 LoRAs (seeds 0-189).
+Updates of all modules in a group are concatenated into one vector (dW = (alpha/r) B A, as in gram.npz).
+rho = (own part) / (shared part) of one LoRA's squared norm.  n(c) = LoRAs to average for cosine c with g.
+
+group        steps    |dW|^2    shared     rho     95% range |  n(0.8)  n(0.9) n(0.95) n(0.99)
+all modules     25     5.005    0.1069    45.8     45.1-46.5 |      81     195     424    2257
+all modules     50     7.924    0.1705    45.5     45.2-45.8 |      81     194     421    2240
+all modules     50     7.962    0.1729    45.0     44.4-45.9 |      80     192     417    2219   <- 50 steps, only the seeds the 25-step set has
+
+q_proj          25    0.3506  0.005965    57.8     56.2-59.5 |     103     246     535    2846
+q_proj          50     0.562  0.009965    55.4     55.0-55.9 |      98     236     513    2728
+q_proj          50     0.564    0.0101    54.8     53.5-56.4 |      97     234     507    2700   <- 50 steps, only the seeds the 25-step set has
+
+k_proj          25   0.04791 0.0008138    57.9     56.3-59.5 |     103     247     536    2851
+k_proj          50   0.07625  0.001533    48.7     48.1-49.4 |      87     208     451    2400
+k_proj          50   0.07594  0.001482    50.2     48.6-51.7 |      89     214     465    2474   <- 50 steps, only the seeds the 25-step set has
+
+v_proj          25   0.05121  0.001027    48.8     47.0-50.8 |      87     208     452    2406
+v_proj          50   0.08018  0.001819    43.1     42.7-43.5 |      77     184     399    2122
+v_proj          50   0.08036  0.001801    43.6     42.0-45.4 |      78     186     404    2148   <- 50 steps, only the seeds the 25-step set has
+
+o_proj          25    0.3515  0.008286    41.4     40.4-42.7 |      74     177     383    2040
+o_proj          50    0.5454   0.01308    40.7     40.2-41.1 |      72     173     377    2004
+o_proj          50    0.5487   0.01325    40.4     39.4-41.7 |      72     172     374    1990   <- 50 steps, only the seeds the 25-step set has
+
+gate_proj       25     1.893   0.03657    50.8     49.8-51.8 |      90     216     470    2501
+gate_proj       50     3.041   0.05683    52.5     52.1-52.9 |      93     224     486    2586
+gate_proj       50     3.052    0.0572    52.4     51.3-53.5 |      93     223     485    2579   <- 50 steps, only the seeds the 25-step set has
+
+up_proj         25     1.949   0.04232    45.1     43.8-46.3 |      80     192     417    2220
+up_proj         50     3.057   0.06535    45.8     45.4-46.2 |      81     195     424    2255
+up_proj         50     3.073   0.06619    45.4     44.2-46.7 |      81     194     421    2237   <- 50 steps, only the seeds the 25-step set has
+
+down_proj       25    0.3611   0.01192    29.3     28.6-30.0 |      52     125     271    1443
+down_proj       50    0.5628   0.02193    24.7     24.4-25.0 |      44     105     228    1215
+down_proj       50     0.568   0.02289    23.8     23.0-24.7 |      42     102     220    1173   <- 50 steps, only the seeds the 25-step set has
+
+Median over the modules of a type when each module is scored by itself (no concatenation):
+type         in dim |  rho 25 n(0.9) 25 |  rho 50 n(0.9) 50 | window model (in+1)/r
+q_proj          896 |    61.6       263 |    58.7       250 | 56
+k_proj          896 |    64.9       277 |    60.5       258 | 56
+v_proj          896 |    57.2       244 |    49.1       209 | 56
+o_proj          896 |    51.1       218 |    53.1       227 | 56
+gate_proj       896 |    54.6       233 |    52.7       225 | 56
+up_proj         896 |    50.4       215 |    50.4       215 | 56
+down_proj      4864 |    39.4       168 |    29.9       128 | 304
+all                 |    56.1       239 |    51.9       221 |
+
+Check of the curve, all modules concatenated. 'measured' = sqrt of the cosine between the means of two disjoint
+groups of n LoRAs (300 random draws). 'formula' = 1/sqrt(1 + rho/n). 'vs rest' = raw cosine between the mean of n
+and the mean of all the other LoRAs (uncorrected, so it is capped by how noisy that reference still is).
+
+25 steps    n             1      2      4      8     16
+            measured  0.146  0.205  0.283  0.386  0.509
+            formula   0.146  0.205  0.283  0.386  0.509
+            vs rest   0.093  0.129  0.175  0.226  0.259
+
+50 steps    n             1      2      4      8     16     32     64     95
+            measured  0.147  0.205  0.284  0.387  0.510  0.643  0.765  0.822
+            formula   0.147  0.205  0.284  0.387  0.510  0.643  0.765  0.822
+            vs rest   0.132  0.184  0.255  0.346  0.454  0.566  0.655  0.676
+
+How small can the trial be? n(0.9) for all modules, estimated from only the first m LoRAs of each set:
+  25 steps: m=4: 185  m=8: 195  m=16: 194  m=32: 195
+  50 steps: m=4: 183  m=8: 191  m=16: 191  m=32: 192  m=64: 193  m=128: 194  m=190: 194
+
+==============================================================================================================
+2. Is the shared update the same at 25 and 50 steps?
+==============================================================================================================
+cos(g25, g50): mean inner product between a 25-step and a 50-step LoRA of DIFFERENT seeds, over sqrt(S25 S50).
+same seed / other seed: plain cosine between one 25-step and one 50-step LoRA update (same seed = same A init, and
+the 25-step run saw the first 25 batches of the 50-step run).   size ratio = |g25| / |g50|.
+
+group        cos(g25,g50) size ratio  same seed other seed
+all modules         0.958      0.792      0.949     0.0205
+q_proj              0.964      0.774      0.948     0.0167
+k_proj              0.954      0.729      0.946     0.0176
+v_proj              0.956      0.752      0.955     0.0204
+o_proj              0.930      0.796      0.951     0.0221
+gate_proj           0.961      0.802      0.947     0.0182
+up_proj             0.966      0.805      0.952     0.0208
+down_proj           0.941      0.737      0.943     0.0337
+
+==============================================================================================================
+3. Window fit (ridge regression of B_i = G A_i^T) instead of the plain mean
+==============================================================================================================
+Median over modules of the cosine between the estimate from n LoRAs and the shared update g of the LoRAs it did not
+see (noise-corrected: <G_hat, mean of the rest> / (|G_hat| |g|), |g|^2 from the off-diagonal Gram entries of the rest).
+'mean' is the same score for the plain mean (the ridge with a huge penalty); 'window' takes, per n, the ridge strength
+with the best median. 'window, own limit' = sqrt of the cosine between two window fits from disjoint LoRAs.
+
+25 steps, all modules  n        1      2      4      8     16
+                       mean  0.136  0.185  0.260  0.356  0.478
+                 mean formula  0.132  0.186  0.258  0.353  0.471
+                     window  0.136  0.185  0.260  0.358  0.479
+            ridge strength       3      1      3      3      3
+          window, own limit  0.141  0.186  0.258  0.357  0.473
+
+25 steps, q_proj       n        1      2      4      8     16
+                       mean  0.129  0.176  0.248  0.338  0.459
+                 mean formula  0.126  0.177  0.247  0.339  0.454
+                     window  0.129  0.176  0.251  0.339  0.470
+            ridge strength     0.3      3      1      3      1
+          window, own limit  0.136  0.169  0.247  0.338  0.463
+
+25 steps, k_proj       n        1      2      4      8     16
+                       mean  0.128  0.176  0.247  0.335  0.461
+                 mean formula  0.123  0.173  0.241  0.331  0.445
+                     window  0.128  0.176  0.247  0.338  0.473
+            ridge strength       1     10     10      3      1
+          window, own limit  0.138  0.168  0.245  0.339  0.463
+
+25 steps, v_proj       n        1      2      4      8     16
+                       mean  0.131  0.178  0.258  0.354  0.480
+                 mean formula  0.131  0.184  0.256  0.350  0.468
+                     window  0.131  0.180  0.262  0.360  0.492
+            ridge strength      10    0.3      1      1      1
+          window, own limit  0.141  0.192  0.275  0.363  0.483
+
+25 steps, o_proj       n        1      2      4      8     16
+                       mean  0.140  0.195  0.272  0.370  0.488
+                 mean formula  0.139  0.194  0.270  0.368  0.488
+                     window  0.140  0.195  0.272  0.376  0.491
+            ridge strength      10     10     10      1     10
+          window, own limit  0.146  0.184  0.273  0.385  0.498
+
+25 steps, gate_proj    n        1      2      4      8     16
+                       mean  0.142  0.187  0.263  0.366  0.483
+                 mean formula  0.134  0.188  0.261  0.357  0.476
+                     window  0.142  0.188  0.263  0.366  0.485
+            ridge strength      10      3     10     10     10
+          window, own limit  0.135  0.187  0.264  0.365  0.478
+
+25 steps, up_proj      n        1      2      4      8     16
+                       mean  0.142  0.193  0.264  0.362  0.497
+                 mean formula  0.140  0.195  0.271  0.370  0.491
+                     window  0.142  0.193  0.265  0.364  0.498
+            ridge strength       1     10      3      3     10
+          window, own limit  0.130  0.204  0.260  0.368  0.496
+
+25 steps, down_proj    n        1      2      4      8     16
+                       mean  0.163  0.217  0.306  0.412  0.533
+                 mean formula  0.157  0.220  0.304  0.411  0.538
+                     window  0.162  0.215  0.303  0.404  0.516
+            ridge strength      10     10     10     10     10
+          window, own limit  0.167  0.213  0.302  0.407  0.519
+
+50 steps, all modules  n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.137  0.192  0.268  0.361  0.483  0.618  0.741  0.802  0.840  0.866
+                 mean formula  0.138  0.193  0.268  0.365  0.485  0.618  0.743  0.804  0.844  0.868
+                     window  0.137  0.192  0.268  0.361  0.483  0.613  0.735  0.794  0.833  0.853
+            ridge strength       3      3     10     10     10     10     10     10     10     10
+          window, own limit  0.139  0.192  0.269  0.359  0.482  0.615  0.738  0.805      -      -
+
+50 steps, q_proj       n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.128  0.180  0.249  0.346  0.468  0.598  0.721  0.783  0.828  0.857
+                 mean formula  0.130  0.182  0.253  0.347  0.463  0.594  0.722  0.786  0.828  0.854
+                     window  0.129  0.181  0.250  0.349  0.470  0.602  0.733  0.800  0.835  0.864
+            ridge strength     0.1      1      1      1      3     10      3      3      3     10
+          window, own limit  0.121  0.180  0.257  0.350  0.467  0.604  0.747  0.817      -      -
+
+50 steps, k_proj       n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.128  0.180  0.253  0.337  0.456  0.587  0.716  0.784  0.824  0.864
+                 mean formula  0.127  0.179  0.249  0.342  0.457  0.588  0.717  0.782  0.824  0.850
+                     window  0.128  0.181  0.253  0.339  0.459  0.594  0.734  0.804  0.839  0.869
+            ridge strength       1      3     10      3      3      1      1      3      3     10
+          window, own limit  0.131  0.196  0.259  0.346  0.463  0.597  0.744  0.820      -      -
+
+50 steps, v_proj       n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.142  0.198  0.276  0.371  0.493  0.633  0.756  0.809  0.843  0.863
+                 mean formula  0.141  0.198  0.274  0.374  0.496  0.628  0.752  0.812  0.850  0.873
+                     window  0.143  0.198  0.276  0.373  0.494  0.640  0.762  0.815  0.852  0.868
+            ridge strength     0.3      3      3      3     10      3      3     10     10     10
+          window, own limit  0.146  0.193  0.275  0.363  0.495  0.636  0.771  0.837      -      -
+
+50 steps, o_proj       n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.136  0.188  0.268  0.353  0.489  0.614  0.737  0.797  0.837  0.867
+                 mean formula  0.136  0.191  0.265  0.362  0.482  0.614  0.739  0.801  0.841  0.865
+                     window  0.137  0.188  0.268  0.354  0.491  0.615  0.740  0.798  0.842  0.863
+            ridge strength     0.3      1     10      3      3     10     10     10     10     10
+          window, own limit  0.144  0.195  0.262  0.352  0.497  0.616  0.746  0.811      -      -
+
+50 steps, gate_proj    n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.133  0.189  0.265  0.363  0.482  0.621  0.741  0.802  0.840  0.873
+                 mean formula  0.137  0.191  0.266  0.363  0.483  0.615  0.741  0.802  0.842  0.866
+                     window  0.133  0.188  0.264  0.362  0.479  0.612  0.728  0.783  0.823  0.851
+            ridge strength      10     10     10     10     10     10     10     10     10     10
+          window, own limit  0.130  0.190  0.270  0.356  0.480  0.613  0.731  0.790      -      -
+
+50 steps, up_proj      n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.138  0.195  0.275  0.370  0.494  0.624  0.753  0.808  0.848  0.866
+                 mean formula  0.140  0.196  0.272  0.371  0.492  0.624  0.748  0.809  0.847  0.871
+                     window  0.138  0.195  0.275  0.369  0.493  0.623  0.747  0.797  0.832  0.847
+            ridge strength       3     10     10     10     10     10     10     10     10     10
+          window, own limit  0.144  0.200  0.272  0.372  0.495  0.623  0.752  0.808      -      -
+
+50 steps, down_proj    n        1      2      4      8     16     32     64     95    128    158
+                       mean  0.185  0.245  0.352  0.452  0.596  0.714  0.825  0.874  0.895  0.919
+                 mean formula  0.180  0.250  0.343  0.459  0.590  0.719  0.825  0.872  0.900  0.917
+                     window  0.184  0.243  0.347  0.439  0.565  0.661  0.738  0.763  0.770  0.778
+            ridge strength      10     10     10     10     10     10     10     10     10     10
+          window, own limit  0.186  0.241  0.346  0.439  0.567  0.665  0.748  0.783      -      -
+
+==============================================================================================================
+4. Accuracy of the single LoRAs (first 500 val questions, the training-time eval)
+==============================================================================================================
+25 steps: 73.7% (range 69.6-76.6, 32 LoRAs), loss over the last 10 steps 0.091
+50 steps: 76.8% (range 74.0-79.8, 190 LoRAs), loss over the last 10 steps 0.080; same seeds as the 25-step set: 76.6%
+Base model in this eval: 48.2% (runs/many190/mean_log.txt).
+
+Reproduction check: seeds [0, 1] retrained at 50 steps on the pod against the originals: cosine of the update 0.992, 0.987; cosine of A 0.9999, 0.9999 (A of another seed: 0.0009, 0.0014).

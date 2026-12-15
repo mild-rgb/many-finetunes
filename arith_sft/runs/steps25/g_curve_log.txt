@@ -1,0 +1,21 @@
+s25: 32 adapters loaded from /content/steps25, 0.0 min
+s50: 190 adapters loaded from /content/hfdl/many190, 0.1 min
+s25 module 0/168 model.layers.0.self_attn.q_proj, 0.1 min
+s25 module 24/168 model.layers.3.self_attn.o_proj, 0.1 min
+s25 module 48/168 model.layers.6.mlp.down_proj, 0.2 min
+s25 module 72/168 model.layers.10.self_attn.v_proj, 0.2 min
+s25 module 96/168 model.layers.13.mlp.up_proj, 0.2 min
+s25 module 120/168 model.layers.17.self_attn.k_proj, 0.3 min
+s25 module 144/168 model.layers.20.mlp.gate_proj, 0.3 min
+s25: Gram and window fits done, 0.3 min
+s50 module 0/168 model.layers.0.self_attn.q_proj, 0.3 min
+s50 module 24/168 model.layers.3.self_attn.o_proj, 0.7 min
+s50 module 48/168 model.layers.6.mlp.down_proj, 1.0 min
+s50 module 72/168 model.layers.10.self_attn.v_proj, 1.4 min
+s50 module 96/168 model.layers.13.mlp.up_proj, 1.7 min
+s50 module 120/168 model.layers.17.self_attn.k_proj, 2.0 min
+s50 module 144/168 model.layers.20.mlp.gate_proj, 2.4 min
+s50: Gram and window fits done, 2.7 min
+cross Gram done, 2.8 min
+reproduction of the 50-step LoRAs: {'seeds': [0, 1], 'cos_dW': [0.9920411038351858, 0.9872616474595373], 'cos_A': [0.9999315348257021, 0.9998860759997742], 'cos_A_other_seed': [0.0009192832161123418, 0.001405737656847735]}
+ALL DONE 2.8 min

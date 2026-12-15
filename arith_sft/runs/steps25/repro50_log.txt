@@ -1,0 +1,6 @@
+GPU NVIDIA L40S | torch.bfloat16 | 2 LoRAs x 50 steps of 128 from 6400 examples | out /content/repro50
+lora 00: val 0.760 | loss(last 10) 0.0758 | 11s | total 0.2 min
+lora 01: val 0.768 | loss(last 10) 0.0853 | 10s | total 0.3 min
+building Gram matrix
+168 modules | E 7.937 | S 0.1698 | rho 45.731
+ALL DONE

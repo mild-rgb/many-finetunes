@@ -1,20 +1,66 @@
 """Tables and plots for g_curve.py: cosine to the shared update G against the number of LoRAs, 25 vs 50 steps.
 
-Usage: python summarize_g_curve.py G_CURVE_DIR VAL25.jsonl VAL50.jsonl OUT     (numpy + matplotlib, CPU, seconds)
-Reads gram_modules.npz, ridge.npz, meta.json. Writes OUT/summary.txt, OUT/summary.json, OUT/g_curve.png.
+Usage: python summarize_g_curve.py G_CURVE_DIR VAL25.jsonl VAL50.jsonl OUT     (numpy, CPU, seconds)
+       python summarize_g_curve.py --plot OUT                                 (matplotlib; reads OUT/summary.json)
+The first form reads gram_modules.npz, ridge.npz, meta.json and writes OUT/summary.txt and OUT/summary.json (and the
+plot if matplotlib is there). The second form only redraws OUT/g_curve.png, so it can run where the arrays are not.
 
 Model: dW_i = g + e_i with independent e_i, so with K = Gram matrix, S = mean off-diagonal (|g|^2), E = mean diagonal:
     rho = (E - S) / S,   cos(mean of n, g) = 1 / sqrt(1 + rho / n),   n(c) = rho c^2 / (1 - c^2).
 "Measured" numbers never use that formula: two disjoint groups of n LoRAs are averaged, and the cosine between the two
 averages is cos(mean_n, g)^2 if the two errors are independent, so its square root is reported.
 """
-import sys, json
+import os, sys, json
 import numpy as np
 
-D, VAL25, VAL50, OUT = sys.argv[1:5]
+TYPES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+need = lambda rho, c=0.9: rho * c * c / (1 - c * c)
+
+def make_plot(summ, OUT):
+    import matplotlib; matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+    COL = {"25": "#257de0", "50": "#f47230"}
+    plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
+                         "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12.5, 5), gridspec_kw={"width_ratios": [1.25, 1]})
+    xs = np.geomspace(1, 1000, 300)
+    for s, lw, ms, z in [("50", 5.5, 10, 3), ("25", 1.8, 5, 4)]:          # 50 steps wide underneath, 25 steps thin on top
+        rho = summ["groups"]["all modules"][s]["rho"]; c = summ["curve"][s]
+        ax.plot(xs, 1 / np.sqrt(1 + rho / xs), color=COL[s], lw=lw, zorder=z, solid_capstyle="round")
+        ax.plot(c["n"], c["measured"], "o", ms=ms, color=COL[s], mec="white", mew=1.2, zorder=z + 2)
+    r25, r50 = (summ["groups"]["all modules"][s]["rho"] for s in ["25", "50"])
+    ax.plot([need(r50)], [0.9], "o", ms=11, mfc="white", mec=INK, mew=1.5, zorder=8)
+    ax.annotate(f"cosine 0.9 at {need(r25):.0f} LoRAs (25 steps)\nand {need(r50):.0f} LoRAs (50 steps)", (need(r50), 0.9), xytext=(16, -22),
+                textcoords="offset points", ha="left", va="top", color=INK)
+    ax.text(1.05, 0.94, "The 25-step and 50-step curves lie on top of each other.", color=MUTED, fontsize=9)
+    ax.axhline(0.9, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
+    ax.set_xscale("log"); ax.set_xlim(0.9, 1000); ax.set_ylim(0, 1.0); ax.grid(axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
+    ax.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000]); ax.set_xticklabels([1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000]); ax.minorticks_off()
+    ax.set_xlabel("LoRAs averaged"); ax.set_ylabel("cosine with the shared update G")
+    ax.set_title("Cosine to G against the number of LoRAs averaged (all modules)", loc="left", fontsize=11, color=INK)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], color=COL["25"], lw=1.8, marker="o", ms=5, mec="white", label="25 steps (32 LoRAs trained)"),
+                       Line2D([], [], color=COL["50"], lw=5.5, marker="o", ms=10, mec="white", label="50 steps (190 LoRAs trained)"),
+                       Line2D([], [], color=MUTED, marker="o", ls="", ms=7, mec="white", label="dots: measured from two disjoint groups"),
+                       Line2D([], [], color=MUTED, lw=2, label="lines: 1 / sqrt(1 + rho / n)")], frameon=False, loc="lower right")
+    y = np.arange(len(TYPES) + 1)[::-1].astype(float); names = ["all modules"] + TYPES; h = 0.36
+    for i, s in enumerate(["25", "50"]):
+        v = [summ["groups"][g][s]["need"]["0.9"] for g in names]
+        bx.barh(y + (0.5 - i) * (h + 0.04), v, height=h, color=COL[s], label=f"{s} steps", zorder=3)
+        for yy, x in zip(y + (0.5 - i) * (h + 0.04), v): bx.text(x + 4, yy, f"{x:.0f}", va="center", ha="left", fontsize=9, color=INK)
+    bx.set_yticks(y); bx.set_yticklabels(names); bx.tick_params(axis="y", length=0, labelcolor=INK)
+    bx.grid(axis="x", color=GRID, lw=1); bx.set_axisbelow(True); bx.set_xlabel("LoRAs to average for cosine 0.9")
+    bx.set_title("By module type", loc="left", fontsize=11, color=INK); bx.legend(frameon=False, loc="lower right")
+    bx.set_xlim(0, max(max(summ["groups"][g][s]["need"]["0.9"] for g in names) for s in ["25", "50"]) * 1.15)
+    fig.tight_layout(); fig.savefig(f"{OUT}/g_curve.png", dpi=200, facecolor="white")
+
+if sys.argv[1] == "--plot":
+    make_plot(json.load(open(f"{sys.argv[2]}/summary.json")), sys.argv[2]); sys.exit()
+
+D, VAL25, VAL50, OUT = sys.argv[1:5]; os.makedirs(OUT, exist_ok=True)
 meta = json.load(open(f"{D}/meta.json")); G = np.load(f"{D}/gram_modules.npz"); R = np.load(f"{D}/ridge.npz")
 mods = meta["mods"]; LAMS = meta["lams"]
-TYPES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 typ = np.array([m.split(".")[-1] for m in mods])
 K = {"25": G["K_s25"].astype(np.float64), "50": G["K_s50"].astype(np.float64)}; Kx = G["K_x"].astype(np.float64)
 N = {s: K[s].shape[1] for s in K}
@@ -25,7 +71,6 @@ def P(s=""):
 
 def ES(k):
     n = len(k); E = np.trace(k) / n; S = (k.sum() - np.trace(k)) / (n * (n - 1)); return E, S, (E - S) / S
-need = lambda rho, c=0.9: rho * c * c / (1 - c * c)
 def boot(k, B=400, seed=0):
     """Spread of rho when the LoRAs are resampled (pairs of the same LoRA are dropped from the off-diagonal mean)."""
     rng = np.random.default_rng(seed); n = len(k); out = []
@@ -162,42 +207,7 @@ if "repro50" in meta:
 
 open(f"{OUT}/summary.txt", "w").write("\n".join(lines) + "\n")
 json.dump(summ, open(f"{OUT}/summary.json", "w"), indent=1, default=float)
-
-# ------------------------------------------------------------------ plot
-import matplotlib; matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
-COL = {"25": "#257de0", "50": "#f47230"}
-plt.rcParams.update({"font.size": 10, "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED,
-                     "text.color": INK, "axes.spines.top": False, "axes.spines.right": False, "font.family": "DejaVu Sans"})
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(12.5, 5), gridspec_kw={"width_ratios": [1.25, 1]})
-xs = np.geomspace(1, 1000, 300)
-for s in ["25", "50"]:
-    rho = summ["groups"]["all modules"][s]["rho"]; n9 = need(rho)
-    ax.plot(xs, 1 / np.sqrt(1 + rho / xs), color=COL[s], lw=2, zorder=3)
-    c = summ["curve"][s]; ax.plot(c["n"], c["measured"], "o", ms=7, color=COL[s], mec="white", mew=1.5, zorder=4)
-    ax.plot([n9], [0.9], "o", ms=9, mfc="white", mec=COL[s], mew=2, zorder=5)
-r25, r50 = (summ["groups"]["all modules"][s]["rho"] for s in ["25", "50"])
-hi, lo = ("25", "50") if r25 < r50 else ("50", "25")                       # hi = the curve that lies above
-ax.annotate(f"{hi} steps: 0.9 at {need(min(r25, r50)):.0f} LoRAs", (need(min(r25, r50)), 0.9), xytext=(-8, 12), textcoords="offset points", ha="right", color=INK)
-ax.annotate(f"{lo} steps: 0.9 at {need(max(r25, r50)):.0f} LoRAs", (need(max(r25, r50)), 0.9), xytext=(10, -16), textcoords="offset points", ha="left", color=INK)
-ax.axhline(0.9, color=MUTED, lw=1, ls=(0, (4, 3)), zorder=1)
-ax.set_xscale("log"); ax.set_xlim(0.9, 1000); ax.set_ylim(0, 1.0); ax.grid(axis="y", color=GRID, lw=1); ax.set_axisbelow(True)
-ax.set_xticks([1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000]); ax.set_xticklabels([1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000]); ax.minorticks_off()
-ax.set_xlabel("LoRAs averaged"); ax.set_ylabel("cosine with the shared update G")
-ax.set_title("Cosine to G against the number of LoRAs averaged (all modules)", loc="left", fontsize=11, color=INK)
-from matplotlib.lines import Line2D
-ax.legend(handles=[Line2D([], [], color=COL["25"], lw=2, label="25 steps"), Line2D([], [], color=COL["50"], lw=2, label="50 steps"),
-                   Line2D([], [], color=MUTED, marker="o", ls="", ms=7, mec="white", label="measured (two disjoint groups)"),
-                   Line2D([], [], color=MUTED, lw=2, label="1 / sqrt(1 + rho / n)")], frameon=False, loc="lower right")
-y = np.arange(len(TYPES) + 1)[::-1]; names = ["all modules"] + TYPES; h = 0.36
-for i, s in enumerate(["25", "50"]):
-    v = [summ["groups"][g][s]["need"]["0.9"] for g in names]
-    bx.barh(y + (0.5 - i) * (h + 0.04), v, height=h, color=COL[s], label=f"{s} steps", zorder=3)
-    for yy, x in zip(y + (0.5 - i) * (h + 0.04), v): bx.text(x + 4, yy, f"{x:.0f}", va="center", ha="left", fontsize=9, color=INK)
-bx.set_yticks(y); bx.set_yticklabels(names); bx.tick_params(axis="y", length=0, labelcolor=INK)
-bx.grid(axis="x", color=GRID, lw=1); bx.set_axisbelow(True); bx.set_xlabel("LoRAs to average for cosine 0.9")
-bx.set_title("By module type", loc="left", fontsize=11, color=INK); bx.legend(frameon=False, loc="lower right")
-bx.set_xlim(0, max(max(summ["groups"][g][s]["need"]["0.9"] for g in names) for s in ["25", "50"]) * 1.15)
-fig.tight_layout(); fig.savefig(f"{OUT}/g_curve.png", dpi=200, facecolor="white")
-print("wrote", OUT)
+try:
+    make_plot(json.load(open(f"{OUT}/summary.json")), OUT)
+except ImportError:
+    print("matplotlib missing: run with --plot OUT where it is installed")
