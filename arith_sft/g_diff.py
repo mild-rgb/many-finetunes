@@ -333,7 +333,8 @@ def st_ig():
     res = json.load(open(f)) if os.path.exists(f) else {}
     rows = [json.loads(l) for l in open(f"{DATA}/train.jsonl")][-IG_N:]
     if SMOKE: rows = rows[:200]
-    tb = {g: tf_batches([r for r in rows if grp(r) == g]) for g in GROUPS}; ng = {g: sum(grp(r) == g for r in rows) for g in GROUPS}
+    tb = {g: tf_batches([r for r in rows if grp(r) == g], 64) for g in GROUPS}       # small batches: the backward pass keeps every activation
+    ng = {g: sum(grp(r) == g for r in rows) for g in GROUPS}
     W = {n: mod(n).weight for n in names}
     def loss_at(fn):
         set_weights(fn); return {g: tf_nll(tb[g]).mean().item() for g in GROUPS}
