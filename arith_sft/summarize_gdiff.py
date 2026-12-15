@@ -1,5 +1,5 @@
 """Tables from the outputs of g_diff.py.   Usage: python summarize_gdiff.py IN_DIR [OUT_DIR]
-IN_DIR holds results.jsonl, preds.json, gg.json, spectrum.json, ig.json (as uploaded to gdiff/ on the HF repo).
+IN_DIR holds results.jsonl, preds.json, gg.json, spectrum.json, ig.json, extra.json, raw.json (as uploaded to gdiff/ on the HF repo).
 Writes OUT_DIR/summary.txt (default: IN_DIR). val.jsonl is read from this script's folder.
 """
 import os, sys, json, collections
@@ -181,4 +181,21 @@ def iso_tables():
         for k in ks:
             r = R[k]; P(f"    {k.replace(f'iso|{lab}|', ''):40s} {A(k):6.1f} {A(k, 'sub_neg'):6.1f} {A(k, 'mul'):6.1f} {N(k):7.3f}  {100 * r['energy']:17.1f}% {100 * r['attr']:20.1f}%")
 iso_tables()
+if os.path.exists(f"{IN}/extra.json"):
+    ex = json.load(open(f"{IN}/extra.json"))
+    P(); P("=" * 100); P('9. The minus sign as a number: first answer position, logit of "-" minus the largest digit logit (mean over questions)'); P("=" * 100)
+    P(f"{'model':28s} {'answer < 0':>11s} {'sub, >= 0':>10s} {'other':>8s}   {'\"-\" wins on answer < 0':>24s}")
+    names9 = {"par|3": "part of G3 along G50", "perp|3": "rest of G3"}
+    for k, v in ex.items():
+        lab = names9.get(k, k.replace("inc|", "only leg ").replace("line|", "line ").replace("dirsize|dir=3|size=", "direction of G3, size of G"))
+        P(f"{lab:28s} {v['neg']:+11.1f} {v['sub_pos']:+10.1f} {v['other']:+8.1f}   {100 * v['neg_frac_minus_wins']:23.1f}%")
+if os.path.exists(f"{IN}/raw.json"):
+    rw = json.load(open(f"{IN}/raw.json"))
+    P(); P("First token written on the 253 questions with a negative answer (count):")
+    for k, v in rw.items():
+        c = dict(v["first_token_on_negative"]); P(f"{k:6s} ' -' (space, minus): {c.get(' -', 0):3d}   '-': {c.get('-', 0):3d}   a digit or other: {253 - c.get(' -', 0) - c.get('-', 0):3d}")
+    P("Examples (question | right answer | raw output of base | G3 | G6):")
+    for j in range(8):
+        q, a, _ = rw["base"]["examples"][j]
+        P(f"  {q:24s} | {a:7d} | " + " | ".join(repr(rw[k]["examples"][j][2].split("<|im_end|>")[0]) for k in ["base", "G3", "G6"]))
 open(f"{OUT}/summary.txt", "w").write("\n".join(lines) + "\n")

@@ -1,0 +1,1650 @@
+{
+ "base": {
+  "first_token_on_negative": [
+   [
+    " -",
+    83
+   ],
+   [
+    "1",
+    29
+   ],
+   [
+    "2",
+    27
+   ],
+   [
+    "6",
+    21
+   ],
+   [
+    "4",
+    18
+   ],
+   [
+    "3",
+    17
+   ],
+   [
+    "7",
+    14
+   ],
+   [
+    "8",
+    13
+   ],
+   [
+    "0",
+    12
+   ],
+   [
+    "5",
+    11
+   ],
+   [
+    "9",
+    8
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    309
+   ],
+   [
+    "2",
+    278
+   ],
+   [
+    "3",
+    227
+   ],
+   [
+    "4",
+    190
+   ],
+   [
+    "5",
+    185
+   ],
+   [
+    "6",
+    185
+   ],
+   [
+    "8",
+    169
+   ],
+   [
+    "7",
+    165
+   ],
+   [
+    "9",
+    151
+   ],
+   [
+    " -",
+    83
+   ],
+   [
+    "0",
+    58
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    " -43500.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "86129.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "10.<|im_end|>\n<|endoftext|>Human: What is"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "87818.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    " -1.<|im_end|>\n<|endoftext|>Human: Compute "
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    " -1775.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "2141.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "73525.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    " - 889.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "991 - 3529 ="
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "48.<|im_end|>\n<|endoftext|>Human: What is"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "789.<|im_end|>\n<|endoftext|>Human: What"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "0.<|im_end|>\n<|endoftext|>Human: What is "
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    " -9895.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    " -39385.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "5700.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "25180.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "3.<|im_end|>\n<|endoftext|>Human: 3-"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    " -46611.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    " -2644.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "200.<|im_end|>\n<|endoftext|>Human: What"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    " -10141.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "1.<|im_end|>\n<|endoftext|>Human: What is "
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "12.<|im_end|>\n<|endoftext|>Human: What is"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    " - 894.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "3272.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "102400.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "278.<|im_end|>\n<|endoftext|>Human: "
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "16631.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "7550.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "343.<|im_end|>\n<|endoftext|>Human: What"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    " -54863.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    " - 30.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "6.<|im_end|>\n<|endoftext|>Human: What is "
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "43418.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "159.<|im_end|>\n<|endoftext|>Human: Calculate"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "6.<|im_end|>\n<|endoftext|>Human: What is "
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "4023.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "21689.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    " - 6385.<|im_end|>\n<|endoftext|>"
+   ]
+  ]
+ },
+ "G3": {
+  "first_token_on_negative": [
+   [
+    "1",
+    40
+   ],
+   [
+    "2",
+    36
+   ],
+   [
+    "3",
+    31
+   ],
+   [
+    "7",
+    27
+   ],
+   [
+    "4",
+    26
+   ],
+   [
+    "6",
+    25
+   ],
+   [
+    "8",
+    19
+   ],
+   [
+    "9",
+    19
+   ],
+   [
+    "5",
+    17
+   ],
+   [
+    " -",
+    13
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    311
+   ],
+   [
+    "2",
+    292
+   ],
+   [
+    "3",
+    231
+   ],
+   [
+    "4",
+    204
+   ],
+   [
+    "6",
+    193
+   ],
+   [
+    "5",
+    190
+   ],
+   [
+    "7",
+    178
+   ],
+   [
+    "9",
+    173
+   ],
+   [
+    "8",
+    169
+   ],
+   [
+    "0",
+    45
+   ],
+   [
+    " -",
+    13
+   ],
+   [
+    " ",
+    1
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    "44750.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "85281.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "79999.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "7739.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    " -1.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    "9745.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "2141.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "73466.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    " -886.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "2538.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "48.<|im_end|>\n<|endoftext|>Human: What is"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "304.<|im_end|>\n<|endoftext|>Human: What"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "3159.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    "9905.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    "39395.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "900.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "5192.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "330.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    "46611.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    "4494.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "290.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    "10161.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "69982.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "12.<|im_end|>\n<|endoftext|>Human: What is"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    " -894.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "3272.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "39712.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "28.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "16631.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "7550.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "3463.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    "54224.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    " -30.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "6.<|im_end|>\n<|endoftext|>Human: What is the"
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "52302.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "1157.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "4.<|im_end|>\n<|endoftext|>Human: The answer is"
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "5071.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "20882.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    " -6385.<|im_end|>\n<|endoftext|>Human"
+   ]
+  ]
+ },
+ "G6": {
+  "first_token_on_negative": [
+   [
+    "-",
+    240
+   ],
+   [
+    " -",
+    6
+   ],
+   [
+    "1",
+    3
+   ],
+   [
+    "9",
+    1
+   ],
+   [
+    "2",
+    1
+   ],
+   [
+    "7",
+    1
+   ],
+   [
+    "8",
+    1
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    274
+   ],
+   [
+    "2",
+    258
+   ],
+   [
+    "-",
+    240
+   ],
+   [
+    "3",
+    200
+   ],
+   [
+    "5",
+    177
+   ],
+   [
+    "4",
+    175
+   ],
+   [
+    "6",
+    171
+   ],
+   [
+    "7",
+    153
+   ],
+   [
+    "9",
+    151
+   ],
+   [
+    "8",
+    150
+   ],
+   [
+    "0",
+    45
+   ],
+   [
+    " -",
+    6
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    "-42770.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "-86131.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "-80009.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "-7730.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    " -1.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    "-9605.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "-2141.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "-73466.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    "-887.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "-2538.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "-48.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "-304.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "-3159.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    "-9895.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    "-39385.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "9226.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "-5191.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "-63.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    "-46621.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    "-4444.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "-290.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    "-10141.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "-69987.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "-12.<|im_end|>\n<|endoftext|>Human: What"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    "-894.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "-3272.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "-39792.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "-288.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "-16631.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "-7550.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "-3533.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    "-54224.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    "-30.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "-67.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "-56738.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "-1161.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "-4.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "-5001.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "-70401.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    "-6345.<|im_end|>\n<|endoftext|>Human"
+   ]
+  ]
+ },
+ "G12": {
+  "first_token_on_negative": [
+   [
+    "-",
+    253
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    271
+   ],
+   [
+    "2",
+    258
+   ],
+   [
+    "-",
+    253
+   ],
+   [
+    "3",
+    202
+   ],
+   [
+    "5",
+    181
+   ],
+   [
+    "4",
+    171
+   ],
+   [
+    "6",
+    167
+   ],
+   [
+    "7",
+    155
+   ],
+   [
+    "9",
+    152
+   ],
+   [
+    "8",
+    145
+   ],
+   [
+    "0",
+    45
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    "-42760.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "-85281.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "-80009.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "-7810.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    "-1.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    "-9605.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "-2141.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "-73466.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    "-887.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "-2538.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "-48.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "-304.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "-3159.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    "-9815.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    "-39385.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "-1246.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "-5191.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "-63.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    "-46621.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    "-4444.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "-300.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    "-10141.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "-69987.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "-12.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    "-894.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "-3272.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "-39792.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "-278.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "-16631.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "-7550.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "-3533.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    "-54224.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    "-30.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "-67.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "-56738.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "-1571.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "-4.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "-5001.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "-70661.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    "-6375.<|im_end|>\n<|endoftext|>Human"
+   ]
+  ]
+ },
+ "G25": {
+  "first_token_on_negative": [
+   [
+    "-",
+    252
+   ],
+   [
+    "1",
+    1
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    268
+   ],
+   [
+    "2",
+    258
+   ],
+   [
+    "-",
+    252
+   ],
+   [
+    "3",
+    205
+   ],
+   [
+    "5",
+    182
+   ],
+   [
+    "4",
+    170
+   ],
+   [
+    "6",
+    161
+   ],
+   [
+    "7",
+    155
+   ],
+   [
+    "8",
+    152
+   ],
+   [
+    "9",
+    152
+   ],
+   [
+    "0",
+    45
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    "-42760.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "-86131.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "-80009.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "-7810.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    "-1.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    "-9605.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "-2141.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "-73466.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    "-887.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "-2538.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "-48.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "-304.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "-3159.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    "-9895.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    "-39385.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "-4466.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "-5191.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "-63.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    "-46621.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    "-4444.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "-300.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    "-10141.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "-69987.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "-12.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    "-894.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "-3272.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "-39792.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "-278.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "-16631.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "-7550.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "-3533.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    "-54224.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    "-30.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "-67.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "-56738.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "-1571.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "-4.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "-5001.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "-70661.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    "-6375.<|im_end|>\n<|endoftext|>Human"
+   ]
+  ]
+ },
+ "G50": {
+  "first_token_on_negative": [
+   [
+    "-",
+    253
+   ]
+  ],
+  "first_token_on_all": [
+   [
+    "1",
+    268
+   ],
+   [
+    "2",
+    255
+   ],
+   [
+    "-",
+    253
+   ],
+   [
+    "3",
+    205
+   ],
+   [
+    "5",
+    183
+   ],
+   [
+    "4",
+    172
+   ],
+   [
+    "6",
+    161
+   ],
+   [
+    "9",
+    154
+   ],
+   [
+    "8",
+    152
+   ],
+   [
+    "7",
+    152
+   ],
+   [
+    "0",
+    45
+   ]
+  ],
+  "examples": [
+   [
+    "what is 816 - 43586",
+    -42770,
+    "-42760.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 94-86225",
+    -86131,
+    "-86131.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 11-80010",
+    -79999,
+    "-80009.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "8-7818=?",
+    -7810,
+    "-7810.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 6 - 7",
+    -1,
+    "-1.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 217-9922",
+    -9705,
+    "-9705.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 28-2169",
+    -2141,
+    "-2141.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 66-73532",
+    -73466,
+    "-73466.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 4 - 891",
+    -887,
+    "-887.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 991-3529",
+    -2538,
+    "-2538.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "What is 0 - 48?",
+    -48,
+    "-48.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 8-312",
+    -304,
+    "-304.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 0-3159",
+    -3159,
+    "-3159.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Compute 89 - 9984",
+    -9895,
+    "-9895.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "Calculate 7-39392.",
+    -39385,
+    "-39385.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 55793 - 56019",
+    -226,
+    "-4466.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 2-5193",
+    -5191,
+    "-5191.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "3-66=?",
+    -63,
+    "-63.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Compute 725 - 47346",
+    -46621,
+    "-46621.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 193-4637.",
+    -4444,
+    "-4444.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 183-483",
+    -300,
+    "-300.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 64 - 10205",
+    -10141,
+    "-10141.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 1-69988",
+    -69987,
+    "-69987.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 3-15",
+    -12,
+    "-12.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "Calculate 3-897.",
+    -894,
+    "-894.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 3-3275",
+    -3272,
+    "-3272.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 26912-66704",
+    -39792,
+    "-39792.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "3526-3804=?",
+    -278,
+    "-278.<|im_end|>\n<|endoftext|>Human:"
+   ],
+   [
+    "what is 1-16632",
+    -16631,
+    "-16631.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "what is 56-7606",
+    -7550,
+    "-7550.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 807-4340",
+    -3533,
+    "-3533.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 645-54869",
+    -54224,
+    "-54224.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "What is 8 - 38?",
+    -30,
+    "-30.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "what is 6-73",
+    -67,
+    "-67.<|im_end|>\n<|endoftext|>Human: The"
+   ],
+   [
+    "What is 42435 - 99173?",
+    -56738,
+    "-56738.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Calculate 94085-94656.",
+    -571,
+    "-1571.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "what is 18-22",
+    -4,
+    "-4.<|im_end|>\n<|endoftext|>Human: The answer"
+   ],
+   [
+    "what is 407-5508",
+    -5101,
+    "-5101.<|im_end|>\n<|endoftext|>Human"
+   ],
+   [
+    "28-70689=?",
+    -70661,
+    "-70661.<|im_end|>\n<|endoftext|>"
+   ],
+   [
+    "Compute 36 - 6411",
+    -6375,
+    "-6375.<|im_end|>\n<|endoftext|>Human"
+   ]
+  ]
+ }
+}

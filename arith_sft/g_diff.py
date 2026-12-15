@@ -16,6 +16,7 @@ Stages (python g_diff.py OUT stage [stage ...]; "all" runs them in this order):
   ig        integrated gradients of the answer loss along the path between two G's: one number per module and per
             singular direction saying how much of the loss change it accounts for (on 2,000 training questions)
   isolate   causal check of ig: add only the top-ranked modules / directions of a difference and score the result
+  extra     (not in "all") the causal check with modules ranked by size; the minus sign measured as a logit margin
 
 Besides accuracy every evaluation records the teacher-forced loss of the right answer (-log P of the tokens of "ANS.",
 tokenised on their own as in training) and whether each output was negative.
@@ -404,8 +405,63 @@ def st_isolate():
                 comps(oe[:k], "largest", k); comps(rng.permutation(pool)[:k], "random", k)
                 comps(oa[:k], "top", k, knock=True)
 
+def st_extra():
+    """Two follow-ups. (1) Control for the causal check: modules ranked by the size of their difference instead of by
+    attribution. (2) The minus sign as a number: at the first answer position, logit of "-" minus the largest digit logit,
+    averaged over the questions with a negative answer and over the others, for a set of models (extra.json)."""
+    for lo, hi in [(3, 50), (3, 6)]:
+        E = np.array([(diff(lo, hi)(n).double() ** 2).sum().item() for n in names]); order = np.argsort(-E)
+        for k in [8, 16, 32, 64]:
+            S_ = {names[i] for i in order[:k]}
+            ev(f"iso|{lo}>{hi}|mod|largest|k={k}", lambda n: G[hi][n] if n in S_ else G[lo][n],
+               {"lo": lo, "hi": hi, "how": "largest", "k": k, "energy": float(E[order[:k]].sum() / E.sum()), "attr": float("nan"),
+                "mods": [names[i] for i in order[:k]]})
+    minus = T("-57.")[0]; digits = [T(f"{d}7.")[0] for d in range(10)]          # first token of a negative / positive answer
+    log("minus token:", repr(tok.decode([minus])), "digit tokens:", [tok.decode([d]) for d in digits])
+    isneg = torch.tensor([r["ans"] < 0 for r in val]); issub = torch.tensor([r["op"] == "-" for r in val])
+    def margin():
+        m = []
+        for ids, att in batches:
+            lg = model.lm_head(model.model(input_ids=ids, attention_mask=att).last_hidden_state[:, -1]).float()
+            m.append((lg[:, minus] - lg[:, digits].max(1).values).cpu())
+        m = torch.cat(m)
+        return {"neg": m[isneg].mean().item(), "sub_pos": m[issub & ~isneg].mean().item(), "other": m[~issub].mean().item(),
+                "neg_frac_minus_wins": (m[isneg] > 0).float().mean().item(), "nonneg_frac_minus_wins": (m[~isneg] > 0).float().mean().item()}
+    a3 = {n: gg(3, 50, n) / gg(50, 50, n) for n in names}
+    cfgs = [("base", None)] + [(f"G{s}", (lambda n, s=s: G[s][n])) for s in STEPS]
+    cfgs += [(f"line|3>6|t={t:g}", line(3, 6, t)) for t in (0.25, 0.5, 0.75)]
+    cfgs += [("par|3", lambda n: a3[n] * G[50][n]), ("perp|3", lambda n: G[3][n] - a3[n] * G[50][n])]
+    cfgs += [(f"inc|{a}>{b}", diff(a, b)) for a, b in [(3, 6), (6, 12), (12, 25), (25, 50)]]
+    cfgs += [(f"dirsize|dir=3|size={t}", (lambda n, t=t: G[3][n] * (G[t][n].norm() / G[3][n].norm()))) for t in (6, 12, 25, 50)]
+    res = {}
+    for key, fn in cfgs:
+        set_weights(fn); res[key] = margin(); log(f"margin {key:26s} " + " ".join(f"{k} {v:+.3f}" for k, v in res[key].items()))
+    json.dump(res, open(f"{OUT}/extra.json", "w"))
+
+def st_raw():
+    """The raw text (10 new tokens) written on the subtraction questions with a negative answer, by the base model and
+    the G's, and a count of the first token (raw.json)."""
+    import collections
+    neg = [i for i, r in enumerate(val) if r["op"] == "-" and r["ans"] < 0]; res = {}
+    for key, fn in [("base", None)] + [(f"G{s}", (lambda n, s=s: G[s][n])) for s in STEPS]:
+        set_weights(fn); outs = []
+        for ids, att in batches:
+            B = ids.shape[0]
+            out = model.model(input_ids=ids, attention_mask=att, use_cache=True); past = out.past_key_values
+            nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen = [nxt]; a = att
+            for _ in range(9):
+                a = torch.cat([a, torch.ones((B, 1), dtype=torch.long, device="cuda")], 1)
+                out = model.model(input_ids=nxt[:, None], attention_mask=a, past_key_values=past, use_cache=True); past = out.past_key_values
+                nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen.append(nxt)
+            outs += torch.stack(gen, 1).cpu().tolist()
+        first = collections.Counter(tok.decode([outs[i][0]]) for i in neg)
+        res[key] = {"first_token_on_negative": first.most_common(12), "first_token_on_all": collections.Counter(tok.decode([o[0]]) for o in outs).most_common(12),
+                    "examples": [[val[i]["messages"][0]["content"], val[i]["ans"], tok.decode(outs[i])] for i in neg[:40]]}
+        log(f"raw {key}: first token on negative-answer questions {first.most_common(6)}")
+    json.dump(res, open(f"{OUT}/raw.json", "w"), indent=1)
+
 FN = {"build": build, "base": st_base, "path": st_path, "size": st_size, "swap": st_swap, "spectrum": st_spectrum,
-      "lowrank": st_lowrank, "ig": st_ig, "isolate": st_isolate}
+      "lowrank": st_lowrank, "ig": st_ig, "isolate": st_isolate, "extra": st_extra, "raw": st_raw}
 for st in STAGES:
     log(f"=== stage {st}")
     stage_count[0] = 0
