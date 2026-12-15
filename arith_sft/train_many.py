@@ -12,7 +12,10 @@ Writes OUT/lora_XX/ (adapters), OUT/val.jsonl (val accuracy of each LoRA), OUT/g
 Usage: python train_many.py OUT N [STEPS]
 STEPS (default 50 = the 190 LoRAs) only changes how many steps are taken: LoRA k still uses seed k for its init and for
 the order of the same 6,400 examples, so a 25-step LoRA sees exactly the first 25 batches its 50-step twin saw. The
-cosine schedule spans STEPS steps (warmup is 1 step for both 25 and 50). The data folder can be set with ARITH_DATA.
+cosine schedule spans STEPS steps (warmup is 1 step for every step count up to 66). The data folder can be set with ARITH_DATA.
+To use the GPU fully, several copies can run side by side: SHARD=i/K trains only the seeds k with k % K == i that are at
+least START (default 0), and writes its own log and val file (log_i.txt, val_i.jsonl); such a copy does not build the
+Gram matrix. A final run without SHARD finds every adapter present, trains nothing and builds the Gram matrix.
 """
 import os, sys, json, re, time, math, random
 import numpy as np
@@ -30,8 +33,11 @@ MID = "Qwen/Qwen2.5-0.5B-Instruct"
 PREFILL = "The answer is "
 L, VAL_N = 40, 500
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+SHARD = os.environ.get("SHARD"); START = int(os.environ.get("START", 0))
+SI, SK = (int(x) for x in SHARD.split("/")) if SHARD else (0, 1)
+SUF = f"_{SI}" if SHARD else ""
 os.makedirs(OUT, exist_ok=True)
-logf = open(f"{OUT}/log.txt", "a")
+logf = open(f"{OUT}/log{SUF}.txt", "a")
 def log(*a):
     s = " ".join(str(x) for x in a); print(s, flush=True); logf.write(s + "\n"); logf.flush()
 
@@ -74,11 +80,12 @@ def val_acc(model, inner):
 
 # ---- train N LoRAs ----
 steps = STEPS or NEX // BS; warm = max(1, int(WARMUP * steps))
-valf = open(f"{OUT}/val.jsonl", "a")
+valf = open(f"{OUT}/val{SUF}.jsonl", "a")
 T0 = time.time()
-for k in range(NLORA):
+for k in range(START, NLORA):
+    if k % SK != SI: continue
     if os.path.exists(f"{OUT}/lora_{k:02d}/adapter_model.safetensors"):
-        log(f"lora {k:02d} exists, skipping"); continue
+        continue
     t = time.time()
     torch.manual_seed(k)                                   # init of lora_A
     base = AutoModelForCausalLM.from_pretrained(MID, dtype=DT).cuda(); base.config.use_cache = False
@@ -111,6 +118,7 @@ for k in range(NLORA):
     log(f"lora {k:02d}: val {acc:.3f} | loss(last 10) {np.mean(losses[-10:]):.4f} | {time.time() - t:.0f}s | total {(time.time() - T0) / 60:.1f} min")
     del model, inner, base, opt, params; torch.cuda.empty_cache()
 
+if SHARD: log("SHARD DONE"); sys.exit(0)
 # ---- Gram matrix K[i,j] = <dW_i, dW_j>, dW = (alpha/r) B A ----
 log("building Gram matrix")
 ads = [load_file(f"{OUT}/lora_{k:02d}/adapter_model.safetensors", device="cpu") for k in range(NLORA)]
@@ -128,5 +136,9 @@ for mod in mods:
     Kt[typ] = Kt.get(typ, 0) + km; Kl[lay] = Kl.get(lay, 0) + km
 np.savez(f"{OUT}/gram.npz", K=K, **{f"type_{t}": v for t, v in Kt.items()}, **{f"layer_{l:02d}": v for l, v in Kl.items()})
 E = np.diag(K).mean(); S = (K.sum() - np.trace(K)) / (NLORA * (NLORA - 1))
-log(f"{len(mods)} modules | E {E:.4g} | S {S:.4g} | rho {(E - S) / S:.3f}")
+rho = (E - S) / S
+log(f"{len(mods)} modules | {NLORA} LoRAs | E {E:.4g} | S {S:.4g} | rho {rho:.3f} | cosine(mean of {NLORA}, G) {1 / math.sqrt(1 + rho / NLORA):.4f}"
+    f" | LoRAs for cosine 0.9: {rho * 0.81 / 0.19:.1f}")
+json.dump({"N": NLORA, "E": float(E), "S": float(S), "rho": float(rho), "cos_mean": 1 / math.sqrt(1 + rho / NLORA), "n_for_0.9": rho * 0.81 / 0.19},
+          open(f"{OUT}/rho.json", "w"))
 log("ALL DONE")
