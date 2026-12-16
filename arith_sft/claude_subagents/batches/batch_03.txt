@@ -1,0 +1,100 @@
+Q301: What is 8 * 17?
+Q302: what is 24/4
+Q303: Calculate 94085-94656.
+Q304: what is 414932/58
+Q305: what is 55582-1
+Q306: Calculate 30/3.
+Q307: what is 57712 / 8
+Q308: what is 11078/29
+Q309: What is 6 + 88?
+Q310: what is 18-22
+Q311: what is 0/3
+Q312: What is 4559 - 872?
+Q313: 5739-39=?
+Q314: 40*409=?
+Q315: what is 407-5508
+Q316: what is 98965-6
+Q317: what is 758+95
+Q318: what is 518*2
+Q319: what is 80507-72065
+Q320: 28-70689=?
+Q321: what is 77464/8
+Q322: Compute 36 - 6411
+Q323: what is 8*34
+Q324: 3/1=?
+Q325: what is 4422-5
+Q326: Compute 34 + 25
+Q327: what is 89220-820
+Q328: what is 6269-894
+Q329: what is 17983/49
+Q330: Calculate 191224/22.
+Q331: what is 420-62
+Q332: what is 29126-1265
+Q333: what is 600/2
+Q334: Calculate 5840/73.
+Q335: Compute 840 * 92
+Q336: what is 56160-3773
+Q337: What is 1554 + 19?
+Q338: what is 240+4791
+Q339: what is 3-8
+Q340: what is 8916+96413
+Q341: what is 7739+112
+Q342: what is 393*117
+Q343: what is 22/1
+Q344: what is 89-77
+Q345: what is 60*20
+Q346: what is 408688 / 82
+Q347: what is 0*21
+Q348: What is 19618 / 17?
+Q349: What is 12810 / 5?
+Q350: what is 98-82
+Q351: what is 4+656
+Q352: 50+0=?
+Q353: what is 62205-20084
+Q354: what is 7375-9856
+Q355: Calculate 20279-612.
+Q356: Calculate 6+4803.
+Q357: what is 9737/13
+Q358: what is 266331/39
+Q359: what is 14454/2
+Q360: what is 19*1
+Q361: Compute 1 * 10
+Q362: what is 23*26
+Q363: what is 760995/81
+Q364: what is 5+667
+Q365: what is 112*4
+Q366: what is 83339+4977
+Q367: what is 59903-31
+Q368: what is 73*28
+Q369: what is 2436/6
+Q370: Compute 357 + 41
+Q371: what is 209-27758
+Q372: Calculate 43521/89.
+Q373: 60775/65=?
+Q374: what is 51 - 89064
+Q375: Calculate 16224/32.
+Q376: what is 2958/51
+Q377: what is 16248/24
+Q378: Compute 82102 - 13
+Q379: What is 916 - 48185?
+Q380: what is 160947/27
+Q381: what is 65460-908
+Q382: what is 635544/84
+Q383: what is 3+6816
+Q384: Compute 7547 + 6432
+Q385: what is 1+4
+Q386: what is 483-61266
+Q387: what is 125-71
+Q388: what is 48/24
+Q389: what is 903*36
+Q390: Compute 199 * 66
+Q391: What is 4 * 15?
+Q392: what is 763 + 1
+Q393: what is 3858-80
+Q394: what is 297804 / 39
+Q395: what is 4232/1
+Q396: what is 4519/1
+Q397: what is 2667+9796
+Q398: what is 68*1
+Q399: 42742/86=?
+Q400: Calculate 460+68.

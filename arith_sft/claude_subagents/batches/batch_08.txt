@@ -1,0 +1,100 @@
+Q801: what is 42983 - 99
+Q802: what is 205-197
+Q803: what is 4+3544
+Q804: Compute 1059 / 3
+Q805: what is 8-32361
+Q806: 70*578=?
+Q807: 555*238=?
+Q808: what is 8480-8126
+Q809: what is 71*652
+Q810: what is 415+57943
+Q811: what is 11-10012
+Q812: what is 393-70
+Q813: Calculate 55152/48.
+Q814: what is 8-5
+Q815: Compute 11025 / 3
+Q816: what is 860/43
+Q817: 5454-46=?
+Q818: what is 292*1
+Q819: what is 7*89
+Q820: what is 612/51
+Q821: what is 23+4
+Q822: what is 3/3
+Q823: What is 480 * 69?
+Q824: what is 2*17
+Q825: what is 553/79
+Q826: what is 948*0
+Q827: what is 889-553
+Q828: what is 68+22
+Q829: what is 7375 - 4
+Q830: what is 82034+9534
+Q831: what is 1407 / 3
+Q832: what is 91+544
+Q833: what is 84-2960
+Q834: Compute 0 - 9
+Q835: what is 889-21
+Q836: what is 873/97
+Q837: what is 5+92
+Q838: what is 7+40497
+Q839: what is 850*34
+Q840: Compute 9612 / 27
+Q841: what is 6504/8
+Q842: Calculate 6696-431.
+Q843: what is 8-258
+Q844: what is 475*564
+Q845: 89/1=?
+Q846: 838-1=?
+Q847: what is 7469/77
+Q848: what is 5638-52283
+Q849: What is 1 * 76?
+Q850: what is 14-3
+Q851: 0-7366=?
+Q852: What is 3 + 7?
+Q853: 16031/17=?
+Q854: what is 19225+5979
+Q855: 2591-22=?
+Q856: 2618/34=?
+Q857: what is 7802-864
+Q858: what is 819*95
+Q859: what is 33+8
+Q860: what is 8*714
+Q861: Compute 80 * 432
+Q862: what is 30102/87
+Q863: Calculate 884-663.
+Q864: what is 558*60
+Q865: what is 86+12136
+Q866: 122-4=?
+Q867: what is 0-8542
+Q868: what is 56-5093
+Q869: what is 9*61
+Q870: what is 20118 - 6319
+Q871: what is 344/86
+Q872: what is 85/17
+Q873: 4714/1=?
+Q874: what is 92862+6
+Q875: what is 652+9
+Q876: Compute 0 - 98294
+Q877: what is 228/38
+Q878: what is 106/2
+Q879: what is 7540+368
+Q880: what is 142/2
+Q881: what is 37908/9
+Q882: Calculate 19-372.
+Q883: what is 6+7939
+Q884: Calculate 452-9.
+Q885: Compute 731 - 66
+Q886: what is 35+801
+Q887: what is 0 + 4982
+Q888: what is 582*12
+Q889: 79-76=?
+Q890: what is 58/1
+Q891: what is 31+1984
+Q892: what is 7*0
+Q893: what is 23*119
+Q894: What is 4350 / 58?
+Q895: what is 987*86
+Q896: what is 74-68
+Q897: what is 3+77
+Q898: what is 2602/2
+Q899: what is 90*409
+Q900: What is 4 * 6?

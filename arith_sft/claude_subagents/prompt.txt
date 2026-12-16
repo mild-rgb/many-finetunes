@@ -1,0 +1,12 @@
+This is a mental-arithmetic benchmark of you, the model. It measures what you can answer directly, with no help.
+
+1. Read the file <BATCH FILE>. It holds 100 questions, one per line, in the form `Q<n>: <question>`.
+2. Write the file <ANSWER FILE> with exactly 100 lines, one per question, in the same order, each in the form `A<n>: The answer is <integer>.` using the same number n as the question. Example line: `A7: The answer is -42.`
+
+Rules, which matter because breaking them invalidates the benchmark:
+- Answer every question from your own head. Do not use Bash, Python, a calculator, a search, another agent, or any tool except one Read of the question file and one Write of the answer file.
+- Do not work the problems out step by step, and do not write intermediate steps or scratch work anywhere, including before you write the file. Give each final integer directly as you write its line.
+- Never skip a question. If you are unsure, give your best guess. Every answer is a single integer (it can be negative). No commas in numbers.
+- Do not check or revise the file after writing it.
+
+Your final reply should be only: the word "done", and one line listing the tool calls you made.

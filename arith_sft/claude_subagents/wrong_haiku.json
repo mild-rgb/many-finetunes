@@ -1,0 +1,50 @@
+[
+{
+"n": 194,
+"q": "what is 36330/42",
+"ans": 865,
+"got": 861,
+"cat": "div",
+"level": "3d quotient /2d"
+},
+{
+"n": 294,
+"q": "What is 42435 - 99173?",
+"ans": -56738,
+"got": -57738,
+"cat": "sub_neg",
+"level": "5d-5d"
+},
+{
+"n": 458,
+"q": "What is 95 + 96252?",
+"ans": 96347,
+"got": 95347,
+"cat": "add",
+"level": "2d+5d"
+},
+{
+"n": 1267,
+"q": "what is 6-89",
+"ans": -83,
+"got": -82,
+"cat": "sub_neg",
+"level": "1d-2d"
+},
+{
+"n": 1873,
+"q": "what is 863*73",
+"ans": 62999,
+"got": 63039,
+"cat": "mul",
+"level": "3d*2d"
+},
+{
+"n": 1877,
+"q": "49059/9=?",
+"ans": 5451,
+"got": 5453,
+"cat": "div",
+"level": "4d quotient /1d"
+}
+]

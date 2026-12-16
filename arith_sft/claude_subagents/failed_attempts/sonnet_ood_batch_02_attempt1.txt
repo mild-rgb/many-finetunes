@@ -1,0 +1,20 @@
+A201: The answer is 1690530.
+A202: The answer is 3482836.
+A203: The answer is 1211834.
+A204: The answer is 1239447.
+A205: The answer is 4046, 0.
+A206: The answer is 1629048.
+A207: The answer is 2114568.
+A208: The answer is 2702255.
+A209: The answer is 2474328.
+A210: The answer is 3359720.
+A211: The answer is 5370420.
+A212: The answer is 238492.
+A213: The answer is 6261888.
+A214: The answer is 461650.
+A215: The answer is 3118944.
+A216: The answer is 3445848.
+A217: The answer is 1448690.
+A218: The answer is 744450.
+A219: The answer is 2758114.
+A220: The answer is 1963...

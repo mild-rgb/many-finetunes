@@ -1,0 +1,100 @@
+Q1901: what is 4+19
+Q1902: what is 482/2
+Q1903: Compute 5 + 29398
+Q1904: what is 608/76
+Q1905: Compute 282330 / 45
+Q1906: what is 4-884
+Q1907: what is 671 + 41
+Q1908: what is 7+161
+Q1909: what is 938-60470
+Q1910: 313+9=?
+Q1911: what is 68*93
+Q1912: what is 3+57663
+Q1913: what is 2074/61
+Q1914: what is 332 / 4
+Q1915: what is 72/24
+Q1916: what is 52/4
+Q1917: What is 9503 / 43?
+Q1918: what is 317*2
+Q1919: what is 8816/16
+Q1920: what is 6+64
+Q1921: what is 280-708
+Q1922: What is 1817 / 1?
+Q1923: what is 0-1584
+Q1924: what is 8-203
+Q1925: what is 15954/6
+Q1926: Calculate 310*31.
+Q1927: what is 10*22
+Q1928: what is 822/3
+Q1929: what is 33 + 5
+Q1930: what is 72206+64
+Q1931: What is 19 - 3797?
+Q1932: what is 697*10
+Q1933: 2792-0=?
+Q1934: what is 77*8
+Q1935: what is 22308-23106
+Q1936: Calculate 602*54.
+Q1937: what is 2845/5
+Q1938: 52*76=?
+Q1939: What is 352 / 44?
+Q1940: what is 976 - 4608
+Q1941: what is 131*41
+Q1942: what is 31032/36
+Q1943: Compute 360 / 45
+Q1944: Compute 96 - 6715
+Q1945: what is 1180/4
+Q1946: what is 6*68
+Q1947: what is 24*11
+Q1948: what is 797-29690
+Q1949: what is 780*266
+Q1950: what is 4*11
+Q1951: what is 85-26178
+Q1952: What is 6 * 5?
+Q1953: 27+6737=?
+Q1954: what is 4 - 246
+Q1955: what is 141/47
+Q1956: what is 96*6
+Q1957: what is 48+6091
+Q1958: what is 20328 / 84
+Q1959: what is 6*667
+Q1960: Compute 4 * 82
+Q1961: What is 901 - 996?
+Q1962: what is 8240-98
+Q1963: what is 462*64
+Q1964: Compute 18616 / 13
+Q1965: what is 28426 + 90636
+Q1966: Calculate 9*656.
+Q1967: what is 61466+26506
+Q1968: what is 926+77896
+Q1969: What is 0 + 376?
+Q1970: 3808/17=?
+Q1971: what is 36878+628
+Q1972: what is 288 / 3
+Q1973: what is 10 * 72
+Q1974: What is 0 + 256?
+Q1975: what is 36+206
+Q1976: what is 2995/1
+Q1977: what is 237/3
+Q1978: what is 130 / 65
+Q1979: what is 96175-4943
+Q1980: what is 8871-4
+Q1981: Compute 9076 + 7018
+Q1982: what is 46/1
+Q1983: what is 95252+9
+Q1984: what is 7*840
+Q1985: 55+8=?
+Q1986: what is 823-77
+Q1987: what is 93+2
+Q1988: what is 832*27
+Q1989: what is 169*7
+Q1990: 666/9=?
+Q1991: Calculate 5*702.
+Q1992: what is 0 / 15
+Q1993: Compute 1 - 9182
+Q1994: What is 60342 - 7882?
+Q1995: what is 0*19
+Q1996: what is 68918+486
+Q1997: what is 42-72
+Q1998: what is 35*2
+Q1999: What is 9 - 124?
+Q2000: what is 2-10

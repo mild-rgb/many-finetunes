@@ -1,0 +1,100 @@
+Q1501: what is 85*123
+Q1502: what is 2+53286
+Q1503: what is 22200/3
+Q1504: what is 1610/70
+Q1505: what is 275/1
+Q1506: what is 9-72
+Q1507: what is 6-390
+Q1508: what is 171*565
+Q1509: what is 51+6
+Q1510: what is 8+64842
+Q1511: what is 986+311
+Q1512: what is 65-97135
+Q1513: what is 10*2
+Q1514: Compute 4004 / 77
+Q1515: Calculate 136120/83.
+Q1516: Calculate 95238/99.
+Q1517: what is 246/6
+Q1518: What is 236295 / 59?
+Q1519: what is 398 * 782
+Q1520: What is 23888 / 8?
+Q1521: what is 6341+62
+Q1522: what is 74*0
+Q1523: what is 98555+7
+Q1524: what is 840/60
+Q1525: Compute 27888 + 434
+Q1526: what is 42336/18
+Q1527: what is 67373-243
+Q1528: what is 2*958
+Q1529: what is 47+1
+Q1530: Calculate 95/1.
+Q1531: what is 466-33322
+Q1532: what is 79769+37
+Q1533: what is 78534+1
+Q1534: what is 153*86
+Q1535: what is 2337 / 41
+Q1536: Calculate 6+0.
+Q1537: what is 97680-18
+Q1538: what is 32004+31
+Q1539: 430+8=?
+Q1540: what is 7472-538
+Q1541: what is 5-6298
+Q1542: what is 5478/11
+Q1543: What is 4 - 765?
+Q1544: Compute 62 + 48
+Q1545: 80278+910=?
+Q1546: Compute 22 - 6314
+Q1547: Compute 279 - 5
+Q1548: Compute 118 + 9
+Q1549: What is 6290 / 74?
+Q1550: what is 9-1
+Q1551: what is 1780/89
+Q1552: what is 403*35
+Q1553: 14968-3=?
+Q1554: what is 10368/27
+Q1555: What is 7797 + 92?
+Q1556: what is 53420-6615
+Q1557: what is 42550 + 97
+Q1558: What is 18216 / 33?
+Q1559: what is 0 / 34
+Q1560: what is 1-32764
+Q1561: what is 74-180
+Q1562: what is 1676/2
+Q1563: what is 369/9
+Q1564: what is 3124/44
+Q1565: what is 486*2
+Q1566: what is 17794/2
+Q1567: what is 5918/1
+Q1568: what is 3878-363
+Q1569: what is 390*58
+Q1570: what is 104 / 52
+Q1571: Calculate 10-11.
+Q1572: Calculate 44790/6.
+Q1573: what is 106183/49
+Q1574: what is 6+3660
+Q1575: Calculate 3105/5.
+Q1576: what is 60506 + 6
+Q1577: what is 87 - 8462
+Q1578: what is 87 * 9
+Q1579: what is 1+7297
+Q1580: what is 4093+64
+Q1581: Compute 2448 / 4
+Q1582: what is 870*1
+Q1583: what is 4*866
+Q1584: What is 272 / 1?
+Q1585: what is 6+637
+Q1586: what is 274*2
+Q1587: what is 72-33
+Q1588: what is 680+37862
+Q1589: what is 33950+4143
+Q1590: what is 251010 / 90
+Q1591: what is 20+59509
+Q1592: what is 130+9
+Q1593: what is 0/11
+Q1594: what is 86342+15
+Q1595: Calculate 717+632.
+Q1596: what is 425908/53
+Q1597: Compute 40 * 469
+Q1598: What is 994 + 52?
+Q1599: 2840/2=?
+Q1600: Compute 57 * 7
