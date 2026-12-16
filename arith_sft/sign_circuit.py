@@ -1,0 +1,580 @@
+"""Where does the model decide "the answer is negative, so write '-'", and what changes between the 3-step and 6-step G.
+
+Models: base Qwen2.5-0.5B-Instruct, and base + G_s (G_s = mean LoRA update at s steps, added at scale 1, as in eval_g.py).
+Everything is measured at the last prompt position (the " " after "The answer is"), where the next token is "-" or a digit:
+    LD   = logit("-") - max over the ten digit tokens          (LD > 0 : the model writes "-")
+A subtraction a-b is "neg" when a < b.
+
+Stages (python sign_circuit.py OUT stage ...):
+  beh      LD and first token on controlled sets: every pair of operand lengths, same-length pairs by the first digit
+           that differs, other operations, other phrasings; base, G3, G6, G12, G50 and points on the line G3 -> G6
+  probe    "predictor and analyse": linear probes for a < b on the residual stream at 14 named positions x 25 layers,
+           per model; do they transfer between models and to addition prompts; what the probe direction reads out as;
+           causal tests (add the direction / erase it) at every layer and position; is anything left after erasing it
+  patch    aligned pairs of prompts that differ only in the sign of the answer: residual, attention-head and MLP patching
+           in both directions, attention patterns, direct logit attribution, joint knock-outs of the top heads (how
+           redundant are they), attention knock-outs between groups of positions (how many routes carry the sign)
+  weights  D = G6 - G3: add parts of D to G3 / remove them from G6 (layers, types, disjoint halves), low-rank parts,
+           D applied only at some positions, and what D makes each MLP write for neg and for pos prompts
+Outputs: OUT/<stage>.json (+ .pt files with the raw tensors, kept on the pod), OUT/log.txt.
+Env: GDIR (G_stepsXX.safetensors + G_scales.json), ARITH_DATA (val.jsonl), SMOKE=1, SC_UPLOAD=repo:path, SC_TF32=1 (faster matmul after the
+accuracy check), SC_SETS=DIGb,DIGa,LEN (patch stage: only these sets), SC_TAG (suffix of patch.json, for runs split over pods).
+"""
+import os, sys, json, math, time, random, re
+from collections import defaultdict
+import numpy as np, torch, torch.nn.functional as F
+from safetensors.torch import load_file
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers.models.qwen2.modeling_qwen2 import apply_rotary_pos_emb
+import transformers; transformers.logging.set_verbosity_error()
+
+OUT = sys.argv[1]; STAGES = sys.argv[2:]
+GDIR = os.environ.get("GDIR", "/content/hfdl/halving/eval"); DATA = os.environ.get("ARITH_DATA", "/content/arith_sft")
+TAG = os.environ.get("SC_TAG", ""); SMOKE = bool(os.environ.get("SMOKE")); MID = "Qwen/Qwen2.5-0.5B-Instruct"; dev = "cuda"
+os.makedirs(OUT, exist_ok=True)
+torch.set_grad_enabled(False); torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False
+T0 = time.time(); logf = open(f"{OUT}/log.txt", "a")
+def log(*a):
+    s = f"[{(time.time() - T0) / 60:5.1f} min] " + " ".join(str(x) for x in a); print(s, flush=True); logf.write(s + "\n"); logf.flush()
+def upload():
+    if not os.environ.get("SC_UPLOAD"): return
+    try:
+        from huggingface_hub import HfApi
+        repo, path = os.environ["SC_UPLOAD"].split(":")
+        HfApi().upload_folder(repo_id=repo, folder_path=OUT, path_in_repo=path, allow_patterns=["*.json", "*.txt"], commit_message="sign_circuit: results so far")
+        log("uploaded")
+    except Exception as e: log("UPLOAD FAILED", repr(e)[:300])
+def dump(name, obj):
+    json.dump(obj, open(f"{OUT}/{name}.json", "w")); log(f"wrote {name}.json ({os.path.getsize(f'{OUT}/{name}.json') / 1e6:.2f} MB)"); upload()
+R = lambda x, k=3: [R(v, k) for v in x] if isinstance(x, (list, tuple)) else round(float(x), k)
+TL = lambda t, k=3: R(t.detach().float().cpu().tolist(), k)
+
+# ------------------------------------------------------------------ model, weights
+tok = AutoTokenizer.from_pretrained(MID)
+model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.float32).to(dev).eval()
+for p in model.parameters(): p.requires_grad_(False)
+T = lambda s: tok(s, add_special_tokens=False)["input_ids"]
+prompt = lambda q: T(f"<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\nThe answer is ")
+MINUS, SPMINUS, DIG = T("-")[0], T(" -")[0], [T(str(d))[0] for d in range(10)]
+assert (MINUS, SPMINUS, DIG[0], DIG[9]) == (12, 481, 15, 24)
+ORDER = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
+NL = len(model.model.layers); NH, HD, KV = 14, 64, 2; DM = NH * HD
+names = [f"layers.{l}.{t}" for l in range(NL) for t in ORDER]
+LAYER = {n: int(n.split(".")[1]) for n in names}; TYPE = {n: n.split(".")[-1].replace("_proj", "") for n in names}
+ISMLP = {n: TYPE[n] in ("gate", "up", "down") for n in names}
+def mod(n):
+    m = model.model
+    for p in n.split("."): m = getattr(m, p)
+    return m
+W0 = {n: mod(n).weight.detach().clone() for n in names}
+rms = json.load(open(f"{GDIR}/G_scales.json"))["rms"]
+G = {}
+for s in (3, 6, 12, 50):
+    d = load_file(f"{GDIR}/G_steps{s:02d}.safetensors"); G[s] = {n: d[n].to(dev) for n in names}; del d        # kept as float16 / rms on the GPU
+gf = lambda s, n: G[s][n].float() * rms[str(s)][n]
+log("G loaded", torch.cuda.memory_allocated() / 1e9, "GB")
+def set_weights(fn):
+    for n in names:
+        d = fn(n) if fn is not None else None
+        mod(n).weight.copy_(W0[n] if d is None else W0[n] + d)
+def set_model(key):
+    set_weights(None if key == "base" else (lambda n: gf(int(key[1:]), n)))
+
+# ------------------------------------------------------------------ check: the G files reproduce the known accuracies (stock forward)
+def val_check():
+    val = [json.loads(l) for l in open(f"{DATA}/val.jsonl")]
+    ex = [prompt(r["messages"][0]["content"]) for r in val]; n = max(len(e) for e in ex)
+    ids = torch.full((len(ex), n), tok.pad_token_id); att = torch.zeros((len(ex), n), dtype=torch.long)
+    for b, e in enumerate(ex): ids[b, n - len(e):] = torch.tensor(e); att[b, n - len(e):] = 1
+    grp = np.array([{"+": "add", "*": "mul", "/": "div"}.get(r["op"]) or ("sub_neg" if r["ans"] < 0 else "sub_pos") for r in val])
+    res = {}
+    for key in ["base", "G3", "G6"] + ([] if SMOKE else ["G12", "G50"]):
+        set_model(key); ok = []
+        for i in range(0, len(ex), 1000):
+            a = att[i:i + 1000].to(dev); B = a.shape[0]
+            out = model.model(input_ids=ids[i:i + 1000].to(dev), attention_mask=a, use_cache=True); past = out.past_key_values
+            nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen = [nxt]
+            for _ in range(9):
+                a = torch.cat([a, torch.ones((B, 1), dtype=torch.long, device=dev)], 1)
+                out = model.model(input_ids=nxt[:, None], attention_mask=a, past_key_values=past, use_cache=True); past = out.past_key_values
+                nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen.append(nxt)
+            g = torch.stack(gen, 1).cpu()
+            for b in range(B):
+                m = re.search(r"-?\d[\d,]*", tok.decode(g[b], skip_special_tokens=True))
+                ok.append((int(m.group().replace(",", "")) if m else None) == val[i + b]["ans"])
+        ok = np.array(ok); res[key] = {"acc": float(ok.mean()), **{g_: float(ok[grp == g_].mean()) for g_ in sorted(set(grp))}}
+        log("val accuracy", key, res[key])
+    return res
+VAL = val_check()          # expected: base 54.9, G3 59.6, G6 74.2, G12 77.8, G50 83.2
+
+# ------------------------------------------------------------------ own attention forward (patterns, per-head outputs, knock-outs)
+class Ctl: pass
+C = Ctl(); C.mask = None; C.block = {}; C.patch_z = {}; C.save_z = None; C.save_attn = None; C.attn_from = 15
+set_model("base"); _ref_ids = torch.tensor([prompt("what is 816-43586"), prompt("what is 43586-816")], device=dev)
+_ref = model.lm_head(model.model(input_ids=_ref_ids).last_hidden_state[:, -1])
+def make_attn(l, sa):
+    def fwd(hidden_states, position_embeddings=None, attention_mask=None, **kw):
+        B, Tn, _ = hidden_states.shape
+        q = sa.q_proj(hidden_states).view(B, Tn, NH, HD).transpose(1, 2)
+        k = sa.k_proj(hidden_states).view(B, Tn, KV, HD).transpose(1, 2)
+        v = sa.v_proj(hidden_states).view(B, Tn, KV, HD).transpose(1, 2)
+        cos, sin = position_embeddings
+        q, k = apply_rotary_pos_emb(q, k, cos, sin)
+        k = k.repeat_interleave(NH // KV, 1); v = v.repeat_interleave(NH // KV, 1)
+        sc = q @ k.transpose(-1, -2) / math.sqrt(HD) + C.mask
+        if l in C.block: sc = sc + C.block[l]
+        p = sc.softmax(-1)
+        if C.save_attn is not None: C.save_attn[l] = p[:, :, C.attn_from:].clone()
+        z = (p @ v).transpose(1, 2).reshape(B, Tn, DM)
+        if C.save_z is not None: C.save_z[l] = z.clone()
+        for cols, pos, src in C.patch_z.get(l, ()):
+            if pos is None: z[:, :, cols] = src[:, :, cols]
+            else: z[:, pos, cols] = src[:, pos, cols]
+        return sa.o_proj(z), None
+    return fwd
+for l in range(NL): model.model.layers[l].self_attn.forward = make_attn(l, model.model.layers[l].self_attn)
+def fwd(ids, hs=False):
+    """Last-position logits for a batch of equally long prompts (no padding)."""
+    C.mask = torch.full((ids.shape[1], ids.shape[1]), float("-inf"), device=dev).triu(1)[None, None]
+    out = model.model(input_ids=ids, output_hidden_states=hs)
+    return model.lm_head(out.last_hidden_state[:, -1]), (out.hidden_states if hs else None)
+_d = (fwd(_ref_ids)[0] - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < 2e-3
+if os.environ.get("SC_TF32"):  # about twice as fast; logits move by up to 0.05, small against the LD gaps of 6 to 15 measured below
+    torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True; log("TF32 on for the stages")
+ld = lambda lg: lg[:, MINUS] - lg[:, DIG].max(1).values
+HS = lambda h: slice(h * HD, (h + 1) * HD)
+def layer_hook(l, f):
+    def hk(m, i, o):
+        if isinstance(o, tuple): return (f(o[0]),) + tuple(o[1:])
+        return f(o)
+    return model.model.layers[l].register_forward_hook(hk)
+def run_set(rows, hookfn=None, bs=1000):
+    """LD and first token for prompts of mixed length (bucketed by length). hookfn(index tensor) -> list of hook handles."""
+    by = defaultdict(list)
+    for i, r in enumerate(rows): by[len(r["ids"])].append(i)
+    L = torch.zeros(len(rows)); A = torch.zeros(len(rows), dtype=torch.long)
+    for _, idx in sorted(by.items()):
+        for j in range(0, len(idx), bs):
+            ii = idx[j:j + bs]; hk = hookfn(torch.tensor(ii)) if hookfn else []
+            try: lg, _ = fwd(torch.tensor([rows[i]["ids"] for i in ii], device=dev))
+            finally:
+                for h in hk: h.remove()
+            L[ii] = ld(lg).cpu(); A[ii] = lg.argmax(-1).cpu()
+    return L, A
+def sign_metrics(rows, hookfn=None):
+    L, A = run_set(rows, hookfn); neg = torch.tensor([r["neg"] for r in rows]).bool(); m = A == MINUS
+    return {"ld_neg": R(L[neg].mean()), "ld_pos": R(L[~neg].mean()), "rate_neg": R(m[neg].float().mean(), 4), "rate_pos": R(m[~neg].float().mean(), 4),
+            "acc": R((m == neg).float().mean(), 4)}
+
+# ------------------------------------------------------------------ data
+def num(d, rng): return rng.randint(0, 9) if d == 1 else rng.randint(10 ** (d - 1), 10 ** d - 1)
+CANON = "what is {a}{op}{b}"
+VARIANTS = ["What is {a} {op} {b}?", "what is {a} {op} {b}", "Calculate {a}{op}{b}.", "Compute {a} {op} {b}", "{a}{op}{b}=?"]
+def row(a, b, op="-", tmpl=CANON, **kw):
+    q = tmpl.format(a=a, op=op, b=b); return dict(a=a, b=b, op=op, q=q, ids=prompt(q), neg=int(a < b), **kw)
+def pair_len(da, db, rng):
+    while True:
+        a, b = num(da, rng), num(db, rng)
+        if a != b: return a, b
+def same_k(d, k, neg, rng):
+    """Two d-digit numbers that share the first k-1 digits and differ at digit k; a < b if neg."""
+    while True:
+        a = [rng.randint(1 if i == 0 else 0, 9) for i in range(d)]; b = a[:k - 1] + [rng.randint(1 if i == 0 else 0, 9) for i in range(k - 1, d)]
+        if a[k - 1] == b[k - 1]: continue
+        if (a[k - 1] < b[k - 1]) != bool(neg): a, b = b, a
+        return int("".join(map(str, a))), int("".join(map(str, b)))
+def aligned_sets(n):
+    """Pairs (neg prompt, pos prompt) with the same token positions (T = 24)."""
+    rng = random.Random(7); S = {"DIGb": [], "DIGa": [], "LEN": []}
+    while len(S["DIGb"]) < n:
+        a, b = sorted(pair_len(4, 4, rng)); b2 = rng.randint(1000, a - 1) if a > 1000 else None
+        if b2 is not None: S["DIGb"].append((row(a, b), row(a, b2)))
+    while len(S["DIGa"]) < n:
+        a, b = sorted(pair_len(4, 4, rng)); a2 = rng.randint(b + 1, 9999) if b < 9999 else None
+        if a2 is not None: S["DIGa"].append((row(a, b), row(a2, b)))
+    while len(S["LEN"]) < n:
+        s = "".join(str(rng.randint(1 if i in (0, 3, 5) else 0, 9)) for i in range(8))
+        S["LEN"].append((row(int(s[:3]), int(s[3:])), row(int(s[:5]), int(s[5:]))))
+    for k, v in S.items(): assert all(len(c["ids"]) == 24 and len(x["ids"]) == 24 and c["neg"] == 1 and x["neg"] == 0 for c, x in v), k
+    return S
+GROUPS = {"HEAD": list(range(0, 6)), "OPER": list(range(6, 15)), "END": [15, 16], "HDR": [17, 18, 19], "PRE": [20, 21, 22], "LAST": [23]}
+POSN = ["<s>", "user", "nl", "what", "is", "sp", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "im_end", "nl1", "im_start", "assistant", "nl2", "The", "answer", "is2", "LAST"]
+
+# ================================================================== stage beh
+def stage_beh():
+    rng = random.Random(0); rows = []; n = 20 if SMOKE else 80
+    for da in range(1, 6):
+        for db in range(1, 6):
+            for _ in range(n): rows.append(row(*pair_len(da, db, rng), set="grid", cat=f"{da}|{db}"))
+    for d in (3, 4, 5):
+        for k in range(1, d + 1):
+            for neg in (0, 1):
+                for _ in range(n + 20): rows.append(row(*same_k(d, k, neg, rng), set="samek", cat=f"{d}|{k}"))
+    for op, mx in (("+", 5), ("*", 3)):
+        for _ in range(6 * n): rows.append(row(*pair_len(rng.randint(1, mx), rng.randint(1, mx), rng), op=op, set="ops", cat=op))
+    for ti, t in enumerate(VARIANTS):
+        for _ in range(3 * n): rows.append(row(*pair_len(rng.randint(1, 5), rng.randint(1, 5), rng), tmpl=t, set="tmpl", cat=str(ti)))
+    for _ in range(n):
+        a = num(rng.randint(1, 5), rng); rows.append(row(a, a, set="eq", cat="eq"))
+    res = {"rows": [{k: r[k] for k in ("a", "b", "op", "set", "cat", "neg")} for r in rows], "models": {}}
+    keys = ["base", "G3", "G6", "G12", "G50"]
+    for key in keys:
+        set_model(key); L, A = run_set(rows); res["models"][key] = {"ld": R(L.tolist(), 2), "am": A.tolist()}
+        neg = torch.tensor([r["neg"] and r["op"] == "-" for r in rows]).bool(); sub = torch.tensor([r["op"] == "-" and r["a"] != r["b"] for r in rows])
+        log(f"beh {key}: sub neg LD {L[neg & sub].mean():.2f} '-' rate {(A[neg & sub] == MINUS).float().mean():.3f} | sub pos LD {L[~neg & sub].mean():.2f} '-' rate {(A[~neg & sub] == MINUS).float().mean():.3f}")
+    for t in (0.25, 0.5, 0.75):
+        set_weights(lambda n: gf(3, n) + t * (gf(6, n) - gf(3, n))); L, A = run_set(rows); res["models"][f"G3->G6 t={t}"] = {"ld": R(L.tolist(), 2), "am": A.tolist()}
+    res["val"] = VAL; dump("beh", res)
+
+# ================================================================== stage probe
+PNAMES = ["a_first", "a_last", "op", "b_first", "b_last", "im_end", "nl1", "im_start", "assistant", "nl2", "The", "answer", "is", "LAST"]
+def probe_sets(n):
+    rng = random.Random(1); pairs = []
+    for i in range(n):
+        if i % 2 == 0: d = rng.randint(2, 5); a, b = pair_len(d, d, rng)
+        else:
+            da, db = rng.sample(range(1, 6), 2); a, b = pair_len(da, db, rng)
+        if (a < b) != (i % 4 < 2): a, b = b, a           # balanced sign within same-length and within different-length pairs
+        pairs.append((a, b))
+    rng.shuffle(pairs)
+    def mk(op):
+        rows = []
+        for a, b in pairs:
+            r = row(a, b, op=op); da, db, Tn = len(str(a)), len(str(b)), len(r["ids"]); assert Tn == 6 + da + 1 + db + 9
+            r["pos"] = [6, 5 + da, 6 + da, 7 + da, 6 + da + db] + list(range(Tn - 9, Tn)); r["same"] = int(da == db); rows.append(r)
+        return rows
+    return mk("-"), mk("+")
+def get_acts(rows, bs=500):
+    """Residual stream [N, 25, 14, 896] (cpu) at the named positions, plus LD and first token."""
+    by = defaultdict(list)
+    for i, r in enumerate(rows): by[len(r["ids"])].append(i)
+    X = torch.zeros(len(rows), NL + 1, len(PNAMES), 896); L = torch.zeros(len(rows)); A = torch.zeros(len(rows), dtype=torch.long)
+    for _, idx in sorted(by.items()):
+        for j in range(0, len(idx), bs):
+            ii = idx[j:j + bs]; lg, hid = fwd(torch.tensor([rows[i]["ids"] for i in ii], device=dev), hs=True)
+            pos = torch.tensor([rows[i]["pos"] for i in ii], device=dev); ar = torch.arange(len(ii), device=dev)[:, None]
+            X[ii] = torch.stack([h[ar, pos] for h in hid], 1).cpu(); L[ii] = ld(lg).cpu(); A[ii] = lg.argmax(-1).cpu()
+    return X, L, A
+def fit_probes(X, y):
+    """X [N, P, D] (gpu), y [N] bool -> difference of class means, LDA direction, midpoint; each [P, D]."""
+    m1, m0 = X[y].mean(0), X[~y].mean(0); dm = m1 - m0; mid = (m1 + m0) / 2
+    Xc = torch.where(y[:, None, None], X - m1, X - m0).double()
+    Sw = torch.einsum("npd,npe->pde", Xc, Xc) / (X.shape[0] - 2)
+    lam = 0.1 * Sw.diagonal(dim1=1, dim2=2).mean(1)
+    w = torch.linalg.solve(Sw + lam[:, None, None] * torch.eye(X.shape[2], device=dev, dtype=torch.float64), dm.double()[..., None])[..., 0].float()
+    return dm, w, mid
+pacc = lambda X, y, w, mid: ((((X - mid) * w).sum(-1) > 0) == y[:, None]).float()         # [N, P]
+def mlp_probe(Xtr, ytr, Xte, yte, steps=400):
+    """Small non-linear probe (one hidden layer of 256), inputs standardised. Test accuracy."""
+    with torch.enable_grad():
+        mu, sd = Xtr.mean(0), Xtr.std(0) + 1e-6; a, b = (Xtr - mu) / sd, (Xte - mu) / sd
+        torch.manual_seed(0); net = torch.nn.Sequential(torch.nn.Linear(a.shape[1], 256), torch.nn.ReLU(), torch.nn.Linear(256, 1)).to(dev)
+        opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-2)
+        for _ in range(steps):
+            opt.zero_grad(); F.binary_cross_entropy_with_logits(net(a)[:, 0], ytr.float()).backward(); opt.step()
+        return ((net(b)[:, 0] > 0) == yte).float().mean().item()
+def stage_probe():
+    N = 600 if SMOKE else 4000; ntr = N * 3 // 4
+    sub, add = probe_sets(N); y = torch.tensor([r["neg"] for r in sub], device=dev).bool(); same = torch.tensor([r["same"] for r in sub], device=dev).bool()
+    te = torch.arange(N, device=dev) >= ntr; test_rows = sub[ntr:]; yte = y[te].cpu(); P = len(PNAMES)
+    pos_te = torch.tensor([r["pos"] for r in test_rows])
+    fn = model.model.norm.weight; WU = model.lm_head.weight
+    vLD = fn * (WU[MINUS] - WU[DIG].mean(0))                                # residual direction that raises logit("-") - mean digit logit
+    res = {"pnames": PNAMES, "N": N, "ntr": ntr, "models": {}}; probes = {}; LS = range(1, NL + 1) if not SMOKE else [1, 12, 24]
+    for key in ["base", "G3", "G6"] + ([] if SMOKE else ["G50"]):
+        set_model(key); Xs, Ls, As = get_acts(sub); Xa, _, _ = get_acts(add); r = {}; log(f"probe {key}: activations cached")
+        r["ld_neg"], r["ld_pos"] = R(Ls[y.cpu()].mean()), R(Ls[~y.cpu()].mean()); r["rate_neg"], r["rate_pos"] = R((As == MINUS)[y.cpu()].float().mean()), R((As == MINUS)[~y.cpu()].float().mean())
+        dmS = torch.zeros(NL + 1, P, 896, device=dev); wS = torch.zeros_like(dmS); midS = torch.zeros_like(dmS)
+        for k_ in ("acc_dm", "acc_lda", "acc_lda_same", "acc_lda_diff", "sub2add_lda", "add_lda", "add2sub_lda", "dm_norm", "sep_dm"): r[k_] = []
+        for l in range(NL + 1):
+            X = Xs[:, l].to(dev); dm, w, mid = fit_probes(X[~te], y[~te]); dmS[l], wS[l], midS[l] = dm, w, mid
+            a_dm = pacc(X[te], y[te], dm, mid); a_w = pacc(X[te], y[te], w, mid)
+            r["acc_dm"].append(TL(a_dm.mean(0))); r["acc_lda"].append(TL(a_w.mean(0)))
+            r["acc_lda_same"].append(TL(a_w[same[te]].mean(0))); r["acc_lda_diff"].append(TL(a_w[~same[te]].mean(0)))
+            XA = Xa[:, l].to(dev); r["sub2add_lda"].append(TL(pacc(XA[te], y[te], w, mid).mean(0)))
+            dma, wa, mida = fit_probes(XA[~te], y[~te]); r["add_lda"].append(TL(pacc(XA[te], y[te], wa, mida).mean(0))); r["add2sub_lda"].append(TL(pacc(X[te], y[te], wa, mida).mean(0)))
+            r["dm_norm"].append(TL(dm.norm(dim=-1) / X.norm(dim=-1).mean(0)))            # size of the class difference relative to the activation
+            pr = ((X[te] - mid) * dm).sum(-1) / dm.norm(dim=-1); r["sep_dm"].append(TL((pr[y[te]].mean(0) - pr[~y[te]].mean(0)) / pr.std(0)))
+        probes[key] = (dmS, wS, midS)
+        # what the direction at the last position is: against the unembedding, across layers, across models
+        dl = dmS[:, -1]; r["cos_dm_unembed"] = TL(F.cosine_similarity(dl, vLD[None], dim=-1)); r["cos_lda_unembed"] = TL(F.cosine_similarity(wS[:, -1], vLD[None], dim=-1))
+        r["cos_dm_layers"] = TL(F.cosine_similarity(dl[:, None], dl[None], dim=-1), 2)
+        lens = (dl * fn) @ WU.T; r["lens_top"] = [[tok.decode([t]) for t in lens[l].topk(6).indices.tolist()] for l in range(NL + 1)]
+        r["lens_bottom"] = [[tok.decode([t]) for t in (-lens[l]).topk(6).indices.tolist()] for l in range(NL + 1)]
+        for other in probes:
+            if other != key:
+                r[f"cos_dm_vs_{other}"] = TL(F.cosine_similarity(dmS, probes[other][0], dim=-1), 2)
+                r[f"acc_lda_from_{other}"] = [TL(pacc(Xs[:, l].to(dev)[te], y[te], probes[other][1][l], probes[other][2][l]).mean(0)) for l in range(NL + 1)]
+        # non-linear probe at the last position, before and after erasing the mean-difference direction
+        r["mlp_probe"] = {}
+        for l in ([4, 12] if SMOKE else [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]):
+            X = Xs[:, l, -1].to(dev); u = dmS[l, -1] / dmS[l, -1].norm(); Xe = X - ((X - midS[l, -1]) @ u)[:, None] * u
+            dm2, w2, mid2 = fit_probes(Xe[~te][:, None], y[~te])
+            r["mlp_probe"][l] = {"full": R(mlp_probe(X[~te], y[~te], X[te], y[te])), "erased_mlp": R(mlp_probe(Xe[~te], y[~te], Xe[te], y[te])),
+                                 "erased_lda": R(pacc(Xe[te][:, None], y[te], w2, mid2).mean())}
+        log(f"probe {key}: fitted. LDA accuracy at LAST by layer", [x[-1] for x in r["acc_lda"]])
+        # causal tests on held-out prompts: add the class difference (neg prompts get -dm, pos prompts get +dm), or erase the direction
+        sgn = torch.where(yte, -1.0, 1.0).to(dev); L0, A0 = Ls[ntr:], As[ntr:]
+        def summ(L, A):
+            return [R(L[yte].mean()), R(L[~yte].mean()), R((A == MINUS)[yte].float().mean()), R((A == MINUS)[~yte].float().mean())]
+        r["steer_base"] = summ(L0, A0); r["steer_cols"] = ["LD neg prompts", "LD pos prompts", "'-' rate neg", "'-' rate pos"]
+        r["add"], r["erase"], r["add_rand"], r["erase_multi"] = {}, {}, {}, {}
+        def hook_add(l, p, vec):
+            def hf(ii):
+                pp = pos_te[ii, p].to(dev); s = sgn[ii.to(dev)]; ar = torch.arange(len(ii), device=dev)
+                def f(h): h = h.clone(); h[ar, pp] += s[:, None] * vec; return h
+                return [layer_hook(l - 1, f)]
+            return hf
+        def hook_erase(l, ps):
+            def hf(ii):
+                ar = torch.arange(len(ii), device=dev)
+                def f(h):
+                    h = h.clone()
+                    for p in ps:
+                        pp = pos_te[ii, p].to(dev); u = dmS[l, p] / dmS[l, p].norm(); x = h[ar, pp]; h[ar, pp] = x - ((x - midS[l, p]) @ u)[:, None] * u
+                    return h
+                return [layer_hook(l - 1, f)]
+            return hf
+        g = torch.Generator(device=dev).manual_seed(0)
+        for l in LS:
+            r["add"][l] = [summ(*run_set(test_rows, hook_add(l, p, dmS[l, p]))) for p in range(P)]
+            r["erase"][l] = [summ(*run_set(test_rows, hook_erase(l, [p]))) for p in range(P)]
+            rv = torch.randn(896, device=dev, generator=g); rv = rv / rv.norm() * dmS[l, -1].norm()
+            r["add_rand"][l] = summ(*run_set(test_rows, hook_add(l, P - 1, rv)))
+            r["erase_multi"][l] = {"template(9)": summ(*run_set(test_rows, hook_erase(l, list(range(5, P))))), "all(14)": summ(*run_set(test_rows, hook_erase(l, list(range(P)))))}
+        log(f"probe {key}: causal tests done. add at LAST by layer ('-' rate neg, pos):", [(r["add"][l][-1][2], r["add"][l][-1][3]) for l in r["add"]])
+        res["models"][key] = r; del Xs, Xa; dump("probe", res)
+    torch.save({k: tuple(t.cpu() for t in v) for k, v in probes.items()}, f"{OUT}/probes.pt")
+
+# ================================================================== stage patch
+def ids_of(pairs, j): return torch.tensor([p[j]["ids"] for p in pairs], device=dev)
+def cache_run(ids):
+    C.save_z, C.save_attn, mo = {}, {}, {}
+    hk = [model.model.layers[l].mlp.register_forward_hook(lambda m, i, o, l=l: mo.__setitem__(l, o.clone())) for l in range(NL)]
+    lg, hid = fwd(ids, hs=True)
+    for h in hk: h.remove()
+    out = dict(lg=lg, ld=ld(lg), am=lg.argmax(-1), hid=hid, z=C.save_z, mlp=mo, attn=C.save_attn); C.save_z = C.save_attn = None
+    return out
+def run_with(ids, resid=(), mlp=(), zp=None, block=None):
+    """resid: (hidden index >= 1, positions, src [N, T, 896]); mlp: (layer, positions or None, src); zp: {layer: [(cols, pos, src)]}; block: {layer: mask}."""
+    hk = []
+    for l, pos, src in resid:
+        def f(h, pos=pos, src=src): h = h.clone(); h[:, pos] = src[:, pos]; return h
+        hk.append(layer_hook(l - 1, f))
+    for l, pos, src in mlp:
+        def f(m, i, o, pos=pos, src=src):
+            if pos is None: return src
+            o = o.clone(); o[:, pos] = src[:, pos]; return o
+        hk.append(model.model.layers[l].mlp.register_forward_hook(f))
+    C.patch_z = zp or {}; C.block = block or {}
+    try: lg, _ = fwd(ids)
+    finally:
+        for h in hk: h.remove()
+        C.patch_z = {}; C.block = {}
+    return ld(lg), lg.argmax(-1)
+def block_mask(edges, Tn=24):
+    """edges: list of (source positions, destination positions); attention from dst to src is removed."""
+    m = torch.zeros(Tn, Tn, device=dev)
+    for S_, D_ in edges:
+        for d_ in D_:
+            for s_ in S_: m[d_, s_] = float("-inf")
+    return m[None, None]
+def stage_patch():
+    n = 40 if SMOKE else 300; S = aligned_sets(n); res = {"posn": POSN, "groups": GROUPS, "n": n, "sets": {}}
+    fn = model.model.norm.weight; WU = model.lm_head.weight; vLD = fn * (WU[MINUS] - WU[DIG].mean(0))
+    LS = list(range(NL)) if not SMOKE else [0, 11, 23]; raw = {}
+    for sname, pairs in S.items():
+        if os.environ.get("SC_SETS") and sname not in os.environ["SC_SETS"].split(","): continue
+        idc, idx = ids_of(pairs, 0), ids_of(pairs, 1); res["sets"][sname] = {"example": [pairs[0][0]["q"], pairs[0][1]["q"]]}
+        diffpos = [p for p in range(24) if (idc[:, p] != idx[:, p]).any()]; later = [p for p in range(24) if p >= min(diffpos)]
+        for key in ["base", "G3", "G6"]:
+            set_model(key); cc, cx = cache_run(idc), cache_run(idx); gap = (cc["ld"] - cx["ld"]).mean().item(); r = {}
+            r["ld_neg"], r["ld_pos"], r["gap"] = R(cc["ld"].mean()), R(cx["ld"].mean()), R(gap)
+            r["rate_neg"], r["rate_pos"] = R((cc["am"] == MINUS).float().mean()), R((cx["am"] == MINUS).float().mean())
+            to_neg = lambda L: R(((L - cx["ld"]).mean() / gap), 4); to_pos = lambda L: R(((cc["ld"] - L).mean() / gap), 4)
+            # residual stream: put the neg run's residual into the pos run at one (layer, position)
+            r["resid"] = {l + 1: [to_neg(run_with(idx, resid=[(l + 1, [p], cc["hid"][l + 1])])[0]) for p in later] for l in LS}; r["resid_pos"] = later
+            # heads (all positions / last position only), both directions
+            r["head_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last"]; Hd = torch.zeros(NL, NH, 4)
+            for l in LS:
+                for h in range(NH):
+                    Hd[l, h, 0] = to_neg(run_with(idx, zp={l: [(HS(h), None, cc["z"][l])]})[0]); Hd[l, h, 1] = to_pos(run_with(idc, zp={l: [(HS(h), None, cx["z"][l])]})[0])
+                    Hd[l, h, 2] = to_neg(run_with(idx, zp={l: [(HS(h), 23, cc["z"][l])]})[0]); Hd[l, h, 3] = to_pos(run_with(idc, zp={l: [(HS(h), 23, cx["z"][l])]})[0])
+            r["head"] = TL(Hd, 4)
+            # whole attention layers and MLPs: all positions / last only / all but last, both directions
+            r["layer_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last", "to_neg notlast", "to_pos notlast"]; r["attn_layer"], r["mlp_layer"] = [], []
+            allc = slice(0, DM); nl_ = list(range(23))
+            for l in LS:
+                a_ = []; m_ = []
+                for pos in (None, 23, nl_):
+                    a_ += [to_neg(run_with(idx, zp={l: [(allc, pos, cc["z"][l])]})[0]), to_pos(run_with(idc, zp={l: [(allc, pos, cx["z"][l])]})[0])]
+                    pm = None if pos is None else ([pos] if isinstance(pos, int) else pos)
+                    m_ += [to_neg(run_with(idx, mlp=[(l, pm, cc["mlp"][l])])[0]), to_pos(run_with(idc, mlp=[(l, pm, cx["mlp"][l])])[0])]
+                r["attn_layer"].append(a_); r["mlp_layer"].append(m_)
+            # direct logit attribution at the last position (frozen final norm): embeddings, heads, MLPs
+            dla = {}
+            for nm, c in (("neg", cc), ("pos", cx)):
+                sc = c["hid"][-1][:, -1].pow(2).mean(-1).add(model.model.norm.variance_epsilon if hasattr(model.model.norm, "variance_epsilon") else 1e-6).rsqrt()
+                hd = torch.stack([torch.stack([((c["z"][l][:, -1, HS(h)] @ model.model.layers[l].self_attn.o_proj.weight[:, HS(h)].T) @ vLD * sc).mean() for h in range(NH)]) for l in range(NL)])
+                ml = torch.stack([(c["mlp"][l][:, -1] @ vLD * sc).mean() for l in range(NL)]); em = (c["hid"][0][:, -1] @ vLD * sc).mean()
+                true = (c["lg"][:, MINUS] - c["lg"][:, DIG].mean(1)).mean()
+                dla[nm] = {"head": TL(hd), "mlp": TL(ml), "emb": R(em), "sum": R(hd.sum() + ml.sum() + em), "true": R(true)}
+            r["dla"] = dla
+            # attention from the template positions (15..23), mean over prompts
+            At = {nm: torch.stack([c["attn"][l].mean(0) for l in range(NL)]) for nm, c in (("neg", cc), ("pos", cx))}           # [L, H, 9, T]
+            r["attn_last"] = {nm: TL(At[nm][:, :, -1]) for nm in At}
+            raw[(sname, key)] = {"attn": {k: v.cpu() for k, v in At.items()}, "head": Hd, "ld_neg": cc["ld"].cpu(), "ld_pos": cx["ld"].cpu()}
+            # joint knock-outs: heads ranked by their own effect; do the effects add up, and do others take over
+            if not SMOKE or True:
+                score = (Hd[:, :, 0] + Hd[:, :, 1]) / 2; order = score.flatten().argsort(descending=True).tolist(); r["rank"] = order[:64]
+                def zps(hs, src):
+                    d = defaultdict(list)
+                    for i in hs: d[i // NH].append((HS(i % NH), None, src[i // NH]))
+                    return d
+                r["topk"] = {}
+                for k in [1, 2, 4, 8, 16, 32, 64, 128, 336]:
+                    hs = order[:k]; rest = order[k:]
+                    r["topk"][k] = {"to_neg": to_neg(run_with(idx, zp=zps(hs, cc["z"]))[0]), "to_pos": to_pos(run_with(idc, zp=zps(hs, cx["z"]))[0]),
+                                    "sum_to_neg": R(sum(Hd[i // NH, i % NH, 0] for i in hs), 4), "sum_to_pos": R(sum(Hd[i // NH, i % NH, 1] for i in hs), 4),
+                                    "rate_neg_after_knockout": R((run_with(idc, zp=zps(hs, cx["z"]))[1] == MINUS).float().mean()),
+                                    "rest_to_neg": to_neg(run_with(idx, zp=zps(rest, cc["z"]))[0]) if rest else 0.0, "rest_to_pos": to_pos(run_with(idc, zp=zps(rest, cx["z"]))[0]) if rest else 0.0}
+                rg = random.Random(0); r["randk"] = {}
+                for k in [16, 64]:
+                    v = []
+                    for _ in range(3):
+                        hs = rg.sample(range(NL * NH), k); v.append([to_neg(run_with(idx, zp=zps(hs, cc["z"]))[0]), to_pos(run_with(idc, zp=zps(hs, cx["z"]))[0])])
+                    r["randk"][k] = v
+                # with the top 8 heads knocked out (given the pos run's output), how much does each remaining head matter now?
+                if key == "G6":
+                    for K in (8, 32):
+                        base_zp = zps(order[:K], cx["z"]); Lb = run_with(idc, zp=base_zp)[0]; eff = torch.zeros(NL, NH)
+                        for i in (order[K:K + 100] if not SMOKE else order[K:K + 4]):
+                            zp2 = defaultdict(list, {l_: list(v_) for l_, v_ in base_zp.items()}); zp2[i // NH].append((HS(i % NH), None, cx["z"][i // NH]))
+                            eff[i // NH, i % NH] = ((Lb - run_with(idc, zp=zp2)[0]).mean() / gap).item()
+                        r[f"to_pos_after_top{K}"] = {"ld_after_knockout": R(Lb.mean()), "head": TL(eff, 4)}
+                # MLPs jointly
+                ms = torch.tensor([(a[0] + a[1]) / 2 for a in r["mlp_layer"]]) if len(LS) == NL else torch.zeros(NL); mo_ = ms.argsort(descending=True).tolist(); r["mlp_rank"] = mo_; r["mlp_topk"] = {}
+                for k in [1, 2, 4, 8, 12, 24]:
+                    ls = mo_[:k]
+                    r["mlp_topk"][k] = {"to_neg": to_neg(run_with(idx, mlp=[(l, None, cc["mlp"][l]) for l in ls])[0]), "to_pos": to_pos(run_with(idc, mlp=[(l, None, cx["mlp"][l]) for l in ls])[0])}
+            # attention knock-outs between groups of positions, in every layer: which routes carry the sign to the last position
+            Gp = dict(GROUPS); kn = {}
+            if sname != "LEN": Gp.update({"A": [6, 7, 8, 9], "OP": [10], "B": [11, 12, 13, 14], "A1": [6], "B1": [11], "A234": [7, 8, 9], "B234": [12, 13, 14]})
+            def kn_run(name, edges, layers=range(NL)):
+                bm = block_mask(edges); blk = {l: bm for l in layers}; Ln, An = run_with(idc, block=blk); Lp, Ap = run_with(idx, block=blk)
+                kn[name] = [R(Ln.mean()), R(Lp.mean()), R((An == MINUS).float().mean()), R((Ap == MINUS).float().mean())]
+            order_g = ["OPER", "END", "HDR", "PRE", "LAST"]; kn_run("none", [])
+            for i, s_ in enumerate(order_g):
+                for d_ in order_g[i + 1:]: kn_run(f"{s_}->{d_}", [(Gp[s_], Gp[d_])])
+            later_g = ["END", "HDR", "PRE", "LAST"]
+            for keep in later_g: kn_run(f"OPER only via {keep}", [(Gp["OPER"], Gp[d_]) for d_ in later_g if d_ != keep])
+            for keep in (("END", "HDR"), ("HDR", "PRE"), ("PRE", "LAST"), ("END", "LAST")): kn_run(f"OPER only via {'+'.join(keep)}", [(Gp["OPER"], Gp[d_]) for d_ in later_g if d_ not in keep])
+            kn_run("OPER->all later", [(Gp["OPER"], Gp[d_]) for d_ in later_g])
+            for keep in later_g[:-1]: kn_run(f"LAST only from {keep}", [(Gp[s_], Gp["LAST"]) for s_ in ["HEAD", "OPER", "END", "HDR", "PRE"] if s_ != keep])
+            kn_run("LAST from nothing but itself", [(Gp[s_], Gp["LAST"]) for s_ in ["HEAD", "OPER", "END", "HDR", "PRE"]])
+            for a, b in ((0, 8), (8, 16), (16, 24), (0, 12), (12, 24)):
+                kn_run(f"OPER->LAST layers {a}-{b - 1}", [(Gp["OPER"], Gp["LAST"])], range(a, b)); kn_run(f"OPER->all later layers {a}-{b - 1}", [(Gp["OPER"], Gp[d_]) for d_ in later_g], range(a, b))
+            if sname != "LEN":
+                tmpl = sum((Gp[d_] for d_ in later_g), [])
+                for s_ in ("A", "OP", "B", "A1", "B1", "A234", "B234"): kn_run(f"{s_}->template", [(Gp[s_], tmpl)])
+                kn_run("A->B", [(Gp["A"], Gp["B"])]); kn_run("A->OP", [(Gp["A"], Gp["OP"])]); kn_run("A->OP+B", [(Gp["A"], Gp["OP"] + Gp["B"])]); kn_run("OP->B", [(Gp["OP"], Gp["B"])])
+                kn_run("A->template and A->B", [(Gp["A"], tmpl + Gp["B"])]); kn_run("A->everything later", [(Gp["A"], tmpl + Gp["B"] + Gp["OP"])])
+                kn_run("B only sees itself", [(Gp["A"] + Gp["OP"] + Gp["HEAD"], Gp["B"])])
+            r["knock"] = kn; r["knock_cols"] = ["LD neg", "LD pos", "'-' rate neg", "'-' rate pos"]
+            res["sets"][sname][key] = r
+            log(f"patch {sname} {key}: LD neg {r['ld_neg']} pos {r['ld_pos']} | top heads {[(i // NH, i % NH) for i in r['rank'][:8]]} | top-8 joint to_pos {r['topk'][8]['to_pos']} (sum of singles {r['topk'][8]['sum_to_pos']})")
+        dump("patch" + TAG, res)
+    torch.save(raw, f"{OUT}/patch_raw{TAG}.pt")
+
+# ================================================================== stage weights
+def topk_svd(Dm, k):
+    Dd = Dm.double()
+    if Dd.shape[0] <= Dd.shape[1]:
+        lam, U = torch.linalg.eigh(Dd @ Dd.T); U = U[:, -k:].flip(1); s = lam[-k:].flip(0).clamp_min(1e-30).sqrt(); V = (Dd.T @ U) / s
+    else:
+        lam, V = torch.linalg.eigh(Dd.T @ Dd); V = V[:, -k:].flip(1); s = lam[-k:].flip(0).clamp_min(1e-30).sqrt(); U = (Dd @ V) / s
+    return U.float(), s.float(), V.float()
+def stage_weights():
+    rng = random.Random(3); rows = []; n = 200 if SMOKE else 1000
+    while len(rows) < n:
+        a, b = num(rng.randint(1, 5), rng), num(rng.randint(1, 5), rng)
+        if a != b: rows.append(row(a, b, tmpl=CANON if rng.random() < 0.6 else rng.choice(VARIANTS)))
+    Dw = {n_: gf(6, n_) - gf(3, n_) for n_ in names}; res = {"n": n, "cfg": {}}
+    def ev(name, fn): set_weights(fn); res["cfg"][name] = sign_metrics(rows)
+    ev("base", None); ev("G3", lambda n_: gf(3, n_)); ev("G6", lambda n_: gf(6, n_)); ev("G50", lambda n_: gf(50, n_)); log("weights: refs", res["cfg"])
+    gr = {}
+    for t in ("q", "k", "v", "o", "gate", "up", "down"): gr[f"type:{t}"] = [n_ for n_ in names if TYPE[n_] == t]
+    gr["attn"] = [n_ for n_ in names if not ISMLP[n_]]; gr["mlp"] = [n_ for n_ in names if ISMLP[n_]]
+    for l in range(NL):
+        gr[f"layer:{l}"] = [n_ for n_ in names if LAYER[n_] == l]; gr[f"layer_mlp:{l}"] = [n_ for n_ in names if LAYER[n_] == l and ISMLP[n_]]; gr[f"layer_attn:{l}"] = [n_ for n_ in names if LAYER[n_] == l and not ISMLP[n_]]
+    for a in (0, 6, 12, 18):
+        gr[f"layers:{a}-{a + 5}"] = [n_ for n_ in names if a <= LAYER[n_] < a + 6]; gr[f"mlp:{a}-{a + 5}"] = [n_ for n_ in names if a <= LAYER[n_] < a + 6 and ISMLP[n_]]; gr[f"attn:{a}-{a + 5}"] = [n_ for n_ in names if a <= LAYER[n_] < a + 6 and not ISMLP[n_]]
+    for L_ in (4, 8, 12, 16, 20): gr[f"lt:{L_}"] = [n_ for n_ in names if LAYER[n_] < L_]; gr[f"ge:{L_}"] = [n_ for n_ in names if LAYER[n_] >= L_]
+    gr["even"] = [n_ for n_ in names if LAYER[n_] % 2 == 0]; gr["odd"] = [n_ for n_ in names if LAYER[n_] % 2 == 1]
+    for s in range(5):
+        pm = names[:]; random.Random(100 + s).shuffle(pm); gr[f"half{s}a"], gr[f"half{s}b"] = pm[:84], pm[84:]
+    for s in range(2):
+        pm = names[:]; random.Random(200 + s).shuffle(pm)
+        for i in range(4): gr[f"quarter{s}_{i}"] = pm[i * 42:(i + 1) * 42]
+    items = list(gr.items()) if not SMOKE else list(gr.items())[:3] + [(k, v) for k, v in gr.items() if k.startswith("half0")]
+    for gname, ms in items:
+        ms = set(ms)
+        ev(f"G3+D[{gname}]", lambda n_: gf(3, n_) + Dw[n_] if n_ in ms else gf(3, n_)); ev(f"G6-D[{gname}]", lambda n_: gf(6, n_) - Dw[n_] if n_ in ms else gf(6, n_))
+        if gname.startswith(("half", "quarter", "even", "odd", "attn", "mlp", "lt", "ge")):
+            for c in (2.0, 4.0) if gname.startswith("quarter") else (2.0,): ev(f"G3+{c:g}*D[{gname}]", lambda n_: gf(3, n_) + c * Dw[n_] if n_ in ms else gf(3, n_))
+    for c in (0.25, 0.5, 0.75, 1.5, 2.0): ev(f"G3+{c:g}*D", lambda n_: gf(3, n_) + c * Dw[n_])
+    log("weights: group configs done"); dump("weights", res)
+    # low-rank parts of D, and how much each module's D writes along the "-" minus digits direction
+    fn = model.model.norm.weight; WU = model.lm_head.weight; vLD = fn * (WU[MINUS] - WU[DIG].mean(0)); vn = vLD / vLD.norm(); SV = {}; res["modules"] = {}
+    for n_ in names:
+        U, s, V = topk_svd(Dw[n_], 16); SV[n_] = (U, s, V); m = {"top1_share": R(s[0] ** 2 / Dw[n_].pow(2).sum(), 4), "top16_share": R((s ** 2).sum() / Dw[n_].pow(2).sum(), 4)}
+        if TYPE[n_] in ("o", "down"):
+            m["write_ratio"] = R((vn @ Dw[n_]).norm() / (Dw[n_].norm() / math.sqrt(Dw[n_].shape[0])), 3); m["cos_u1_minus"] = R(U[:, 0] @ vn, 3)
+            lens = (U[:, 0] * fn) @ WU.T; sg = 1 if lens.abs().max() == lens.max() else -1
+            m["u1_tokens"] = [tok.decode([t]) for t in (sg * lens).topk(5).indices.tolist()]; m["u1_tokens_other_sign"] = [tok.decode([t]) for t in (-sg * lens).topk(5).indices.tolist()]
+        res["modules"][n_] = m
+    lr = lambda n_, k: (SV[n_][0][:, :k] * SV[n_][1][:k]) @ SV[n_][2][:, :k].T
+    for k in ([1] if SMOKE else [1, 2, 4, 8, 16]):
+        ev(f"G3+rank{k}(D)", lambda n_: gf(3, n_) + lr(n_, k)); ev(f"G6-rank{k}(D)", lambda n_: gf(6, n_) - lr(n_, k))
+        ev(f"G3+rank{k}(D) mlp only", lambda n_: gf(3, n_) + lr(n_, k) if ISMLP[n_] else gf(3, n_))
+    log("weights: low-rank done"); dump("weights", res)
+    # D applied only at some positions (aligned pairs, T = 24): G3 everywhere, G6 at the chosen positions (and the reverse)
+    S = aligned_sets(40 if SMOKE else 300); res["posmask"] = {}; res["mlp_delta_dla"] = {}
+    PG = dict(GROUPS); PG["ALL"] = list(range(24)); PG["NOTLAST"] = list(range(23)); PG["TEMPLATE"] = list(range(15, 23)); PG["OPER+END"] = list(range(6, 17))
+    LR = {"all": (0, 24), "0-7": (0, 8), "8-15": (8, 16), "16-23": (16, 24)}; TY = {"all": lambda n_: True, "attn": lambda n_: not ISMLP[n_], "mlp": lambda n_: ISMLP[n_]}
+    def with_delta(sel, pos, sign):
+        pm = torch.zeros(24, 1, device=dev); pm[pos] = sign
+        return [mod(n_).register_forward_hook(lambda m, i, o, n_=n_: o + F.linear(i[0], Dw[n_]) * pm) for n_ in sel]
+    for sname in ("DIGb", "LEN"):
+        idc, idx = ids_of(S[sname], 0), ids_of(S[sname], 1); out = {}
+        def meas(sel, pos, sign):
+            hk = with_delta(sel, pos, sign)
+            try: (Ln, An), (Lp, Ap) = run_with(idc), run_with(idx)
+            finally:
+                for h in hk: h.remove()
+            return [R(Ln.mean()), R(Lp.mean()), R((An == MINUS).float().mean()), R((Ap == MINUS).float().mean())]
+        for basek, sign in (("G3", 1.0), ("G6", -1.0)):
+            set_model(basek); out[f"{basek} plain"] = meas([], [], 0.0)
+            for pg, pos in PG.items():
+                for lrn, (a, b) in LR.items():
+                    for tyn, tf in TY.items():
+                        if SMOKE and not (lrn == "all" and tyn == "all"): continue
+                        out[f"{basek}{'+' if sign > 0 else '-'}D at {pg} | layers {lrn} | {tyn}"] = meas([n_ for n_ in names if a <= LAYER[n_] < b and tf(n_)], pos, sign)
+        res["posmask"][sname] = out
+        # what D makes each MLP write at the last position: same input (the G6 run), MLP with G6 weights minus MLP with G3 weights
+        set_model("G6"); dl = {}
+        for nm, ids in (("neg", idc), ("pos", idx)):
+            xin = {}; hk = [model.model.layers[l].mlp.register_forward_hook(lambda m, i, o, l=l: xin.__setitem__(l, (i[0][:, -1].clone(), o[:, -1].clone()))) for l in range(NL)]
+            lg, hid = fwd(ids, hs=True)
+            for h in hk: h.remove()
+            sc = hid[-1][:, -1].pow(2).mean(-1).add(1e-6).rsqrt(); v = []
+            for l in range(NL):
+                x, o6 = xin[l]; w = lambda t: W0[f"layers.{l}.mlp.{t}_proj"] + gf(3, f"layers.{l}.mlp.{t}_proj")
+                o3 = F.linear(F.silu(F.linear(x, w("gate"))) * F.linear(x, w("up")), w("down")); v.append(((o6 - o3) @ vLD * sc).mean().item())
+            dl[nm] = R(v)
+        res["mlp_delta_dla"][sname] = dl; log(f"weights: position masks done for {sname}")
+    res["cols"] = ["LD neg", "LD pos", "'-' rate neg", "'-' rate pos"]; dump("weights", res)
+
+for st in STAGES:
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights}[st](); set_model("base")
+log("ALL DONE")
