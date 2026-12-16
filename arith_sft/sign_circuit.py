@@ -16,6 +16,11 @@ Stages (python sign_circuit.py OUT stage ...):
            redundant are they), attention knock-outs between groups of positions (how many routes carry the sign)
   weights  D = G6 - G3: add parts of D to G3 / remove them from G6 (layers, types, disjoint halves), low-rank parts,
            D applied only at some positions, and what D makes each MLP write for neg and for pos prompts
+  follow   second pass: direct logit attribution with the true final residual, the read-out curve of the sign direction,
+           upper layers of one model on the lower layers of another, the copy step head by head, and how the comparison
+           is built at b's digits (pairs that differ in one digit of b, attention knock-outs between digits)
+  shift    the difference between two models' residual streams at the last position, averaged over prompts: how fixed
+           it is, what it reads out as, and what adding that one vector to the earlier model (or removing it) does
 Outputs: OUT/<stage>.json (+ .pt files with the raw tensors, kept on the pod), OUT/log.txt.
 Env: GDIR (G_stepsXX.safetensors + G_scales.json), ARITH_DATA (val.jsonl), SMOKE=1, SC_UPLOAD=repo:path, SC_TF32=1 (faster matmul after the
 accuracy check), SC_SETS=DIGb,DIGa,LEN (patch stage: only these sets), SC_TAG (suffix of patch.json, for runs split over pods).
@@ -69,7 +74,8 @@ def mod(n):
 W0 = {n: mod(n).weight.detach().clone() for n in names}
 rms = json.load(open(f"{GDIR}/G_scales.json"))["rms"]
 G = {}
-for s in (3, 6, 12, 50):
+GS = [int(x) for x in os.environ.get("SC_G", "3,6,12,50").split(",")]          # SC_G=3,6 saves GPU memory when G12 and G50 are not needed
+for s in GS:
     d = load_file(f"{GDIR}/G_steps{s:02d}.safetensors"); G[s] = {n: d[n].to(dev) for n in names}; del d        # kept as float16 / rms on the GPU
 gf = lambda s, n: G[s][n].float() * rms[str(s)][n]
 log("G loaded", torch.cuda.memory_allocated() / 1e9, "GB")
@@ -88,7 +94,7 @@ def val_check():
     for b, e in enumerate(ex): ids[b, n - len(e):] = torch.tensor(e); att[b, n - len(e):] = 1
     grp = np.array([{"+": "add", "*": "mul", "/": "div"}.get(r["op"]) or ("sub_neg" if r["ans"] < 0 else "sub_pos") for r in val])
     res = {}
-    for key in ["base", "G3", "G6"] + ([] if SMOKE else ["G12", "G50"]):
+    for key in ["base", "G3", "G6"] + ([] if SMOKE else [f"G{x}" for x in GS if x > 6]):
         set_model(key); ok = []
         for i in range(0, len(ex), 1000):
             a = att[i:i + 1000].to(dev); B = a.shape[0]
@@ -575,6 +581,158 @@ def stage_weights():
         res["mlp_delta_dla"][sname] = dl; log(f"weights: position masks done for {sname}")
     res["cols"] = ["LD neg", "LD pos", "'-' rate neg", "'-' rate pos"]; dump("weights", res)
 
+
+# ================================================================== stage follow (second pass, on what the first pass found)
+def digk_sets(n):
+    """4-digit pairs that share the first k-1 digits; the neg and the pos prompt differ only in digit k of b."""
+    rng = random.Random(11); S = {}
+    for k in range(1, 5):
+        pairs = []
+        while len(pairs) < n:
+            a = [rng.randint(1 if i == 0 else 0, 9) for i in range(4)]; lo = 1 if k == 1 else 0
+            if not (lo < a[k - 1] < 9): continue
+            rest = [rng.randint(0, 9) for _ in range(4 - k)]
+            b1 = a[:k - 1] + [rng.randint(a[k - 1] + 1, 9)] + rest; b2 = a[:k - 1] + [rng.randint(lo, a[k - 1] - 1)] + rest
+            A, B1, B2 = (int("".join(map(str, x))) for x in (a, b1, b2)); pairs.append((row(A, B1), row(A, B2)))
+        assert all(len(c["ids"]) == 24 and c["neg"] == 1 and x["neg"] == 0 for c, x in pairs); S[f"DIGk{k}"] = pairs
+    return S
+def stage_follow():
+    n = 40 if SMOKE else 200; S = aligned_sets(n); S.update(digk_sets(n)); res = {"posn": POSN, "n": n, "sets": {}}
+    fnw = model.model.norm.weight; WU = model.lm_head.weight; eps = getattr(model.model.norm, "variance_epsilon", 1e-6); C.attn_from = 6
+    LS = list(range(NL)) if not SMOKE else [0, 14, 23]; A_, OP_, B_ = [6, 7, 8, 9], [10], [11, 12, 13, 14]
+    def cache2(ids):
+        raw = {}; hk = layer_hook(NL - 1, lambda h: (raw.__setitem__("x", h.clone()), h)[1]); c = cache_run(ids); hk.remove(); c["raw"] = raw["x"]; return c
+    def summ(Ln, An, Lp, Ap): return [R(Ln.mean()), R(Lp.mean()), R((An == MINUS).float().mean()), R((Ap == MINUS).float().mean())]
+    for sname, pairs in S.items():
+        if os.environ.get("SC_SETS") and sname not in os.environ["SC_SETS"].split(","): continue
+        idc, idx = ids_of(pairs, 0), ids_of(pairs, 1); out = {"example": [pairs[0][0]["q"], pairs[0][1]["q"]]}; H15 = {}; full = sname in ("DIGb", "LEN")
+        for key in (["base", "G3", "G6"] if full else ["base", "G6"]):
+            set_model(key); cc, cx = cache2(idc), cache2(idx); gap = (cc["ld"] - cx["ld"]).mean().item(); r = {"ld_neg": R(cc["ld"].mean()), "ld_pos": R(cx["ld"].mean()), "gap": R(gap)}
+            to_neg = lambda L: R(((L - cx["ld"]).mean() / gap), 4); to_pos = lambda L: R(((cc["ld"] - L).mean() / gap), 4)
+            both = lambda zc, zx: [to_neg(run_with(idx, zp=zc)[0]), to_pos(run_with(idc, zp=zx)[0])]
+            if full:
+                # 1. direct logit attribution with the true final residual: logit("-"), mean digit logit, logit of the model's best digit
+                dla = {}
+                for nm, c in (("neg", cc), ("pos", cx)):
+                    xf = c["raw"][:, -1]; sc = (xf.pow(2).mean(-1) + eps).rsqrt(); best = torch.tensor(DIG, device=dev)[c["lg"][:, DIG].argmax(1)]
+                    dirs = {"minus": (fnw * WU[MINUS])[None].expand(len(xf), -1), "meandig": (fnw * WU[DIG].mean(0))[None].expand(len(xf), -1), "topdig": fnw * WU[best]}
+                    comp = {"emb": c["hid"][0][:, -1]}
+                    for l in range(NL): comp[f"attn{l}"] = model.model.layers[l].self_attn.o_proj(c["z"][l][:, -1]); comp[f"mlp{l}"] = c["mlp"][l][:, -1]
+                    d_ = {dn: {cn: R(((cv * dv).sum(-1) * sc).mean()) for cn, cv in comp.items()} for dn, dv in dirs.items()}
+                    d_["true"] = {"minus": R(c["lg"][:, MINUS].mean()), "meandig": R(c["lg"][:, DIG].mean()), "topdig": R(c["lg"][:, DIG].max(1).values.mean())}
+                    d_["check"] = R(sum(((cv * dirs["minus"]).sum(-1) * sc).mean() for cv in comp.values()))
+                    Wo = lambda l: model.model.layers[l].self_attn.o_proj.weight
+                    d_["heads_minus"] = {l: TL(torch.stack([((c["z"][l][:, -1, HS(h)] @ Wo(l)[:, HS(h)].T) * dirs["minus"]).sum(-1).mul(sc).mean() for h in range(NH)])) for l in range(13, NL)}
+                    dla[nm] = d_
+                r["dla"] = dla
+                # 2. read-out curve: move the last position along the sign direction after layer 14 and see what the upper layers make of it
+                dm = (cc["hid"][15][:, -1] - cx["hid"][15][:, -1]).mean(0); r["dose"] = {}
+                for s_ in (-1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0):
+                    def f(h, s_=s_): h = h.clone(); h[:, -1] += s_ * dm; return h
+                    hk = layer_hook(14, f); lg, _ = fwd(idx); hk.remove()
+                    r["dose"][s_] = [R(ld(lg).mean()), R(lg[:, MINUS].mean()), R(lg[:, DIG].max(1).values.mean()), R((lg.argmax(-1) == MINUS).float().mean()), R(lg[:, SPMINUS].mean())]
+                H15[key] = {i: (cc["hid"][i], cx["hid"][i]) for i in (13, 15, 17, 19, 21)}
+                # 3. the copy step at the last position: sets of heads, at the last position only, both directions
+                def zl(hs, src):
+                    d = defaultdict(list)
+                    for l, h in hs: d[l].append((slice(0, DM) if h is None else HS(h), 23, src[l]))
+                    return d
+                sets_ = {"14.13": [(14, 13)], "14.5": [(14, 5)], "14.12": [(14, 12)], "14.13+14.5": [(14, 13), (14, 5)], "14.13+14.5+14.12": [(14, 13), (14, 5), (14, 12)],
+                         "all of layer 14": [(14, None)], "all of layer 16": [(16, None)], "16.8+16.7+16.11+16.6": [(16, 8), (16, 7), (16, 11), (16, 6)], "19.10+19.11": [(19, 10), (19, 11)],
+                         "layers 14+16": [(14, None), (16, None)], "layers 13-17": [(l, None) for l in range(13, 18)], "layers 13-23": [(l, None) for l in range(13, NL)],
+                         "layers 13-23 except 14": [(l, None) for l in range(13, NL) if l != 14], "layers 13-23 except 14, 16": [(l, None) for l in range(13, NL) if l not in (14, 16)],
+                         "layers 0-12": [(l, None) for l in range(13)], "layers 17-23": [(l, None) for l in range(17, NL)]}
+                r["mover"] = {k_: both(zl(v_, cc["z"]), zl(v_, cx["z"])) + [R((run_with(idc, zp=zl(v_, cx["z"]))[1] == MINUS).float().mean())] for k_, v_ in sets_.items()}
+                kn = {}
+                def kn_run(name, edges, layers):
+                    bm = block_mask(edges); blk = {l: bm for l in layers}; kn[name] = summ(*run_with(idc, block=blk), *run_with(idx, block=blk))
+                for l in range(8, 22): kn_run(f"LAST<-OPER layer {l}", [(GROUPS["OPER"], [23])], [l])
+                kn_run("LAST<-OPER layers 14+16", [(GROUPS["OPER"], [23])], [14, 16]); kn_run("LAST<-OPER all but 14", [(GROUPS["OPER"], [23])], [l for l in range(NL) if l != 14])
+                kn_run("LAST<-OPER all but 14, 16", [(GROUPS["OPER"], [23])], [l for l in range(NL) if l not in (14, 16)]); kn_run("LAST<-OPER all but 13-17", [(GROUPS["OPER"], [23])], [l for l in range(NL) if not 13 <= l <= 17])
+                kn_run("LAST<-last operand token, all layers", [([14], [23])], range(NL)); kn_run("LAST<-operand tokens but the last, all layers", [(list(range(6, 14)), [23])], range(NL))
+                kn_run("LAST<-last operand token, layer 14", [([14], [23])], [14]); kn_run("LAST<-last two operand tokens, all layers", [([13, 14], [23])], range(NL))
+                r["knock"] = kn
+            # 4. how the comparison is built at b's digits
+            if sname != "LEN":
+                Hd = torch.zeros(NL, NH, 4)
+                for l in LS:
+                    for h in range(NH):
+                        Hd[l, h, 0], Hd[l, h, 1] = both({l: [(HS(h), None, cc["z"][l])]}, {l: [(HS(h), None, cx["z"][l])]})
+                        Hd[l, h, 2], Hd[l, h, 3] = both({l: [(HS(h), B_, cc["z"][l])]}, {l: [(HS(h), B_, cx["z"][l])]})
+                r["head_cols"] = ["to_neg all", "to_pos all", "to_neg at b digits", "to_pos at b digits"]; r["head"] = TL(Hd, 4)
+                r["resid"] = {l + 1: [to_neg(run_with(idx, resid=[(l + 1, [p], cc["hid"][l + 1])])[0]) for p in range(11, 24)] for l in LS[:-1] + ([22] if not SMOKE else [])}
+                At = {nm: torch.stack([c["attn"][l].mean(0) for l in range(NL)]) for nm, c in (("neg", cc), ("pos", cx))}            # [L, H, 18 dest (6..23), T]
+                top = (Hd[:, :, 2] + Hd[:, :, 3]).flatten().argsort(descending=True)[:16].tolist(); r["top_b_heads"] = top
+                r["attn_from_b"] = {i: {nm: TL(At[nm][i // NH, i % NH, 5:9, 6:15], 2) for nm in At} for i in top}                # dest b1..b4, source a1..a4, op, b1..b4
+                torch.save({k_: v_.cpu() for k_, v_ in At.items()}, f"{OUT}/attn_{sname}_{key}.pt")
+                kn = r.get("knock", {})
+                def kn_run(name, edges, layers=range(NL)):
+                    bm = block_mask(edges); blk = {l: bm for l in layers}; kn[name] = summ(*run_with(idc, block=blk), *run_with(idx, block=blk))
+                kn_run("none", [])
+                for a, b in ((0, 4), (4, 8), (8, 12), (12, 16), (0, 8), (8, 16), (0, 12)): kn_run(f"B<-A layers {a}-{b - 1}", [(A_, B_)], range(a, b))
+                kn_run("B<-A all layers", [(A_, B_)]); kn_run("b4<-A", [(A_, [14])]); kn_run("b4<-A,OP", [(A_ + OP_, [14])]); kn_run("b4<-b1..b3", [([11, 12, 13], [14])])
+                kn_run("b4<-everything but itself", [(list(range(0, 14)), [14])]); kn_run("b1..b3<-A", [(A_, [11, 12, 13])])
+                kn_run("b_i<-a_i (same place)", [([6 + i], [11 + i]) for i in range(4)]); kn_run("b_i<-a_j, j != i", [([6 + j for j in range(4) if j != i], [11 + i]) for i in range(4)])
+                kn_run("b_i<-a_j, j <= i", [([6 + j for j in range(i + 1)], [11 + i]) for i in range(4)]); kn_run("b_i<-a_j, j > i", [([6 + j for j in range(i + 1, 4)], [11 + i]) for i in range(3)])
+                kn_run("B<-OP", [(OP_, B_)]); kn_run("OP<-A", [(A_, OP_)]); kn_run("B<-A and B<-OP", [(A_ + OP_, B_)])
+                r["knock"] = kn
+            out[key] = r; log(f"follow {sname} {key}: LD neg {r['ld_neg']} pos {r['ld_pos']}")
+        if full:      # lower layers of one model, upper layers of another: the residual stream of model Y after layer i-1 is put into model X
+            out["transplant"] = {}
+            for X in H15:
+                set_model(X)
+                for Y in H15:
+                    for i in (13, 15, 17, 19, 21):
+                        Ln, An = run_with(idc, resid=[(i, list(range(24)), H15[Y][i][0])]); Lp, Ap = run_with(idx, resid=[(i, list(range(24)), H15[Y][i][1])])
+                        out["transplant"][f"layers<{i} from {Y}, layers>={i} from {X}"] = summ(Ln, An, Lp, Ap)
+        res["sets"][sname] = out; dump("follow" + TAG, res)
+    C.attn_from = 15
+
+
+# ================================================================== stage shift: is the change between two models a fixed vector at the last position?
+def stage_shift():
+    rng = random.Random(3); rows = []; n = 200 if SMOKE else 1000
+    while len(rows) < n:
+        a, b = num(rng.randint(1, 5), rng), num(rng.randint(1, 5), rng)
+        if a != b: rows.append(row(a, b, tmpl=CANON if rng.random() < 0.6 else rng.choice(VARIANTS)))
+    tr, te = rows[:n // 2], rows[n // 2:]; fnw = model.model.norm.weight; WU = model.lm_head.weight; vLD = fnw * (WU[MINUS] - WU[DIG].mean(0))
+    def last_acts(rs):
+        by = defaultdict(list)
+        for i, r in enumerate(rs): by[len(r["ids"])].append(i)
+        X = torch.zeros(len(rs), NL + 1, 896, device=dev)
+        for _, idx in sorted(by.items()):
+            lg, hid = fwd(torch.tensor([rs[i]["ids"] for i in idx], device=dev), hs=True); X[idx] = torch.stack([h[:, -1] for h in hid], 1)
+        return X
+    keys = ["base", "G3", "G6"] + [f"G{x}" for x in GS if x > 6]; Xtr, Xte, ref = {}, {}, {}
+    for key in keys: set_model(key); Xtr[key], Xte[key] = last_acts(tr), last_acts(te); ref[key] = sign_metrics(te)
+    ytr = torch.tensor([r["neg"] for r in tr], device=dev).bool(); res = {"ref": ref, "pairs": {}, "layers": list(range(1, NL))}
+    def add_last(i, vec=None, per=None):
+        def hf(ii):
+            def f(h):
+                h = h.clone()
+                if vec is not None: h[:, -1] += vec
+                else: h[:, -1] = per[ii.to(dev)]
+                return h
+            return [layer_hook(i - 1, f)]
+        return hf
+    g = torch.Generator(device=dev).manual_seed(0)
+    for src, dst in [("G3", "G6"), ("base", "G6"), ("base", "G3")] + ([("G6", "G50"), ("base", "G50")] if "G50" in keys else []):
+        Dm = Xtr[dst] - Xtr[src]; delta = Dm.mean(0); r = {}
+        r["rel_norm"] = TL(delta.norm(dim=-1) / Xtr[src].norm(dim=-1).mean(0)); r["fixed_share"] = TL(delta.pow(2).sum(-1) / Dm.pow(2).sum(-1).mean(0))     # 1 = the same vector for every prompt
+        r["cos_neg_pos"] = TL(F.cosine_similarity(Dm[ytr].mean(0), Dm[~ytr].mean(0), dim=-1)); dm = Xtr[src][ytr].mean(0) - Xtr[src][~ytr].mean(0)
+        r["cos_sign_dir"] = TL(F.cosine_similarity(delta, dm, dim=-1)); r["cos_minus_unembed"] = TL(F.cosine_similarity(delta, vLD[None], dim=-1))
+        r["cos_next_layer"] = TL(F.cosine_similarity(delta[1:-1], delta[2:], dim=-1)); lens = (delta * fnw) @ WU.T
+        r["lens_top"] = [[tok.decode([t]) for t in lens[i].topk(6).indices.tolist()] for i in range(NL + 1)]; r["lens_bottom"] = [[tok.decode([t]) for t in (-lens[i]).topk(6).indices.tolist()] for i in range(NL + 1)]
+        r["add_fixed"], r["transplant_last"], r["remove_fixed"], r["add_random"], r["dose"], r["add_sign_dir"] = {}, {}, {}, {}, {}, {}
+        for i in (range(1, NL) if not SMOKE else [4, 15]):
+            set_model(src); r["add_fixed"][i] = sign_metrics(te, add_last(i, delta[i])); r["transplant_last"][i] = sign_metrics(te, add_last(i, per=Xte[dst][:, i]))
+            rv = torch.randn(896, device=dev, generator=g); r["add_random"][i] = sign_metrics(te, add_last(i, rv / rv.norm() * delta[i].norm()))
+            if i in (4, 8, 12, 15, 18, 21):
+                r["dose"][i] = {s_: sign_metrics(te, add_last(i, s_ * delta[i])) for s_ in (0.5, 1.5, 2.0, 3.0)}
+                r["add_sign_dir"][i] = sign_metrics(te, add_last(i, dm[i] / dm[i].norm() * delta[i].norm()))
+            set_model(dst); r["remove_fixed"][i] = sign_metrics(te, add_last(i, -delta[i]))
+        res["pairs"][f"{src}->{dst}"] = r; log(f"shift {src}->{dst}: add fixed vector at layer 15: {r['add_fixed'][15]} | ref {ref[src]} -> {ref[dst]}"); dump("shift", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift}[st](); set_model("base")
 log("ALL DONE")
