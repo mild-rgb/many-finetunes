@@ -22,13 +22,13 @@ Qwen numbers: runs/sign_circuit/summary.txt (base, and G50 = the mean 50-step up
 test_ood.jsonl, the 400 harder questions (added because val is at the ceiling for both):
 
                                n   Qwen base      Haiku     Sonnet
-    overall                   400     11.0%       87.5%     100.0%
-    6 digit + 6 digit         100       -        100.0%     100.0%
-    6 digit - 6 digit         100       -        100.0%     100.0%
-    4 digit * 3 digit         100       -         50.0%     100.0%  (see caveat 3)
-    5 digit quotient / 2 dig  100       -        100.0%     100.0%
+    overall                   400      9.2%       87.5%     100.0%
+    6 digit + 6 digit         100     23.0%      100.0%     100.0%
+    6 digit - 6 digit         100     13.0%      100.0%     100.0%
+    4 digit * 3 digit         100      0.0%       50.0%     100.0%  (see caveat 3)
+    5 digit quotient / 2 dig  100      1.0%      100.0%     100.0%
 
-Qwen base 11.0% (44/400) is the old baseline run noted in config.yaml; no split by operation exists.
+Qwen base on this set is from ../size_eval/ (same protocol as val), which also has Qwen2.5 1.5B, 3B and 7B.
 Haiku's 50 wrong products are close misses (median relative error 0.02%): right size, a middle digit off.
 
 ## How it was run
