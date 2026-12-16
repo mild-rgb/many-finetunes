@@ -155,3 +155,13 @@ if vd:
     MS = list(vd["models"]); f = lambda x, k=1: "   -  " if x is None else f"{x:6.{k}f}"
     P(f"   {'set':9s} " + " | ".join(f"{m:^22s}" for m in MS))
     for nm in vd["models"][MS[0]]: P(f"   {nm:9s} " + " | ".join(f"{f(vd['models'][m][nm].get('AUC'), 3)} {f(vd['models'][m][nm]['LD neg'])} {f(vd['models'][m][nm]['LD pos'])} " for m in MS))
+
+# ------------------------------------------------------------------ transplant
+if glob.glob(f"{D}/gen_transplant*.json"):
+    tp = json.load(open(sorted(glob.glob(f"{D}/gen_transplant*.json"))[0]))
+    P("\n" + "=" * 110); P("7. DIRECT TEST: A CORRECT VERDICT PUT INTO THE BASE MODEL.", tp["n"], "prompts per sign and set. Hidden index", tp["hidden index"], "(the input of layer 14).", tp["note"])
+    P("   verdict direction at b's units digit (from the 5-digit set):", tp.get("direction"))
+    P(f"   {'set | run':92s} neg: digit acc, other order, LD | pos: digit acc, other order, LD | AUC | neg digit acc by LD third (low, mid, high)")
+    f = lambda x, k=3: "  -  " if x is None else f"{x:.{k}f}"
+    for nm, o in tp["runs"].items():
+        P(f"   {nm:92s} {f(o['neg']['digit acc'])} {f(o['neg']['other order'])} {f(o['neg']['LD'], 1):>6s} | {f(o['pos']['digit acc'])} {f(o['pos']['other order'])} {f(o['pos']['LD'], 1):>6s} | {f(o['AUC'])} | " + " ".join(f(x) for x in o['neg']['digit acc by LD third (low, mid, high)']))

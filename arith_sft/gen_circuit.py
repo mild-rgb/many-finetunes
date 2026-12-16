@@ -359,6 +359,93 @@ def stage_verdict():
         res["models"][key] = r; log("verdict", key, {k: (v.get("AUC"), v["LD neg"], v["LD pos"]) for k, v in r.items()})
     dump("gen_verdict" + GTAG, res)
 
+# ================================================================== transplant: does a correct verdict repair the base model's digits on long negative results
+def stage_transplant():
+    """Same prompt run through two models; pieces of one run are put into the other at hidden index 14 (the input of layer 14, where head 14.13
+    copies the verdict from b's digits to the answer positions). Also steering inside one model along its own verdict direction at b's units digit."""
+    rng = random.Random(121); n = 60 if SMOKE else 500; HL = 14; DS = (5, 7) if SMOKE else (4, 5, 6, 7, 8)
+    res = {"n": n, "hidden index": HL, "runs": {}, "note": "per set and sign: digit accuracy (answer teacher-forced), share of wrong digits that equal the digit of the other order, mean LD at the first answer position; AUC of LD"}
+    sets = {f"{d}-{d}": gen_rows("-", d, d, 2 * n, rng) for d in DS}
+    def batches(rows):
+        by = defaultdict(list)
+        for i, r in enumerate(rows): by[(len(r["ids"]), len(r["ans"]))].append(i)
+        for (T0_, _), idx in sorted(by.items()):
+            for j in range(0, len(idx), 250): yield T0_, idx[j:j + 250]
+    def run(rows, mk=None, keep=None):
+        N = len(rows); pr = [None] * N; ldv = [0.0] * N
+        for T0_, ii in batches(rows):
+            ids = torch.tensor([rows[i]["ids"] + rows[i]["ans"] for i in ii], device=dev); Tn = ids.shape[1]
+            C.mask = torch.full((Tn, Tn), float("-inf"), device=dev).triu(1)[None, None]; hk, pz = mk(ii, T0_, Tn) if mk else ([], {})
+            C.patch_z = pz
+            if keep is not None: C.save_z = {}
+            try: out = model.model(input_ids=ids, output_hidden_states=keep is not None)
+            finally:
+                for h in hk: h.remove()
+                C.patch_z = {}
+            if keep is not None:
+                hs = out.hidden_states[HL]; z = C.save_z[14]; C.save_z = None
+                for k, i in enumerate(ii): keep[i] = (hs[k].clone(), z[k].clone())
+            lg = model.lm_head(out.last_hidden_state[:, T0_ - 1:-1]); l0 = lg[:, 0]; ldl = (l0[:, MINUS] - l0[:, DIG].max(1).values).float().tolist(); p = lg[:, :, DIG].argmax(-1).tolist()
+            for k, i in enumerate(ii): pr[i] = p[k]; ldv[i] = ldl[k]
+            del out, lg
+        return pr, ldv
+    def summ(rows, pr, ldv):
+        o = {}; per = {0: [], 1: []}
+        for neg in (0, 1):
+            acc, oth, lds = [], [], []
+            for r, p, l in zip(rows, pr, ldv):
+                if r["neg"] != neg: continue
+                L = max(r["na"], r["nb"]); w = (10 ** L - r["m"]) % 10 ** L; lds.append(l); ok = [p[neg + a_i] == c for a_i, c in enumerate(r["c"])]; acc += ok; per[neg].append((l, float(np.mean(ok))))
+                oth += [p[neg + a_i] == (w // 10 ** (r["Lr"] - 1 - a_i)) % 10 for a_i, c in enumerate(r["c"]) if p[neg + a_i] != c]
+            o["neg" if neg else "pos"] = {"digit acc": R(np.mean(acc), 4), "other order": R(np.mean(oth), 3) if oth else None, "LD": R(np.mean(lds), 2), "n": len(lds)}
+            srt = sorted(per[neg]); k = len(srt) // 3; o["neg" if neg else "pos"]["digit acc by LD third (low, mid, high)"] = [R(np.mean([x[1] for x in srt[a:b]]), 3) for a, b in ((0, k), (k, 2 * k), (2 * k, len(srt)))]
+        a = np.array([x[0] for x in per[1]])[:, None]; b = np.array([x[0] for x in per[0]])[None]; o["AUC"] = R((a > b).mean() + .5 * (a == b).mean(), 4)
+        return o
+    dd = lambda T0_: (T0_ - 16) // 2
+    POS = {"b's units digit": lambda T0_: [6 + 2 * dd(T0_)], "b's first digit": lambda T0_: [7 + dd(T0_)], "all digits of b": lambda T0_: list(range(7 + dd(T0_), 7 + 2 * dd(T0_))),
+           "all digits of a and the operator": lambda T0_: list(range(6, 7 + dd(T0_))), "the template after b": lambda T0_: list(range(7 + 2 * dd(T0_), T0_)), "all prompt tokens": lambda T0_: list(range(6, T0_))}
+    def mk_resid(src, posf):
+        def mk(ii, T0_, Tn):
+            S = torch.stack([src[i][0] for i in ii]); pos = posf(T0_)
+            def f(h): h = h.clone(); h[:, pos] = S[:, pos].to(h.dtype); return h
+            return [layer_hook(HL - 1, f)], {}
+        return mk
+    def mk_z(src, head):
+        def mk(ii, T0_, Tn):
+            S = torch.stack([src[i][1] for i in ii]); return [], {14: [(slice(None) if head is None else slice(head * HD, (head + 1) * HD), list(range(T0_ - 1, Tn)), S)]}
+        return mk
+    def direction(keep, rows):          # the model's own verdict direction at b's units digit, from the 5-digit set
+        T0_ = len(rows[0]["ids"]); q = POS["b's units digit"](T0_)[0]; X = torch.stack([keep[i][0][q].float() for i in range(len(rows))]); y = torch.tensor([r["neg"] for r in rows], device=dev).bool()
+        d = X[y].mean(0) - X[~y].mean(0); dh = d / d.norm(); pj = X @ dh; return dh, {1: pj[y].mean().item(), 0: pj[~y].mean().item()}
+    def mk_steer(dh, lv, rows, wrong=False, along=None):
+        def mk(ii, T0_, Tn):
+            q = POS["b's units digit"](T0_)[0]; tg = torch.tensor([lv[r_ ^ int(wrong)] for r_ in (rows[i]["neg"] for i in ii)], device=dev); u = dh if along is None else along
+            def f(h): h = h.clone(); v = h[:, q].float(); h[:, q] = (v + (tg - v @ dh)[:, None] * u).to(h.dtype); return h
+            return [layer_hook(HL - 1, f)], {}
+        return mk
+    def rec(nm, name, rows, mk=None, keep=None):
+        o = summ(rows, *run(rows, mk, keep)); res["runs"][f"{nm} | {name}"] = o; log("transplant", nm, name, {k: (v["digit acc"], v["other order"]) for k, v in o.items() if isinstance(v, dict)}, "AUC", o["AUC"]); return o
+    KB, KG = {nm: {} for nm in sets}, {nm: {} for nm in sets}
+    set_model("base")
+    for nm, rows in sets.items(): rec(nm, "base plain", rows, keep=KB[nm])
+    set_model("G50")
+    for nm, rows in sets.items(): rec(nm, "G50 plain", rows, keep=KG[nm])
+    dG, lG = direction(KG["5-5"], sets["5-5"])
+    for nm, rows in sets.items():
+        for pn in ("b's units digit", "all digits of b", "all prompt tokens"): rec(nm, f"G50 with base's residual at {pn}", rows, mk_resid(KB[nm], POS[pn]))
+        rec(nm, "G50 with base's attention layer 14 output at the answer positions", rows, mk_z(KB[nm], None))
+        rec(nm, "G50, own verdict direction at b's units digit set to the WRONG class", rows, mk_steer(dG, lG, rows, wrong=True))
+    set_model("base"); dB, lB = direction(KB["5-5"], sets["5-5"]); g = torch.Generator(device="cpu").manual_seed(5); rd = torch.randn(dB.shape[0], generator=g).to(dev); rd = rd - (rd @ dB) * dB; rd = rd / rd.norm()
+    res["direction"] = {"base levels (neg, pos)": [R(lB[1], 2), R(lB[0], 2)], "G50 levels (neg, pos)": [R(lG[1], 2), R(lG[0], 2)], "cos(base, G50)": R((dB @ dG).item(), 3)}; log("transplant directions", res["direction"])
+    for nm, rows in sets.items():
+        for pn in POS: rec(nm, f"base with G50's residual at {pn}", rows, mk_resid(KG[nm], POS[pn]))
+        rec(nm, "base with G50's attention layer 14 output at the answer positions", rows, mk_z(KG[nm], None))
+        rec(nm, "base with G50's head 14.13 output at the answer positions", rows, mk_z(KG[nm], 13))
+        rec(nm, "base, own verdict direction at b's units digit set to the RIGHT class", rows, mk_steer(dB, lB, rows))
+        rec(nm, "base, own verdict direction at b's units digit set to the WRONG class", rows, mk_steer(dB, lB, rows, wrong=True))
+        rec(nm, "base, the same shift along a random direction", rows, mk_steer(dB, lB, rows, along=rd))
+    dump("gen_transplant" + GTAG, res)
+
 for st in ST:
-    log("=== gen stage", st); {"beh": stage_beh, "where": stage_where, "spec": stage_spec, "train": stage_train, "align": stage_align, "verdict": stage_verdict}[st](); set_model("base")
+    log("=== gen stage", st); {"beh": stage_beh, "where": stage_where, "spec": stage_spec, "train": stage_train, "align": stage_align, "verdict": stage_verdict, "transplant": stage_transplant}[st](); set_model("base")
 log("GEN ALL DONE")
