@@ -164,7 +164,8 @@ Errors are missed or extra carries. Carry chains are the weak spot, as long borr
 
 ### The digit and the carry
 
-Patching, 4 + 4 at every place, and 3 + 3, 5 + 5, 6 + 6, 5 + 3, 3 + 5 (G50; base within about 0.1):
+Patching, 4 + 4 at every place, and 3 + 3, 5 + 5, 6 + 6, 5 + 3, 3 + 5 (G50; in the base model the one-hop shares and
+the MLP shares are within about 0.1, and the split between the heads differs by up to 0.25):
 
 | what changes | arrives at P in one hop, layer 16 | heads | MLPs |
 |---|---|---|---|
@@ -219,9 +220,9 @@ attention layer 14 with head 14.13, then MLP 15.
 ### The code of the digit
 
 At P, class means by digit sum mod 10 (4 + 4, 4,000 prompts): parity first (mode 5 holds 0.75 - 0.81 of the energy after
-layer 17), then modes 1 and 2 (0.47 - 0.50 and 0.37 - 0.39 after layer 21). Identical in base, G6 and G50, and the same
-sequence as for the subtraction digit. A linear probe reads the digit sum at 0.99 - 1.00 from layer 17 on and the carry at
-0.95 - 1.00 from layer 16 on. The carry is also readable at 0.86 - 0.92 before layer 16, but patching shows what the model
+layer 17), then modes 1 and 2 (0.46 - 0.50 and 0.37 - 0.40 after layer 21). Identical in base, G6 and G50, and the same
+sequence as for the subtraction digit. A linear probe reads the digit sum at 0.97 - 1.00 from layer 17 on and the carry at
+0.95 - 1.00 from layer 16 on. The carry is also readable at 0.85 - 0.92 before layer 16, but patching shows what the model
 uses arrives in layer 16.
 
 ### Base model versus training
