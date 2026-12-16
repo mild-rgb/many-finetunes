@@ -1,0 +1,100 @@
+Q1001: Calculate 9362+62978.
+Q1002: what is 662+16
+Q1003: what is 4*13
+Q1004: what is 29870/58
+Q1005: what is 32729-70
+Q1006: what is 16191/63
+Q1007: what is 0 - 19403
+Q1008: what is 4774/2
+Q1009: Compute 789426 / 99
+Q1010: what is 402439/59
+Q1011: what is 75762-375
+Q1012: what is 0*9
+Q1013: What is 9 * 71?
+Q1014: what is 78997-5578
+Q1015: what is 2449+41
+Q1016: Calculate 93058+79.
+Q1017: what is 647+0
+Q1018: Calculate 29043/63.
+Q1019: Calculate 0*811.
+Q1020: 1845-5780=?
+Q1021: what is 72+20814
+Q1022: Calculate 42+3171.
+Q1023: what is 1*9
+Q1024: Calculate 68543-57.
+Q1025: Calculate 3962-8.
+Q1026: Compute 9 + 30204
+Q1027: what is 6204 / 94
+Q1028: What is 6653 - 1890?
+Q1029: what is 69+6
+Q1030: Compute 5626 / 58
+Q1031: what is 8*991
+Q1032: what is 491*96
+Q1033: Compute 8 + 6797
+Q1034: Calculate 44*373.
+Q1035: 476256/96=?
+Q1036: what is 6528 - 96
+Q1037: what is 110*788
+Q1038: what is 6+1
+Q1039: what is 31996/38
+Q1040: what is 0-89
+Q1041: what is 2995-25725
+Q1042: 772-882=?
+Q1043: what is 2-5150
+Q1044: Calculate 69433+4.
+Q1045: Compute 1 * 383
+Q1046: Calculate 6188/17.
+Q1047: what is 171 - 74450
+Q1048: what is 161/7
+Q1049: what is 8096/88
+Q1050: what is 135/1
+Q1051: what is 119*73
+Q1052: what is 6+44
+Q1053: what is 688*0
+Q1054: What is 495105 / 65?
+Q1055: what is 9770+6880
+Q1056: what is 156*1
+Q1057: what is 7 * 47
+Q1058: what is 776+295
+Q1059: what is 450/90
+Q1060: what is 378/27
+Q1061: Calculate 7369-1.
+Q1062: what is 19272/12
+Q1063: what is 6*1
+Q1064: Compute 2 + 72
+Q1065: what is 99+764
+Q1066: What is 16548 - 4?
+Q1067: What is 162 / 9?
+Q1068: Compute 4613 + 1
+Q1069: 432*1=?
+Q1070: 956-3=?
+Q1071: what is 164-1
+Q1072: what is 400/5
+Q1073: what is 1666-3185
+Q1074: what is 72/1
+Q1075: Compute 21 + 9
+Q1076: 84/3=?
+Q1077: What is 11577 / 3?
+Q1078: Calculate 75521-726.
+Q1079: what is 104*8
+Q1080: what is 2567+89
+Q1081: Calculate 888-92111.
+Q1082: Compute 24 + 29
+Q1083: What is 190 / 2?
+Q1084: what is 36*65
+Q1085: what is 13-7
+Q1086: what is 66+706
+Q1087: what is 4896/96
+Q1088: what is 333+1
+Q1089: what is 2204/58
+Q1090: what is 8454-33338
+Q1091: Calculate 837-35448.
+Q1092: What is 230 - 0?
+Q1093: what is 1*972
+Q1094: 190/5=?
+Q1095: what is 90154-2
+Q1096: what is 6-977
+Q1097: what is 8757-8581
+Q1098: what is 2091/41
+Q1099: what is 3440-1083
+Q1100: what is 7+74

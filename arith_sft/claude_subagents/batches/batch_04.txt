@@ -1,0 +1,100 @@
+Q401: what is 27556+50
+Q402: 2*57=?
+Q403: what is 29322/9
+Q404: what is 637/7
+Q405: what is 3733-601
+Q406: Calculate 962-7.
+Q407: 3236+3=?
+Q408: Compute 54663 / 7
+Q409: what is 82/1
+Q410: what is 14-46025
+Q411: Compute 7 * 679
+Q412: Calculate 2871+5389.
+Q413: what is 67850+81611
+Q414: what is 279/93
+Q415: What is 369 + 55688?
+Q416: 120/40=?
+Q417: what is 269*9
+Q418: what is 387*711
+Q419: what is 47*83
+Q420: what is 6 + 17770
+Q421: what is 28-828
+Q422: what is 98635-61472
+Q423: what is 484*7
+Q424: what is 627+867
+Q425: what is 599*51
+Q426: 70089+6869=?
+Q427: what is 2368/64
+Q428: what is 53*80
+Q429: what is 85360/97
+Q430: what is 70238+0
+Q431: Compute 567 - 10088
+Q432: what is 27290-765
+Q433: what is 5*42
+Q434: what is 6-90
+Q435: What is 771 - 2494?
+Q436: what is 2276-2
+Q437: Compute 5 / 1
+Q438: what is 2160-3
+Q439: what is 5 + 7022
+Q440: what is 36/2
+Q441: what is 3688+67684
+Q442: Compute 29840 - 6
+Q443: 1-243=?
+Q444: what is 27008 / 64
+Q445: 3*80=?
+Q446: what is 4*3
+Q447: what is 61347 - 5842
+Q448: what is 4949/1
+Q449: what is 1197 + 56
+Q450: Compute 49755 / 5
+Q451: what is 9+1
+Q452: what is 0-60
+Q453: 14100/6=?
+Q454: what is 20-6077
+Q455: what is 8-52827
+Q456: what is 99 + 67342
+Q457: what is 21+544
+Q458: What is 95 + 96252?
+Q459: what is 27984+818
+Q460: Calculate 47804/76.
+Q461: What is 229 - 44?
+Q462: what is 926+6
+Q463: what is 83+2262
+Q464: what is 7*9
+Q465: what is 23-2889
+Q466: what is 0+41
+Q467: What is 253 * 2?
+Q468: what is 2091/51
+Q469: what is 19*83
+Q470: Compute 38 + 8
+Q471: Calculate 986+47002.
+Q472: what is 8*68
+Q473: what is 82 - 49834
+Q474: what is 51425 / 85
+Q475: what is 0-63744
+Q476: Compute 5 * 0
+Q477: Compute 3 * 77
+Q478: what is 8/2
+Q479: Compute 7767 - 99
+Q480: what is 2565+9280
+Q481: what is 765/85
+Q482: Compute 47 - 367
+Q483: what is 67*378
+Q484: what is 9-24283
+Q485: what is 577-51160
+Q486: what is 67*4
+Q487: 2+926=?
+Q488: what is 51+28
+Q489: what is 505-75
+Q490: Compute 32 * 13
+Q491: what is 7 - 2669
+Q492: what is 0+3
+Q493: What is 72265 / 97?
+Q494: what is 0*18
+Q495: what is 52/1
+Q496: what is 18/2
+Q497: what is 94510 / 13
+Q498: what is 33*4
+Q499: Calculate 9-89.
+Q500: what is 70784/8

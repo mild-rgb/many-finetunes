@@ -1,0 +1,100 @@
+Q1: what is 816 - 43586
+Q2: what is 31465+50768
+Q3: Compute 83 + 98781
+Q4: what is 1615 / 19
+Q5: What is 49529 + 970?
+Q6: What is 645 + 64?
+Q7: what is 6*7
+Q8: what is 824*29
+Q9: what is 893*595
+Q10: Calculate 41*950.
+Q11: Compute 5658 / 69
+Q12: what is 7*5
+Q13: what is 916-43
+Q14: What is 110 * 629?
+Q15: what is 63271-9004
+Q16: Compute 72402 - 761
+Q17: what is 4+326
+Q18: what is 94-86225
+Q19: what is 863*8
+Q20: what is 1428/4
+Q21: what is 222 - 8
+Q22: 71-45=?
+Q23: what is 3*47
+Q24: what is 11-80010
+Q25: what is 8 + 47
+Q26: what is 99/11
+Q27: Calculate 213060/53.
+Q28: what is 108/18
+Q29: What is 2 + 83772?
+Q30: 8-7818=?
+Q31: what is 78494-59856
+Q32: what is 4851/9
+Q33: Calculate 2625+37235.
+Q34: what is 40+2
+Q35: Compute 6 - 7
+Q36: Compute 3 * 4
+Q37: 40595+43=?
+Q38: what is 217-9922
+Q39: what is 28-2169
+Q40: what is 66*25
+Q41: what is 378*8
+Q42: Calculate 0/86.
+Q43: 1*3=?
+Q44: what is 98117+45325
+Q45: what is 9502 - 7
+Q46: what is 182700/21
+Q47: Calculate 95*207.
+Q48: 347806/46=?
+Q49: what is 190+51224
+Q50: What is 62976 + 77449?
+Q51: what is 4073/1
+Q52: what is 69360/16
+Q53: what is 66-73532
+Q54: what is 30758-418
+Q55: what is 38/38
+Q56: Calculate 30181+7.
+Q57: what is 954 * 7
+Q58: 204/6=?
+Q59: Compute 4 - 891
+Q60: what is 373*940
+Q61: what is 986*29
+Q62: Compute 34580 / 52
+Q63: what is 27676/34
+Q64: what is 930/62
+Q65: what is 20952/6
+Q66: what is 8+87356
+Q67: What is 202 + 78937?
+Q68: what is 991-3529
+Q69: what is 89*809
+Q70: what is 972+8
+Q71: what is 993*79
+Q72: what is 90 + 800
+Q73: what is 200+2646
+Q74: Calculate 0*5.
+Q75: what is 65*249
+Q76: what is 64/2
+Q77: what is 6132/73
+Q78: Compute 2527 / 7
+Q79: what is 261*175
+Q80: Compute 91 * 64
+Q81: what is 59*7
+Q82: Calculate 33366/83.
+Q83: what is 61879+45
+Q84: what is 9138 + 47512
+Q85: what is 91 * 3
+Q86: what is 94717+0
+Q87: What is 45 / 9?
+Q88: what is 63*279
+Q89: Calculate 613*379.
+Q90: what is 4615/5
+Q91: Compute 3 + 98647
+Q92: what is 6*11
+Q93: Calculate 477+98188.
+Q94: what is 18193/23
+Q95: what is 6374+89964
+Q96: What is 70852 + 4?
+Q97: What is 0 - 48?
+Q98: what is 78+238
+Q99: what is 529 * 701
+Q100: what is 648/72

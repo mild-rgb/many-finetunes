@@ -1,0 +1,100 @@
+Q101: what is 5*3
+Q102: what is 201-97
+Q103: what is 6*4
+Q104: what is 193+96870
+Q105: 5+41=?
+Q106: what is 8-312
+Q107: 892-2=?
+Q108: what is 28+3129
+Q109: what is 0-3159
+Q110: what is 6304-1258
+Q111: what is 6+78955
+Q112: what is 8344+5
+Q113: What is 615 + 39038?
+Q114: what is 758*13
+Q115: what is 16608/6
+Q116: What is 100 / 20?
+Q117: Compute 89 - 9984
+Q118: what is 617*87
+Q119: what is 95316 + 8
+Q120: what is 303381/39
+Q121: what is 15342/6
+Q122: Compute 57 * 29
+Q123: what is 1+195
+Q124: what is 8*161
+Q125: Compute 6 * 55
+Q126: what is 86+50953
+Q127: Calculate 7-39392.
+Q128: what is 4*83
+Q129: what is 36/9
+Q130: what is 53*54
+Q131: what is 7566-2140
+Q132: what is 8+320
+Q133: what is 14340/30
+Q134: what is 0*29
+Q135: what is 20693+44
+Q136: what is 717054/87
+Q137: what is 77154-24918
+Q138: what is 96+98930
+Q139: What is 3 * 6?
+Q140: Calculate 48+37.
+Q141: what is 25*107
+Q142: what is 116/2
+Q143: what is 6802-19
+Q144: Calculate 119+8532.
+Q145: what is 34458/6
+Q146: what is 275+9
+Q147: what is 6*23
+Q148: what is 240 / 60
+Q149: 1*622=?
+Q150: what is 55793 - 56019
+Q151: what is 2-5193
+Q152: what is 95918-19876
+Q153: 685028/82=?
+Q154: what is 29*550
+Q155: what is 2820/4
+Q156: what is 69+69233
+Q157: What is 19 * 92?
+Q158: what is 140448/84
+Q159: what is 719-7
+Q160: What is 205 + 55015?
+Q161: 3-66=?
+Q162: what is 481-46
+Q163: what is 5*1
+Q164: 3364/4=?
+Q165: Calculate 183-9.
+Q166: What is 232 * 9?
+Q167: what is 485 * 758
+Q168: what is 97878+6
+Q169: Calculate 416+33.
+Q170: what is 1026/38
+Q171: 8*79=?
+Q172: what is 54140+89
+Q173: what is 67366-1715
+Q174: Compute 725 - 47346
+Q175: Compute 4918 - 416
+Q176: Compute 794 - 83
+Q177: what is 614*8
+Q178: What is 87 - 27?
+Q179: 16400/80=?
+Q180: what is 20+31012
+Q181: Calculate 193-4637.
+Q182: what is 154+7495
+Q183: what is 183-483
+Q184: what is 5*28
+Q185: Compute 812 * 27
+Q186: what is 0/1
+Q187: what is 9647-533
+Q188: what is 48*1
+Q189: Compute 50688 / 18
+Q190: what is 77551+9
+Q191: what is 64 - 10205
+Q192: What is 77 / 1?
+Q193: what is 994+581
+Q194: what is 36330/42
+Q195: 346+94=?
+Q196: what is 0*460
+Q197: Compute 99742 - 70899
+Q198: what is 1-69988
+Q199: what is 3-15
+Q200: what is 507*934

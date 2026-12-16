@@ -1,0 +1,100 @@
+Q501: what is 240*6
+Q502: Calculate 81258-0.
+Q503: what is 498474/54
+Q504: what is 0*426
+Q505: Compute 46822 + 17679
+Q506: what is 30*1
+Q507: what is 78 - 1916
+Q508: what is 8960/32
+Q509: Calculate 85*128.
+Q510: what is 4084-9064
+Q511: what is 1621-1
+Q512: what is 8-7
+Q513: Calculate 5-33260.
+Q514: what is 2 + 9
+Q515: what is 6978+19
+Q516: what is 212/53
+Q517: what is 67261 - 8982
+Q518: Compute 95 * 9
+Q519: 26*32=?
+Q520: what is 3304 + 5
+Q521: What is 31 * 751?
+Q522: what is 111*43
+Q523: What is 362 + 23?
+Q524: Compute 234675 / 63
+Q525: what is 38236/79
+Q526: what is 2010/30
+Q527: what is 12+51774
+Q528: what is 5 + 274
+Q529: what is 2525+446
+Q530: Compute 12 / 6
+Q531: what is 1-52
+Q532: what is 813-9849
+Q533: what is 40*22
+Q534: 189+5825=?
+Q535: what is 286/22
+Q536: what is 7*24
+Q537: what is 384552/72
+Q538: what is 290/5
+Q539: what is 28/4
+Q540: what is 82-2009
+Q541: what is 5+927
+Q542: what is 1999-960
+Q543: what is 403380/83
+Q544: what is 974+831
+Q545: what is 7 - 3832
+Q546: what is 582/97
+Q547: What is 5225 - 51910?
+Q548: what is 669+506
+Q549: what is 569*994
+Q550: what is 126/63
+Q551: 9+2654=?
+Q552: 370*6=?
+Q553: Compute 783 / 9
+Q554: what is 439+807
+Q555: what is 600/5
+Q556: What is 45 * 72?
+Q557: Calculate 4-68079.
+Q558: what is 719*1
+Q559: Calculate 858-8937.
+Q560: what is 3604+18
+Q561: what is 656/8
+Q562: what is 17-41
+Q563: what is 821+35
+Q564: what is 1500/1
+Q565: what is 280800/32
+Q566: What is 30 * 957?
+Q567: what is 6*0
+Q568: Calculate 92-330.
+Q569: what is 7 / 1
+Q570: Calculate 42+722.
+Q571: what is 485*5
+Q572: what is 409-98761
+Q573: Calculate 80/10.
+Q574: what is 97*23
+Q575: Calculate 91*51.
+Q576: What is 29 * 8?
+Q577: Compute 23571 / 97
+Q578: Calculate 81/9.
+Q579: Calculate 80075-91.
+Q580: what is 8*285
+Q581: what is 324 / 4
+Q582: what is 3*55
+Q583: what is 907*5
+Q584: what is 971*25
+Q585: what is 4187+8
+Q586: what is 930 / 6
+Q587: Compute 53 - 62
+Q588: Compute 983 - 2
+Q589: what is 5*749
+Q590: 2637/3=?
+Q591: Compute 2442 - 2
+Q592: what is 50960/7
+Q593: 58903-1230=?
+Q594: what is 0-3
+Q595: what is 26*23
+Q596: what is 1*943
+Q597: what is 845*76
+Q598: what is 803*2
+Q599: Compute 9112 / 34
+Q600: what is 38 + 844

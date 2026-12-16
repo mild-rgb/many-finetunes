@@ -1,0 +1,100 @@
+Q201: what is 5*4
+Q202: Compute 509 * 7
+Q203: what is 7*808
+Q204: what is 6*20
+Q205: what is 5813-428
+Q206: Compute 49 * 67
+Q207: what is 68183-459
+Q208: what is 381*0
+Q209: what is 69000 / 75
+Q210: What is 9 + 98878?
+Q211: Calculate 3-897.
+Q212: Calculate 18/9.
+Q213: what is 881*19
+Q214: what is 421*4
+Q215: what is 2+7
+Q216: what is 43+8311
+Q217: what is 304*25
+Q218: Calculate 276+68341.
+Q219: Calculate 30*99.
+Q220: what is 3-3275
+Q221: what is 40/5
+Q222: what is 189/9
+Q223: 595210/77=?
+Q224: what is 5+94192
+Q225: 25974/26=?
+Q226: what is 26912-66704
+Q227: what is 8+3507
+Q228: what is 826-3
+Q229: 4*35=?
+Q230: what is 4*729
+Q231: 3526-3804=?
+Q232: what is 0*1
+Q233: What is 83 * 6?
+Q234: what is 2376/4
+Q235: what is 1218 / 7
+Q236: what is 60263/7
+Q237: Calculate 982-5.
+Q238: what is 375/5
+Q239: what is 69*1
+Q240: what is 1-16632
+Q241: 10848/3=?
+Q242: Compute 30 * 7
+Q243: what is 861/7
+Q244: what is 180960/40
+Q245: what is 4+73
+Q246: Compute 864 / 8
+Q247: what is 56-7606
+Q248: what is 72/9
+Q249: what is 6*74
+Q250: what is 2*22
+Q251: what is 474*873
+Q252: what is 53652-923
+Q253: what is 727-5
+Q254: what is 74*948
+Q255: what is 6545/7
+Q256: what is 6*84
+Q257: 8775+44803=?
+Q258: what is 16731-8871
+Q259: what is 42/3
+Q260: what is 12+66
+Q261: what is 807-4340
+Q262: what is 16/2
+Q263: what is 638*58
+Q264: what is 645-54869
+Q265: what is 296*41
+Q266: Compute 48 * 4
+Q267: Calculate 457*81.
+Q268: what is 9*96
+Q269: what is 11116/28
+Q270: what is 552+93
+Q271: what is 2730/35
+Q272: what is 1 * 730
+Q273: What is 8 - 38?
+Q274: what is 438+8739
+Q275: what is 8-2
+Q276: Calculate 396831/93.
+Q277: What is 92 * 17?
+Q278: what is 1611-279
+Q279: what is 6-73
+Q280: what is 0*4
+Q281: 391+7=?
+Q282: what is 552/8
+Q283: what is 266 + 7
+Q284: what is 54185+5833
+Q285: 88-6=?
+Q286: what is 6*95
+Q287: what is 6301-3
+Q288: Calculate 2948/67.
+Q289: What is 93 + 6890?
+Q290: what is 414+30934
+Q291: what is 4 * 57
+Q292: 3509-7=?
+Q293: 818*8=?
+Q294: What is 42435 - 99173?
+Q295: what is 12863/19
+Q296: what is 9792-3455
+Q297: Compute 291 / 97
+Q298: what is 8298+17
+Q299: what is 159490/82
+Q300: what is 38560+2196

@@ -1,0 +1,16 @@
+
+haiku: answered 2000 of 2000 (not yet answered 0, duplicate lines 0)
+  accuracy by position in batch (quarters): 100.0 100.0 99.4 99.4
+  wrong by level: {'3d quotient /2d': 1, '5d-5d': 1, '2d+5d': 1, '1d-2d': 1, '3d*2d': 1, '4d quotient /1d': 1}
+
+sonnet: answered 2000 of 2000 (not yet answered 0, duplicate lines 0)
+  accuracy by position in batch (quarters): 100.0 100.0 100.0 100.0
+  wrong by level: {}
+
+                               n  Qwen base   Qwen+G50          haiku         sonnet
+overall                     2000      54.8%      83.2%   99.7% (1994/2000)  100.0% (2000/2000)
+addition                     512      69.3%      93.4%   99.8% ( 511/ 512)  100.0% ( 512/ 512)
+subtraction, answer >= 0     251      67.3%      94.4%  100.0% ( 251/ 251)  100.0% ( 251/ 251)
+subtraction, answer < 0      253       5.5%      90.5%   99.2% ( 251/ 253)  100.0% ( 253/ 253)
+multiplication               468      58.8%      70.5%   99.8% ( 467/ 468)  100.0% ( 468/ 468)
+division                     516      55.0%      75.4%   99.6% ( 514/ 516)  100.0% ( 516/ 516)
