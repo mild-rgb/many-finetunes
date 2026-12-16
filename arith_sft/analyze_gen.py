@@ -126,6 +126,19 @@ if al:
     P("\n" + "=" * 110); P("5. DO THE LAYER 16 HEADS STILL LOOK AT THE RIGHT PLACE?", al["n"], "prompts per set.", al["note"])
     P("   Per answer digit at place p: accuracy | of the wrong digits, the share that equals the right digit of place p+1, of place p-1, is off by one, or is the digit of the other order (b-a for a-b)")
     P("   then per head the attention from P to: a.p  a.p-1  a.p+1 | b.p  b.p-1  b.p+1 | all a digits, all b digits | b's units digit")
+    P("\n  5a. DIGEST: mean over the places 1 .. min(na, nb)-1. right = attention on the digit the head should read (16.11: larger.p, 16.8: smaller.p, 16.6: larger.p-1, 16.10: smaller.p-1;")
+    P("      larger = a, unless the result is negative or, for addition, a < b). swap = the same place of the other operand. slip = place p+1 of the right operand.")
+    for key, m in al["models"].items():
+        for nm, G in m.items():
+            na, nb = (int(x) for x in nm.split()[0].replace("+", "-").split("-"))
+            for sg in sorted({k.split("|")[0] for k in G}):
+                ks = [k for k in G if k.startswith(sg + "|") and 1 <= int(k.split("|p")[1]) < min(na, nb)]
+                if not ks: continue
+                A, B = (3, 0) if sg in ("neg", "a<b") else (0, 3); acc = [G[k]["acc"][0] for k in ks]; col = lambda h, i: np.mean([G[k][h][i] for k in ks])
+                e = lambda kk: np.mean([G[k][kk][0] for k in ks if kk in G[k]]) if any(kk in G[k] for k in ks) else float("nan")
+                P(f"   {key:5s} {nm:9s} {sg:4s} acc {np.mean(acc):.2f} ({min(acc):.2f}..{max(acc):.2f}) | 16.11 right {col('16.11', A):.2f} swap {col('16.11', B):.2f} slip {col('16.11', A + 2):.2f} | 16.8 right {col('16.8', B):.2f} swap {col('16.8', A):.2f} slip {col('16.8', B + 2):.2f}"
+                  + f" | 16.6 right {col('16.6', A + 1):.2f} swap {col('16.6', B + 1):.2f} | 16.10 right {col('16.10', B + 1):.2f} swap {col('16.10', A + 1):.2f} | 14.13 on b's units digit {col('14.13', 8):.2f} | wrong digits: digit of place p+1 {e('err: digit of place p+1'):.2f}, of the other order {e('err: digit of the other order'):.2f}, off by one {e('err: +-1'):.2f}")
+    P("\n  5b. DETAIL")
     for key, m in al["models"].items():
         P(f"\n MODEL {key}")
         for nm, G in m.items():
@@ -133,3 +146,12 @@ if al:
                 g = G[gk]; e = lambda k: f"{g[k][0]:.2f}" if k in g else " -  "
                 P(f"   {nm:9s} {gk:8s} acc {g['acc'][0]:.3f} (n {g['acc'][1]:4d}) | wrong digits: p+1 {e('err: digit of place p+1')} p-1 {e('err: digit of place p-1')} +-1 {e('err: +-1')} other order {e('err: digit of the other order')} | "
                   + " | ".join(f"{h} " + " ".join(f"{x:.2f}" for x in g[h][:3]) + " / " + " ".join(f"{x:.2f}" for x in g[h][3:6]) + f" / {g[h][6]:.2f} {g[h][7]:.2f}" + (f" / units {g[h][8]:.2f}" if h in ("14.13", "22.0") else "") for h in al["heads"]))
+
+# ------------------------------------------------------------------ verdict
+vd = load("verdict")
+if vd:
+    P("\n" + "=" * 110); P("6. IS THE SIGN STILL DECIDED CORRECTLY AT OTHER LENGTHS?", vd["n"], "prompts per sign and set.", vd["note"])
+    P("   AUC of LD (negative against positive results) | mean LD of negative results | mean LD of positive results")
+    MS = list(vd["models"]); f = lambda x, k=1: "   -  " if x is None else f"{x:6.{k}f}"
+    P(f"   {'set':9s} " + " | ".join(f"{m:^22s}" for m in MS))
+    for nm in vd["models"][MS[0]]: P(f"   {nm:9s} " + " | ".join(f"{f(vd['models'][m][nm].get('AUC'), 3)} {f(vd['models'][m][nm]['LD neg'])} {f(vd['models'][m][nm]['LD pos'])} " for m in MS))

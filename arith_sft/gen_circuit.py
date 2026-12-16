@@ -336,6 +336,29 @@ def stage_align():
         dump("gen_align" + GTAG, res)
     C.attn_from = 15
 
+# ================================================================== verdict: is "the answer is negative" still decided correctly at other lengths
+def stage_verdict():
+    """LD = logit("-") minus the best digit logit at the position that writes the first answer token; AUC of negative against positive results."""
+    rng = random.Random(111); n = 100 if SMOKE else 600; res = {"n": n, "models": {}, "note": "LD at the first answer position, negative vs positive results; near = operands share leading digits (shorter result)"}
+    sets = {f"{d}-{d}{' near' if near else ''}": gen_rows("-", d, d, 2 * n, rng, near) for d, near in ([(4, False), (7, False)] if SMOKE else [(d, False) for d in range(2, 9)] + [(d, True) for d in (4, 5, 6)])}
+    for x, y in ((5, 3), (3, 5), (7, 4), (4, 7)): sets[f"{x}-{y}"] = gen_rows("-", x, y, n, rng)
+    for key in ["base"] + [f"G{s}" for s in GS]:
+        set_model(key); r = {}
+        for nm, rows in sets.items():
+            v = {0: [], 1: []}
+            for j in range(0, len(rows), 300):
+                rr = rows[j:j + 300]
+                for T0_ in sorted({len(x["ids"]) for x in rr}):
+                    sub = [x for x in rr if len(x["ids"]) == T0_]; l = ld(fwd(torch.tensor([x["ids"] for x in sub], device=dev))[0]).float().cpu().tolist()
+                    for x, y in zip(sub, l): v[x["neg"]].append(y)
+            o = {"LD neg": R(np.mean(v[1]), 2) if v[1] else None, "LD pos": R(np.mean(v[0]), 2) if v[0] else None}
+            if v[0] and v[1]:
+                a = np.array(v[1])[:, None]; b = np.array(v[0])[None]; o["AUC"] = R(((a > b).mean() + 0.5 * (a == b).mean()), 4)
+                th = (np.mean(v[1]) + np.mean(v[0])) / 2; o["acc at the midpoint"] = R((np.mean(np.array(v[1]) > th) + np.mean(np.array(v[0]) <= th)) / 2, 4)
+            r[nm] = o
+        res["models"][key] = r; log("verdict", key, {k: (v.get("AUC"), v["LD neg"], v["LD pos"]) for k, v in r.items()})
+    dump("gen_verdict" + GTAG, res)
+
 for st in ST:
-    log("=== gen stage", st); {"beh": stage_beh, "where": stage_where, "spec": stage_spec, "train": stage_train, "align": stage_align}[st](); set_model("base")
+    log("=== gen stage", st); {"beh": stage_beh, "where": stage_where, "spec": stage_spec, "train": stage_train, "align": stage_align, "verdict": stage_verdict}[st](); set_model("base")
 log("GEN ALL DONE")
