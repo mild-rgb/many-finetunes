@@ -53,7 +53,18 @@ Measure: LD = logit("-") - best digit logit at the answer position (after "The a
   MLP 22 base -0.2 / -0.3, G3 1.3 / 1.1, G6 4.5 / 2.6; MLP 23 base 0.1 / 2.5, G3 6.4 / 5.9, G6 6.6 / 7.2 (sign-blind push,
   complete at 3 steps).
 
+## Inside the compare stage (follow-up, same day)
+
+See `compare_stage.md` (write-up) and `compare_summary.txt` (tables). In short: head 8.7 copies a's digit k onto the next
+token, head 9.11 moves it from there to b's digit k and, one place earlier, from a's digit k to b's digit k-1, from where
+head 10.2 passes it on. MLPs 9 to 11 at b's digit write an "equal" flag, a "smaller or larger" step and a mod-10 circle
+code of the digit difference. The sign uses the step (removing that one direction at the deciding digit removes 54 to 78%
+of the LD gap for digits 2 to 4) and not the circle (0 to 3%). Later places are gated off once a place has decided.
+
 ## Files
+
+- `../../sign_circuit.py` stage `cmp`, `../../analyze_cmp.py cmp.json cmp_steer.json > compare_summary.txt`; raw json on
+  Hugging Face `sign_circuit/` (cmp, cmp_steer, cmp_run1).
 
 - `../../sign_circuit.py` stages `beh probe patch weights follow shift`; `../../run_sign.sh` pod driver;
   `../../summarize_sign.py DIR > summary.txt`.

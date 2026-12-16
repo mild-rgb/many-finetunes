@@ -21,6 +21,9 @@ Stages (python sign_circuit.py OUT stage ...):
            is built at b's digits (pairs that differ in one digit of b, attention knock-outs between digits)
   shift    the difference between two models' residual streams at the last position, averaged over prompts: how fixed
            it is, what it reads out as, and what adding that one vector to the earlier model (or removing it) does
+  cmp      how the compare stage works (4-digit minus 4-digit, stratified by the first digit that differs): the table of the residual
+           stream at b_k over (a_k, b_k) and which heads / MLPs write it, probes for digits and running verdicts, Gram matrices of the
+           digit means (for Fourier spectra), attention knock-outs between digits, the route of a_k to b_k, other operand lengths
 Outputs: OUT/<stage>.json (+ .pt files with the raw tensors, kept on the pod), OUT/log.txt.
 Env: GDIR (G_stepsXX.safetensors + G_scales.json), ARITH_DATA (val.jsonl), SMOKE=1, SC_UPLOAD=repo:path, SC_TF32=1 (faster matmul after the
 accuracy check), SC_SETS=DIGb,DIGa,LEN (patch stage: only these sets), SC_TAG (suffix of patch.json, for runs split over pods).
@@ -115,7 +118,7 @@ VAL = val_check()          # expected: base 54.9, G3 59.6, G6 74.2, G12 77.8, G5
 
 # ------------------------------------------------------------------ own attention forward (patterns, per-head outputs, knock-outs)
 class Ctl: pass
-C = Ctl(); C.mask = None; C.block = {}; C.patch_z = {}; C.save_z = None; C.save_attn = None; C.attn_from = 15
+C = Ctl(); C.mask = None; C.block = {}; C.patch_z = {}; C.save_z = None; C.save_attn = None; C.attn_from = 15; C.save_v = None; C.vpatch = {}
 set_model("base"); _ref_ids = torch.tensor([prompt("what is 816-43586"), prompt("what is 43586-816")], device=dev)
 _ref = model.lm_head(model.model(input_ids=_ref_ids).last_hidden_state[:, -1])
 def make_attn(l, sa):
@@ -131,7 +134,12 @@ def make_attn(l, sa):
         if l in C.block: sc = sc + C.block[l]
         p = sc.softmax(-1)
         if C.save_attn is not None: C.save_attn[l] = p[:, :, C.attn_from:].clone()
-        z = (p @ v).transpose(1, 2).reshape(B, Tn, DM)
+        if C.save_v is not None: C.save_v[l] = v.clone()
+        pv = p @ v
+        for hs, dests, srcs, vo in C.vpatch.get(l, ()):      # value patching on single edges: the destination reads another run's values vo [B, heads, T, 64] at the source positions
+            dv = vo[:, hs][:, :, srcs] - v[:, hs][:, :, srcs]
+            for dp in dests: pv[:, hs, dp] += (p[:, hs, dp][:, :, srcs, None] * dv).sum(2)
+        z = pv.transpose(1, 2).reshape(B, Tn, DM)
         if C.save_z is not None: C.save_z[l] = z.clone()
         for cols, pos, src in C.patch_z.get(l, ()):
             if pos is None: z[:, :, cols] = src[:, :, cols]
@@ -355,13 +363,13 @@ def stage_probe():
 # ================================================================== stage patch
 def ids_of(pairs, j): return torch.tensor([p[j]["ids"] for p in pairs], device=dev)
 def cache_run(ids):
-    C.save_z, C.save_attn, mo = {}, {}, {}
+    C.save_z, C.save_attn, C.save_v, mo = {}, {}, {}, {}
     hk = [model.model.layers[l].mlp.register_forward_hook(lambda m, i, o, l=l: mo.__setitem__(l, o.clone())) for l in range(NL)]
     lg, hid = fwd(ids, hs=True)
     for h in hk: h.remove()
-    out = dict(lg=lg, ld=ld(lg), am=lg.argmax(-1), hid=hid, z=C.save_z, mlp=mo, attn=C.save_attn); C.save_z = C.save_attn = None
+    out = dict(lg=lg, ld=ld(lg), am=lg.argmax(-1), hid=hid, z=C.save_z, mlp=mo, attn=C.save_attn, v=C.save_v); C.save_z = C.save_attn = C.save_v = None
     return out
-def run_with(ids, resid=(), mlp=(), zp=None, block=None):
+def run_with(ids, resid=(), mlp=(), zp=None, block=None, vp=None):
     """resid: (hidden index >= 1, positions, src [N, T, 896]); mlp: (layer, positions or None, src); zp: {layer: [(cols, pos, src)]}; block: {layer: mask}."""
     hk = []
     for l, pos, src in resid:
@@ -372,11 +380,11 @@ def run_with(ids, resid=(), mlp=(), zp=None, block=None):
             if pos is None: return src
             o = o.clone(); o[:, pos] = src[:, pos]; return o
         hk.append(model.model.layers[l].mlp.register_forward_hook(f))
-    C.patch_z = zp or {}; C.block = block or {}
+    C.patch_z = zp or {}; C.block = block or {}; C.vpatch = vp or {}
     try: lg, _ = fwd(ids)
     finally:
         for h in hk: h.remove()
-        C.patch_z = {}; C.block = {}
+        C.patch_z = {}; C.block = {}; C.vpatch = {}
     return ld(lg), lg.argmax(-1)
 def block_mask(edges, Tn=24):
     """edges: list of (source positions, destination positions); attention from dst to src is removed."""
@@ -733,6 +741,247 @@ def stage_shift():
             set_model(dst); r["remove_fixed"][i] = sign_metrics(te, add_last(i, -delta[i]))
         res["pairs"][f"{src}->{dst}"] = r; log(f"shift {src}->{dst}: add fixed vector at layer 15: {r['add_fixed'][15]} | ref {ref[src]} -> {ref[dst]}"); dump("shift", res)
 
+# ================================================================== stage cmp: how the compare stage (b's digits, layers 8-11) works
+def cmp_rows(n_per, n_eq):
+    """4-digit minus 4-digit. Stratum k = 1..4: the first k-1 digits are shared, digit k differs, later digits are random. Stratum 5: a == b."""
+    rng = random.Random(21); rows = []; dg = lambda i: rng.randint(1 if i == 0 else 0, 9); I = lambda d: int("".join(map(str, d)))
+    for k in range(1, 5):
+        m = 0
+        while m < n_per:
+            a = [dg(i) for i in range(4)]; b = a[:k - 1] + [dg(i) for i in range(k - 1, 4)]
+            if a[k - 1] == b[k - 1]: continue
+            rows.append(row(I(a), I(b), fd=k, da=a, db=b)); m += 1
+    for _ in range(n_eq):
+        a = [dg(i) for i in range(4)]; rows.append(row(I(a), I(a), fd=5, da=a, db=a))
+    assert all(len(r["ids"]) == 24 for r in rows); return rows
+def digak_sets(n):
+    """Pairs that differ only in digit k of a (prefix shared with b): a_k < b_k (neg) against a_k > b_k (pos)."""
+    rng = random.Random(13); S = {}; I = lambda d: int("".join(map(str, d)))
+    for k in range(1, 5):
+        pairs = []
+        while len(pairs) < n:
+            b = [rng.randint(1 if i == 0 else 0, 9) for i in range(4)]; lo = 1 if k == 1 else 0
+            if not (lo < b[k - 1] < 9): continue
+            rest = [rng.randint(0, 9) for _ in range(4 - k)]
+            a1 = b[:k - 1] + [rng.randint(lo, b[k - 1] - 1)] + rest; a2 = b[:k - 1] + [rng.randint(b[k - 1] + 1, 9)] + rest
+            pairs.append((row(I(a1), I(b)), row(I(a2), I(b))))
+        assert all(len(c["ids"]) == 24 and c["neg"] == 1 and x["neg"] == 0 for c, x in pairs); S[k] = pairs
+    return S
+def cellmeans(X, c, nc):
+    S = torch.zeros(nc, X.shape[1], device=dev).index_add_(0, c, X); n = torch.bincount(c, minlength=nc).float()
+    return S / n.clamp(min=1)[:, None], n
+def anova(Mc):
+    """Mc [nx, ny, D] centred cell means -> row effect [nx, D], column effect [ny, D], interaction [nx, ny, D]."""
+    r = Mc.mean(1); c = Mc.mean(0); return r, c, Mc - r[:, None] - c[None]
+en = lambda t: t.pow(2).sum(-1).mean().item()          # mean over cells of the squared norm
+def cmp_collect(rows, bs=400):
+    N = len(rows); H = torch.zeros(N, 17, 9, 896, device=dev); HL = torch.zeros(N, 4, 896, device=dev); Z = torch.zeros(N, 12, 4, DM, device=dev); M = torch.zeros(N, 12, 4, 896, device=dev)
+    AT = torch.zeros(N, 13, NH, 4, 24, device=dev, dtype=torch.float16); ATa = torch.zeros(13, NH, 9, 24, device=dev); L = torch.zeros(N, device=dev); AM = torch.zeros(N, dtype=torch.long, device=dev)
+    for i in range(0, N, bs):
+        c = cache_run(torch.tensor([r["ids"] for r in rows[i:i + bs]], device=dev)); s = slice(i, i + bs)
+        H[s] = torch.stack([c["hid"][l][:, 6:15] for l in range(17)], 1); HL[s] = torch.stack([c["hid"][l][:, 23] for l in (13, 14, 15, 16)], 1)
+        Z[s] = torch.stack([c["z"][l][:, 11:15] for l in range(12)], 1); M[s] = torch.stack([c["mlp"][l][:, 11:15] for l in range(12)], 1)
+        at = torch.stack([c["attn"][l] for l in range(13)], 1)                      # [B, 13, heads, dest 6..23, 24]
+        AT[s] = at[:, :, :, 5:9].half(); ATa += at[:, :, :, 0:9].sum(0); L[s] = c["ld"]; AM[s] = c["am"]; del c, at
+    return dict(H=H, HL=HL, Z=Z, M=M, AT=AT, ATa=ATa / N, L=L, AM=AM)
+def cmp_probes(H, tg, tr, te, lam=0.01):
+    """Least-squares one-hot classifiers on the residual stream, every layer 0..16 x position 6..14. Test accuracy per target."""
+    Y = torch.cat([F.one_hot(l, n).double() for l, n in tg.values()], 1); Y = Y - Y[tr].mean(0); acc = {k: torch.zeros(17, 9) for k in tg}; eye = torch.eye(896, device=dev, dtype=torch.float64)
+    for li in range(17):
+        for p in range(9):
+            X = H[:, li, p]; Xc = (X - X[tr].mean(0)).double(); A = Xc[tr].T @ Xc[tr]; W = torch.linalg.solve(A + (lam * A.diagonal().mean() + 1e-6) * eye, Xc[tr].T @ Y[tr]); P = Xc[te] @ W; o = 0
+            for k, (l, n) in tg.items(): acc[k][li, p] = (P[:, o:o + n].argmax(1) == l[te]).float().mean(); o += n
+    return acc
+def cmp_templates(nl, perm=None):
+    """Orthonormal bases (rows, [r, nl*nl]) of scalar tables over (x = a_k, y = b_k) with functions of y alone removed. perm relabels the digits (baseline)."""
+    p = torch.arange(nl) if perm is None else perm; X = p[:, None].expand(nl, nl).float(); Y = p[None, :].expand(nl, nl).float(); dl = Y - X
+    T = {"eq": [(dl == 0).float()], "step": [torch.sign(dl)], "cmp3": [(dl == 0).float(), torch.sign(dl)], "lin": [dl], "amain": [(X == i).float() for i in range(nl)],
+         "toep": [(dl == i).float() for i in range(-(nl - 1), nl)], "circ": [((dl % nl) == i).float() for i in range(nl)]}; out = {}
+    for f in range(1, 6): T[f"four{f}"] = [torch.cos(2 * math.pi * f * dl / nl), torch.sin(2 * math.pi * f * dl / nl)]          # Fourier modes of (b_k - a_k) mod 10
+    for k, ts in T.items():
+        M = torch.stack(ts).double(); M = M - M.mean(1, keepdim=True); U, S, _ = torch.linalg.svd(M.reshape(len(ts), -1).T, full_matrices=False); out[k] = U[:, S > 1e-8 * S.max()].T.float().to(dev)
+    return out
+_g = torch.Generator().manual_seed(4); TPL = {nl: (cmp_templates(nl), [cmp_templates(nl, torch.randperm(nl, generator=_g)) for _ in range(20)]) for nl in (9, 10)}
+def stage_cmp():
+    npk, neq, npair, nlen = (300, 150, 30, 40) if SMOKE else (1500, 600, 150, 200)
+    rows = cmp_rows(npk, neq); N = len(rows); C.attn_from = 6; LIGHT = bool(os.environ.get("SC_CMP_LIGHT")); Wo = lambda l: model.model.layers[l].self_attn.o_proj.weight
+    DA = torch.tensor([r["da"] for r in rows], device=dev); DB = torch.tensor([r["db"] for r in rows], device=dev); FD = torch.tensor([r["fd"] for r in rows], device=dev)
+    NEG = torch.tensor([r["neg"] for r in rows], device=dev).bool(); ids_all = torch.tensor([r["ids"] for r in rows], device=dev)
+    perm = torch.randperm(N, generator=torch.Generator().manual_seed(0)).to(dev); tr, te = perm[: 3 * N // 4], perm[3 * N // 4:]
+    sg = torch.sign(DA - DB); V = torch.zeros_like(sg); v = torch.zeros(N, dtype=torch.long, device=dev)
+    for j in range(4): v = torch.where(v == 0, sg[:, j], v); V[:, j] = v
+    tg = {}
+    for j in range(4): tg[f"a{j + 1}"] = (DA[:, j], 10); tg[f"b{j + 1}"] = (DB[:, j], 10); tg[f"c{j + 1}"] = (sg[:, j] + 1, 3); tg[f"v{j + 1}"] = (V[:, j] + 1, 3)
+    tg["sign"] = (NEG.long(), 2); tg["fd"] = (FD - 1, 5)
+    res = {"n": N, "pos": POSN[6:15], "a": [r["a"] for r in rows], "b": [r["b"] for r in rows], "fd": FD.tolist(),
+           "probe_targets": "a_j, b_j digit; c_j = 0 a_j<b_j, 1 equal, 2 a_j>b_j; v_j = the same for the first j digits read as a number; sign; fd = first differing digit (5: a == b)",
+           "probe_majority": {k: R(torch.bincount(l[te], minlength=n).max() / len(te)) for k, (l, n) in tg.items()}, "models": {}}
+    WE = model.model.embed_tokens.weight[DIG]; WE = WE - WE.mean(0); res["gram_embed"] = TL(WE @ WE.T, 4)
+    for key in ("base", "G6"):
+        set_model(key); D = cmp_collect(rows); H = D["H"]; r = {}; dec = FD <= 4
+        r["ld_by_fd"] = {k: [R(D["L"][(FD == k) & NEG].mean()) if k < 5 else None, R(D["L"][(FD == k) & ~NEG].mean()), R((D["AM"] == MINUS)[(FD == k) & NEG].float().mean()) if k < 5 else None, R((D["AM"] == MINUS)[(FD == k) & ~NEG].float().mean())] for k in range(1, 6)}
+        log(f"cmp {key}: LD neg, LD pos, '-' on neg, '-' on pos by first differing digit {r['ld_by_fd']}")
+        # 1. per-prompt numbers for the regressions done afterwards: projections on class-mean-difference directions, attention of head 12.8 from b's last digit
+        def proj(X, sel):
+            m1, m0 = X[sel & NEG].mean(0), X[sel & ~NEG].mean(0); dm = m1 - m0; return ((X - (m1 + m0) / 2) @ dm) / dm.pow(2).sum()
+        pr = {f"b{j}_h{li}": proj(H[:, li, 4 + j], FD == j) for j in range(1, 5) for li in (8, 10, 12)}
+        pr.update({f"b4_h{li}": proj(H[:, li, 8], dec) for li in (13, 14, 16)}); pr.update({f"last_h{li}": proj(D["HL"][:, i], dec) for i, li in enumerate((13, 14, 15, 16))})
+        r["rows"] = {"ld": TL(D["L"], 2), "minus": (D["AM"] == MINUS).int().tolist(), "proj": {k: TL(v_, 3) for k, v_ in pr.items()}, "attn_12_8_from_b4": TL(D["AT"][:, 12, 8, 3, 6:15].float(), 3)}
+        ATm = D["AT"].float().mean(0); r["attn_from_b"] = TL(ATm, 3); r["attn_from_a_op"] = TL(D["ATa"][:, :, 0:5], 3)
+        r["attn_from_b4_by_fd"] = {l: TL(torch.stack([D["AT"][FD == k, l, :, 3, 6:15].float().mean(0) for k in range(1, 6)]), 3) for l in (11, 12)}        # [stratum, head, source 6..14]
+        # 2. probes
+        r["probe"] = {k: TL(v_, 3) for k, v_ in cmp_probes(H, tg, tr, te).items()}; log("cmp probes done")
+        # 3. digit geometry (Gram matrices of the centred digit means; Fourier spectra are computed from them afterwards)
+        def gram_by(X, lab, first):
+            off = 1 if first else 0; nl = 10 - off; Mc, cnt = cellmeans(X, lab - off, nl); Mc = Mc - Mc.mean(0); return TL(Mc @ Mc.T, 3)
+        r["gram_own"] = {p: [gram_by(H[:, li, p], (DA[:, p] if p < 4 else DB[:, p - 5]), p in (0, 5)) for li in range(17)] for p in (0, 1, 2, 3, 5, 6, 7, 8)}
+        r["gram_prev"] = {p: [gram_by(H[:, li, p], DA[:, p - 1], p == 1) for li in range(17)] for p in (1, 2, 3, 4)}            # a's previous digit, read at a2, a3, a4, op
+        r["gram_prev2"] = {p: [gram_by(H[:, li, p], DA[:, p - 2], p == 2) for li in range(17)] for p in (2, 3, 4)}
+        # 4. the (a_k, b_k) table at b_k while the prefix is still undecided. Cell means of the residual stream; the b_k effect (b's own digit) is removed and
+        #    the rest R = a_k effect + interaction is tested against templates: "eq" a_k == b_k, "step" sign(b_k - a_k), "lin" a ramp in a_k, "amain" any function
+        #    of a_k, "toep" any function of b_k - a_k, "circ" any function of (b_k - a_k) mod 10. Energies are given on all rows and cross-validated (two halves).
+        r["cell"] = {}; vecs = {}; gcpu = torch.Generator().manual_seed(1); unit = lambda v: v / v.norm()
+        for k in range(1, 5):
+            off = 1 if k == 1 else 0; nl = 10 - off; idx = (FD >= k).nonzero()[:, 0]; x = DA[idx, k - 1] - off; y = DB[idx, k - 1] - off; cell = x * nl + y; o = {"levels": list(range(off, 10)), "layers": {}}
+            half = (torch.rand(len(idx), generator=gcpu) < 0.5).to(dev); TP, TPP = TPL[nl]; ten = lambda B, R1, R2: (((B @ R1) * (B @ R2)).sum() / nl ** 2).item()
+            def cm(X, cell=cell, nc=nl * nl):
+                Mc, cnt = cellmeans(X, cell, nc); miss = cnt == 0
+                if miss.any(): Mc[miss] = Mc[~miss].mean(0)
+                return Mc - Mc.mean(0), int(miss.sum())
+            def rem_b(Mc, nx=nl): M3 = Mc.view(nx, -1, Mc.shape[-1]); return (M3 - M3.mean(0, keepdim=True)).reshape(Mc.shape)
+            for li in range(17):
+                X = H[idx, li, 4 + k]; Mc, nm = cm(X); rr, cc_, II = anova(Mc.view(nl, nl, -1)); Rt = rem_b(Mc); R1 = rem_b(cm(X[half], cell[half])[0]); R2 = rem_b(cm(X[~half], cell[~half])[0])
+                U, S, Vh = torch.linalg.svd(Rt, full_matrices=False); tp = {nm_: [R(ten(B, Rt, Rt), 4), R(ten(B, R1, R2), 4)] for nm_, B in TP.items()}; tp["tot"] = [R((Rt * Rt).sum() / nl ** 2, 4), R((R1 * R2).sum() / nl ** 2, 4)]
+                o["layers"][li] = {"E": [R(en(rr), 4), R(en(cc_), 4), R(en(II), 4), R(en(X - X.mean(0)), 4)], "tpl": tp, "tpl_perm": {nm_: R(np.mean([ten(P_[nm_], R1, R2) for P_ in TPP]), 4) for nm_ in ("step", "cmp3", "lin", "toep", "circ")},
+                                   "S": TL(S[:20], 3), "S2": R(S.pow(2).sum(), 3), "sc": TL(U[:, :10] * S[:10], 3), "gram_a": TL(rr @ rr.T, 3), "gram_b": TL(cc_ @ cc_.T, 3), "missing": nm}
+                if li == 12:
+                    g = cellmeans(X, cell, nl * nl)[0].mean(0); vs, ve = (TP["step"] @ Rt)[0], (TP["eq"] @ Rt)[0]; st_ = H[:, 12, 4 + k]; dm = st_[(FD == k) & NEG].mean(0) - st_[(FD == k) & ~NEG].mean(0)
+                    vecs[k] = dict(step=vs, eq=ve, dm=dm, g=g, clock=torch.cat([TP["four1"] @ Rt, TP["four5"] @ Rt])); ps, pe = (st_ - g) @ unit(vs), (st_ - g) @ unit(ve); o["proj_cell"] = {"step": TL(Mc @ unit(vs), 3), "eq": TL(Mc @ unit(ve), 3)}
+                    r["rows"]["proj"][f"step{k}"] = TL(ps, 3); r["rows"]["proj"][f"eq{k}"] = TL(pe, 3)
+                    if k > 1:      # the same two read-outs when the prefix has already decided the sign: is the local comparison still made?
+                        o["decided"] = {}
+                        for nm_, pv in (("neg", True), ("pos", False)):
+                            i2 = ((FD < k) & (NEG == pv)).nonzero()[:, 0]; c2 = DA[i2, k - 1] * 10 + DB[i2, k - 1]
+                            o["decided"][nm_] = {"step": TL(cellmeans(ps[i2, None], c2, 100)[0][:, 0], 3), "eq": TL(cellmeans(pe[i2, None], c2, 100)[0][:, 0], 3)}
+                    R12 = Rt
+            # which components write the table at layer 12: embedding + heads + MLPs of layers 0..11 (exact sum)
+            Bs, Be, Ba = TP["step"], TP["eq"], TP["amain"]; As = Ba @ R12; e_a = (As * As).sum(); e_i = (R12 * R12).sum() - e_a; vs, ve = (Bs @ R12)[0], (Be @ R12)[0]
+            def cstat(Xc):
+                Rc = rem_b(cm(Xc)[0]); Ac = Ba @ Rc; ea = (Ac * Ac).sum(); ei = (Rc * Rc).sum() - ea
+                return [R(ea / nl ** 2, 4), R(ei / nl ** 2, 4), R((Ac * As).sum() / e_a, 4), R(((Rc * R12).sum() - (Ac * As).sum()) / e_i, 4), R(((Bs @ Rc)[0] @ vs) / (vs @ vs), 4), R(((Be @ Rc)[0] @ ve) / (ve @ ve), 4)]
+            tot = H[idx, 0, 4 + k].clone(); comp = {"emb": cstat(H[idx, 0, 4 + k])}; heads = torch.zeros(12, NH, 6)
+            for l in range(12):
+                comp[f"mlp{l}"] = cstat(D["M"][idx, l, k - 1]); tot += D["M"][idx, l, k - 1]; ao = D["Z"][idx, l, k - 1] @ Wo(l).T; comp[f"attn{l}"] = cstat(ao); tot += ao
+                for h in range(NH): heads[l, h] = torch.tensor(cstat(D["Z"][idx, l, k - 1, HS(h)] @ Wo(l)[:, HS(h)].T))
+            o["comp"] = comp; o["heads"] = TL(heads, 4); o["sum_check"] = R((tot - H[idx, 12, 4 + k]).abs().max(), 5)
+            o["comp_cols"] = "energy of the a_k effect and of the interaction in the component's own output; share it writes of the residual's a_k effect, interaction, step pattern, equality pattern (layer 12)"
+            # the digit after a_k: is a_{k+1} also present at b_k?
+            if k < 4:
+                c3 = DA[idx, k] * nl + y; cm3 = lambda X: cm(X, c3, 10 * nl)[0].view(10, nl, -1); o["next"] = {"resid": {}, "heads": None}; hn = torch.zeros(12, NH)
+                for li in range(17): a3 = anova(cm3(H[idx, li, 4 + k])); o["next"]["resid"][li] = {"E": [R(en(t), 4) for t in a3], "gram": TL(a3[0] @ a3[0].T, 3)}
+                for l in range(12):
+                    for h in range(NH): hn[l, h] = en(anova(cm3(D["Z"][idx, l, k - 1, HS(h)] @ Wo(l)[:, HS(h)].T))[0])
+                o["next"]["heads"] = TL(hn, 4)
+            r["cell"][k] = o; L12 = o["layers"][12]; log(f"cmp {key} digit {k}: layer 12: a_k effect, b_k effect, interaction, total variance {L12['E']}; templates [all rows, cross-validated] {L12['tpl']}; shuffled digits {L12['tpl_perm']}; sum check {o['sum_check']}")
+        vn = [f"{t}{k}" for t in ("step", "eq", "dm") for k in range(1, 5)]; VV = torch.stack([unit(vecs[k][t]) for t in ("step", "eq", "dm") for k in range(1, 5)]); r["dir_names"] = vn; r["dir_cos"] = TL(VV @ VV.T, 3)
+        # 5. probes fitted and tested inside stratum 1 only, where all eight digits are independent of each other
+        i1 = (FD == 1).nonzero()[:, 0]; n1 = len(i1); p1 = torch.randperm(n1, generator=torch.Generator().manual_seed(2)).to(dev)
+        tg1 = {k_: (l[i1], n) for k_, (l, n) in tg.items() if k_[0] in "abc"}; r["probe_indep"] = {k_: TL(v_, 3) for k_, v_ in cmp_probes(H[i1], tg1, p1[: 3 * n1 // 4], p1[3 * n1 // 4:], lam=0.1).items()}
+        if key == "G6":      # 6. causal checks at the deciding digit: remove or add directions in the residual stream of b_k after layer 11 (h12), prompts of stratum k
+            r["steer"] = {}; gg = torch.Generator(device=dev).manual_seed(3)
+            for k in range(1, 5):
+                rk = (FD == k).nonzero()[:, 0]; ng = NEG[rk]; pk = 10 + k; vs, ve, ck = unit(vecs[k]["step"]), unit(vecs[k]["eq"]), vecs[k]["clock"]; Xk = H[rk, 12, 4 + k]; mu = Xk.mean(0); gapv = Xk[ng].mean(0) - Xk[~ng].mean(0)
+                ck = ck - (ck @ vs)[:, None] * vs; Qc = torch.linalg.qr(ck.T)[0].T; Qsc = torch.linalg.qr(torch.cat([vs[None], ck]).T)[0].T           # clock directions (modes 1 and 5) with the step direction taken out
+                rnd = torch.randn(4, 896, device=dev, generator=gg); Qr3 = torch.linalg.qr(rnd[1:].T)[0].T; amt = (gapv @ vs).item()
+                def run(f, sel=None):
+                    ii = ids_all[rk if sel is None else rk[sel]]; hk = layer_hook(11, f) if f else None
+                    try: L = torch.cat([ld(fwd(ii[i:i + 1000])[0]) for i in range(0, len(ii), 1000)])
+                    finally:
+                        if hk: hk.remove()
+                    return [R(L[ng].mean()), R(L[~ng].mean()), R((L[ng] > 0).float().mean()), R((L[~ng] > 0).float().mean())] if sel is None else [R(L.mean()), R((L > 0).float().mean())]
+                def abl(Q):
+                    def f(h): h = h.clone(); x = h[:, pk]; h[:, pk] = x - ((x - mu) @ Q.T) @ Q; return h
+                    return f
+                def add(v):
+                    def f(h): h = h.clone(); h[:, pk] += v; return h
+                    return f
+                o = {"cols": "ablations: LD neg, LD pos, '-' rate on neg, on pos; additions: LD and '-' rate of the prompts changed", "gap along step": R(amt), "norm of the class-mean difference": R(gapv.norm()),
+                     "cos(step, class-mean difference)": R(vs @ unit(gapv)), "none": run(None), "ablate step": run(abl(vs[None])), "ablate equal": run(abl(ve[None])), "ablate clock (modes 1, 5; 3 directions)": run(abl(Qc)),
+                     "ablate step and clock": run(abl(Qsc)), "ablate the class-mean difference direction": run(abl(unit(gapv)[None])), "ablate 1 random direction": run(abl(unit(rnd[0])[None])), "ablate 3 random directions": run(abl(Qr3)),
+                     "pos prompts + step": run(add(amt * vs), ~ng), "neg prompts - step": run(add(-amt * vs), ng), "pos prompts + 2 x step": run(add(2 * amt * vs), ~ng), "pos prompts + equal (same size)": run(add(amt * ve), ~ng),
+                     "pos prompts + random (same size)": run(add(amt * unit(rnd[0])), ~ng), "pos prompts + class-mean difference": run(add(gapv), ~ng), "neg prompts - class-mean difference": run(add(-gapv), ng)}
+                r["steer"][k] = o; log(f"cmp steer digit {k}: {o}")
+        res["models"][key] = r
+        if key == "G6":
+            mass = ATm[:, :, :, 6:11].sum(-1).mean(-1); top = mass.flatten().argsort(descending=True)[:12].tolist()
+            short = sorted(set([(i // NH, i % NH) for i in top] + [(9, 11), (8, 7), (10, 2), (0, 11), (1, 9), (4, 12), (12, 8)]))
+        del D, H; torch.cuda.empty_cache()
+        if not LIGHT: dump("cmp", res)
+    if LIGHT: dump("cmp_steer", {"steer": res["models"]["G6"]["steer"]}); C.attn_from = 15; return        # SC_CMP_LIGHT=1: only the per-model analyses, and only the causal checks are written
+    # ---- G6 only from here: attention knock-outs on the stratified prompts (per-prompt LD is saved, so any split can be made afterwards)
+    set_model("G6"); A_, OP_, B_ = [6, 7, 8, 9], [10], [11, 12, 13, 14]; AO = A_ + OP_; eb = [([11 + i for i in range(j)], [11 + j]) for j in range(1, 4)]
+    KN = {"none": ([], None), "b_j<-earlier b": (eb, None), "b_j<-earlier b, layers 0-7": (eb, range(0, 8)), "b_j<-earlier b, layers 8-11": (eb, range(8, 12)), "b_j<-earlier b, layers 12-23": (eb, range(12, NL)),
+          "b_j<-b_(j-1) only": ([([10 + j], [11 + j]) for j in range(1, 4)], None), "b_j<-b_i, i<j-1": ([([11 + i for i in range(j - 1)], [11 + j]) for j in range(2, 4)], None),
+          "b_j<-a_j": ([([6 + j], [11 + j]) for j in range(4)], None), "b_j<-token after a_j": ([([7 + j], [11 + j]) for j in range(4)], None),
+          "b_j<-a_j and the token after": ([([6 + j, 7 + j], [11 + j]) for j in range(4)], None), "b_j<-a_i, i<j": ([([6 + i for i in range(j)], [11 + j]) for j in range(1, 4)], None),
+          "b_j<-a/op later than the token after a_j": ([([p for p in AO if p > 7 + j], [11 + j]) for j in range(3)], None),
+          "token after a_j<-a_j": ([([6 + j], [7 + j]) for j in range(4)], None), "a,op<-earlier a": ([([6 + i for i in range(j)], [6 + j]) for j in range(1, 5)], None),
+          "b4<-b1..b3, layer 12": ([([11, 12, 13], [14])], [12]), "b4<-b1..b3, layers 12-13": ([([11, 12, 13], [14])], [12, 13]), "b4<-b1..b3, all layers but 12": ([([11, 12, 13], [14])], [l for l in range(NL) if l != 12]),
+          "b4<-b1..b3": ([([11, 12, 13], [14])], None), "B<-OP": ([(OP_, B_)], None), "B<-A": ([(A_, B_)], None), "B<-A, layers 8-11": ([(A_, B_)], range(8, 12)), "B<-A, layers 0-7": ([(A_, B_)], range(0, 8))}
+    res["knock"] = {}
+    for name, (edges, layers) in KN.items():
+        bm = block_mask(edges); blk = {l: bm for l in (layers if layers is not None else range(NL))}
+        L = torch.cat([run_with(ids_all[i:i + 1000], block=blk)[0] for i in range(0, N, 1000)]); res["knock"][name] = TL(L, 2)
+        log(f"cmp knock {name}: '-' on neg {R((L[NEG] > 0).float().mean())}, on pos {R((L[~NEG] > 0).float().mean())}")
+    dump("cmp", res)
+    # ---- the route of a's digit k to b: pairs that differ only in a_k
+    S = digak_sets(npair); res["route"] = {}; LH = range(13) if not SMOKE else [0, 9]; LR = range(16) if not SMOKE else [0, 9]
+    def summ(Ln, An, Lp, Ap): return [R(Ln.mean()), R(Lp.mean()), R((An == MINUS).float().mean()), R((Ap == MINUS).float().mean())]
+    for k in range(1, 5):
+        pairs = S[k]; idc, idx_ = ids_of(pairs, 0), ids_of(pairs, 1); cc, cx = cache_run(idc), cache_run(idx_); gap = (cc["ld"] - cx["ld"]).mean().item(); pa, pn, pk = 5 + k, 6 + k, 10 + k
+        o = {"example": [pairs[0][0]["q"], pairs[0][1]["q"]], "ld_neg": R(cc["ld"].mean()), "ld_pos": R(cx["ld"].mean()), "gap": R(gap), "positions a_k, token after, b_k": [pa, pn, pk]}
+        to_neg = lambda L: R(((L - cx["ld"]).mean() / gap), 4); to_pos = lambda L: R(((cc["ld"] - L).mean() / gap), 4)
+        both = lambda zc, zx: [to_neg(run_with(idx_, zp=zc)[0]), to_pos(run_with(idc, zp=zx)[0])]
+        o["resid_cols"] = list(range(6, 15)) + [23]; o["resid"] = {l + 1: [to_neg(run_with(idx_, resid=[(l + 1, [p], cc["hid"][l + 1])])[0]) for p in o["resid_cols"]] for l in LR}
+        Hd = torch.zeros(13, NH, 4)
+        for l in LH:
+            for h in range(NH):
+                Hd[l, h, 0], Hd[l, h, 1] = both({l: [(HS(h), pk, cc["z"][l])]}, {l: [(HS(h), pk, cx["z"][l])]})
+                if l < 12: Hd[l, h, 2], Hd[l, h, 3] = both({l: [(HS(h), pn, cc["z"][l])]}, {l: [(HS(h), pn, cx["z"][l])]})
+        o["head_cols"] = ["to_neg at b_k", "to_pos at b_k", "to_neg at the token after a_k", "to_pos at the token after a_k"]; o["head"] = TL(Hd, 4)
+        o["mlp"] = {l: [to_neg(run_with(idx_, mlp=[(l, [p], cc["mlp"][l])])[0]) for p in (pk, pn)] + [to_pos(run_with(idc, mlp=[(l, [p], cx["mlp"][l])])[0]) for p in (pk, pn)] for l in (range(14) if not SMOKE else [9])}
+        kn = {}; later = list(range(pa + 1, 24))
+        def kn_run(name, edges, layers=range(NL)):
+            bm = block_mask(edges); blk = {l: bm for l in layers}; kn[name] = summ(*run_with(idc, block=blk), *run_with(idx_, block=blk))
+        kn_run("none", []); kn_run("b_k<-a_k", [([pa], [pk])]); kn_run("b_k<-token after a_k", [([pn], [pk])]); kn_run("b_k<-a_k and the token after", [([pa, pn], [pk])])
+        kn_run("b_k<-A,OP", [(AO, [pk])]); kn_run("b_k<-A,OP except a_k", [([p for p in AO if p != pa], [pk])]); kn_run("b_k<-A,OP except the token after", [([p for p in AO if p != pn], [pk])])
+        kn_run("b_k<-A,OP except a_k and the token after", [([p for p in AO if p not in (pa, pn)], [pk])]); kn_run("token after a_k<-a_k", [([pa], [pn])])
+        kn_run("nothing may read a_k", [([pa], later)]); kn_run("only the token after may read a_k", [([pa], [p for p in later if p != pn])]); kn_run("only b_k may read a_k", [([pa], [p for p in later if p != pk])])
+        kn_run("only b_k and the token after may read a_k", [([pa], [p for p in later if p not in (pk, pn)])]); kn_run("only b digits may read a_k", [([pa], [p for p in later if p not in B_])])
+        kn_run("B<-a_k", [([pa], B_)]); kn_run("B<-token after a_k", [([pn], B_)]); kn_run("later b digits<-A,OP", [(AO, [p for p in B_ if p > pk])] if k < 4 else [])
+        for nm_, ls in (("layers 0-7", range(0, 8)), ("layers 8-11", range(8, 12)), ("layers 12-23", range(12, NL))): kn_run(f"b_k<-A,OP, {nm_}", [(AO, [pk])], ls)
+        o["knock"] = kn
+        # value patching on edges: the reader keeps its own attention pattern but receives the other prompt's values from the named sources
+        VP = lambda dests, srcs, c, layers=range(NL), hs=slice(0, NH): {l: [(hs, dests, srcs, c["v"][l])] for l in layers}
+        vboth = lambda dests, srcs, **kw: [to_neg(run_with(idx_, vp=VP(dests, srcs, cc, **kw))[0]), to_pos(run_with(idc, vp=VP(dests, srcs, cx, **kw))[0])]
+        ve = {"b_k reads a_k": vboth([pk], [pa]), "b_k reads the token after a_k": vboth([pk], [pn]), "b_k reads a_k and the token after": vboth([pk], [pa, pn]), "b_k reads any a digit or the operator": vboth([pk], AO),
+              "any b digit reads any a digit or the operator": vboth(B_, AO), "b digits other than b_k read a/op": vboth([p for p in B_ if p != pk], AO), "positions after b read a/op": vboth(list(range(15, 24)), AO),
+              "the token after reads a_k": vboth([pn], [pa]), "a/op positions after a_k read a_k": vboth([p for p in AO if p > pa], [pa]), "every later position reads a_k": vboth(later, [pa]),
+              "any b digit reads a_k": vboth(B_, [pa]), "any b digit reads the token after a_k": vboth(B_, [pn])}
+        for nm_, ls in (("layers 0-3", range(0, 4)), ("layers 4-7", range(4, 8)), ("layers 8-11", range(8, 12)), ("layers 12-23", range(12, NL))): ve[f"b_k reads any a digit or the operator, {nm_}"] = vboth([pk], AO, layers=ls)
+        o["value"] = ve; o["value_layer_cols"] = ["b_k reads a_k: to_neg, to_pos", "b_k reads the token after: to_neg, to_pos", "b_k reads any a/op: to_neg, to_pos"]
+        o["value_layer"] = {l: vboth([pk], [pa], layers=[l]) + vboth([pk], [pn], layers=[l]) + vboth([pk], AO, layers=[l]) for l in LH}; Hv = torch.zeros(13, NH, 2)
+        for l in LH:
+            for h in range(NH): Hv[l, h, 0], Hv[l, h, 1] = vboth([pk], AO, layers=[l], hs=slice(h, h + 1))
+        o["value_head"] = TL(Hv, 4); res["route"][k] = o; log(f"cmp route digit {k}: gap {o['gap']}, b_k<-a_k {kn['b_k<-a_k']}, b_k<-token after {kn['b_k<-token after a_k']}"); dump("cmp", res)
+    # ---- other operand lengths: is the reading head aligned by a fixed offset or by digit place?
+    rng = random.Random(5); res["lengths"] = {"heads": [f"{l}.{h}" for l, h in short], "sets": {}}
+    for da, db in [(3, 3), (5, 5), (4, 3), (3, 4), (5, 4), (4, 5), (2, 4), (4, 2), (4, 4)]:
+        rs = [row(*pair_len(da, db, rng)) for _ in range(nlen)]; c = cache_run(torch.tensor([r_["ids"] for r_ in rs], device=dev)); ng = torch.tensor([r_["neg"] for r_ in rs], device=dev).bool()
+        res["lengths"]["sets"][f"{da}|{db}"] = {"sign_acc": R(((c["am"] == MINUS) == ng).float().mean()), "src": ["a%d" % (i + 1) for i in range(da)] + ["op"] + ["b%d" % (i + 1) for i in range(db)],
+                                               "attn": {f"{l}.{h}": TL(c["attn"][l][:, h, 1 + da: 1 + da + db, 6: 7 + da + db].mean(0), 3) for l, h in short}}
+    dump("cmp", res); C.attn_from = 15
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp}[st](); set_model("base")
 log("ALL DONE")
