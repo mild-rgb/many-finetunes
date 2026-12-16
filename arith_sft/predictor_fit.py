@@ -191,6 +191,7 @@ if "A3" in PARTS:                                                               
 # ================================================================== Part B: skill within a step count
 if "B" in PARTS:
     B = {}
+    while not os.path.exists(f"{OUT}/labels_meta.json"): time.sleep(5)                         # the labels stage may still be running
     loss = np.load(f"{OUT}/loss.npy").astype(np.float64); ok = np.load(f"{OUT}/ok.npy").astype(np.float64)
     grp = np.array(json.load(open(f"{OUT}/labels_meta.json"))["groups"]); GR = ["add", "sub_pos", "sub_neg", "mul", "div"]
     tg = {"loss": loss.mean(1), "acc": ok.mean(1)}
@@ -265,6 +266,18 @@ if "B" in PARTS:
     FE["dose_total"] = (lambda X: X @ X.T / X.shape[1])(gcz(doseown.mean(1, keepdims=True)))
     for kind in ("lin", "out", "in", "a"): FE[kind] = ksum(kind)
     FE["lin_raw"] = G["lin"].sum(0)
+    # "apparent age": the step count the step predictor would give this LoRA (held-out seeds), minus its true one, in doublings.
+    # Does a LoRA that looks older than it is to the step predictor also do arithmetic better?
+    ylog = np.log2(steps)[:, None].astype(float); B["age"] = {}
+    for kind in ("out", "lin", "a"):
+        pa, _ = krr_cv(ksum(kind), ylog); age = pa[:, 0] - ylog[:, 0]; az = gcz(age[:, None])[:, 0]
+        B["age"][kind] = {"sd_by_step": {str(s): float(age[steps == s].std()) for s in STEPS},
+                          "corr_by_step": {tn: {str(s): float(np.corrcoef(age[steps == s], Y[steps == s, j])[0, 1]) for s in STEPS} for j, tn in enumerate(TN)},
+                          "corr_pooled": {tn: float(np.corrcoef(az, Y[:, j])[0, 1]) for j, tn in enumerate(TN)}}
+        FE["age_" + kind] = az[:, None] @ az[None, :]
+        log(f"B apparent age from '{kind}': sd in doublings by step {dict((s, round(v, 3)) for s, v in B['age'][kind]['sd_by_step'].items())} | corr with loss by step "
+            f"{dict((s, round(v, 3)) for s, v in B['age'][kind]['corr_by_step']['loss'].items())} | pooled: loss {B['age'][kind]['corr_pooled']['loss']:+.3f} acc {B['age'][kind]['corr_pooled']['acc']:+.3f}")
+        np.save(f"{OUT}/age_{kind}.npy", age)
     FE["all"] = sum(FE[k] / np.trace(center(FE[k], np.arange(N), steps).cpu().numpy()) for k in ("size", "dose5", "cos", "lin", "out", "in"))
     B["fit"] = {}; B["fit_step"] = {}
     for fn, K in FE.items():

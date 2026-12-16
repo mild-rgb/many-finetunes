@@ -1,0 +1,616 @@
+1. Reading the step count (3 / 6 / 12 / 25 / 50, five classes) from one LoRA's weights. Held-out seeds, 1,274 LoRAs.
+   'argmax' = five one-vs-rest ridge outputs, take the largest. 'regress' = predict log2(steps), take the nearest class.
+   Chance is 27.5% (always answer '3 steps').
+
+   feature (all 168 modules)                               argmax  regress   R^2 of log2(steps)
+   total size |dW| (one number)                             43.2%  100.0%   0.9980
+   size of each module (168 numbers)                        90.7%  100.0%   0.9994
+   module sizes relative to the total                       90.1%   96.5%   0.9735
+   spectrum shape: 16 singular-value shares per module      89.7%  100.0%   0.9899
+   direction of dW, linear (ridge)                          81.6%   89.1%   0.9584
+   output side dW dW^T, size removed                        99.9%  100.0%   0.9979
+   input side dW^T dW, size removed                         76.6%   23.5%   0.6729
+   A matrices alone (A^T A)                                 75.0%   90.1%   0.9503
+   direction of dW, nearest of the five G directions       100.0%
+
+   confusion matrices (rows = true 3/6/12/25/50, columns = predicted), argmax:
+   lin  [[350, 0, 0, 0, 0], [222, 64, 8, 0, 0], [0, 0, 231, 0, 0], [0, 0, 5, 194, 0], [0, 0, 0, 0, 200]]
+   out  [[350, 0, 0, 0, 0], [0, 294, 0, 0, 0], [0, 0, 231, 0, 0], [0, 0, 1, 198, 0], [0, 0, 0, 0, 200]]
+   in   [[350, 0, 0, 0, 0], [266, 0, 28, 0, 0], [0, 0, 230, 1, 0], [0, 0, 0, 199, 0], [0, 0, 0, 3, 197]]
+   a    [[350, 0, 0, 0, 0], [294, 0, 0, 0, 0], [0, 0, 231, 0, 0], [0, 0, 25, 174, 0], [0, 0, 0, 0, 200]]
+
+   One module type at a time (24 modules), argmax accuracy %:
+   feature          q      k      v      o   gate     up   down
+   lin           80.7   81.2   85.0   81.6   80.7   84.2   79.1
+   out           97.0   95.8   98.7   99.2   99.8   99.3   99.8
+   in            29.9   28.0   27.6   40.1   41.2   43.2   30.8
+   a             43.1   43.2   43.2   52.6   52.8   50.7   74.4
+   spec          69.1   62.6   62.3   67.9   64.8   70.5   78.4
+
+   ONE module alone, argmax accuracy %, mean over the 24 layers by type, then mean over types by layer group:
+   feature          q      k      v      o   gate     up   down   | layers 0-5   6-11  12-17  18-23 |   min    max
+   lin           61.8   59.1   64.7   69.1   68.8   68.7   74.6   |        66.7   66.9   69.1   64.0 |  53.5   81.0
+              best single modules: layers.14.mlp.down_proj 81.0, layers.12.mlp.down_proj 80.7, layers.13.mlp.down_proj 80.1
+   out           84.4   77.1   89.9   93.8   95.0   94.6   94.5   |        91.9   90.5   90.6   86.6 |  66.2   98.4
+              best single modules: layers.4.mlp.gate_proj 98.4, layers.2.mlp.gate_proj 98.0, layers.2.mlp.up_proj 98.0
+   in            30.7   30.5   30.8   32.3   34.8   32.5   36.1   |        31.8   30.9   33.3   34.1 |  16.2   63.0
+              best single modules: layers.23.mlp.down_proj 63.0, layers.12.mlp.down_proj 54.0, layers.17.self_attn.o_proj 50.8
+   a             37.5   37.2   39.0   45.1   46.8   46.5   57.9   |        42.7   39.5   46.5   48.4 |  30.3   73.6
+              best single modules: layers.16.mlp.down_proj 73.6, layers.14.mlp.down_proj 71.4, layers.15.mlp.down_proj 70.4
+   spec          49.8   46.5   43.9   48.2   46.8   50.3   56.9   |        48.2   46.5   48.3   52.5 |  35.9   69.6
+              best single modules: layers.21.mlp.down_proj 69.6, layers.18.mlp.down_proj 65.9, layers.22.mlp.down_proj 64.7
+
+   Shape of one LoRA's update (mean over modules and LoRAs):
+   steps                                          3       6      12      25      50
+   share of |dW|^2 in its top direction       0.409   0.410   0.415   0.417   0.412
+   effective rank (of 16)                      4.79    4.73    4.64    4.63    4.76
+   top-direction share, q                     0.380   0.377   0.375   0.369   0.358
+   top-direction share, k                     0.406   0.416   0.423   0.424   0.420
+   top-direction share, v                     0.546   0.557   0.567   0.573   0.575
+   top-direction share, o                     0.462   0.460   0.464   0.460   0.446
+   top-direction share, gate                  0.337   0.335   0.334   0.332   0.325
+   top-direction share, up                    0.374   0.369   0.366   0.362   0.351
+   top-direction share, down                  0.359   0.354   0.373   0.399   0.411
+
+   log total size of one LoRA by step: 3: -0.089 (sd 0.005)  6: +0.193 (sd 0.006)  12: +0.501 (sd 0.007)  25: +0.804 (sd 0.007)  50: +1.035 (sd 0.008)
+
+
+2. Inside the output-side step predictor. Its matrix per module, M = sum_i alpha_i dW_i dW_i^T / |dW_i|^2 (out x out).
+   Positive eigenvectors = output directions whose share GROWS with step count; negative = directions whose share SHRINKS.
+   'energy' = share of |G_b - G_a|^2 that lies inside the predictor's top-k growing / shrinking directions,
+   compared with the top-k singular directions of G_b - G_a itself (the most any k directions can hold). Mean over modules.
+
+   predictor 'all' (G3 -> G50): cosine(M, difference of class second moments) 0.685; share of |M|^2 on growing directions 0.469
+      k    energy of G difference in: growing  shrinking  own SVD   | overlap growing-SVD  shrinking-SVD | share of G3 / G50 inside growing-k | inside shrinking-k
+      1                              0.383    0.077    0.580   |        0.654          0.088    |      0.077 / 0.360        |  0.333 / 0.113
+      4                              0.517    0.214    0.779   |        0.534          0.228    |      0.182 / 0.510        |  0.538 / 0.246
+     16                              0.595    0.262    0.889   |        0.494          0.247    |      0.259 / 0.591        |  0.635 / 0.304
+     64                              0.632    0.285    0.943   |        0.460          0.301    |      0.293 / 0.627        |  0.663 / 0.329
+      by type, k = 16: energy in growing / shrinking / SVD:  q 0.60/0.27/0.90  k 0.65/0.26/0.94  v 0.72/0.20/0.95  o 0.64/0.24/0.91  gate 0.55/0.24/0.84  up 0.58/0.25/0.87  down 0.67/0.26/0.95
+      weight of the predictor (|M|^2 share) by type: q 0.113  k 0.121  v 0.253  o 0.166  gate 0.103  up 0.108  down 0.137 | by layer group 0-5 / 6-11 / 12-17 / 18-23: 0.274 / 0.233 / 0.241 / 0.253
+   predictor '3v6' (G3 -> G6): cosine(M, difference of class second moments) 0.729; share of |M|^2 on growing directions 0.569
+      k    energy of G difference in: growing  shrinking  own SVD   | overlap growing-SVD  shrinking-SVD | share of G3 / G6 inside growing-k | inside shrinking-k
+      1                              0.393    0.094    0.499   |        0.734          0.094    |      0.167 / 0.274        |  0.271 / 0.198
+      4                              0.557    0.166    0.757   |        0.576          0.253    |      0.308 / 0.438        |  0.450 / 0.335
+     16                              0.634    0.234    0.893   |        0.482          0.314    |      0.389 / 0.517        |  0.521 / 0.400
+     64                              0.661    0.262    0.941   |        0.422          0.369    |      0.416 / 0.542        |  0.545 / 0.424
+      by type, k = 16: energy in growing / shrinking / SVD:  q 0.61/0.27/0.90  k 0.64/0.26/0.92  v 0.70/0.22/0.94  o 0.68/0.21/0.92  gate 0.59/0.23/0.86  up 0.64/0.23/0.89  down 0.66/0.24/0.92
+      weight of the predictor (|M|^2 share) by type: q 0.113  k 0.125  v 0.232  o 0.171  gate 0.102  up 0.114  down 0.143 | by layer group 0-5 / 6-11 / 12-17 / 18-23: 0.265 / 0.237 / 0.225 / 0.273
+   predictor '3v50' (G3 -> G50): cosine(M, difference of class second moments) 0.876; share of |M|^2 on growing directions 0.472
+      k    energy of G difference in: growing  shrinking  own SVD   | overlap growing-SVD  shrinking-SVD | share of G3 / G50 inside growing-k | inside shrinking-k
+      1                              0.470    0.085    0.580   |        0.766          0.102    |      0.066 / 0.412        |  0.375 / 0.129
+      4                              0.619    0.145    0.779   |        0.642          0.220    |      0.128 / 0.573        |  0.620 / 0.215
+     16                              0.692    0.172    0.889   |        0.558          0.227    |      0.193 / 0.648        |  0.712 / 0.254
+     64                              0.725    0.193    0.943   |        0.479          0.281    |      0.225 / 0.681        |  0.734 / 0.276
+      by type, k = 16: energy in growing / shrinking / SVD:  q 0.66/0.21/0.90  k 0.71/0.21/0.94  v 0.78/0.15/0.95  o 0.72/0.16/0.91  gate 0.64/0.16/0.84  up 0.67/0.17/0.87  down 0.79/0.15/0.95
+      weight of the predictor (|M|^2 share) by type: q 0.104  k 0.118  v 0.263  o 0.168  gate 0.094  up 0.106  down 0.148 | by layer group 0-5 / 6-11 / 12-17 / 18-23: 0.282 / 0.239 / 0.240 / 0.238
+   predictor '25v50' (G25 -> G50): cosine(M, difference of class second moments) 0.916; share of |M|^2 on growing directions 0.424
+      k    energy of G difference in: growing  shrinking  own SVD   | overlap growing-SVD  shrinking-SVD | share of G25 / G50 inside growing-k | inside shrinking-k
+      1                              0.372    0.176    0.555   |        0.675          0.182    |      0.178 / 0.266        |  0.337 / 0.260
+      4                              0.484    0.231    0.720   |        0.577          0.286    |      0.259 / 0.377        |  0.534 / 0.414
+     16                              0.553    0.254    0.829   |        0.546          0.246    |      0.305 / 0.435        |  0.611 / 0.475
+     64                              0.598    0.274    0.907   |        0.493          0.280    |      0.332 / 0.466        |  0.633 / 0.495
+      by type, k = 16: energy in growing / shrinking / SVD:  q 0.59/0.24/0.85  k 0.65/0.27/0.91  v 0.71/0.20/0.92  o 0.58/0.26/0.86  gate 0.52/0.19/0.74  up 0.53/0.23/0.79  down 0.65/0.26/0.92
+      weight of the predictor (|M|^2 share) by type: q 0.112  k 0.130  v 0.268  o 0.162  gate 0.093  up 0.099  down 0.136 | by layer group 0-5 / 6-11 / 12-17 / 18-23: 0.280 / 0.209 / 0.254 / 0.256
+
+
+3. Patch tests (2,000 validation questions, fp32, greedy; loss = teacher-forced loss of the right answer)
+
+   base    54.9%  loss 4.718 | add  69.3 sub+  67.3 sub-   5.5 mul  58.8 div  55.0
+   G3      59.6%  loss 2.631 | add  79.1 sub+  78.9 sub-   3.6 mul  57.1 div  60.7
+   G6      74.2%  loss 1.087 | add  85.5 sub+  86.5 sub-  78.7 mul  62.6 div  65.1
+   G12     77.8%  loss 0.885 | add  89.8 sub+  90.0 sub-  84.2 mul  65.6 div  67.8
+   G25     81.3%  loss 0.746 | add  92.6 sub+  92.8 sub-  87.4 mul  68.2 div  73.4
+   G50     83.2%  loss 0.683 | add  93.4 sub+  94.4 sub-  90.5 mul  70.5 div  75.4
+
+   Output-direction patch with predictor '3v50': G3 =  59.6%, G50 =  83.2%. k directions per module.
+   ADD: G3 + [G50 - G3] restricted to the subspace.   REMOVE: G50 - [G50 - G3] restricted to the subspace.
+   'energy' = share of |G_b - G_a|^2 moved. 'gap' = share of the accuracy gap closed (ADD) or lost (REMOVE).
+      k   subspace       energy |  ADD acc   gap  sub-   mul  |  REMOVE acc   gap  sub-   mul
+      1   growing        0.470 |   78.9%  +0.82   87.0  65.0  |   80.7%     +0.11   86.2  67.1
+      1   shrinking      0.085 |   59.5%  -0.01    1.2  57.5  |   83.2%     -0.00   90.1  70.9
+      1   own SVD        0.580 |   77.3%  +0.75   84.2  63.2  |   78.8%     +0.18   71.9  67.7
+      1   random         0.001 |   59.6%  +0.00    3.2  57.3  |   83.2%     +0.00   90.5  70.5
+      4   growing        0.619 |   80.6%  +0.89   88.5  66.9  |   74.3%     +0.38   56.1  65.2
+      4   shrinking      0.145 |   59.5%  -0.01    1.6  57.9  |   83.1%     +0.00   90.1  70.7
+      4   own SVD        0.779 |   80.5%  +0.89   85.4  66.2  |   70.0%     +0.56   25.3  66.2
+      4   random         0.002 |   60.3%  +0.03    4.0  57.5  |   83.3%     -0.00   90.5  70.7
+     16   growing        0.692 |   82.3%  +0.96   89.7  69.0  |   66.4%     +0.71   16.2  62.8
+     16   shrinking      0.172 |   59.4%  -0.01    1.6  57.7  |   83.0%     +0.01   90.1  70.7
+     16   own SVD        0.889 |   82.9%  +0.99   89.7  70.1  |   63.8%     +0.82    8.7  62.4
+     16   random         0.009 |   61.1%  +0.06    4.7  57.5  |   83.5%     -0.01   90.9  70.9
+     64   growing        0.725 |   82.8%  +0.99   90.5  69.7  |   63.3%     +0.85    5.9  60.9
+     64   shrinking      0.193 |   61.0%  +0.06    3.2  58.3  |   83.0%     +0.01   90.1  70.5
+     64   own SVD        0.943 |   83.2%  +1.00   90.5  70.7  |   60.5%     +0.96    4.0  57.7
+     64   random         0.039 |   65.0%  +0.23    8.7  61.8  |   83.5%     -0.01   90.1  71.4
+
+   Output-direction patch with predictor 'all': G3 =  59.6%, G50 =  83.2%. k directions per module.
+   ADD: G3 + [G50 - G3] restricted to the subspace.   REMOVE: G50 - [G50 - G3] restricted to the subspace.
+   'energy' = share of |G_b - G_a|^2 moved. 'gap' = share of the accuracy gap closed (ADD) or lost (REMOVE).
+      k   subspace       energy |  ADD acc   gap  sub-   mul  |  REMOVE acc   gap  sub-   mul
+      1   growing        0.383 |   78.3%  +0.79   83.0  65.0  |   80.6%     +0.11   87.0  67.1
+      1   shrinking      0.077 |   60.1%  +0.02    1.2  57.9  |   83.1%     +0.00   90.1  70.5
+      1   own SVD        0.580 |   77.3%  +0.75   84.2  63.2  |   78.8%     +0.18   71.9  67.7
+      1   random         0.001 |   59.6%  +0.00    3.2  57.3  |   83.2%     +0.00   90.5  70.5
+      4   growing        0.517 |   79.8%  +0.86   85.0  66.0  |   79.1%     +0.17   86.2  65.6
+      4   shrinking      0.214 |   72.7%  +0.55   78.7  59.8  |   82.8%     +0.01   90.1  70.5
+      4   own SVD        0.779 |   80.5%  +0.89   85.4  66.2  |   70.0%     +0.56   25.3  66.2
+      4   random         0.002 |   60.3%  +0.03    4.0  57.5  |   83.3%     -0.00   90.5  70.7
+     16   growing        0.595 |   81.7%  +0.94   87.4  68.2  |   77.3%     +0.25   83.8  64.1
+     16   shrinking      0.262 |   73.7%  +0.60   78.7  60.3  |   82.7%     +0.02   88.9  69.9
+     16   own SVD        0.889 |   82.9%  +0.99   89.7  70.1  |   63.8%     +0.82    8.7  62.4
+     16   random         0.009 |   61.1%  +0.06    4.7  57.5  |   83.5%     -0.01   90.9  70.9
+     64   growing        0.632 |   82.3%  +0.96   88.5  68.8  |   76.0%     +0.31   82.6  62.8
+     64   shrinking      0.285 |   74.7%  +0.64   81.0  61.1  |   82.6%     +0.03   88.9  69.4
+     64   own SVD        0.943 |   83.2%  +1.00   90.5  70.7  |   60.5%     +0.96    4.0  57.7
+     64   random         0.039 |   65.0%  +0.23    8.7  61.8  |   83.5%     -0.01   90.1  71.4
+
+   Output-direction patch with predictor '3v6': G3 =  59.6%, G6 =  74.2%. k directions per module.
+   ADD: G3 + [G6 - G3] restricted to the subspace.   REMOVE: G6 - [G6 - G3] restricted to the subspace.
+   'energy' = share of |G_b - G_a|^2 moved. 'gap' = share of the accuracy gap closed (ADD) or lost (REMOVE).
+      k   subspace       energy |  ADD acc   gap  sub-   mul  |  REMOVE acc   gap  sub-   mul
+      1   growing        0.393 |   68.4%  +0.60   49.8  59.2  |   66.6%     +0.52   26.9  61.3
+      1   shrinking      0.094 |   59.3%  -0.02    2.4  56.6  |   74.3%     -0.01   78.7  63.0
+      1   own SVD        0.499 |   68.9%  +0.64   56.9  58.5  |   66.3%     +0.54   21.7  62.0
+      1   random         0.001 |   59.7%  +0.00    3.6  57.3  |   74.2%     +0.00   78.7  62.6
+      4   growing        0.557 |   71.5%  +0.81   67.6  60.3  |   63.7%     +0.72   14.2  59.4
+      4   shrinking      0.166 |   59.3%  -0.02    2.4  56.6  |   74.3%     -0.01   77.9  63.0
+      4   own SVD        0.757 |   71.9%  +0.84   70.4  60.5  |   63.0%     +0.77    6.7  59.6
+      4   random         0.002 |   59.7%  +0.00    3.6  57.3  |   74.2%     +0.00   78.7  62.6
+     16   growing        0.634 |   72.7%  +0.90   70.4  61.5  |   62.2%     +0.82    8.3  58.1
+     16   shrinking      0.234 |   60.5%  +0.06    5.1  57.1  |   73.5%     +0.04   72.3  62.8
+     16   own SVD        0.893 |   73.6%  +0.96   77.1  61.1  |   61.0%     +0.90    4.3  57.5
+     16   random         0.009 |   60.2%  +0.04    4.0  57.3  |   74.2%     +0.00   78.3  62.6
+     64   growing        0.661 |   73.2%  +0.93   71.1  62.4  |   61.8%     +0.85    7.9  57.9
+     64   shrinking      0.262 |   61.0%  +0.10    6.7  57.3  |   73.4%     +0.05   71.5  62.4
+     64   own SVD        0.941 |   74.1%  +1.00   78.3  62.4  |   60.0%     +0.98    3.6  57.3
+     64   random         0.035 |   61.1%  +0.10    4.7  57.7  |   73.7%     +0.03   76.3  62.0
+
+   Output-direction patch with predictor '25v50': G25 =  81.3%, G50 =  83.2%. k directions per module.
+   ADD: G25 + [G50 - G25] restricted to the subspace.   REMOVE: G50 - [G50 - G25] restricted to the subspace.
+   'energy' = share of |G_b - G_a|^2 moved. 'gap' = share of the accuracy gap closed (ADD) or lost (REMOVE).
+      k   subspace       energy |  ADD acc   gap  sub-   mul  |  REMOVE acc   gap  sub-   mul
+      1   growing        0.372 |   81.9%  +0.32   88.5  68.8  |   82.9%     +0.14   89.3  70.3
+      1   shrinking      0.176 |   81.2%  -0.05   87.4  68.6  |   83.2%     -0.03   90.9  70.5
+      1   own SVD        0.555 |   81.6%  +0.14   86.6  68.8  |   82.8%     +0.22   90.5  70.1
+      1   random         0.001 |   81.3%  -0.03   87.4  68.2  |   83.2%     +0.00   90.5  70.5
+      4   growing        0.484 |   82.1%  +0.43   88.5  69.2  |   82.3%     +0.49   87.7  69.0
+      4   shrinking      0.231 |   81.1%  -0.11   87.4  68.4  |   82.9%     +0.16   88.9  70.1
+      4   own SVD        0.720 |   82.8%  +0.81   88.9  70.5  |   81.9%     +0.68   88.1  69.2
+      4   random         0.003 |   81.2%  -0.05   87.4  67.9  |   83.2%     +0.00   90.5  70.5
+     16   growing        0.553 |   82.6%  +0.68   88.9  69.2  |   81.8%     +0.73   87.7  68.8
+     16   shrinking      0.254 |   81.2%  -0.05   87.4  68.2  |   82.9%     +0.16   89.3  69.7
+     16   own SVD        0.829 |   83.2%  +1.03   90.1  70.5  |   81.7%     +0.78   88.9  69.0
+     16   random         0.010 |   81.5%  +0.08   87.7  68.4  |   83.2%     -0.03   90.5  70.5
+     64   growing        0.598 |   82.7%  +0.76   88.9  69.7  |   81.6%     +0.86   87.7  68.4
+     64   shrinking      0.274 |   81.3%  -0.03   87.4  68.2  |   83.1%     +0.05   89.3  69.9
+     64   own SVD        0.907 |   83.1%  +0.95   90.5  70.5  |   81.4%     +0.95   87.7  68.4
+     64   random         0.042 |   81.7%  +0.22   88.1  69.2  |   83.3%     -0.08   90.5  70.7
+
+   How many LoRAs the predictor needs. Predictor '3v50' fitted on n three-step and n fifty-step LoRAs (different seeds);
+   its top growing direction per module is used as above (G3 + [G50 - G3] inside it). 'direct' = top singular direction of the
+   difference of the two n-LoRA means. 'overlap' = squared cosine with the growing direction of the full predictor (mean over modules).
+      n per class   predictor: acc   gap  energy overlap  sub-   |  direct: acc   gap  energy overlap  sub-
+         1                  77.0% +0.74  0.355  0.555   85.4   |         75.7% +0.68  0.417  0.503   82.6
+         2                  77.3% +0.75  0.423  0.685   86.2   |         75.9% +0.69  0.480  0.577   83.4
+         8                  78.0% +0.78  0.489  0.835   86.6   |         76.6% +0.72  0.537  0.654   83.8
+        32                  78.3% +0.79  0.502  0.906   87.0   |         76.8% +0.73  0.566  0.715   82.6
+      n = 1 with 9 different pairs of LoRAs, predictor:  77.0  76.3  76.4  76.8  76.9  76.4  76.3  76.7  76.4   (mean  76.5, min  76.3)
+      n = 1 with 9 different pairs of LoRAs, direct:  75.7  75.2  75.5  75.6  75.4  75.5  75.8  75.6  76.1   (mean  75.6, min  75.2)
+      full (550)             78.9%                                 |         77.3%   (direct = SVD of G50 - G3)
+
+   Each G split by the predictor's subspaces: ONLY = base + the part of G inside the k directions; WITHOUT = base + G minus that part.
+   'energy' = share of |G|^2 inside the subspace.
+   predictor '3v50', G3 ( 59.6%, base  54.9%)
+      k   subspace     energy |  ONLY acc  sub-   mul  |  WITHOUT acc  sub-   mul
+      1   growing      0.055 |   59.2%    12.6  60.9  |   55.7%        0.0  55.3
+      1   shrinking    0.356 |   56.0%     5.9  59.0  |   62.3%       10.3  61.8
+      1   diff SVD     0.168 |   61.4%    17.8  62.6  |   54.2%        0.0  54.7
+      4   growing      0.109 |   60.4%    13.4  62.0  |   53.7%        0.0  53.6
+      4   shrinking    0.616 |   55.7%     1.2  59.0  |   62.6%       15.0  63.2
+      4   diff SVD     0.471 |   64.1%    26.1  62.8  |   53.5%        0.0  54.7
+     16   growing      0.178 |   60.2%    13.0  62.0  |   54.0%        0.4  54.3
+     16   shrinking    0.715 |   54.2%     0.8  56.0  |   61.4%       13.0  63.0
+     16   diff SVD     0.695 |   65.5%    31.6  62.6  |   55.2%        2.0  58.3
+   predictor '3v50', G50 ( 83.2%, base  54.9%)
+      k   subspace     energy |  ONLY acc  sub-   mul  |  WITHOUT acc  sub-   mul
+      1   growing      0.404 |   76.4%    78.3  67.1  |   79.4%       82.2  67.1
+      1   shrinking    0.132 |   55.7%     3.6  57.5  |   82.5%       89.7  69.9
+      1   diff SVD     0.533 |   78.4%    84.6  67.3  |   71.7%       25.3  66.7
+      4   growing      0.547 |   79.7%    83.8  67.9  |   65.0%        3.6  64.1
+      4   shrinking    0.226 |   54.0%     0.4  56.6  |   81.8%       90.1  68.6
+      4   diff SVD     0.765 |   81.2%    88.1  69.0  |   66.7%       18.2  65.4
+     16   growing      0.620 |   80.9%    85.0  67.7  |   57.8%        0.8  59.0
+     16   shrinking    0.262 |   51.2%     0.4  53.8  |   81.3%       87.7  68.8
+     16   diff SVD     0.891 |   82.9%    90.1  69.9  |   58.4%        6.7  62.0
+   predictor '3v6', G3 ( 59.6%, base  54.9%)
+      k   subspace     energy |  ONLY acc  sub-   mul  |  WITHOUT acc  sub-   mul
+      1   growing      0.149 |   59.9%    16.2  60.9  |   54.3%        0.0  54.5
+      1   shrinking    0.261 |   54.3%     3.2  58.5  |   65.7%       26.9  62.0
+      1   diff SVD     0.245 |   61.3%    23.7  60.7  |   54.4%        0.0  54.9
+      4   growing      0.289 |   62.3%    24.9  61.1  |   51.5%        0.0  51.7
+      4   shrinking    0.448 |   53.0%     0.4  55.3  |   67.2%       37.2  63.7
+      4   diff SVD     0.607 |   64.2%    34.0  61.8  |   53.3%        0.0  55.1
+     16   growing      0.377 |   64.0%    28.5  62.0  |   52.3%        0.4  52.8
+     16   shrinking    0.524 |   52.2%     0.4  54.1  |   65.2%       30.0  62.8
+     16   diff SVD     0.838 |   64.6%    21.3  62.6  |   55.1%        5.1  59.0
+   predictor '3v6', G6 ( 74.2%, base  54.9%)
+      k   subspace     energy |  ONLY acc  sub-   mul  |  WITHOUT acc  sub-   mul
+      1   growing      0.251 |   64.6%    41.9  61.1  |   60.8%        4.3  58.1
+      1   shrinking    0.201 |   54.3%     2.4  58.3  |   74.1%       77.9  63.9
+      1   diff SVD     0.362 |   67.4%    58.9  61.5  |   60.8%        1.2  60.0
+      4   growing      0.411 |   68.0%    59.3  59.8  |   56.2%        0.4  55.1
+      4   shrinking    0.344 |   52.8%     0.4  55.1  |   72.5%       73.5  63.5
+      4   diff SVD     0.703 |   70.1%    67.6  62.4  |   56.6%        0.0  57.3
+     16   growing      0.496 |   70.2%    65.2  60.9  |   54.2%        0.8  54.9
+     16   shrinking    0.411 |   52.7%     0.4  54.5  |   71.0%       66.4  62.6
+     16   diff SVD     0.889 |   73.9%    76.7  64.1  |   56.1%        5.9  59.8
+
+   Format versus function. 'format loss' = loss of the reply opening, the tokens 'The answer is' (prefilled in every accuracy
+   eval, so it cannot move accuracy); per token and summed. 'answer loss' = loss of the right answer after the opening.
+   model                               format loss (per token)        sum   | answer loss   accuracy   sub-
+   base                                  1.880   3.361   1.618     6.859   |    4.718      54.9%     5.5
+   G3                                    0.010   0.002   0.000     0.013   |    2.631      59.6%     3.6
+   G6                                    0.002   0.000   0.000     0.002   |    1.087      74.2%    78.7
+   G12                                   0.000   0.000   0.000     0.000   |    0.885      77.8%    84.2
+   G25                                   0.000   0.000   0.000     0.000   |    0.746      81.3%    87.4
+   G50                                   0.000   0.000   0.000     0.000   |    0.683      83.2%    90.5
+   G3|only_neg1                          0.098   0.030   0.006     0.134   |    4.019      56.0%     5.9
+   G3|without_neg1                       0.039   0.110   0.001     0.151   |    2.700      62.3%    10.3
+   G3|only_pos1                          1.373   2.937   1.027     5.336   |    3.945      59.2%    12.6
+   G3|without_pos1                       0.018   0.003   0.001     0.021   |    3.463      55.7%     0.0
+   G3|only_neg4                          0.043   0.009   0.002     0.054   |    3.724      55.7%     1.2
+   G3|without_neg4                       0.230   0.637   0.016     0.882   |    3.157      62.6%    15.0
+   G3|only_pos4                          0.686   2.407   0.546     3.640   |    3.749      60.4%    13.4
+   G3|without_pos4                       0.039   0.004   0.001     0.044   |    3.751      53.7%     0.0
+   G3|only_neg16                         0.044   0.006   0.002     0.051   |    3.700      54.2%     0.8
+   G3|without_neg16                      0.361   1.169   0.063     1.593   |    3.490      61.4%    13.0
+   G3|only_pos16                         0.445   1.461   0.103     2.009   |    3.666      60.2%    13.0
+   G3|without_pos16                      0.043   0.005   0.002     0.050   |    3.701      54.0%     0.4
+   G50|only_neg1                         0.031   0.001   0.002     0.034   |    3.863      55.7%     3.6
+   G50|without_neg1                      0.000   0.001   0.000     0.001   |    0.701      82.5%    89.7
+   G50|only_pos1                         0.161   1.510   0.013     1.683   |    1.020      76.4%    78.3
+   G50|without_pos1                      0.000   0.000   0.000     0.000   |    0.830      79.4%    82.2
+   G50|only_neg4                         0.014   0.000   0.000     0.014   |    3.407      54.0%     0.4
+   G50|without_neg4                      0.000   0.025   0.000     0.025   |    0.728      81.8%    90.1
+   G50|only_pos4                         0.002   0.397   0.000     0.399   |    0.863      79.7%    83.8
+   G50|without_pos4                      0.002   0.000   0.000     0.002   |    1.663      65.0%     3.6
+   G50|only_neg16                        0.010   0.000   0.000     0.010   |    3.512      51.2%     0.4
+   G50|without_neg16                     0.000   0.048   0.000     0.049   |    0.761      81.3%    87.7
+   G50|only_pos16                        0.000   0.088   0.000     0.088   |    0.796      80.9%    85.0
+   G50|without_pos16                     0.003   0.000   0.000     0.004   |    2.623      57.8%     0.8
+   (neg = shrinking directions of predictor '3v50', pos = growing; only = base + that part of G; without = base + G minus that part)
+
+
+4. Skill of single LoRAs among LoRAs with the same step count (each LoRA scored on the same 2,000 questions)
+
+   steps   LoRAs   accuracy mean (sd, min-max sd units)   loss mean (sd)    same LoRA on two halves of the questions: r(loss)  r(acc)
+       3     350    58.4% (1.13)                       2.724 (0.160)                                         0.981   0.795
+       6     294    71.8% (0.90)                       1.186 (0.050)                                         0.890   0.592
+      12     231    76.1% (0.78)                       0.970 (0.028)                                         0.780   0.496
+      25     199    79.6% (0.50)                       0.822 (0.016)                                         0.358   0.213
+      50     200    81.7% (0.39)                       0.734 (0.011)                                         0.083   0.106
+
+   sd across LoRAs of accuracy (%) by operation:             add   sub_pos   sub_neg       mul       div
+   steps  3  mean  77.4   76.8    0.0   57.7   60.0   sd  2.55   2.31   0.00   1.85   1.44
+   steps  6  mean  84.1   83.9   71.0   61.5   63.5   sd  1.35   1.93   4.36   1.21   1.41
+   steps 12  mean  88.0   87.3   81.8   64.1   66.8   sd  1.36   1.60   1.98   1.21   1.66
+   steps 25  mean  91.0   90.6   85.6   66.5   71.8   sd  0.96   1.42   1.56   0.98   1.04
+   steps 50  mean  92.5   92.2   89.0   69.1   73.8   sd  0.73   1.03   1.23   0.73   0.72
+
+   Same seed at two step counts: correlation of the LoRA's loss (z-scored within step count)
+                 3       6      12      25      50
+       3     1.000   0.637   0.142   0.000   0.124
+       6     0.637   1.000   0.335  -0.041   0.069
+      12     0.142   0.335   1.000   0.185   0.024
+      25     0.000  -0.041   0.185   1.000   0.136
+      50     0.124   0.069   0.024   0.136   1.000
+
+   Main axes of variation of the per-question losses within a step count (share of variance; correlation of axis 1 with targets):
+   steps  3: variance share of axes 1-3 [0.293, 0.117, 0.057] | axis 1 vs loss +0.94, add +0.04, sub_pos -0.01, sub_neg +1.00, mul +0.16, div +0.24
+   steps  6: variance share of axes 1-3 [0.108, 0.073, 0.055] | axis 1 vs loss -0.84, add -0.45, sub_pos -0.50, sub_neg -0.77, mul -0.16, div -0.39
+   steps 12: variance share of axes 1-3 [0.151, 0.047, 0.039] | axis 1 vs loss +0.49, add +0.05, sub_pos +0.64, sub_neg +0.77, mul +0.00, div +0.03
+   steps 25: variance share of axes 1-3 [0.163, 0.055, 0.031] | axis 1 vs loss -0.33, add +0.07, sub_pos -0.38, sub_neg -0.67, mul -0.02, div +0.05
+   steps 50: variance share of axes 1-3 [0.205, 0.076, 0.032] | axis 1 vs loss -0.61, add +0.13, sub_pos -0.42, sub_neg -0.82, mul -0.01, div -0.03
+
+   Held-out-seed R^2 of predicting a LoRA's score from its weights (targets z-scored within step count; 0 = no better than the mean).
+   pooled over the five step counts (1,274 LoRAs)
+   feature              loss       acc     L:add L:sub_pos L:sub_neg     L:mul     L:div   | loss by step:       3      6     12     25     50
+   size               +0.043    +0.010    +0.024    -0.001    +0.074    -0.001    +0.002   |                +0.128 +0.118 -0.018 -0.047 -0.055
+   dose               +0.015    -0.000    +0.001    -0.002    +0.024    +0.000    -0.002   |                +0.020 +0.057 -0.004 -0.010 -0.012
+   dose5              +0.115    +0.015    +0.009    -0.001    +0.148    +0.002    +0.005   |                +0.356 +0.262 -0.010 -0.129 -0.127
+   cos                +0.000    -0.001    -0.000    -0.001    +0.014    +0.002    -0.002   |                -0.010 +0.038 -0.002 -0.018 -0.016
+   dose_total         +0.034    +0.008    -0.000    -0.001    +0.038    -0.001    +0.002   |                +0.070 +0.132 -0.027 -0.026 -0.040
+   lin                +0.027    +0.031    +0.017    +0.031    +0.058    +0.036    +0.014   |                +0.014 +0.028 +0.028 +0.044 +0.030
+   out                +0.280    +0.179    +0.135    +0.162    +0.405    +0.205    +0.172   |                +0.637 +0.426 +0.009 +0.010 +0.031
+   in                 -0.000    -0.001    -0.001    +0.001    +0.003    -0.001    -0.001   |                +0.001 -0.000 +0.009 -0.006 -0.009
+   a                  +0.001    -0.005    -0.002    +0.006    +0.001    -0.001    -0.002   |                +0.006 -0.001 -0.007 +0.002 +0.002
+   lin_raw            +0.002    -0.003    -0.001    +0.009    +0.037    +0.003    +0.012   |                +0.003 +0.002 +0.005 -0.001 -0.001
+   age_out            +0.118    +0.027    +0.002    +0.003    +0.106    +0.005    +0.027   |                +0.336 +0.248 -0.008 -0.095 -0.092
+   age_lin            +0.157    +0.049    +0.008    +0.005    +0.150    +0.011    +0.022   |                +0.518 +0.319 -0.081 -0.155 -0.115
+   age_a              +0.062    +0.012    +0.000    -0.000    +0.065    +0.004    +0.002   |                +0.166 +0.171 -0.034 -0.055 -0.047
+   all                +0.139    +0.013    +0.016    +0.001    +0.202    +0.008    +0.009   |                +0.424 +0.233 +0.022 -0.084 -0.136
+
+   fitted separately inside each step count (loss | accuracy | main axis 1):
+   feature                             3                     6                    12                    25                    50
+   size             +0.261|+0.105|+0.277  +0.203|+0.151|+0.263  +0.024|+0.028|+0.003  -0.011|-0.004|-0.005  -0.019|-0.023|-0.004
+   dose             +0.035|+0.009|+0.053  +0.157|+0.131|+0.135  -0.013|+0.032|-0.009  -0.005|-0.003|-0.021  -0.047|-0.001|-0.010
+   dose5            +0.554|+0.014|+0.635  +0.260|+0.206|+0.251  +0.015|+0.048|-0.003  -0.001|-0.003|-0.005  -0.018|+0.009|-0.015
+   cos              -0.001|+0.014|+0.017  +0.099|+0.092|+0.075  +0.002|+0.033|-0.002  -0.004|+0.001|-0.029  -0.055|+0.014|-0.013
+   dose_total       +0.076|+0.003|+0.112  +0.200|+0.177|+0.168  -0.005|+0.002|+0.001  -0.015|-0.009|-0.007  -0.003|+0.002|-0.005
+   lin              +0.006|+0.001|+0.007  +0.002|+0.004|+0.008  -0.001|+0.003|-0.001  -0.001|-0.001|-0.001  -0.000|-0.000|-0.000
+   out              +0.647|+0.350|+0.694  +0.372|+0.297|+0.507  +0.041|+0.059|+0.185  +0.056|+0.054|+0.054  -0.014|-0.023|+0.006
+   in               -0.000|-0.000|+0.000  +0.000|+0.000|-0.000  -0.001|+0.001|-0.000  -0.000|-0.000|-0.000  -0.000|-0.000|-0.000
+   a                -0.000|+0.001|-0.000  -0.000|-0.000|-0.000  -0.000|+0.000|-0.000  +0.001|-0.000|-0.000  -0.000|-0.000|-0.000
+   lin_raw          +0.005|+0.002|+0.006  +0.005|+0.002|+0.007  +0.004|+0.003|-0.001  -0.002|-0.001|+0.000  -0.001|-0.003|-0.002
+   age_out          +0.436|+0.018|+0.418  +0.271|+0.173|+0.225  +0.015|+0.008|-0.004  -0.008|-0.002|-0.003  -0.011|-0.010|-0.009
+   age_lin          +0.726|+0.062|+0.694  +0.349|+0.275|+0.309  +0.000|+0.001|+0.000  -0.006|-0.009|-0.005  -0.002|+0.001|-0.004
+   age_a            +0.208|-0.001|+0.257  +0.212|+0.199|+0.146  -0.002|+0.003|-0.008  -0.005|-0.012|-0.004  -0.005|+0.001|-0.015
+   all              +0.551|+0.167|+0.609  +0.317|+0.220|+0.393  +0.051|+0.058|-0.014  -0.011|-0.009|-0.004  -0.024|+0.010|-0.006
+
+   'Apparent age' = step count the step predictor reads off a LoRA (held-out seeds) minus its true one, in doublings.
+   Correlation of apparent age with the LoRA's loss / accuracy inside each step count (negative for loss = looks older, does better):
+   read from      sd of age by step       3      6     12     25     50   | r with loss by step       3      6     12     25     50  pooled | r with acc pooled | r with L:sub_neg, L:mul pooled
+   out                               0.069  0.069  0.060  0.062  0.063   |                      -0.663 -0.536 -0.159 -0.013 -0.036  -0.342 |      +0.173       |   -0.329  -0.084
+   lin                               0.055  0.064  0.058  0.075  0.098   |                      -0.854 -0.609 -0.097 +0.018 -0.055  -0.399 |      +0.222       |   -0.389  -0.115
+   a                                 0.037  0.054  0.080  0.148  0.209   |                      -0.460 -0.471 -0.058 -0.007 -0.039  -0.253 |      +0.112       |   -0.258  -0.081
+
+   Null (scores shuffled across seeds inside each step count), best feature 'out': R^2 of loss [-0.006, -0.013, -0.009, -0.01, -0.02]
+   Dose of the own-step G per module: mean 1 by construction; sd across LoRAs (mean over modules): 3: 0.118  6: 0.121  12: 0.131  25: 0.144  50: 0.152 | cosine(dW module, G module): 3: 0.106  6: 0.115  12: 0.130  25: 0.141  50: 0.146
+
+   Opening the output-side SKILL predictor (fitted on the LoRAs of one step count and their losses only). Per module,
+   'good' = output directions whose share goes with lower loss, 'bad' = with higher loss. Shares are means over modules.
+   3 steps: held-out R^2 0.646. Share of G6 - G3 inside the top-1 / 4 / 16 good directions: 0.306 / 0.461 / 0.541; bad: 0.102 / 0.185 / 0.240. Share of G3 itself: good 0.216 / 0.382 / 0.454, bad 0.236 / 0.403 / 0.469
+      overlap with the step predictor '3v6' (squared cosine per direction, k = 1 / 4 / 16): good-growing 0.288 / 0.190 / 0.137, good-shrinking 0.247 / 0.365 / 0.401, bad-growing 0.114 / 0.269 / 0.348, bad-shrinking 0.212 / 0.181 / 0.135
+   6 steps: held-out R^2 0.365. Share of G12 - G6 inside the top-1 / 4 / 16 good directions: 0.294 / 0.441 / 0.519; bad: 0.114 / 0.220 / 0.285. Share of G6 itself: good 0.250 / 0.416 / 0.490, bad 0.212 / 0.369 / 0.437
+   Patch: ADD = G_a + [G_b - G_a] inside the subspace; REMOVE = G_b - [G_b - G_a] inside it.
+      skill predictor   a -> b      k  subspace   energy |  ADD acc   loss   sub-  |  REMOVE acc   loss   sub-
+       3 steps          G3 -> G6    1  good       0.313 |   61.8%  1.780   11.1  |   71.1%     1.295   56.5
+       3 steps          G3 -> G6    1  bad        0.103 |   59.5%  2.697    1.6  |   74.3%     1.083   78.3
+       3 steps          G3 -> G6    4  good       0.463 |   64.5%  1.548   26.1  |   68.9%     1.578   40.7
+       3 steps          G3 -> G6    4  bad        0.178 |   59.3%  2.701    0.8  |   74.0%     1.088   77.5
+       3 steps          G3 -> G6   16  good       0.532 |   65.9%  1.440   35.6  |   66.4%     1.776   26.1
+       3 steps          G3 -> G6   16  bad        0.220 |   60.0%  2.637    0.8  |   73.8%     1.101   77.1
+       3 steps          G3 -> G50   1  good       0.281 |   72.5%  1.165   75.5  |   82.8%     0.698   90.9
+       3 steps          G3 -> G50   1  bad        0.063 |   59.3%  2.777    0.4  |   83.1%     0.683   90.1
+       3 steps          G3 -> G50   4  good       0.389 |   73.2%  1.120   77.9  |   82.2%     0.716   88.5
+       3 steps          G3 -> G50   4  bad        0.110 |   60.2%  2.659    0.0  |   82.9%     0.683   89.7
+       3 steps          G3 -> G50  16  good       0.446 |   73.9%  1.078   77.9  |   81.5%     0.741   86.6
+       3 steps          G3 -> G50  16  bad        0.148 |   61.8%  2.386    0.0  |   82.6%     0.692   88.9
+       6 steps          G6 -> G12   1  good       0.311 |   74.2%  1.027   80.2  |   77.9%     0.899   83.0
+       6 steps          G6 -> G12   1  bad        0.106 |   74.1%  1.096   77.9  |   77.9%     0.882   85.8
+       6 steps          G6 -> G12   4  good       0.452 |   74.4%  1.017   81.8  |   77.2%     0.919   81.8
+       6 steps          G6 -> G12   4  bad        0.214 |   73.6%  1.100   78.7  |   77.8%     0.883   87.0
+       6 steps          G6 -> G12  16  good       0.518 |   74.4%  1.004   81.8  |   76.6%     0.939   82.2
+       6 steps          G6 -> G12  16  bad        0.268 |   73.9%  1.087   79.1  |   77.4%     0.890   86.2
+
+
+5. Dose patch: the per-module dose weights of the skill predictor, tested by changing the dose
+
+   target loss: held-out R^2 0.018. Sum of weights by type: q -0.086  k -0.025  v -0.004  o -0.094  gate -0.101  up -0.082  down -0.203 | by layer group: -0.060 / -0.264 / -0.132 / -0.140
+   G3 (loss 2.6306, acc  59.6%): change of loss (predicted | measured) and accuracy
+      rms dose change 0.1: down: -0.2432 | -0.0332 ( 59.7%)   up: +0.2432 | +0.0364 ( 59.7%)   shuf0: -0.0324 | -0.0342 ( 59.8%)   shuf1: -0.0353 | -0.0488 ( 59.6%)
+      rms dose change 0.2: down: -0.4865 | -0.0633 ( 59.8%)   up: +0.4865 | +0.0762 ( 59.8%)   shuf0: -0.0841 | -0.0642 ( 59.8%)   shuf1: -0.0259 | -0.0699 ( 60.0%)
+      rms dose change 0.4: down: -0.9729 | -0.1146 ( 59.6%)   up: +0.9729 | +0.1657 ( 60.1%)   shuf0: -0.1815 | -0.1605 ( 59.8%)   shuf1: -0.2204 | -0.1336 ( 60.0%)
+      single LoRAs (seeds 0-3), rms dose change 0.2, down  : predicted -0.4865 | measured loss -0.0622 (each: [-0.0643, -0.0699, -0.0564, -0.0582]) accuracy -0.14 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, up    : predicted +0.4865 | measured loss +0.0757 (each: [0.0792, 0.0819, 0.0719, 0.0697]) accuracy +0.08 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf0 : predicted -0.0841 | measured loss -0.0632 (each: [-0.066, -0.0696, -0.0562, -0.0609]) accuracy -0.19 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf1 : predicted -0.0259 | measured loss -0.0671 (each: [-0.0704, -0.0737, -0.0618, -0.0626]) accuracy -0.19 points
+   G6 (loss 1.0873, acc  74.2%): change of loss (predicted | measured) and accuracy
+      rms dose change 0.1: down: -0.0730 | -0.0107 ( 74.1%)   up: +0.0730 | +0.0146 ( 74.0%)   shuf0: -0.0179 | -0.0087 ( 73.9%)   shuf1: -0.0043 | -0.0144 ( 74.3%)
+      rms dose change 0.2: down: -0.1460 | -0.0181 ( 73.9%)   up: +0.1460 | +0.0340 ( 73.6%)   shuf0: -0.0343 | -0.0208 ( 74.2%)   shuf1: -0.0270 | -0.0171 ( 74.3%)
+      rms dose change 0.4: down: -0.2921 | -0.0248 ( 74.1%)   up: +0.2921 | +0.0938 ( 72.1%)   shuf0: -0.0527 | -0.0195 ( 74.2%)   shuf1: -0.0594 | -0.0326 ( 74.3%)
+      single LoRAs (seeds 0-3), rms dose change 0.2, down  : predicted -0.1460 | measured loss -0.0174 (each: [-0.012, -0.0292, -0.0128, -0.0156]) accuracy +0.10 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, up    : predicted +0.1460 | measured loss +0.0320 (each: [0.0244, 0.0508, 0.024, 0.0288]) accuracy -0.40 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf0 : predicted -0.0343 | measured loss -0.0267 (each: [-0.0198, -0.0424, -0.0269, -0.0177]) accuracy +0.50 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf1 : predicted -0.0270 | measured loss -0.0215 (each: [-0.0125, -0.0377, -0.0209, -0.015]) accuracy +0.41 points
+   G50 (loss 0.6833, acc  83.2%): change of loss (predicted | measured) and accuracy
+      rms dose change 0.1: down: -0.0126 | -0.0004 ( 83.0%)   up: +0.0126 | +0.0017 ( 83.3%)   shuf0: -0.0016 | +0.0009 ( 83.0%)   shuf1: -0.0022 | +0.0004 ( 83.1%)
+      rms dose change 0.2: down: -0.0252 | +0.0003 ( 83.0%)   up: +0.0252 | +0.0049 ( 83.2%)   shuf0: -0.0028 | +0.0046 ( 82.7%)   shuf1: -0.0009 | +0.0024 ( 83.1%)
+      rms dose change 0.4: down: -0.0503 | +0.0045 ( 83.0%)   up: +0.0503 | +0.0167 ( 82.9%)   shuf0: -0.0050 | +0.0068 ( 83.0%)   shuf1: -0.0125 | +0.0040 ( 83.3%)
+      single LoRAs (seeds 0-3), rms dose change 0.2, down  : predicted -0.0252 | measured loss -0.0046 (each: [-0.0055, -0.0025, -0.0092, -0.0013]) accuracy +0.09 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, up    : predicted +0.0252 | measured loss +0.0105 (each: [0.0106, 0.0067, 0.0191, 0.0058]) accuracy -0.17 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf0 : predicted -0.0028 | measured loss +0.0010 (each: [-0.0012, 0.0037, 0.0012, 0.0002]) accuracy -0.24 points
+      single LoRAs (seeds 0-3), rms dose change 0.2, shuf1 : predicted -0.0009 | measured loss -0.0017 (each: [-0.0039, 0.0008, -0.0031, -0.0007]) accuracy -0.16 points
+
+
+6. Top growing / shrinking output directions of the step predictors in o_proj and down_proj of layers 16-23, read through the
+   final norm weights and the unembedding. An eigenvector's sign is arbitrary, so both ends are shown (top tokens | bottom tokens).
+
+   predictor '3v50'
+   layers.16.self_attn.o_proj growing 0: 'orgeous' '"){\r\n' 'même' 'same' 'ẏ' 'amble'  |  ' “' ' ' ' —' ' `' '“' ' a'
+   layers.16.self_attn.o_proj growing 1: ');\\\n' 'urovision' '℅' 'LETE' ' whiteColor' ' stringByAppendingString'  |  's' ',' '-' 'd' 'a' '/'
+   layers.16.self_attn.o_proj shrinking 0: '水中' 'omnia' 'orrow' ' bild' 'chemes' ' multis'  |  ' ANSW' '答案' ' answer' 'answer' ' Answer' '的答案'
+   layers.16.self_attn.o_proj shrinking 1: 'eding' ' sidebar' 'aed' 'istar' 'viewport' '结构调整'  |  '就是在' 'çon' '蒟' '報告' ' left' '//}\n\n'
+   layers.16.mlp.down_proj    growing 0: 'aminer' 'avanaugh' '.PackageManager' ' valueForKey' 'LLU' '/Observable'  |  's' '定' 'i' ' adoles' 'o' 'a'
+   layers.16.mlp.down_proj    growing 1: ',' '\n' '，' '<|endoftext|>' '.\n' ' ...\n'  |  '.heroku' '?):' '☝' '翃' 'ញ' 'MemoryWarning'
+   layers.16.mlp.down_proj    shrinking 0: ' answer' 'answer' ' ANSW' ' Answer' 'Answer' ' answers'  |  'edReader' '.FileReader' '而非' 'erspective' 'ereal' 'lichen'
+   layers.16.mlp.down_proj    shrinking 1: 'rog' ' answer' '名' 'اة' 'wy' '버'  |  '间隙' '蹼' ' konk' ' astore' '箔' 'oppable'
+   layers.17.self_attn.o_proj growing 0: 'eware' '科研院' ' requestData' 'ocr' 'igr' '\\model'  |  '.","' '.",\r\n' '。",\n' ' Richie' 'eat' '",\r\n'
+   layers.17.self_attn.o_proj growing 1: 'o' 's' '\n\n' '-' 'о' 'os'  |  'ächst' ').^' 'currentColor' ')init' 'groupon' 'cly'
+   layers.17.self_attn.o_proj shrinking 0: ' answer' ' Answer' '答案' 'answer' 'Answer' ' answers'  |  'erais' 'adastro' 'ionale' 'nnen' 'edReader' 'lichen'
+   layers.17.self_attn.o_proj shrinking 1: 'ква' 'Collections' ' selber' '不然' '    \n    \n    \n    \n' ' pérd'  |  '赍' '硐' 'compression' 'uibModal' ' stir' '过的'
+   layers.17.mlp.down_proj    growing 0: '-' 'a' '定' 'M' '\\' 'H'  |  'räg' 'conds' 'UNET' ' presentViewController' ':numel' 'ziej'
+   layers.17.mlp.down_proj    growing 1: 'bose' 'tiği' 'ceği' 'räume' ',www' 'itten'  |  ',' '_' '-' ' ' 's' 'cd'
+   layers.17.mlp.down_proj    shrinking 0: 'edReader' 'amation' '.createObject' 'standing' 'lore' 'onders'  |  ' answer' '答案' ' Answer' 'Answer' 'answer' ' answers'
+   layers.17.mlp.down_proj    shrinking 1: '芋' ' ?>><?' ' Scalars' '_distances' '蹼' 'ocities'  |  ' answer' ' answers' '答案' '答' '�' ' answering'
+   layers.18.self_attn.o_proj growing 0: 'M' '定' '{' '\\' '\\\r\n' '后备'  |  'ukkit' 'ования' 'GPC' 'conds' 'räg' 'üğü'
+   layers.18.self_attn.o_proj growing 1: 'bose' 'zeigen' '☝' '℅' 'ante' 'ceği'  |  ',' '_' ' ' '-' '\n' 's'
+   layers.18.self_attn.o_proj shrinking 0: 'edReader' 'mite' ' subtraction' 'lore' ']]];\n' '讦'  |  ' answer' ' Answer' 'Answer' '答案' ' answers' 'answer'
+   layers.18.self_attn.o_proj shrinking 1: 'ible' 'ptime' 'ORS' '备注' 'ively' ' answer'  |  '�' '。\r\n' ' Scalars' ' ])->' '>(()' '的通知'
+   layers.18.mlp.down_proj    growing 0: '后备' 'a' '%%\n' '�' '源' '.mybatis'  |  ')d' 'ça' ' Федер' ' sin' ' ren' 'üğü'
+   layers.18.mlp.down_proj    growing 1: ' *)"' '个乡镇' ' (*((' ' }}>' ' }):' '�재'  |  ',' '_' '-' '.' ' ' 'P'
+   layers.18.mlp.down_proj    shrinking 0: ' answer' '答案' ' Answer' ' answers' 'answer' 'Answer'  |  'obra' 'edReader' 'lients' 'isti' '://${' '鸠'
+   layers.18.mlp.down_proj    shrinking 1: ' to' ' of' 'ao' 'logradouro' 'eful' '通往'  |  'émon' 'ingroup' 'ozo' 'のではない' 'ubs' '精华'
+   layers.19.self_attn.o_proj growing 0: '%%\n' '...]\n\n' ' Licence' '后备' '*/\r\n\r\n' '昭'  |  ')d' 'обыти' ' `' ' card' 'apid' 'ования'
+   layers.19.self_attn.o_proj growing 1: 'bose' '℅' '_pushButton' 'räume' '}elseif' 'vero'  |  ',' '-' 's' '_' ' ' '\n'
+   layers.19.self_attn.o_proj shrinking 0: ' answer' ' Answer' ' answers' '答案' 'Answer' ' answered'  |  'CTION' '鸠' '/of' 'lessly' 'standing' 'obra'
+   layers.19.self_attn.o_proj shrinking 1: '。' ' ' "']]" '的' ' }},\n' '家都知道'  |  '\r\n\n' '?";\n' 'strap' '.§' ' tard' '\t\t\n\t\n'
+   layers.19.mlp.down_proj    growing 0: ' sin' ' conf' ' cos' ' car' ' cosine' '产'  |  '"<<' '-bottom' '-' '/></' '_' ' \n\t\n'
+   layers.19.mlp.down_proj    growing 1: '@hotmail' 'fällig' 'räume' '个乡镇' 'annt' '):-'  |  ',' 'n' 'y' '-' '/' 'm'
+   layers.19.mlp.down_proj    shrinking 0: ' to' '3' '2' '0' '5' ' '  |  ' answer' 'answer' ' answers' ' Answer' 'Answer' ' answered'
+   layers.19.mlp.down_proj    shrinking 1: '答案' ' answer' ' answering' ' answers' '回答' ' Answer'  |  '是我的' ' is' '是' '是国内' '四是' '是我'
+   layers.20.self_attn.o_proj growing 0: ' conf' ' -' ' "' ' pick' ' command' '镦'  |  'celed' ' suche' '⟹' '｛' '"<<' '＠'
+   layers.20.self_attn.o_proj growing 1: '.".' '.).' ')o' ".'." '."),\n' '.",\n'  |  ' \n  \n' ' \n\n' ' \n\n\n' '-' ' \n\t\n' ' \n \n'
+   layers.20.self_attn.o_proj shrinking 0: '3' '2' 'itten' 'er' '0' 'oders'  |  ' answer' 'answer' ' answers' ' Answer' 'Answer' '答'
+   layers.20.self_attn.o_proj shrinking 1: ' the' ' The' 'the' ',the' 'The' '_the'  |  ' answer' '答案' 'answer' ' answers' 'Answer' ' Answer'
+   layers.20.mlp.down_proj    growing 0: '-' '(' '/' '_' '-\\' '/>\n\n'  |  ' jun' ' convention' ' "' 'ived' 'знания' ' *'
+   layers.20.mlp.down_proj    growing 1: ',' '-' '/' '\n' '.' '\\'  |  'fällig' 'läuft' 'trägt' '}*' 'تضمن' 'achu'
+   layers.20.mlp.down_proj    shrinking 0: ' answer' 'answer' ' answers' ' Answer' '答案' 'Answer'  |  'FFECT' 'lements' '3' '-center' 'ToInt' 'irect'
+   layers.20.mlp.down_proj    shrinking 1: ' answer' 'Answer' 'answer' ' Answer' ' answered' ' answering'  |  ' the' ' The' 'The' 'the' ' THE' '\tthe'
+   layers.21.self_attn.o_proj growing 0: '-' '(' '-\\' '/></' '_' '%/'  |  ' com' ' di' '节' ' tell' ' "' ' jun'
+   layers.21.self_attn.o_proj growing 1: '��' 'Ổ' '.dds' '%X' 'ltre' 'öße'  |  '-' '_' '/' '–' '(' ','
+   layers.21.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' 'Answer' '答案'  |  'ToInt' '-center' ' to' 'FFECT' 'министр' '-to'
+   layers.21.self_attn.o_proj shrinking 1: '是' ' is' ' 是' ' are' '是由' 'は'  |  ' to' ' answer' '\tto' '到' '答案' '答'
+   layers.21.mlp.down_proj    growing 0: '-' '(' '/' '_' '\\' '{'  |  ' -' ' :' ' "' ' [-' ' $' ' –'
+   layers.21.mlp.down_proj    growing 1: 'r' "'" '.' 'v' '_{' '_'  |  '%;">' '(^)(' '"crypto' ')./' '%;"' './('
+   layers.21.mlp.down_proj    shrinking 0: 'ToInt' ' to' '到' '[result' ' ' 'pite'  |  ' answer' 'answer' ' answers' ' Answer' ' answering' 'Answer'
+   layers.21.mlp.down_proj    shrinking 1: 'anches' '녕' '行政' 'enschaft' 'miştir' 'anno'  |  '斝' ' acompaña' '><?=$' '菹' '暾' '_tm'
+   layers.22.self_attn.o_proj growing 0: '-' ' roma' ' suche' '＾' '(' ' gode'  |  ' -' ' "' ' :' ' $' ' ' ' ('
+   layers.22.self_attn.o_proj growing 1: '1' '2' '3' ';break' 'ihanna' 'ERVED'  |  '-' '(' '\\' '_' '/' '$'
+   layers.22.self_attn.o_proj shrinking 0: 'ToInt' ' to' 'FFECT' ' ' 'arching' ' trọng'  |  ' answer' ' answers' 'answer' ' Answer' ' answering' 'Answer'
+   layers.22.self_attn.o_proj shrinking 1: 'The' ' The' ' the' 'the' '.The' '_the'  |  ' answer' ' answering' 'answer' '回答' ' answers' '(answer'
+   layers.22.mlp.down_proj    growing 0: ' -' ',DB' ' öde' ',ID' ')test' '<tag'  |  '-' '/' '(' '_' '[' '*'
+   layers.22.mlp.down_proj    growing 1: ',' '.' ':' '.,' ' –' ',\n'  |  '3' '1' '7' '2' '4' '5'
+   layers.22.mlp.down_proj    shrinking 0: ' answer' 'answer' ' Answer' ' answers' ' answering' 'Answer'  |  ' to' '到' 'ToInt' '至' '_to' 'To'
+   layers.22.mlp.down_proj    shrinking 1: 'The' ' The' ' is' '是' ' THE' '_the'  |  ' to' ' answer' '而言' ' answering' '来说' 'answer'
+   layers.23.self_attn.o_proj growing 0: ',DB' ' -' ' -\n' ',Th' ',ID' 'обыти'  |  '-' '/' '(' '_' '*' '%'
+   layers.23.self_attn.o_proj growing 1: '-' '/' '–' '－' ',' "'"  |  '6' '7' '3' '4' '2' '６'
+   layers.23.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' 'Answer' '答案'  |  '2' '1' '3' '5' '6' '7'
+   layers.23.self_attn.o_proj shrinking 1: '是' '是我国' ' is' '是我的' '是我们' '\tis'  |  ' to' '到' ' To' '至' 'to' 'To'
+   layers.23.mlp.down_proj    growing 0: '-' '/' '_' '(' ' ' '+'  |  ' öde' ')test' ',Th' ' rekl' ',DB' ',eg'
+   layers.23.mlp.down_proj    growing 1: ' -:' '-</' '∎' ' -*' '-",' '".\n\n\n\n'  |  ' ' '6' '7' '3' ',' '8'
+   layers.23.mlp.down_proj    shrinking 0: '-answer' ' answer' 'answer' '.§' ',");\n' ":';\n"  |  '3' '5' '2' '1' '6' '4'
+   layers.23.mlp.down_proj    shrinking 1: '☝' "','');\n" '/lg' ':<?' ":';\n" '➢'  |  ' answer' '2' '1' '4' ' answers' '3'
+
+   predictor '3v6'
+   layers.16.self_attn.o_proj growing 0: 'o' ' algu' 'schema' 'same' 's' '见识'  |  'hev' ' sp' 'groundColor' 'spm' ' prin' ' Per'
+   layers.16.self_attn.o_proj growing 1: ' whiteColor' 'adamente' '翃' ' SUBSTITUTE' 'hower' ' @{@"'  |  'sort' 's' '就是在' 'target' '最后' 'Answer'
+   layers.16.self_attn.o_proj shrinking 0: ' ANSW' 'answer' ' answer' '疹' '答案' ' ());\n\n'  |  '水中' 'diff' 'bor' ' multis' ' bild' 'érie'
+   layers.16.self_attn.o_proj shrinking 1: ' springfox' 'panion' ' propri' 'uctor' ' tụ' 'тра'  |  ' answer' 'Answer' ' Coc' 'atom' '/Open' '森'
+   layers.16.mlp.down_proj    growing 0: 'GROUND' 'lander' 'groundColor' 'ças' '/stretch' 'groupon'  |  's' '-' 'm' 'i' 'o' '_'
+   layers.16.mlp.down_proj    growing 1: 'InputDialog' 'time' '.radians' 'oul' 'iren' ' time'  |  '.".' '做的' '祝' 'NoArgsConstructor' '.[' 'essler'
+   layers.16.mlp.down_proj    shrinking 0: 'erspective' 'emet' '.observable' ' referencing' '于' 'edReader'  |  ' answer' 'answer' 'Answer' ' Answer' ' ANSW' 'Answers'
+   layers.16.mlp.down_proj    shrinking 1: '蹼' 'ophage' ']-$' '间隙' 'ovan' 'ведения'  |  ' answer' ' Answer' ' answers' '答案' 'answer' ' answering'
+   layers.17.self_attn.o_proj growing 0: 'groundColor' 'GROUND' 'aminer' '.FileReader' 'érience' 'grounds'  |  's' 'i' 'm' '结论' 'o' '-'
+   layers.17.self_attn.o_proj growing 1: 'answer' 'ivers' ' answer' ' Answer' 'مقالات' 'iver'  |  'сел' '褥' 'osity' 'crete' '(Blueprint' '}elseif'
+   layers.17.self_attn.o_proj shrinking 0: '花园' ' Williamson' 'abhängig' 'XYZ' 'weit' ' além'  |  ' answer' 'answer' ' ANSW' ' Answer' ' Answers' '答案'
+   layers.17.self_attn.o_proj shrinking 1: '赍' '硐' ' stir' 'compression' 'به' '人们对'  |  'ква' ' selber' ' konk' ' pérd' '不然' 'Collections'
+   layers.17.mlp.down_proj    growing 0: '-' 'o' 'y' '_' 'm' 'M'  |  'portun' 'çon' 'aminer' 'ivec' 'hti' 'conds'
+   layers.17.mlp.down_proj    growing 1: '陉' '&o' 'tré' ':model' '.REQUEST' 'obox'  |  '接纳' 'answer' '。”' ' replies' 'Execution' ' answer'
+   layers.17.mlp.down_proj    shrinking 0: 'standing' 'onders' '.createObject' 'occasion' 'ABILITY' 'ings'  |  ' answer' 'Answer' ' Answer' 'answer' ' ANSW' '答案'
+   layers.17.mlp.down_proj    shrinking 1: ' Scalars' ' ?>:</' '蹼' ' StringComparison' '以防' ' ?>><?'  |  ' answer' '答案' ' answers' ' Answer' 'Answer' '答'
+   layers.18.self_attn.o_proj growing 0: '-' 'M' 'm' '_' '.' 'c'  |  'aminer' 'üğü' 'conti' 'räg' 'conds' '/cop'
+   layers.18.self_attn.o_proj growing 1: '.' '."' '.)' ').' '。' '.”'  |  '>Nama' '"is' 'WXYZ' '/OR' '"){\r\n' '.joda'
+   layers.18.self_attn.o_proj shrinking 0: ' answer' '答案' ' answers' 'Answer' ' Answer' ' ANSW'  |  ' subtraction' ' subtract' ' regular' '常规' 'committed' '))):\n'
+   layers.18.self_attn.o_proj shrinking 1: '\')."' ',void' "'].'/" ',strlen' "',//" '>(()'  |  ' answer' ' Answer' '[-' 'Answer' '答案' ' negative'
+   layers.18.mlp.down_proj    growing 0: ')d' 'portun' 'erna' 'Concurrency' '檬' '<d'  |  '-' 's' 'a' 'm' 'o' 'y'
+   layers.18.mlp.down_proj    growing 1: '.' ".'." '。' '}.' '.".' "'."  |  'écial' ' ()\n\n' ' -\n\n' '.addNode' 'averse' '"math'
+   layers.18.mlp.down_proj    shrinking 0: 'lients' 'edReader' '者' 'obra' 'RefPtr' 'ITION'  |  ' answer' '答案' 'Answer' ' Answer' 'answer' ' answers'
+   layers.18.mlp.down_proj    shrinking 1: 'émon' 'ozo' '榴' 'ingroup' ")':" 'essages'  |  ' answer' '答案' 'ao' ' to' 'ans' 'answer'
+   layers.19.self_attn.o_proj growing 0: 'M' '-' '后备' 'a' 'y' '/></'  |  ')d' 'portun' 'räg' ')b' '��이' 'ukkit'
+   layers.19.self_attn.o_proj growing 1: '_IF' '\n\n' '-xl' 'mund' '闩' '"math'  |  'rette' "].'" '.".' ".'." '�' '�'
+   layers.19.self_attn.o_proj shrinking 0: '蹼' "')));\n" 'leo' ' pity' '://${' 'ульт'  |  ' answer' ' answers' '答案' ' answered' ' Answer' 'Answer'
+   layers.19.self_attn.o_proj shrinking 1: 'CW' '\r\n\n' '.§' '相对' '?";\n' ' QS'  |  'tür' '家都知道' 'agi' ' }},\n' 'ismo' ' '
+   layers.19.mlp.down_proj    growing 0: 'leaning' ' carrier' '込まれ' ' cosine' 'ечен' 'antis'  |  '-' '/></' '－' '-{' '/>\n\n' ' \n  \n'
+   layers.19.mlp.down_proj    growing 1: '1' 'ax' '2' 'PointerException' ' -$' 's'  |  ' the' '\tthe' '+"<' '甓' '_the' 'stype'
+   layers.19.mlp.down_proj    shrinking 0: '3' '4' '0' '2' '5' 'ger'  |  ' answer' 'answer' ' answers' ' Answer' ' answered' 'Answer'
+   layers.19.mlp.down_proj    shrinking 1: '至' '到' ' unto' ' to' 'to' '答案'  |  '是' '是国内' ' is' ' 是' '是以' '是我的'
+   layers.20.self_attn.o_proj growing 0: '->\n' '-' '/></' '.*/\n' '/>\n\n' ".','"  |  '込まれ' 'leaning' ' strengths' ' series' '込んで' ' conf'
+   layers.20.self_attn.o_proj growing 1: ' \n\n\n' ' \n\n' ' $\n\n' ' \n  \n' ' ..."\n\n' ' \n        \n'  |  '.' '.\n' '."' '.\\' '.\r\n' '。'
+   layers.20.self_attn.o_proj shrinking 0: ' answer' ' answers' 'answer' ' Answer' ' answered' ' ANSW'  |  '-' '_' ' to' '3' '0' 'to'
+   layers.20.self_attn.o_proj shrinking 1: ' the' 'the' ' The' '工作的' 'izers' '者的'  |  '答案' ' answer' 'Answer' 'answer' '的答案' ' answers'
+   layers.20.mlp.down_proj    growing 0: '-' '(' '/' '_' '-\\' '－'  |  'fläche' 'volución' 'знания' '骉' '寄せ' '瑨'
+   layers.20.mlp.down_proj    growing 1: '.' ' is' '战' ' .' '.\n' '.\r\n'  |  'inidad' 'GLfloat' 'ouncer' 'FormsModule' 'olta' 'airobi'
+   layers.20.mlp.down_proj    shrinking 0: ' answer' 'answer' ' answers' ' Answer' '答案' 'Answer'  |  '-' '_' ' Grü' '3' ' partager' ' '
+   layers.20.mlp.down_proj    shrinking 1: ' the' ' The' 'The' 'the' '\tthe' ' THE'  |  ' answer' 'answer' ' Answer' 'Answer' ' answers' '(answer'
+   layers.21.self_attn.o_proj growing 0: '-' '(' '/' '_' '-\\' '－'  |  'afort' 'ackbar' 'ernen' '寄せ' 'fläche' 'oleon'
+   layers.21.self_attn.o_proj growing 1: '.' '.\n' '。' '.)' '.\\' '.\r\n'  |  '玩家来说' " ($('#" '３' '?”\n\n' '２' '…”\n\n'
+   layers.21.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' ' answering' 'Answer'  |  '-' '(' '-\\' '/' 'ToInt' '_'
+   layers.21.self_attn.o_proj shrinking 1: ' is' '是' 'は' '是我' ' are' ' 是'  |  ' to' '到' ' answer' '至' '\tto' '答案'
+   layers.21.mlp.down_proj    growing 0: '-' '/' '(' '_' '\\' '*'  |  ",'#" ')test' 'ertest' ',DB' 'думать' '/fw'
+   layers.21.mlp.down_proj    growing 1: ' o' 'ies' ' =' ' square' 'ied' 'gewater'  |  '/>\n\n' '/></' 'idée' 'avaş' '%;">' ' déco'
+   layers.21.mlp.down_proj    shrinking 0: ' answer' ' answers' ' Answer' 'answer' 'Answer' '答案'  |  'ladığı' '的方向' ' específica' '_tm' 'OO' '幸'
+   layers.21.mlp.down_proj    shrinking 1: ' answer' ' answers' 'answer' ' answering' ' Answer' '.answer'  |  ' ' 'ToInt' '孰' ' result' 'forcement' '结果'
+   layers.22.self_attn.o_proj growing 0: '-' '/' '(' '.' '_' '-\\'  |  'oleon' 'ipsis' 'помн' '从严治' '<tag' 'upert'
+   layers.22.self_attn.o_proj growing 1: ',' '-' '\n' '\\' '/' '('  |  '2' '6' '7' '5' '3' '２'
+   layers.22.self_attn.o_proj shrinking 0: '.' '-' ' ' ' to' '(' '/'  |  ' answer' ' answers' 'answer' ' Answer' ' answering' 'Answer'
+   layers.22.self_attn.o_proj shrinking 1: ' answer' 'answer' '(answer' ' Answer' ' answering' '回答'  |  ' the' ' The' 'The' 'the' '_the' ' THE'
+   layers.22.mlp.down_proj    growing 0: ',DB' 'тради' 'ernen' '梣' 'icode' 'профессионал'  |  '-' '/' '(' '_' "'" '*'
+   layers.22.mlp.down_proj    growing 1: '5' '7' '1' '4' '3' '2'  |  '.' '.The' ':.' '。' 'The' ' The'
+   layers.22.mlp.down_proj    shrinking 0: ' answer' ' Answer' 'answer' ' answers' 'Answer' ' answering'  |  ' to' '到' '至' '而言' 'to' '-'
+   layers.22.mlp.down_proj    shrinking 1: 'The' ' The' '_the' ' THE' ' the' ' is'  |  ' answer' 'answer' ' answering' ' Answer' '回答' ' answers'
+   layers.23.self_attn.o_proj growing 0: ',DB' '윅' 'профессионал' 'ernen' 'тради' 'ivec'  |  '-' '/' '.' '(' '_' "'"
+   layers.23.self_attn.o_proj growing 1: '.' '。' '．' ' .' '.\n' '.\\'  |  '".\n\n\n\n' '/\n\n\n\n' '…”\n\n' ":';\n" '–\n\n' '\\"";\n'
+   layers.23.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' 'Answer' ' answering'  |  '-' '/' ' to' '到' '至' 'ToInt'
+   layers.23.self_attn.o_proj shrinking 1: '是我国' '是我的' '是' ' is' '是韩国' '四是'  |  ' to' '到' ' To' '至' 'To' 'to'
+   layers.23.mlp.down_proj    growing 0: '6' '2' '1' '5' '8' '9'  |  '-' '-/' '-",' '-\\' "-'" '-$'
+   layers.23.mlp.down_proj    growing 1: '..\n\n\n\n' '…\n\n\n\n' 'gerät' '.MouseAdapter' 'klä' '".\n\n\n\n'  |  ' ' 'The' ' The' '.' ',' '\n'
+   layers.23.mlp.down_proj    shrinking 0: ' ' '1' '2' '3' '5' ','  |  ' answer' 'answer' '-answer' ' Answer' ' answers' '\tanswer'
+   layers.23.mlp.down_proj    shrinking 1: '$is' ' is' '是' '\tis' '是我国' '"is'  |  ' to' ' answer' '到' ' answering' ' answers' 'to'
+
+   predictor 'all'
+   layers.16.self_attn.o_proj growing 0: ' “' ';base' ' try' 'var' '奥林匹' ' var'  |  "...'," 'bearer' 'lige' ' pushViewController' '珺' '...)\n'
+   layers.16.self_attn.o_proj growing 1: '℅' ');\\\n' ');$' 'DECREF' ')frame' 'aru'  |  's' 'd' ',' '，' 't' '1'
+   layers.16.self_attn.o_proj shrinking 0: ' ANSW' ' answer' 'answer' '答案' ' Answer' 'Answer'  |  '水中' 'bor' 'dragon' ' multis' 'omnia' 'utive'
+   layers.16.self_attn.o_proj shrinking 1: 'DMI' ' sp' ' A' ' C' ' S' ' s'  |  '铙' ' organisé' ' UsersController' '手动' 'StateManager' ".');"
+   layers.16.mlp.down_proj    growing 0: 's' 'a' 'c' 'i' 'es' 'm'  |  'räg' 'ámara' "','=',$" 'avanaugh' 'pisa' ' stringByAppendingString'
+   layers.16.mlp.down_proj    growing 1: ',' ' –' ' ...\n' '<|endoftext|>' 's' ' -'  |  'togroup' 'flate' 'ionale' '.Txt' 'MemoryWarning' 'kiye'
+   layers.16.mlp.down_proj    shrinking 0: ' answer' 'answer' ' ANSW' ' Answer' 'Answer' ' answers'  |  'edReader' 'erspective' '.FileReader' '.copyWith' '而非' 'ereal'
+   layers.16.mlp.down_proj    shrinking 1: ' answer' '答题' 'rog' ' Answer' 'abl' ' answering'  |  '间隙' 'ведения' ' range' '_mA' ' konk' '钽'
+   layers.17.self_attn.o_proj growing 0: 'eware' '\\model' '醾' '\\Entities' '/process' ' dateString'  |  '.","' '.".' '成员' ' Richie' '.",' '宜'
+   layers.17.self_attn.o_proj growing 1: '.' 's' ' -' 'en' ' –' '.\n'  |  '}elseif' ')":' ')r' "'&&" "'])?" 'ynchronously'
+   layers.17.self_attn.o_proj shrinking 0: '花园' 'abhängig' 'adastro' 'lichen' ' Williamson' ' Schön'  |  ' answer' 'answer' ' Answer' '答案' 'Answer' ' ANSW'
+   layers.17.self_attn.o_proj shrinking 1: '之举' 'ango' '义' '屐' '_' '不可'  |  'conds' 'çon' 'lion' ' activeClassName' 'lander' '뀜'
+   layers.17.mlp.down_proj    growing 0: 'a' 'M' 'c' 's' ' adoles' 'Q'  |  'räg' 'ypse' 'ámara' ' presentViewController' 'ziej' 'UNET'
+   layers.17.mlp.down_proj    growing 1: ',' 's' ' yılında' ' block' '垛' 'sand'  |  'bose' '👇' '�재' 'itten' 'etro' '圃'
+   layers.17.mlp.down_proj    shrinking 0: ' answer' ' Answer' '答案' 'Answer' 'answer' ' answers'  |  'edReader' 'onders' 'oda' '.createObject' '(es' 'standing'
+   layers.17.mlp.down_proj    shrinking 1: '�' ' answer' '答案' ' answers' '答' 'angu'  |  ' Scalars' ' ?>:</' 'agini' ' Films' '蹼' ' Mitar'
+   layers.18.self_attn.o_proj growing 0: 'ish' '子' '  \r\n' 'c' '坚守' '。\r\n'  |  'ования' 'GPC' 'ование' '醾' ' inse' 'ukkit'
+   layers.18.self_attn.o_proj growing 1: 'bose' '☝' '疳' '�재' '",__' '◯'  |  ',' 's' '_' '.' '-' 'M'
+   layers.18.self_attn.o_proj shrinking 0: ' answer' ' Answer' '答案' 'Answer' ' answers' 'answer'  |  ' subtraction' ' subtract' '山脉' '))):\n' 'edReader' 'ybrid'
+   layers.18.self_attn.o_proj shrinking 1: '抜' '一期' '预报' '我省' '窅' 'buah'  |  ' patio' 'メント' '.DropDownItems' ' préc' '定' '查看全文'
+   layers.18.mlp.down_proj    growing 0: ' llegó' '.mybatis' ' algu' 'or' 's' ' FindObjectOfType'  |  'abouts' 'ulls' 'bone' 'abilia' ' sin' ' ren'
+   layers.18.mlp.down_proj    growing 1: '�재' '.her' 'stände' 'arem' 'öße' 'ETO'  |  ',' 's' '_' '.' ' ' '-'
+   layers.18.mlp.down_proj    shrinking 0: ' answer' '答案' ' Answer' ' answers' 'answer' 'Answer'  |  'obra' 'lients' 'RefPtr' 'edReader' '.createObject' '://${'
+   layers.18.mlp.down_proj    shrinking 1: ' to' ' of' 'logradouro' 'ao' 'eful' '返'  |  'émon' 'ozo' 'ingroup' '精华' '    \n    \n    \n    \n' 'ubs'
+   layers.19.self_attn.o_proj growing 0: ' llegó' ' FindObjectOfType' 'صف' 'même' ' algu' ' midterm'  |  'abouts' 'ismet' 'ование' ')d' ' pick' 'bone'
+   layers.19.self_attn.o_proj growing 1: '}elseif' '℅' '�재' 'stände' 'etro' '◯'  |  ',' 's' '.' '_' '-' ' '
+   layers.19.self_attn.o_proj shrinking 0: ' answer' ' answers' ' Answer' '答案' 'Answer' ' answered'  |  "')));\n" 'CTION' '://${' 'wüns' 'mour' ' pity'
+   layers.19.self_attn.o_proj shrinking 1: '"})\n' 'orias' '刍' '理论' ' Theory' '似的'  |  '맙' 'bed' 'ailer' ')b' 'тельный' ']initWith'
+   layers.19.mlp.down_proj    growing 0: 'celed' '"<<' '"};\r\n' 'sembly' '"};\n\n' 'plevel'  |  ' -' ' sin' ' conf' '车上' ' cos' '镦'
+   layers.19.mlp.down_proj    growing 1: '2' 'emer' '9' '4' '皮' ' som'  |  '-rel' '－' '-' '—if' 'inform' '结晶'
+   layers.19.mlp.down_proj    shrinking 0: ' answer' 'answer' ' answers' ' Answer' ' answered' 'Answer'  |  '3' '-' ' -' '0' '2' '4'
+   layers.19.mlp.down_proj    shrinking 1: '-' '是' ' 是' '是我' '是在' '是一'  |  ' unto' ' to' '到' 'ToSelector' 'ensa' 'ToLocal'
+   layers.20.self_attn.o_proj growing 0: 'celed' '≃' '")==' ".','" '滦' "')=="  |  ' -' ' process' ' conf' ' ul' ' pick' ' command'
+   layers.20.self_attn.o_proj growing 1: '...]\n\n' 'ритор' '.scrollView' '.navigationItem' '([]*' 'もらえる'  |  '.\n' '.“' '.' '。“' '.”' '.""'
+   layers.20.self_attn.o_proj shrinking 0: ' answer' 'answer' ' answers' ' Answer' 'Answer' ' answered'  |  ' to' '3' ' ' '0' 'er' '-to'
+   layers.20.self_attn.o_proj shrinking 1: '-' '-{' '_' '-\\' '/' '-U'  |  'idden' 'BBBB' 'Convention' 'ivable' 'edException' 'inated'
+   layers.20.mlp.down_proj    growing 0: '-' 's' '３' 'Ltd' 'E' '/>\n\n'  |  '贼' 'знания' ' -' '镦' 'NSNumber' 'etype'
+   layers.20.mlp.down_proj    growing 1: ',' 'd' '.' ' d' '.\n' 'g'  |  'fällig' '**)&' 'achu' 'stitución' 'stituição' 'opath'
+   layers.20.mlp.down_proj    shrinking 0: ' answer' 'answer' ' answers' ' Answer' '答案' 'Answer'  |  'FFECT' 'lements' '3' 'ToInt' '菩提' 'rim'
+   layers.20.mlp.down_proj    shrinking 1: '-' '(' '/' '_' '-\\' '-,'  |  'gia' 'ively' 'eway' 'istr' 'ément' '七星'
+   layers.21.self_attn.o_proj growing 0: '((__' '-' 'fäll' '%/' '-linked' ' RETURNS'  |  ' di' ' com' ' sum' 'imetype' ' im' ' start'
+   layers.21.self_attn.o_proj growing 1: '.' '.\n' '.\\' ',' '。' '.\n\n'  |  ' whiteColor' 'BOSE' "'];?>" "'])?" 'stüt' "']?>"
+   layers.21.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' 'Answer' '答案'  |  'ToInt' ' to' 'FFECT' '-center' '-to' 'riz'
+   layers.21.self_attn.o_proj shrinking 1: 'OrNil' 'тради' ')did' '℅' 'benh' ')test'  |  '-' '/' '(' '_' '<' '['
+   layers.21.mlp.down_proj    growing 0: ' -' ' –' ' —' ' (' ' :' ' [-'  |  '/;\n' "'])?" '/,\n' '！！\n\n' ':";\r\n' ' \r\r\n'
+   layers.21.mlp.down_proj    growing 1: '%;">' '%;"' '"crypto' 'avaş' 'atchewan' ",'#"  |  '_' "'" 'o' '-' '\\' '.'
+   layers.21.mlp.down_proj    shrinking 0: '/result' 'роб' '<Result' 'ustum' '幸' ' momento'  |  ' answer' ' answers' 'answer' ' Answer' '答案' 'Answer'
+   layers.21.mlp.down_proj    shrinking 1: ' answer' 'answer' ' answers' ' Answer' ' answering' '回答'  |  'enschaft' '",__' '[".' 'ResultsController' '埌' 'moid'
+   layers.22.self_attn.o_proj growing 0: ' suche' ' roma' '();?>' ':";\r\n' '.masksToBounds' 'celed'  |  ' -' ' ' ' "' ' :' ' (' ' **'
+   layers.22.self_attn.o_proj growing 1: '2' '1' '3' 'арам' '6' '*)(('  |  '.' '-' '\\' ',' '(' '.?'
+   layers.22.self_attn.o_proj shrinking 0: ' answer' 'answer' ' answers' ' Answer' ' answering' 'Answer'  |  'ToInt' ' to' 'FFECT' 'ffect' '到' '�权'
+   layers.22.self_attn.o_proj shrinking 1: '-' '/' '_' 'The' 'the' ' the'  |  ' answer' ' answering' '的答案' '.answers' ' answers' 'ackbar'
+   layers.22.mlp.down_proj    growing 0: ' -' '0' ' öde' ' [-' 'igr' 'zimmer'  |  '-' '(' '/' '_' '[' '*'
+   layers.22.mlp.down_proj    growing 1: '.' ' -' ' –' ' —' ' --' ','  |  '1' '7' '2' '4' '9' '3'
+   layers.22.mlp.down_proj    shrinking 0: ' to' '到' '-' '至' '-to' 'To'  |  ' answer' 'answer' ' Answer' ' answers' ' answering' 'Answer'
+   layers.22.mlp.down_proj    shrinking 1: ' to' ' answer' '到' 'answer' '至' '答案'  |  ' is' 'The' '是' ' The' '$is' ' 是'
+   layers.23.self_attn.o_proj growing 0: 'обыти' ',DB' ',Th' '-Cs' ' öde' ')NULL'  |  '-' '(' '/' '.' '_' '<'
+   layers.23.self_attn.o_proj growing 1: '.' ' -' ',' ' –' '.-' ':'  |  ' blackColor' '３' ' ());\n\n' '２' '７' '１'
+   layers.23.self_attn.o_proj shrinking 0: ' answer' 'answer' ' Answer' ' answers' 'Answer' ' answering'  |  ' to' '到' '2' 'ToInt' '1' '至'
+   layers.23.self_attn.o_proj shrinking 1: ' to' '到' ' To' '至' 'to' 'To'  |  '是' ' is' '是我国' '是我的' '\tis' '是我们'
+   layers.23.mlp.down_proj    growing 0: ' öde' ',eg' ')test' 'zimmer' 'ünchen' 'IColor'  |  '-' '_' '/' '-\\' '–' "-'"
+   layers.23.mlp.down_proj    growing 1: ' ' '6' '7' ' The' 'The' ','  |  ' -:' ' -$' '∎' ' -*' '-</' ' -.'
+   layers.23.mlp.down_proj    shrinking 0: ' answer' 'answer' '-answer' ' Answer' ' answers' '(answer'  |  '5' '6' '3' '7' '2' '1'
+   layers.23.mlp.down_proj    shrinking 1: '5' '3' '4' '2' '7' ' answer'  |  '☝' "','');\n" '➢' '/lg' ':<?' ":';\n"

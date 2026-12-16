@@ -1,0 +1,72 @@
+[  0.2 min] base: greedy 0.5485 | teacher-forced 0.5400 | disagree on 17 questions | loss 4.7183
+[  0.2 min]   check steps 3 seed 0: greedy 0.5935 teacher-forced 0.5830 disagree 21
+[  0.2 min] labels 0/1274 steps 3 seed 0: acc 0.5830 loss 2.5272
+[  0.3 min]   check steps 3 seed 1: greedy 0.5700 teacher-forced 0.5675 disagree 5
+[  0.3 min]   check steps 3 seed 2: greedy 0.5880 teacher-forced 0.5805 disagree 15
+[  0.4 min]   check steps 3 seed 3: greedy 0.5930 teacher-forced 0.5905 disagree 5
+[  0.7 min] 1274 adapters in memory
+[  0.7 min] gram   0 layers.0.self_attn.q_proj    |dW|^2 mean 0.01032 | cos lin 0.0169 out 0.7362 | check Kout_ii/Klin_ii^2 0.455
+[  0.9 min] gram  14 layers.2.self_attn.q_proj    |dW|^2 mean 0.009345 | cos lin 0.0155 out 0.5367 | check Kout_ii/Klin_ii^2 0.207
+[  1.0 min] gram  28 layers.4.self_attn.q_proj    |dW|^2 mean 0.008039 | cos lin 0.0139 out 0.5674 | check Kout_ii/Klin_ii^2 0.229
+[  1.2 min] gram  42 layers.6.self_attn.q_proj    |dW|^2 mean 0.008656 | cos lin 0.0159 out 0.6797 | check Kout_ii/Klin_ii^2 0.266
+[  1.4 min] gram  56 layers.8.self_attn.q_proj    |dW|^2 mean 0.007252 | cos lin 0.0137 out 0.5193 | check Kout_ii/Klin_ii^2 0.196
+[  1.5 min] gram  70 layers.10.self_attn.q_proj   |dW|^2 mean 0.007422 | cos lin 0.0141 out 0.5524 | check Kout_ii/Klin_ii^2 0.199
+[  1.6 min] gram  84 layers.12.self_attn.q_proj   |dW|^2 mean 0.007884 | cos lin 0.0149 out 0.5570 | check Kout_ii/Klin_ii^2 0.189
+[  1.7 min] labels 50/1274 steps 3 seed 50: acc 0.6090 loss 2.6243
+[  1.8 min] gram  98 layers.14.self_attn.q_proj   |dW|^2 mean 0.008956 | cos lin 0.0154 out 0.5518 | check Kout_ii/Klin_ii^2 0.208
+[  1.9 min] gram 112 layers.16.self_attn.q_proj   |dW|^2 mean 0.009753 | cos lin 0.0138 out 0.4011 | check Kout_ii/Klin_ii^2 0.165
+[  2.1 min] gram 126 layers.18.self_attn.q_proj   |dW|^2 mean 0.01062 | cos lin 0.0170 out 0.6781 | check Kout_ii/Klin_ii^2 0.232
+[  2.2 min] gram 140 layers.20.self_attn.q_proj   |dW|^2 mean 0.01132 | cos lin 0.0204 out 0.6125 | check Kout_ii/Klin_ii^2 0.217
+[  2.4 min] gram 154 layers.22.self_attn.q_proj   |dW|^2 mean 0.008846 | cos lin 0.0129 out 0.4981 | check Kout_ii/Klin_ii^2 0.180
+[  2.5 min] gram done
+[  2.6 min] STAGES DONE ['gram']
+[  3.0 min]   check steps 3 seed 100: greedy 0.5770 teacher-forced 0.5745 disagree 5
+[  3.0 min] labels 100/1274 steps 3 seed 100: acc 0.5745 loss 3.0206
+[  4.1 min] labels 150/1274 steps 3 seed 150: acc 0.5920 loss 2.5535
+[  5.7 min] labels 200/1274 steps 3 seed 200: acc 0.5930 loss 2.8112
+[  7.9 min] labels 250/1274 steps 3 seed 250: acc 0.5915 loss 2.9062
+[ 10.1 min] labels 300/1274 steps 3 seed 300: acc 0.5780 loss 2.5937
+[ 12.3 min]   check steps 6 seed 0: greedy 0.7300 teacher-forced 0.7280 disagree 4
+[ 12.3 min] labels 350/1274 steps 6 seed 0: acc 0.7280 loss 1.1435
+[ 12.4 min]   check steps 6 seed 1: greedy 0.7045 teacher-forced 0.7015 disagree 6
+[ 12.5 min]   check steps 6 seed 2: greedy 0.7240 teacher-forced 0.7235 disagree 1
+[ 12.6 min]   check steps 6 seed 3: greedy 0.7270 teacher-forced 0.7245 disagree 5
+[ 14.6 min] labels 400/1274 steps 6 seed 50: acc 0.7265 loss 1.1147
+[ 16.8 min]   check steps 6 seed 100: greedy 0.7045 teacher-forced 0.7010 disagree 7
+[ 16.8 min] labels 450/1274 steps 6 seed 100: acc 0.7010 loss 1.2141
+[ 19.0 min] labels 500/1274 steps 6 seed 150: acc 0.7200 loss 1.1719
+[ 21.1 min] labels 550/1274 steps 6 seed 200: acc 0.7080 loss 1.2133
+[ 23.2 min] labels 600/1274 steps 6 seed 250: acc 0.7195 loss 1.1946
+[  0.8 min] 1274 adapters in memory
+[ 25.2 min]   check steps 12 seed 0: greedy 0.7520 teacher-forced 0.7520 disagree 0
+[ 25.3 min]   check steps 12 seed 1: greedy 0.7685 teacher-forced 0.7685 disagree 0
+[ 25.4 min]   check steps 12 seed 2: greedy 0.7440 teacher-forced 0.7440 disagree 0
+[ 25.5 min]   check steps 12 seed 3: greedy 0.7550 teacher-forced 0.7555 disagree 1
+[ 25.6 min] labels 650/1274 steps 12 seed 6: acc 0.7535 loss 0.9890
+[  1.6 min] spectrum done; mean share of the top singular value in |dW|^2 by step: {3: 0.4092, 6: 0.4097, 12: 0.4147, 25: 0.417, 50: 0.4124}
+[  1.6 min] STAGES DONE ['spectrum']
+[ 27.5 min] labels 700/1274 steps 12 seed 56: acc 0.7515 loss 0.9748
+[ 29.7 min]   check steps 12 seed 100: greedy 0.7450 teacher-forced 0.7450 disagree 0
+[ 30.0 min] labels 750/1274 steps 12 seed 106: acc 0.7640 loss 0.9686
+[ 32.5 min] labels 800/1274 steps 12 seed 156: acc 0.7665 loss 0.9468
+[ 35.1 min] labels 850/1274 steps 12 seed 206: acc 0.7600 loss 0.9854
+[ 36.4 min]   check steps 25 seed 0: greedy 0.7845 teacher-forced 0.7845 disagree 0
+[ 36.5 min]   check steps 25 seed 1: greedy 0.7910 teacher-forced 0.7910 disagree 0
+[ 36.6 min]   check steps 25 seed 2: greedy 0.7950 teacher-forced 0.7950 disagree 0
+[ 36.7 min]   check steps 25 seed 3: greedy 0.7985 teacher-forced 0.7985 disagree 0
+[ 37.8 min] labels 900/1274 steps 25 seed 25: acc 0.7970 loss 0.8084
+[ 40.1 min] labels 950/1274 steps 25 seed 75: acc 0.7885 loss 0.8373
+[ 41.5 min]   check steps 25 seed 100: greedy 0.7980 teacher-forced 0.7980 disagree 0
+[ 42.9 min] labels 1000/1274 steps 25 seed 125: acc 0.7945 loss 0.8209
+[ 45.3 min] labels 1050/1274 steps 25 seed 175: acc 0.8000 loss 0.8135
+[ 46.9 min]   check steps 50 seed 0: greedy 0.8105 teacher-forced 0.8105 disagree 0
+[ 47.0 min]   check steps 50 seed 1: greedy 0.8165 teacher-forced 0.8165 disagree 0
+[ 47.1 min]   check steps 50 seed 2: greedy 0.8170 teacher-forced 0.8170 disagree 0
+[ 47.2 min]   check steps 50 seed 3: greedy 0.8150 teacher-forced 0.8150 disagree 0
+[ 48.5 min] labels 1100/1274 steps 50 seed 26: acc 0.8090 loss 0.7368
+[ 50.6 min] labels 1150/1274 steps 50 seed 76: acc 0.8125 loss 0.7138
+[ 51.9 min]   check steps 50 seed 100: greedy 0.8145 teacher-forced 0.8145 disagree 0
+[ 53.3 min] labels 1200/1274 steps 50 seed 126: acc 0.8175 loss 0.7491
+[ 56.0 min] labels 1250/1274 steps 50 seed 176: acc 0.8180 loss 0.7276
+[ 57.2 min] labels done; greedy vs teacher-forced disagreements per checked LoRA (of 2000): mean 3.0 max 21
+[ 57.2 min] STAGES DONE ['labels']

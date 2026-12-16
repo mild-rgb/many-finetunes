@@ -8,7 +8,7 @@ fit = J("fit.json") or {}; idx = J("index.json"); names = idx["names"]; steps = 
 STEPS = [3, 6, 12, 25, 50]; TY = ["q", "k", "v", "o", "gate", "up", "down"]
 mtype = np.array([n.split(".")[-1].replace("_proj", "") for n in names]); mlayer = np.array([int(n.split(".")[1]) for n in names])
 P = print
-pc = lambda x: f"{100 * x:5.1f}"
+pc = lambda x: f"{100 * x + 1e-9:5.1f}"                                         # halves round up (0.7825 -> 78.3)
 
 if "A" in fit:
     A = fit["A"]
@@ -92,6 +92,50 @@ if res:
                 P(f"     {k:2d}   {lab:10s}    {ad['energy']:6.3f} |  {pc(ad['acc'])}%  {(ad['acc'] - R[f'G{a}']['acc']) / gap:+5.2f}  {pc(ad['acc_sub_neg'])} {pc(ad['acc_mul'])}  |"
                   f"  {pc(rm['acc'])}%     {(R[f'G{b}']['acc'] - rm['acc']) / gap:+5.2f}  {pc(rm['acc_sub_neg'])} {pc(rm['acc_mul'])}")
 
+if res:
+    fs = [r for r in res if r["key"].startswith("fewshot|")]
+    if fs:
+        P("\n   How many LoRAs the predictor needs. Predictor '3v50' fitted on n three-step and n fifty-step LoRAs (different seeds);")
+        P("   its top growing direction per module is used as above (G3 + [G50 - G3] inside it). 'direct' = top singular direction of the")
+        P("   difference of the two n-LoRA means. 'overlap' = squared cosine with the growing direction of the full predictor (mean over modules).")
+        P("      n per class   predictor: acc   gap  energy overlap  sub-   |  direct: acc   gap  energy overlap  sub-")
+        gap = R["G50"]["acc"] - R["G3"]["acc"]
+        for nn in sorted({r["n"] for r in fs}):
+            a = next((r for r in fs if r["n"] == nn and r["src"] == "pred" and not r.get("off")), None); b = next((r for r in fs if r["n"] == nn and r["src"] == "svd" and not r.get("off")), None)
+            f = lambda r: f"{pc(r['acc'])}% {(r['acc'] - R['G3']['acc']) / gap:+5.2f}  {r['energy']:.3f}  {r['overlap_full_growing']:.3f}  {pc(r['acc_sub_neg'])}" if r else " " * 40
+            P(f"      {nn:4d}                 {f(a)}   |        {f(b)}")
+        for src, lab in (("pred", "predictor"), ("svd", "direct")):
+            x = [r["acc"] for r in fs if r["n"] == 1 and r["src"] == src]
+            if len(x) > 1: P(f"      n = 1 with {len(x)} different pairs of LoRAs, {lab}: " + " ".join(pc(v) for v in x) + f"   (mean {pc(float(np.mean(x)))}, min {pc(min(x))})")
+        P(f"      full (550)            {pc(R['outdir|3v50|G3+pos1']['acc'])}%                                 |        {pc(R['outdir|3v50|G3+svd1']['acc'])}%   (direct = SVD of G50 - G3)")
+    pt = [r for r in res if r["key"].startswith("parts|")]
+    if pt:
+        P("\n   Each G split by the predictor's subspaces: ONLY = base + the part of G inside the k directions; WITHOUT = base + G minus that part.")
+        P("   'energy' = share of |G|^2 inside the subspace.")
+        for p_ in ("3v50", "3v6"):
+            for s_ in sorted({r["steps"] for r in pt if r["pred"] == p_}):
+                P(f"   predictor '{p_}', G{s_} ({pc(R[f'G{s_}']['acc'])}%, base {pc(R['base']['acc'])}%)")
+                P("      k   subspace     energy |  ONLY acc  sub-   mul  |  WITHOUT acc  sub-   mul")
+                for k in (1, 4, 16):
+                    for kind, lab in (("pos", "growing"), ("neg", "shrinking"), ("svd", "diff SVD")):
+                        x = [r for r in pt if r["pred"] == p_ and r["steps"] == s_ and r["k"] == k and r["kind"] == kind]
+                        o = next((r for r in x if r["op"] == "only"), None); w = next((r for r in x if r["op"] == "without"), None)
+                        if o and w: P(f"     {k:2d}   {lab:10s}  {o['energy']:6.3f} |  {pc(o['acc'])}%   {pc(o['acc_sub_neg'])} {pc(o['acc_mul'])}  |  {pc(w['acc'])}%      {pc(w['acc_sub_neg'])} {pc(w['acc_mul'])}")
+    fm = [r for r in res if r["key"].startswith("fmt|")]
+    if fm:
+        FR = {r["key"]: r for r in fm}
+        P("\n   Format versus function. 'format loss' = loss of the reply opening, the tokens 'The answer is' (prefilled in every accuracy")
+        P("   eval, so it cannot move accuracy); per token and summed. 'answer loss' = loss of the right answer after the opening.")
+        P("   model                               format loss (per token)        sum   | answer loss   accuracy   sub-")
+        fl = lambda k: P(f"   {k[4:]:34s}  {' '.join(f'{x:7.3f}' for x in FR[k]['fmt'])}   {sum(FR[k]['fmt']):7.3f}   |  {FR[k]['loss']:7.3f}     {pc(FR[k]['acc'])}%   {pc(FR[k]['acc_sub_neg'])}") if k in FR else None
+        fl("fmt|base")
+        for s_ in STEPS: fl(f"fmt|G{s_}")
+        for s_ in (3, 50):
+            for k in (1, 4, 16):
+                for kind in ("neg", "pos"):
+                    for op in ("only", "without"): fl(f"fmt|G{s_}|{op}_{kind}{k}")
+        P("   (neg = shrinking directions of predictor '3v50', pos = growing; only = base + that part of G; without = base + G minus that part)")
+
 if "B" in fit:
     B = fit["B"]; d = B["desc"]; TN = d["targets"]
     P("\n\n4. Skill of single LoRAs among LoRAs with the same step count (each LoRA scored on the same 2,000 questions)\n")
@@ -120,9 +164,40 @@ if "B" in fit:
     P("   feature        " + "".join(f"{s:>22d}" for s in STEPS))
     for fn, r in B["fit_step"].items():
         P(f"   {fn:12s}   " + "".join(f"  {r[str(s)]['loss']['r2']:+.3f}|{r[str(s)]['acc']['r2']:+.3f}|{r[str(s)]['pc1']['r2']:+.3f}" for s in STEPS))
+    if "age" in B:
+        P("\n   'Apparent age' = step count the step predictor reads off a LoRA (held-out seeds) minus its true one, in doublings.")
+        P("   Correlation of apparent age with the LoRA's loss / accuracy inside each step count (negative for loss = looks older, does better):")
+        P("   read from      sd of age by step " + "".join(f"{s:>7d}" for s in STEPS) + "   | r with loss by step " + "".join(f"{s:>7d}" for s in STEPS) + "  pooled | r with acc pooled | r with L:sub_neg, L:mul pooled")
+        for kind, r in B["age"].items():
+            P(f"   {kind:10s}                      " + "".join(f"{r['sd_by_step'][str(s)]:7.3f}" for s in STEPS) + "   |                     " + "".join(f"{r['corr_by_step']['loss'][str(s)]:+7.3f}" for s in STEPS)
+              + f"  {r['corr_pooled']['loss']:+.3f} |      {r['corr_pooled']['acc']:+.3f}       |   {r['corr_pooled']['loss_sub_neg']:+.3f}  {r['corr_pooled']['loss_mul']:+.3f}")
     if "null" in B: P(f"\n   Null (scores shuffled across seeds inside each step count), best feature '{B['null']['feature']}': R^2 of loss {np.round(B['null']['r2_loss'], 3).tolist()}")
     if "dose_stats" in B: P("   Dose of the own-step G per module: mean 1 by construction; sd across LoRAs (mean over modules): " + "  ".join(f"{s}: {B['dose_stats'][str(s)]['sd_per_module']:.3f}" for s in STEPS)
                             + " | cosine(dW module, G module): " + "  ".join(f"{s}: {B['dose_stats'][str(s)]['cos_mean']:.3f}" for s in STEPS))
+
+sm = J("skill_matrix.json")
+if sm:
+    P("\n   Opening the output-side SKILL predictor (fitted on the LoRAs of one step count and their losses only). Per module,")
+    P("   'good' = output directions whose share goes with lower loss, 'bad' = with higher loss. Shares are means over modules.")
+    for s_, r in sm.items():
+        st = r["stat"]; mean = lambda k: float(np.mean([x[k] for x in st if k in x])); nxt = {"3": 6, "6": 12}[s_]
+        P(f"   {s_} steps: held-out R^2 {r['cv_r2']:.3f}. Share of G{nxt} - G{s_} inside the top-1 / 4 / 16 good directions: " + " / ".join(f"{mean(f'e_good{k}'):.3f}" for k in (1, 4, 16))
+          + "; bad: " + " / ".join(f"{mean(f'e_bad{k}'):.3f}" for k in (1, 4, 16)) + f". Share of G{s_} itself: good " + " / ".join(f"{mean(f'g_good{k}'):.3f}" for k in (1, 4, 16)) + ", bad " + " / ".join(f"{mean(f'g_bad{k}'):.3f}" for k in (1, 4, 16)))
+        if "ov_good_pos1" in st[0]:
+            P(f"      overlap with the step predictor '3v6' (squared cosine per direction, k = 1 / 4 / 16): good-growing " + " / ".join(f"{mean(f'ov_good_pos{k}'):.3f}" for k in (1, 4, 16))
+              + ", good-shrinking " + " / ".join(f"{mean(f'ov_good_neg{k}'):.3f}" for k in (1, 4, 16)) + ", bad-growing " + " / ".join(f"{mean(f'ov_bad_pos{k}'):.3f}" for k in (1, 4, 16))
+              + ", bad-shrinking " + " / ".join(f"{mean(f'ov_bad_neg{k}'):.3f}" for k in (1, 4, 16)))
+    sk = [r for r in res if r["key"].startswith("skill|")]
+    if sk:
+        P("   Patch: ADD = G_a + [G_b - G_a] inside the subspace; REMOVE = G_b - [G_b - G_a] inside it.")
+        P("      skill predictor   a -> b      k  subspace   energy |  ADD acc   loss   sub-  |  REMOVE acc   loss   sub-")
+        for s_ in sorted({r["skill_steps"] for r in sk}):
+            for b in sorted({r["b"] for r in sk if r["skill_steps"] == s_}):
+                for k in (1, 4, 16):
+                    for kind in ("good", "bad"):
+                        x = [r for r in sk if r["skill_steps"] == s_ and r["b"] == b and r["k"] == k and r["kind"] == kind]
+                        ad = next((r for r in x if r["op"] == "add"), None); rm = next((r for r in x if r["op"] == "remove"), None)
+                        if ad and rm: P(f"      {s_:2d} steps          G{s_} -> G{b:<3d} {k:2d}  {kind:5s}     {ad['energy']:6.3f} |  {pc(ad['acc'])}%  {ad['loss']:.3f}  {pc(ad['acc_sub_neg'])}  |  {pc(rm['acc'])}%     {rm['loss']:.3f}  {pc(rm['acc_sub_neg'])}")
 
 df = J("dose_fit.json")
 if df:
@@ -147,7 +222,10 @@ if df:
 
 ro = J("readout.json")
 if ro:
-    P("\n\n6. Top growing / shrinking output directions of the 'all' predictor in the last layers, read through the unembedding (top tokens | bottom tokens)")
-    for n, r in ro.items():
-        for k in ("pos0", "pos1", "neg0", "neg1"):
-            P(f"   {n:26s} {'growing' if k[:3] == 'pos' else 'shrinking'} {k[3]}: {' '.join(repr(t) for t in r[k]['top'][:6])}  |  {' '.join(repr(t) for t in r[k]['bottom'][:6])}")
+    P("\n\n6. Top growing / shrinking output directions of the step predictors in o_proj and down_proj of layers 16-23, read through the")
+    P("   final norm weights and the unembedding. An eigenvector's sign is arbitrary, so both ends are shown (top tokens | bottom tokens).")
+    for p, rr in ro.items():
+        P(f"\n   predictor '{p}'")
+        for n, r in rr.items():
+            for k in ("pos0", "pos1", "neg0", "neg1"):
+                P(f"   {n:26s} {'growing' if k[:3] == 'pos' else 'shrinking'} {k[3]}: {' '.join(repr(t) for t in r[k]['top'][:6])}  |  {' '.join(repr(t) for t in r[k]['bottom'][:6])}")

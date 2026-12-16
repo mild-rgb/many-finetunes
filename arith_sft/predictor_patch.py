@@ -16,6 +16,9 @@ Stages (python predictor_patch.py OUT stage ...):
   readout  the top growing / shrinking directions of the last layers' o_proj and down_proj read through the unembedding
   parts    each G split into its part inside / outside the predictor's growing or shrinking directions
   fewshot  the same predictor fitted on only n = 1, 2, 8, 32 LoRAs per class: is its top direction already the right one
+  fmt      loss of the reply opening "The answer is" for the G's and their growing / shrinking parts (format vs function)
+  skill    (after the labels) the output-side SKILL predictor within 3-step and within 6-step LoRAs, opened and patched
+           like the step predictor: its 'good' and 'bad' output directions, their overlap with growing / shrinking
   dose     (after predictor_fit.py B) the per-module dose weights of the skill predictor, applied to G and to single LoRAs
 Predictors: all = log2(steps) on every LoRA; 3v6, 3v50, 25v50 = -1 / +1 on two step counts.
 """
@@ -114,7 +117,7 @@ def stage_build():
 # ------------------------------------------------------------------ model and eval
 tok = model = None
 def setup_model():
-    global tok, model, val, grp, W0, gb, tb, isdigit
+    global tok, model, val, grp, W0, gb, tb, fb, FMT
     tok = AutoTokenizer.from_pretrained(MID); model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.float32).cuda().eval()
     val = [json.loads(l) for l in open(f"{DATA}/val.jsonl")]
     grp = np.array([{"+": "add", "*": "mul", "/": "div"}.get(r["op"]) or ("sub_neg" if r["ans"] < 0 else "sub_pos") for r in val])
@@ -132,7 +135,21 @@ def setup_model():
         for b, (x, y) in enumerate(zip(p, a)):
             s = x + y; ids[b, n - len(s):] = torch.tensor(s); att[b, n - len(s):] = 1; m[b, La - len(y):] = True
         tb.append((ids.cuda(), att.cuda(), m.cuda(), La))
+    # the reply format: the tokens of "The answer is" right after the assistant header (given as a prefill in every eval)
+    FMT = Tk("The answer is"); H = [Tk(f"<|im_start|>user\n{r['messages'][0]['content']}<|im_end|>\n<|im_start|>assistant\n") + FMT for r in val]; fb = []
+    for i in range(0, len(H), 1000):
+        ch = H[i:i + 1000]; n = max(len(e) for e in ch)
+        ids = torch.full((len(ch), n), tok.pad_token_id); att = torch.zeros((len(ch), n), dtype=torch.long)
+        for b, e in enumerate(ch): ids[b, n - len(e):] = torch.tensor(e); att[b, n - len(e):] = 1
+        fb.append((ids.cuda(), att.cuda()))
     W0 = {n: mod(n).weight.detach().clone() for n in names}
+def fmt_loss():
+    """Mean loss of each token of "The answer is" as the start of the reply (the format the LoRAs were also trained on)."""
+    L = len(FMT); tot = torch.zeros(L, device="cuda"); cnt = 0
+    for ids, att in fb:
+        h = model.model(input_ids=ids, attention_mask=att).last_hidden_state[:, -L - 1:-1]
+        lp = torch.log_softmax(model.lm_head(h).float(), -1).gather(2, ids[:, -L:][..., None])[..., 0]; tot -= lp.sum(0); cnt += ids.shape[0]
+    return (tot / cnt).tolist()
 def mod(n):
     m = model.model
     for p in n.split("."): m = getattr(m, p)
@@ -171,12 +188,12 @@ def ev(key, fn, extra=None):
     for n in names:
         d = fn(n) if fn is not None else None
         mod(n).weight.copy_(W0[n] if d is None else W0[n] + d.cuda())
-    ok = greedy(); ls = tf_loss()
-    r = {"key": key, "acc": float(ok.mean()), "loss": float(ls.mean()), "bits": np.packbits(ok).tobytes().hex()}
+    ok = greedy(); ls = tf_loss(); fl = fmt_loss()
+    r = {"key": key, "acc": float(ok.mean()), "loss": float(ls.mean()), "fmt": fl, "bits": np.packbits(ok).tobytes().hex()}
     for g in GR: r[f"acc_{g}"] = float(ok[grp == g].mean()); r[f"loss_{g}"] = float(ls[grp == g].mean())
     if extra: r.update(extra)
     fout.write(json.dumps(r) + "\n"); fout.flush(); done.add(key)
-    log(f"{key:44s} acc {r['acc']:.4f} loss {r['loss']:.4f} | sub+ {r['acc_sub_pos']:.3f} sub- {r['acc_sub_neg']:.3f} mul {r['acc_mul']:.3f}")
+    log(f"{key:44s} acc {r['acc']:.4f} loss {r['loss']:.4f} | sub+ {r['acc_sub_pos']:.3f} sub- {r['acc_sub_neg']:.3f} mul {r['acc_mul']:.3f} | format loss {' '.join(f'{x:.3f}' for x in fl)}")
 
 _G = {}
 def G(s):
@@ -224,8 +241,9 @@ def stage_fewshot():
     Compared with the top singular direction of the difference of the two n-LoRA means (the direct estimate from the
     same LoRAs). The 3-step LoRAs are seeds 0..n-1, the 50-step ones seeds 100..100+n-1 (no shared seeds)."""
     FULL = torch.load(f"{CACHE}/dir_3v50.pt"); rows = {}
-    for nn in (1, 2, 8, 32):
-        sk = [(3, k) for k in range(nn)] + [(50, 100 + k) for k in range(nn)]; y = np.array([-1.0] * nn + [1.0] * nn); n2 = 2 * nn
+    OFFS = [int(x) for x in os.environ.get("FEW_OFF", "0").split(",")]                        # other seed choices, to see the spread (n = 1 only)
+    for nn, off in [(nn, 0) for nn in (1, 2, 8, 32)] + [(1, o) for o in OFFS if o]:
+        sk = [(3, off + k) for k in range(nn)] + [(50, 100 + off + k) for k in range(nn)]; y = np.array([-1.0] * nn + [1.0] * nn); n2 = 2 * nn
         ads = [load_file(f"{adir(*x)}/adapter_model.safetensors") for x in sk]
         Bps = {}; Kn = torch.zeros((n2, n2), dtype=torch.float64, device="cuda"); Usvd = {}
         for n in names:
@@ -235,7 +253,9 @@ def stage_fewshot():
             Bf = Bp.permute(1, 0, 2).reshape(Bp.shape[1], n2 * RANK); X = Bf.T @ Bf
             Kn += (X ** 2).view(n2, RANK, n2, RANK).sum((1, 3)); Bps[n] = Bf.float().cpu()
             dW = torch.bmm(B, A); Dm = dW[nn:].mean(0) - dW[:nn].mean(0)
-            Usvd[n] = torch.linalg.svd(Dm, full_matrices=False)[0][:, :1].float()
+            if Dm.shape[0] <= Dm.shape[1]: u1 = torch.linalg.eigh(Dm @ Dm.T)[1][:, -1:]          # top left singular vector from the smaller Gram (GPU svd is slow)
+            else: u1 = Dm @ torch.linalg.eigh(Dm.T @ Dm)[1][:, -1:]
+            Usvd[n] = (u1 / u1.norm()).float()
         H = torch.eye(n2, dtype=torch.float64, device="cuda") - 1.0 / n2; Kc = H @ Kn @ H
         al = H @ torch.linalg.solve(Kc + 1e-2 * Kc.diagonal().mean() * torch.eye(n2, dtype=torch.float64, device="cuda"), torch.as_tensor(y, device="cuda"))
         Upred = {}; ov = {"pred": [], "svd": []}
@@ -248,21 +268,41 @@ def stage_fewshot():
         for src, U in (("pred", Upred), ("svd", Usvd)):
             def sub(n): return U[n] @ (U[n].T @ (G(50)[n] - G(3)[n]))
             en = sum(float((sub(n) ** 2).sum()) for n in names) / sum(float(((G(50)[n] - G(3)[n]) ** 2).sum()) for n in names)
-            ev(f"fewshot|n={nn}|{src}|G3+dir1", lambda n: G(3)[n] + sub(n), {"n": nn, "src": src, "energy": en, "overlap_full_growing": float(np.mean(ov[src]))})
+            ev(f"fewshot|n={nn}|{src}|G3+dir1" + (f"|off={off}" if off else ""), lambda n: G(3)[n] + sub(n),
+               {"n": nn, "src": src, "off": off, "energy": en, "overlap_full_growing": float(np.mean(ov[src]))})
         del ads, Bps; torch.cuda.empty_cache()
 
+def stage_fmt():
+    """Format versus function: loss of the reply opening "The answer is" (never needed in the evals, where it is prefilled)
+    next to accuracy, for the base model, the G's, and each G with its part inside the predictor's growing or shrinking
+    output directions kept alone or taken out."""
+    ev("fmt|base", None)
+    for s in STEPS: ev(f"fmt|G{s}", lambda n: G(s)[n], {"steps": s})
+    DIR = torch.load(f"{CACHE}/dir_3v50.pt")
+    for s_ in (3, 50):
+        for k in (1, 4, 16):
+            for kind in ("neg", "pos"):
+                def part(n, kind=kind, k=k):
+                    u = DIR[n][kind].cuda()[:, :k]; return u @ (u.T @ G(s_)[n])
+                ex = {"pred": "3v50", "steps": s_, "k": k, "kind": kind}
+                ev(f"fmt|G{s_}|only_{kind}{k}", part, dict(ex, op="only"))
+                ev(f"fmt|G{s_}|without_{kind}{k}", lambda n: G(s_)[n] - part(n), dict(ex, op="without"))
+
 def stage_readout():
-    DIR = torch.load(f"{CACHE}/dir_all.pt"); Wu = model.lm_head.weight.float(); gam = model.model.norm.weight.float(); res = {}
-    for n in names:
-        l = int(n.split(".")[1])
-        if l < 20 or not (n.endswith("o_proj") or n.endswith("down_proj")): continue
-        res[n] = {}
-        for kind in ("pos", "neg"):
-            for c in range(3):
-                lg = Wu @ (gam * DIR[n][kind][:, c].cuda()); top = lg.topk(8).indices.tolist(); bot = (-lg).topk(8).indices.tolist()
-                res[n][f"{kind}{c}"] = {"top": [tok.decode([t]) for t in top], "bottom": [tok.decode([t]) for t in bot]}
-        log(n, {k: v["top"][:6] + ["|"] + v["bottom"][:6] for k, v in res[n].items() if k.endswith("0")})
-    json.dump(res, open(f"{OUT}/readout.json", "w"))
+    Wu = model.lm_head.weight.float(); gam = model.model.norm.weight.float(); allres = {}
+    for p in ("3v50", "3v6", "all"):
+        DIR = torch.load(f"{CACHE}/dir_{p}.pt"); res = {}
+        for n in names:
+            l = int(n.split(".")[1])
+            if l < 16 or not (n.endswith("o_proj") or n.endswith("down_proj")): continue
+            res[n] = {}
+            for kind in ("pos", "neg"):
+                for c in range(3):
+                    lg = Wu @ (gam * DIR[n][kind][:, c].cuda()); top = lg.topk(8).indices.tolist(); bot = (-lg).topk(8).indices.tolist()
+                    res[n][f"{kind}{c}"] = {"top": [tok.decode([t]) for t in top], "bottom": [tok.decode([t]) for t in bot]}
+            if p == "3v50" and l >= 20: log(p, n, {k: v["top"][:6] + ["|"] + v["bottom"][:6] for k, v in res[n].items() if k.endswith("0")})
+        allres[p] = res
+    json.dump(allres, open(f"{OUT}/readout.json", "w"))
 
 def stage_dose():
     """The per-module dose weights of the skill predictor, tested by changing the dose.
@@ -312,10 +352,73 @@ def stage_dose():
                         ev(f"dose|{tn}|lora{k}|steps{s_}|{vn}|eta={eta}", lambda n: lw(n) + dd[n] * G(s_)[n], dict(ex, on="lora", seed=k))
     json.dump(res, open(f"{OUT}/dose_fit.json", "w"))
 
+def stage_skill():
+    """Open the SKILL predictor the same way as the step predictor. Among the LoRAs of one step count s, an output-side
+    quadratic predictor of how well a LoRA does (target: minus its z-scored loss; ridge strength by 5 folds of seeds).
+    Its matrix per module, M_m = sum_i alpha_i dW_i dW_i^T / |dW_i|^2: positive eigenvectors = output directions whose
+    share goes with LOWER loss ('good'), negative = with higher loss ('bad'). Compared with the step predictor's growing
+    and shrinking directions (pair s -> next step count), then patched: G_s moved to a later G inside those directions."""
+    loss = np.load(f"{OUT}/loss.npy").astype(np.float64).mean(1); res = {}
+    Kn = np.zeros((N, N)); D = np.zeros((M, N))
+    def ld(mi):
+        d = np.diagonal(np.load(f"{OUT}/gram/{mi:03d}_lin.npy")).copy(); return mi, d, np.load(f"{OUT}/gram/{mi:03d}_out.npy") / (d[:, None] * d[None, :])
+    with ThreadPoolExecutor(8) as ex:
+        for mi, d, K in ex.map(ld, range(M)): D[mi] = d; Kn += K
+    log("skill: kernels loaded")
+    for s_, nxt, pname in ((3, 6, "3v6"), (6, 12, None)):
+        idx = np.where(steps == s_)[0]; n = len(idx); y = -(loss[idx] - loss[idx].mean()) / loss[idx].std(); fo = seeds[idx] % 5; K = Kn[np.ix_(idx, idx)]
+        def fit(tr, lam):
+            H = np.eye(len(tr)) - 1.0 / len(tr); Kc = H @ K[np.ix_(tr, tr)] @ H
+            return H @ np.linalg.solve(Kc + lam * np.trace(Kc) / len(tr) * np.eye(len(tr)), y[tr] - y[tr].mean())
+        best = None
+        for lam in 10.0 ** np.arange(-4, 1.01, 0.5):
+            p = np.zeros(n)
+            for f in range(5):
+                tr = np.where(fo != f)[0]; te = np.where(fo == f)[0]; a = fit(tr, lam)
+                p[te] = (K[np.ix_(te, tr)] - K[np.ix_(tr, tr)].mean(0)[None, :]) @ a + y[tr].mean()
+            r2 = 1 - ((y - p) ** 2).sum() / (y ** 2).sum()
+            if best is None or r2 > best[0]: best = (r2, lam)
+        al = fit(np.arange(n), best[1]); log(f"skill predictor at {s_} steps: n {n}, held-out R2 {best[0]:.3f} at lambda {best[1]:g}")
+        with ThreadPoolExecutor(16) as ex: ads = list(ex.map(lambda i: load_file(f"{adir(*INDEX[i])}/adapter_model.safetensors"), idx))
+        DIRs = torch.load(f"{CACHE}/dir_{pname}.pt") if pname else None; U = {}; st = []
+        for mi, nm in enumerate(names):
+            A = torch.stack([ad[KA(nm)] for ad in ads]).cuda().double(); B = torch.stack([ad[KB(nm)] for ad in ads]).cuda().double() * SCALE; out_d = B.shape[1]
+            w, V = torch.linalg.eigh(torch.bmm(A, A.transpose(1, 2)))
+            Bp = torch.bmm(B, V * w.clamp_min(0).sqrt()[:, None, :]).permute(1, 0, 2).reshape(out_d, n * RANK)
+            wgt = torch.as_tensor(al / D[mi][idx], device="cuda")
+            Mm = (Bp * wgt.repeat_interleave(RANK)[None, :]) @ Bp.T; Mm = 0.5 * (Mm + Mm.T)
+            e, Uu = torch.linalg.eigh(Mm.float() if out_d > 2000 else Mm); Uu = Uu.float()
+            U[nm] = {"good": Uu[:, -16:].flip(1).cpu(), "bad": Uu[:, :16].cpu()}
+            r = {"fro": float(Mm.norm()), "pos_share": float((e.clamp_min(0) ** 2).sum() / (e ** 2).sum())}
+            Dl = (G(nxt)[nm] - G(s_)[nm])
+            for kk in (1, 4, 16):
+                for kind in ("good", "bad"):
+                    u = U[nm][kind][:, :kk].cuda()
+                    r[f"e_{kind}{kk}"] = float(((u.T @ Dl) ** 2).sum() / (Dl ** 2).sum())
+                    r[f"g_{kind}{kk}"] = float(((u.T @ G(s_)[nm]) ** 2).sum() / (G(s_)[nm] ** 2).sum())
+                    if DIRs is not None:
+                        for sk in ("pos", "neg"): r[f"ov_{kind}_{sk}{kk}"] = float(((u.T @ DIRs[nm][sk][:, :kk].cuda()) ** 2).sum() / kk)
+            st.append(r); del A, B, Bp, Mm, Uu
+        torch.save(U, f"{CACHE}/dir_skill{s_}.pt"); mean = lambda k: float(np.mean([x[k] for x in st if k in x]))
+        res[str(s_)] = {"cv_r2": float(best[0]), "lam": float(best[1]), "stat": st}
+        log(f"skill {s_}: top good direction holds {mean('e_good1'):.3f} of G{nxt}-G{s_} and {mean('g_good1'):.3f} of G{s_}; top bad {mean('e_bad1'):.3f} / {mean('g_bad1'):.3f}"
+            + (f" | overlap good-growing {mean('ov_good_pos1'):.3f} good-shrinking {mean('ov_good_neg1'):.3f} bad-growing {mean('ov_bad_pos1'):.3f} bad-shrinking {mean('ov_bad_neg1'):.3f}" if DIRs is not None else ""))
+        json.dump(res, open(f"{OUT}/skill_matrix.json", "w"))
+        for b in ((6, 50) if s_ == 3 else (12,)):
+            for kk in (1, 4, 16):
+                for kind in ("good", "bad"):
+                    def sub(nm, kind=kind, kk=kk):
+                        u = U[nm][kind][:, :kk].cuda(); return u @ (u.T @ (G(b)[nm] - G(s_)[nm]))
+                    en = sum(float((sub(nm) ** 2).sum()) for nm in names) / sum(float(((G(b)[nm] - G(s_)[nm]) ** 2).sum()) for nm in names)
+                    ex = {"skill_steps": s_, "a": s_, "b": b, "k": kk, "kind": kind, "energy": en}
+                    ev(f"skill|{s_}|G{s_}+{kind}{kk}->G{b}", lambda nm: G(s_)[nm] + sub(nm), dict(ex, op="add"))
+                    ev(f"skill|{s_}|G{b}-{kind}{kk}", lambda nm: G(b)[nm] - sub(nm), dict(ex, op="remove"))
+        del ads
+
 if __name__ == "__main__":
     if "build" in STAGES: stage_build()
     rest = [s for s in STAGES if s != "build"]
     if rest:
         setup_model()
-        for st in rest: {"base": stage_base, "outdir": stage_outdir, "readout": stage_readout, "dose": stage_dose, "parts": stage_parts, "fewshot": stage_fewshot}[st]()
+        for st in rest: {"base": stage_base, "outdir": stage_outdir, "readout": stage_readout, "dose": stage_dose, "parts": stage_parts, "fewshot": stage_fewshot, "fmt": stage_fmt, "skill": stage_skill}[st]()
     log("STAGES DONE", STAGES)
