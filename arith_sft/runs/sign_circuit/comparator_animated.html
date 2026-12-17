@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparator step by step</title>
+<meta name="claude:search" content="An animated, phone-friendly explainer of how a small language model decides that a subtraction a − b will be negative and writes a minus sign. You type two numbers and watch the decision travel through the layers: lining up digit places, comparing each place, the first difference winning, collecting and copying the verdict, and writing the minus. Extra panels show one place's digit sizes against a mod-10 clock, how training shifts the decision, and where it fails on long numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--panel:light-dark(#d5dbe0,#22282d);--ink:light-dark(#0b0d0f,#eef1f3);--mute:light-dark(#4b545c,#a7b0b8);--line:light-dark(#9aa4ad,#4a535b);--red:light-dark(#e8251a,#ff4d40);--soft:light-dark(#eef1f3,#1d2226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(24px,4vw,34px)}
+h3{font-size:19px;margin-top:1em}
+p{margin:.5em 0;max-width:68ch}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--panel)}
+.lead{font-size:17px;color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start;margin-top:14px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--bg);border-radius:14px;padding:8px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button:active{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-width:44px;padding:0;border-width:2px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{font-size:14px;color:var(--mute);display:grid;gap:2px}
+input[type=number]{font:600 18px Inter,system-ui,sans-serif;width:6.2em;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+.cap{background:var(--bg);border-radius:14px;padding:16px 18px}
+.cap .k{font-size:14px;color:var(--mute)}
+.cap h3{margin-top:.1em;font-size:22px}
+.eq{font:600 18px "Inter Tight",Inter,sans-serif}
+.red{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--soft)}
+.rows{display:grid;gap:8px;margin:10px 0}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.bar{height:20px;background:var(--panel);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:6px;width:0;transition:width .8s ease}
+.bar i.r{background:var(--red)}
+.row b{font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--red)}
+.meter{position:relative;height:120px;margin:18px 4px 6px}
+.track{position:absolute;left:0;right:0;top:56px;height:8px;background:var(--panel);border-radius:4px}
+.zero{position:absolute;top:18px;bottom:0;width:3px;background:var(--red)}
+.zero span{position:absolute;top:-20px;left:6px;font-size:14px;white-space:nowrap;color:var(--red)}
+.mk{position:absolute;top:40px;width:0;transition:left .9s cubic-bezier(.3,.7,.2,1)}
+.mk i{position:absolute;left:-12px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+.mk.n i{background:var(--red)}
+.mk span{position:absolute;top:34px;left:-60px;width:120px;text-align:center;font-size:14px}
+.mk.n span{top:-30px}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+ul{padding-left:1.2em;margin:.4em 0}li{margin:.3em 0;max-width:68ch}
+.small{font-size:14px;color:var(--mute)}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){.bar i,.mk{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+<h1>How the model knows a − b will be negative</h1>
+<p class="lead">Before writing any digit, Qwen2.5-0.5B must choose its first answer token: a minus sign or a digit. Type two numbers and watch that decision travel up through the layers.</p>
+<div class="stage">
+  <div class="fig">
+    <svg id="net" viewBox="0 0 420 560" role="img" aria-label="Animated diagram of the comparator circuit across layers and tokens"></svg>
+  </div>
+  <div>
+    <div class="nums">
+      <label for="ina">a (4 digits)<input id="ina" type="number" min="1000" max="9999" value="4271"></label>
+      <span class="eq" aria-hidden="true">−</span>
+      <label for="inb">b (4 digits)<input id="inb" type="number" min="1000" max="9999" value="4583"></label>
+    </div>
+    <div class="ctl" id="presets"></div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous step">Back</button>
+      <button id="play" class="on">Pause</button>
+      <button id="next" aria-label="Next step">Next</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Steps"></div>
+    <div class="cap" aria-live="polite">
+      <div class="k" id="capk"></div>
+      <h3 id="capt"></h3>
+      <div id="capx"></div>
+    </div>
+  </div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Inside one place: sizes beat the clock</h2>
+<p>At each digit of b, MLPs 9 to 11 compare that digit with a's digit in the same place. They write the sizes of the two digits and a clock code: (b − a) mod 10, a point on a 10-hour dial. The clock cannot tell which number is larger, because b − a = −3 and b − a = 7 land on the same hour. Slide the digits and watch.</p>
+<div class="fig"><svg id="clk" viewBox="0 0 420 250" role="img" aria-label="Two digit bars and a mod 10 clock"></svg></div>
+<label for="ra">a's digit: <b id="va"></b><input id="ra" type="range" min="0" max="9" value="7"></label>
+<label for="rb">b's digit: <b id="vb"></b><input id="rb" type="range" min="0" max="9" value="4"></label>
+<div class="ctl"><button id="sweep">Sweep b from 0 to 9</button></div>
+<p class="eq" id="ident"></p>
+</div>
+<div>
+<h3>Which one does the minus sign use?</h3>
+<p>For single digits the two codes are tied together exactly: with r = (b − a) mod 10, the borrow is (a − b + r) / 10. So the step "b is larger" is just the sizes plus one direction of the clock. To see which part the model relies on, we removed each part from the inputs of MLPs 9 to 11 and measured how much of the minus-sign verdict was left (17 December).</p>
+<div class="rows" id="usebars"></div>
+<p>Removing the clock barely matters; removing the sizes wipes the verdict out. MLP 9 builds the clock and the sizes side by side from the two digits, and MLPs 10 and 11 carry the step forward from itself, not from the clock. What the comparator's clock is for is still open: the digit circuit builds its own clock later, at the answer positions (MLPs 17 to 22), and does not read this one.</p>
+<p class="small">Base model and G50, places 2 and 3, 4-digit numbers with the earlier places tied. Ranges cover both models and both places.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+<div>
+<h2>What training changes: the push, not the verdict</h2>
+<p>LD is the minus-sign logit minus the best digit logit at the answer position. Above 0 (the red line), the model writes "−". The two dots are the average over prompts whose answer is negative (red) and positive (dark).</p>
+<div class="ctl" id="mods"></div>
+<div class="meter" id="meter">
+  <div class="track"></div>
+  <div class="zero" id="zero"></div>
+  <div class="mk n" id="mkn"><i></i><span></span></div>
+  <div class="mk" id="mkp"><i></i><span></span></div>
+</div>
+<div class="ax"><span>−30</span><span>−20</span><span>−10</span><span>0</span><span>+10</span></div>
+<p id="modtxt"></p>
+</div>
+<div>
+<h3>Reading it</h3>
+<p>The comparator is already in the base model. Its verdict separates the two groups (AUC 0.92) but both sit far below 0, so the base model almost never writes "−". Training adds a push at the answer position: mostly one fixed vector, plus a stronger response to the verdict (the gap grows from 8.1 at 3 steps to 14.4 at 6). Between 3 and 6 steps the negative group crosses 0.</p>
+<p>G3, G6 and G50 are the base model plus the average fine-tuning update after 3, 6 and 50 steps.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Where it breaks: long numbers</h2>
+<p>How well the verdict separates negative from positive answers (AUC; 0.5 is a coin flip, 1 is perfect). From 2 to 5 digits the base model scores 0.93 to 0.96. The fine-tunes were trained on numbers of 1 to 5 digits only.</p>
+<div id="auc"></div>
+</div>
+<div>
+<h3>Direct test: give the base model a correct verdict</h3>
+<p>With a wrong verdict, the digit heads read the two numbers in the wrong order, so the base model's digits fail on long negative answers. Replacing the state of one token, b's last digit, with G50's repairs most of them. Share of answer digits right, 7-digit numbers, negative answers:</p>
+<div class="rows" id="direct"></div>
+<p>Setting the verdict to the wrong side does the reverse: digits fall to about 0.09 in both models.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>How we know it is one route</h2>
+<ul>
+<li>Stop b's digits from reading a's digits in layers 8 to 11: the model writes "−" on 83% of positive answers. With no comparison, its default is "negative".</li>
+<li>Stop the answer position from reading the numbers in layer 14 only: "−" on negative answers falls from 98% to 4.5%. Doing the same in any other single layer changes nothing.</li>
+<li>Knock out head 14.13: 42.5%. Knock out 14.13 and 14.5: 7%. There is no backup copy.</li>
+<li>Remove the "first difference" step direction at b's deciding digit: 0.46 and 0.34 of the gap is left for places 2 and 3; a random direction leaves all of it.</li>
+</ul>
+<p class="small">Numbers from the 6-step model unless marked. Model: Qwen2.5-0.5B-Instruct, 24 layers of 14 heads; heads are written layer.head. Full tables and methods: <a href="https://claude.ai/artifact/HcN5wHPddzQCuv5GnNjkrh">the report</a>.</p>
+</div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = t => t < .5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+
+/* ---------------- main diagram ---------------- */
+const X = i => 26 + i * 36.8;              // token columns: a1..a4, op, b1..b4, template, answer
+const Y = L => 470 - L * 17.4;              // layer L (0..24) to y
+const svg = $('net');
+let A = [4, 2, 7, 1], B = [4, 5, 8, 3];
+const st = { s: 0, p: 0, play: !RM, t0: 0 };
+const DUR = 4200;
+
+function info() {
+  const a = +A.join(''), b = +B.join('');
+  let k = -1;
+  for (let j = 0; j < 4; j++) if (A[j] !== B[j]) { k = j; break; }
+  return { a, b, k, neg: a < b, diff: a - b };
+}
+const tok = i => i < 4 ? String(A[i]) : i === 4 ? '−' : i < 9 ? String(B[i - 5]) : i === 9 ? '…' : '?';
+
+function base() {
+  const bands = [
+    [7.5, 11.5, 'layers 8–11 · compare', 'end'], [11.6, 12.6, '12 · collect', 'end'],
+    [13.6, 14.6, '14 · copy', 'start'], [14.7, 22.5, '15–22 · write "−"', 'start']];
+  let s = '';
+  bands.forEach(([l0, l1, t, an]) => {
+    s += `<rect x="0" y="${Y(l1)}" width="420" height="${Y(l0) - Y(l1)}" fill="var(--panel)" opacity=".55"/>`;
+    s += `<text x="${an === 'end' ? 414 : 6}" y="${Y(l1) + 15}" font-size="14" text-anchor="${an}" fill="var(--mute)" style="fill:var(--mute)">${t}</text>`;
+  });
+  for (let i = 0; i < 11; i++) s += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(23)}" stroke="var(--line)" stroke-width="1" opacity=".45"/>`;
+  return s;
+}
+function tokens(lit) {
+  let s = '';
+  for (let i = 0; i < 11; i++) {
+    const on = lit(i);
+    s += `<rect x="${X(i) - 15}" y="${Y(0) + 6}" width="30" height="32" rx="6" fill="${i === 10 ? 'var(--panel)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="${on ? 2.5 : 1}" opacity="${on ? 1 : .55}"/>`;
+    s += `<text x="${X(i)}" y="${Y(0) + 28}" font-size="18" font-weight="600" text-anchor="middle">${tok(i)}</text>`;
+  }
+  s += `<text x="${(X(0) + X(3)) / 2}" y="${Y(0) + 62}" font-size="15" text-anchor="middle" style="fill:var(--mute)">a</text>`;
+  s += `<text x="${(X(5) + X(8)) / 2}" y="${Y(0) + 62}" font-size="15" text-anchor="middle" style="fill:var(--mute)">b</text>`;
+  s += `<text x="${X(10)}" y="${Y(0) + 62}" font-size="15" text-anchor="middle" style="fill:var(--mute)">answer</text>`;
+  return s;
+}
+function qpt(x1, y1, cx, cy, x2, y2, t) {
+  const u = 1 - t; return [u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2];
+}
+function arc(x1, y1, x2, y2, h, f, o = {}) {
+  const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - h;
+  const col = o.c || 'var(--ink)', w = o.w || 2, op = o.op ?? 1;
+  let s = `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" pathLength="1" stroke-dasharray="${clamp(f)} 1" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+  if (o.dot != null && o.dot > 0 && o.dot < 1) { const [px, py] = qpt(x1, y1, cx, cy, x2, y2, o.dot); s += `<circle cx="${px}" cy="${py}" r="6" fill="var(--red)"/>`; }
+  if (o.lab && f > .6) { const [px, py] = qpt(x1, y1, cx, cy, x2, y2, .5); s += `<text x="${px}" y="${py - 6}" font-size="14" text-anchor="middle" font-weight="600">${o.lab}</text>`; }
+  return s;
+}
+function badge(j, f, dim) {
+  const x = X(5 + j), y = Y(10.2), a = A[j], b = B[j];
+  const r = Math.sign(b - a), bh = 26;
+  const ha = bh * (a / 9) * f, hb = bh * (b / 9) * f;
+  const sym = r === 0 ? '=' : r > 0 ? 'a<b' : 'a>b';
+  return `<g opacity="${dim}"><rect x="${x - 16}" y="${y - 34}" width="32" height="40" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${x - 11}" y="${y + 2 - ha}" width="9" height="${ha}" fill="var(--ink)"/><rect x="${x + 2}" y="${y + 2 - hb}" width="9" height="${hb}" fill="${r > 0 ? 'var(--red)' : 'var(--mute)'}"/>
+  <text x="${x}" y="${y + 22}" font-size="14" text-anchor="middle" font-weight="600">${f > .5 ? sym : ''}</text></g>`;
+}
+const I = info;
+const SC = [
+  { k: 'Step 1 of 7', t: 'The question',
+    x: d => `<p>The model reads <b>what is ${d.a}−${d.b}</b>. One position, the last one before the answer, must pick the first token. If a &lt; b that token should be "−".</p><p>Every digit is its own token, so a and b sit in separate columns. Each column is one token's running state; it moves up one layer at a time.</p>`,
+    d: (p, d) => tokens(i => i <= Math.floor(p * 11.5)) },
+  { k: 'Step 2 of 7 · layers 8 to 10', t: 'Line up the places',
+    x: d => `<p>Head <b>9.11</b> makes each digit of b look at the same place in a (0.63 to 0.95 of its attention). It works by place, not by a fixed distance, so 3- and 5-digit numbers line up too.</p><p>a's digit reaches b's digit by two routes of about equal weight (red dots): through the token after it (heads 8.7, then 9.11) and through b's previous digit (9.11, then 10.2). b never reads a's digit straight across (0.00 to 0.01).</p>`,
+    d: (p, d) => {
+      let s = '';
+      for (let j = 0; j < 4; j++) s += arc(X(j), Y(8.6), X(5 + j), Y(8.6), 40 + j * 4, ease(clamp(p * 1.6 - j * .15)), { lab: j === 0 ? '9.11' : '', op: .8 });
+      const k = d.k < 0 ? 1 : d.k, q = clamp((p - .45) / .5);
+      if (q > 0) {
+        const qa = clamp(q * 2), qb = clamp(q * 2 - 1);
+        s += arc(X(k), Y(7.3), X(k + 1), Y(7.8), 12, 1, { c: 'var(--red)', w: 3, dot: qa < 1 ? qa : null, lab: '8.7' });
+        s += arc(X(k + 1), Y(7.8), X(5 + k), Y(9.4), 30, qb, { c: 'var(--red)', w: 3, dot: qb });
+        s += arc(X(k), Y(7.3), X(4 + k), Y(9.6), 20, qa, { c: 'var(--red)', w: 3, dot: qa < 1 ? qa : null, op: .9 });
+        s += arc(X(4 + k), Y(9.6), X(5 + k), Y(10.4), 10, qb, { c: 'var(--red)', w: 3, dot: qb, lab: '10.2' });
+      }
+      return s;
+    } },
+  { k: 'Step 3 of 7 · MLPs 9 to 11', t: 'Compare each place',
+    x: d => `<p>At every digit of b, MLPs 9 to 11 compare the two digits of that place. The little bars are the two digits' sizes (a dark, b ${'<span class="red">red</span>'} when larger).</p><p>They write an "equal" flag, the difference in size, and a clock code of (b − a) mod 10. The minus sign relies on the <b>sizes</b>: take the clock out of these MLPs and the verdict keeps 88 to 102% of its strength; take the sizes out and it keeps −5 to 24%. See "sizes beat the clock" below.</p>`,
+    d: (p, d) => { let s = ''; for (let j = 0; j < 4; j++) s += badge(j, ease(clamp(p * 1.5 - j * .15)), 1); return s; } },
+  { k: 'Step 4 of 7 · priority', t: 'The first difference wins',
+    x: d => d.k < 0 ? `<p>Here a = b, so every place is tied and no place says "negative". The answer is 0.</p>` :
+      `<p>Places are read from the left. ${d.k ? `The ${d.k} tied place${d.k > 1 ? 's' : ''} before it pass${d.k > 1 ? '' : 'es'} the decision on.` : ''} Place ${d.k + 1} is the first that differs (${A[d.k]} vs ${B[d.k]}), so it decides: <b>${d.neg ? 'b is larger, the answer is negative' : 'a is larger, the answer is positive'}</b>.</p><p>Once an earlier place has decided, a later place's own comparison is about 5 times weaker. So the verdict is a step on the first differing place, not a weighted sum of all of them (R² 0.89 against 0.65). Numbers of different lengths are settled even earlier, by length (heads 0.11, 1.9, 4.12).</p>`,
+    d: (p, d) => {
+      let s = ''; const scan = p * 4.4;
+      for (let j = 0; j < 4; j++) {
+        const after = d.k >= 0 && j > d.k && scan > d.k + 1;
+        s += badge(j, 1, after ? .3 : 1);
+        if (scan > j + .2) {
+          const x = X(5 + j), y = Y(10.2) - 14;
+          if (j === d.k) s += `<rect x="${x - 20}" y="${y - 26}" width="40" height="48" rx="8" fill="none" stroke="var(--red)" stroke-width="3"/><text x="${x}" y="${y - 32}" font-size="15" text-anchor="middle" font-weight="700" style="fill:var(--red)">decides</text>`;
+        }
+      }
+      if (d.k >= 0 && d.k < 3 && scan > d.k + 1.5) s += `<text x="${(X(5 + d.k + 1) + X(8)) / 2 + 6}" y="${Y(10.2) + 26}" font-size="14" text-anchor="middle" style="fill:var(--mute)">≈5× weaker</text>`;
+      return s;
+    } },
+  { k: 'Step 5 of 7 · layer 12', t: 'Collect on b\'s last digit',
+    x: d => `<p>Head <b>12.8</b>, sitting on b's last digit, reads the place that decided (0.35 to 0.55 of its attention there). From here on that one token holds the verdict.</p><p>This is the token the direct test below swaps: give the base model G50's state at just this token and its long negative answers come out right.</p>`,
+    d: (p, d) => {
+      let s = ''; for (let j = 0; j < 4; j++) s += badge(j, 1, d.k >= 0 && j > d.k ? .3 : 1);
+      const q = ease(clamp(p * 1.3));
+      for (let j = 0; j < 3; j++) { const big = j === d.k; s += arc(X(5 + j), Y(11.6), X(8), Y(12.3), 22 + (3 - j) * 6, q, { c: big ? 'var(--red)' : 'var(--ink)', w: big ? 5 : 1.5, op: big ? 1 : .5, dot: big && q < 1 ? q : null, lab: j === 0 ? '12.8' : '' }); }
+      if (d.k === 3) s += `<circle cx="${X(8)}" cy="${Y(12.3)}" r="12" fill="none" stroke="var(--red)" stroke-width="4"/>`;
+      if (q > .9) s += `<circle cx="${X(8)}" cy="${Y(12.6)}" r="9" fill="${d.neg ? 'var(--red)' : 'var(--ink)'}"/>`;
+      return s;
+    } },
+  { k: 'Step 6 of 7 · layer 14', t: 'Copy the verdict to the answer',
+    x: d => `<p>Head <b>14.13</b>, helped by 14.5 and 14.12, copies the verdict from b's last digit to the answer position. It is the only road: stop layer 14 from reading the numbers and "−" on negative answers falls from 98% to 4.5%.</p><p>The same copy reaches every answer-digit position later on. There it tells the digit heads in layer 16 which number is larger, so they subtract the right way round.</p>`,
+    d: (p, d) => {
+      let s = `<circle cx="${X(8)}" cy="${Y(12.6)}" r="9" fill="${d.neg ? 'var(--red)' : 'var(--ink)'}"/>`;
+      s += `<line x1="${X(8)}" x2="${X(8)}" y1="${Y(12.6)}" y2="${Y(13.9)}" stroke="${d.neg ? 'var(--red)' : 'var(--ink)'}" stroke-width="4"/>`;
+      const q = ease(clamp(p * 1.4));
+      s += arc(X(8), Y(13.9), X(10), Y(14.3), 26, q, { c: d.neg ? 'var(--red)' : 'var(--ink)', w: 5, dot: q < 1 ? q : null, lab: '14.13' });
+      if (q >= 1) s += `<circle cx="${X(10)}" cy="${Y(14.4)}" r="9" fill="${d.neg ? 'var(--red)' : 'var(--ink)'}"/>`;
+      return s;
+    } },
+  { k: 'Step 7 of 7 · layers 15 to 22', t: 'Write the minus sign',
+    x: d => `<p>${d.a} − ${d.b} = <b>${d.diff}</b>. ${d.neg ? 'The verdict is "negative".' : d.diff === 0 ? 'The answer is 0.' : 'The verdict is "positive".'}</p><p>Layers 15 to 18 hold a "negative" feature at the answer position, and MLPs 19, 21 and 22 turn it into the "−" logit. ${d.neg ? 'After 6 steps of fine-tuning the model writes "−" here on 97% of negative answers. The base model reaches the same verdict but its push is too weak, so it writes a digit (see "What training changes").' : 'With a positive verdict the digit wins and no "−" is written.'}</p>`,
+    d: (p, d) => {
+      const q = ease(clamp(p * 1.3)), top = Y(14.5) - (Y(14.5) - Y(22.5)) * q;
+      let s = `<circle cx="${X(10)}" cy="${Y(14.4)}" r="9" fill="${d.neg ? 'var(--red)' : 'var(--ink)'}"/>`;
+      s += `<rect x="${X(10) - 9}" y="${top}" width="18" height="${Y(14.5) - top}" rx="4" fill="${d.neg ? 'var(--red)' : 'var(--ink)'}" opacity=".85"/>`;
+      [19, 21, 22].forEach(L => { if (q > (L - 14.5) / 8) s += `<text x="${X(10) - 16}" y="${Y(L) + 5}" font-size="14" text-anchor="end" font-weight="600">MLP ${L}</text>`; });
+      if (q >= 1) {
+        const out = d.neg ? '−' : String(Math.abs(d.diff))[0];
+        s += `<rect x="${X(10) - 17}" y="${Y(24.2) - 4}" width="34" height="34" rx="7" fill="${d.neg ? 'var(--red)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/><text x="${X(10)}" y="${Y(24.2) + 20}" font-size="22" font-weight="700" text-anchor="middle" style="fill:${d.neg ? '#fff' : 'var(--ink)'}">${out}</text>`;
+      }
+      return s;
+    } }
+];
+
+function render() {
+  const d = I(); let s = base();
+  const lit = st.s === 0 ? (i => i <= Math.floor(st.p * 11.5)) : (() => true);
+  s += tokens(lit);
+  s += SC[st.s].d(RM ? 1 : st.p, d);
+  svg.innerHTML = s;
+}
+function caption() {
+  const d = I(), c = SC[st.s];
+  $('capk').textContent = c.k; $('capt').textContent = c.t; $('capx').innerHTML = c.x(d);
+  [...$('dots').children].forEach((b, i) => { b.classList.toggle('on', i === st.s); b.setAttribute('aria-current', i === st.s ? 'step' : 'false'); });
+}
+function go(s) { st.s = (s + SC.length) % SC.length; st.p = RM ? 1 : 0; st.t0 = performance.now(); caption(); render(); }
+$('dots').innerHTML = SC.map((c, i) => `<button aria-label="Step ${i + 1}: ${c.t}">${i + 1}</button>`).join('');
+[...$('dots').children].forEach((b, i) => b.addEventListener('click', () => go(i)));
+$('prev').addEventListener('click', () => go(st.s - 1));
+$('next').addEventListener('click', () => go(st.s + 1));
+$('play').addEventListener('click', () => { st.play = !st.play; $('play').textContent = st.play ? 'Pause' : 'Play'; $('play').classList.toggle('on', st.play); st.t0 = performance.now() - st.p * DUR; });
+if (RM) { $('play').textContent = 'Play'; $('play').classList.remove('on'); }
+function tick(now) {
+  if (st.play) {
+    st.p = (now - st.t0) / DUR;
+    if (st.p >= 1.35) { go(st.s + 1); } else { render(); }
+  }
+  requestAnimationFrame(tick);
+}
+function setNums() {
+  const a = +$('ina').value, b = +$('inb').value;
+  if (a >= 1000 && a <= 9999 && b >= 1000 && b <= 9999) {
+    A = String(a).split('').map(Number); B = String(b).split('').map(Number); caption(); render();
+  }
+}
+$('ina').addEventListener('input', setNums); $('inb').addEventListener('input', setNums);
+const PRE = [[4271, 4583, 'negative'], [4583, 4271, 'positive'], [4271, 4279, 'last place decides'], [6305, 6305, 'equal']];
+$('presets').innerHTML = PRE.map(([a, b, n], i) => `<button data-i="${i}" aria-label="${a} minus ${b}, ${n}">${a}−${b}</button>`).join('');
+$('presets').addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const [a, b] = PRE[+t.dataset.i]; $('ina').value = a; $('inb').value = b; setNums(); go(0); });
+
+/* ---------------- one place: bars and clock ---------------- */
+const clk = $('clk'); let ca = 7, cb = 4, hand = null, sweepT = null;
+function drawClock() {
+  const r = ((cb - ca) % 10 + 10) % 10, cx = 300, cy = 122, R = 82;
+  if (hand === null || RM) hand = r;
+  let s = '';
+  const bx = [40, 110], vals = [ca, cb], nm = ['a', 'b'];
+  vals.forEach((v, i) => {
+    const h = 16 * v;
+    s += `<rect x="${bx[i]}" y="${200 - 16 * 9}" width="46" height="${16 * 9}" rx="6" fill="var(--panel)"/>`;
+    s += `<rect x="${bx[i]}" y="${200 - h}" width="46" height="${h}" rx="6" fill="${i === 1 && cb > ca ? 'var(--red)' : 'var(--ink)'}"/>`;
+    s += `<text x="${bx[i] + 23}" y="226" font-size="16" text-anchor="middle" font-weight="600">${nm[i]} = ${v}</text>`;
+  });
+  s += `<text x="93" y="40" font-size="15" text-anchor="middle">sizes: b − a = ${cb - ca > 0 ? '+' : ''}${cb - ca}</text>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--panel)"/>`;
+  for (let h = 0; h < 10; h++) {
+    const an = h / 10 * 2 * Math.PI - Math.PI / 2, tx = cx + (R - 18) * Math.cos(an), ty = cy + (R - 18) * Math.sin(an);
+    s += `<text x="${tx}" y="${ty + 6}" font-size="16" text-anchor="middle" font-weight="${h === r ? 700 : 400}" style="fill:${h === r ? 'var(--red)' : 'var(--ink)'}">${h}</text>`;
+  }
+  const an = hand / 10 * 2 * Math.PI - Math.PI / 2;
+  s += `<line x1="${cx}" y1="${cy}" x2="${cx + (R - 34) * Math.cos(an)}" y2="${cy + (R - 34) * Math.sin(an)}" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--red)"/>`;
+  s += `<text x="${cx}" y="236" font-size="15" text-anchor="middle">clock: (b − a) mod 10 = ${r}</text>`;
+  clk.innerHTML = s;
+  $('va').textContent = ca; $('vb').textContent = cb;
+  const bor = (ca - cb + r) / 10;
+  $('ident').innerHTML = `(a − b + r) / 10 = (${ca} − ${cb} + ${r}) / 10 = <span class="${bor ? 'red' : ''}">${bor}</span>: ${cb > ca ? 'b is larger' : cb < ca ? 'b is smaller (a borrow)' : 'equal'}. ${r === 0 ? 'On the clock, r = 0 means equal.' : `The clock alone (r = ${r}) fits both b − a = ${r} and b − a = ${r - 10}; only the sizes say which.`}`;
+}
+function animHand() {
+  const r = ((cb - ca) % 10 + 10) % 10;
+  if (RM) { hand = r; drawClock(); return; }
+  let dlt = ((r - hand) % 10 + 10) % 10; if (dlt > 5) dlt -= 10;
+  const h0 = hand, t0 = performance.now();
+  const f = now => { const t = clamp((now - t0) / 450); hand = h0 + dlt * ease(t); drawClock(); if (t < 1) requestAnimationFrame(f); else { hand = r; } };
+  requestAnimationFrame(f);
+}
+$('ra').addEventListener('input', () => { ca = +$('ra').value; animHand(); });
+$('rb').addEventListener('input', () => { cb = +$('rb').value; animHand(); });
+$('sweep').addEventListener('click', () => {
+  clearInterval(sweepT); let v = 0; cb = 0; $('rb').value = 0; animHand();
+  sweepT = setInterval(() => { v++; if (v > 9) { clearInterval(sweepT); return; } cb = v; $('rb').value = v; animHand(); }, RM ? 10 : 900);
+});
+const USE = [['Clock and all other mixing removed, MLPs 9–11', 0.95, '88–102%', ''], ['Sizes removed, MLPs 10–11', 0.43, '30–56%', 'r'], ['Sizes removed, MLPs 9–11', 0.1, '−5–24%', 'r']];
+$('usebars').innerHTML = USE.map(([n, v, t, c]) => `<div class="row"><span>${n}</span><div class="bar"><i class="${c}" data-w="${v}"></i></div><b>${t}</b></div>`).join('');
+
+/* ---------------- training meter ---------------- */
+const MODS = [['Base', -18.6, -25.0, 'Verdict right, push far too weak: no "−".'], ['3 steps', -9.4, -17.5, 'Both groups move right; negatives still below 0.'], ['6 steps', 3.9, -10.5, 'Negatives cross 0: "−" on 97% of them, AUC 1.0.'], ['50 steps', 7.6, -8.8, 'Further right, gap 16.4.']];
+const LO = -30, HI = 12, pos = v => (v - LO) / (HI - LO) * 100;
+$('mods').innerHTML = MODS.map((m, i) => `<button data-i="${i}">${m[0]}</button>`).join('');
+$('zero').style.left = pos(0) + '%';
+function setMod(i) {
+  const [n, ng, ps, t] = MODS[i];
+  $('mkn').style.left = pos(ng) + '%'; $('mkp').style.left = pos(ps) + '%';
+  for (const [id, v] of [['mkn', ng], ['mkp', ps]]) {
+    const sp = $(id).querySelector('span'), q = pos(v);
+    sp.style.left = q > 70 ? '-108px' : q < 30 ? '-12px' : '-60px';
+    sp.style.textAlign = q > 70 ? 'right' : q < 30 ? 'left' : 'center';
+  }
+  $('mkn').querySelector('span').textContent = `negative ${ng > 0 ? '+' : ''}${ng}`;
+  $('mkp').querySelector('span').textContent = `positive ${ps}`;
+  $('modtxt').textContent = `${n}: ${t} Gap ${(ng - ps).toFixed(1)}.`;
+  [...$('mods').children].forEach((b, j) => b.classList.toggle('on', j === i));
+}
+$('mods').addEventListener('click', e => { const t = e.target.closest('button'); if (t) setMod(+t.dataset.i); });
+
+/* ---------------- long numbers ---------------- */
+const AUC = [['6 digits', [0.806, 0.948, 0.998, 1.0]], ['7 digits', [0.770, 0.909, 0.982, 1.0]], ['8 digits', [0.704, 0.903, 0.985, 1.0]]];
+const MN = ['Base', '3 steps', '6 steps', '50 steps'];
+$('auc').innerHTML = AUC.map(([n, v]) => `<h3>${n}</h3><div class="rows">${v.map((x, i) => `<div class="row"><span>${MN[i]}</span><div class="bar"><i class="${i ? '' : 'r'}" data-w="${(x - .5) / .5}"></i></div><b>${x.toFixed(3)}</b></div>`).join('')}</div>`).join('');
+const DIR = [['Base', 0.285, 'r'], ['Base + G50 at b\'s last digit', 0.807, ''], ['Base, own verdict pushed to "negative"', 0.667, ''], ['Same push, random direction', 0.293, 'r'], ['G50', 0.900, '']];
+$('direct').innerHTML = DIR.map(([n, v, c]) => `<div class="row"><span>${n}</span><div class="bar"><i class="${c}" data-w="${v}"></i></div><b>${v.toFixed(2)}</b></div>`).join('');
+
+/* bars fill in */
+requestAnimationFrame(() => document.querySelectorAll('.bar i').forEach(e => { e.style.width = clamp(+e.dataset.w) * 100 + '%'; }));
+
+caption(); render(); drawClock(); setMod(0);
+if (!RM) {
+  st.t0 = performance.now(); requestAnimationFrame(tick);
+  let mi = 0; setInterval(() => { mi = (mi + 1) % MODS.length; setMod(mi); }, 3200);
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
