@@ -80,7 +80,7 @@ Qwen3-0.6B and the two small SmolLM2 models are left out because they have no si
 
 ## Against the accelerated scan
 
-The other thread's quick scan (`../quick_scan/`) was run on the same models. Its `versus.py` lines its output up against the `landmarks.json` here and writes `../quick_scan/results/versus.md`. On the first six models it agreed with these results on the collect block (within 1 block in all four usable models) and on the top collect head in all four, and on the block where the verdict reaches the answer position except in Qwen2.5-3B, where the arrival is gradual.
+The other thread's quick scan (`../quick_scan/`) was run on the same models. Its `versus.py` lines its output up against the `landmarks.json` here and writes `../quick_scan/results/versus.md`. On the seven models that can tell the sign it agrees on the hand-over to the answer and on the compare block (place-matching head) in all seven, names the copy head in six and the collect head in five, and agrees on the collect block in the four models where a single-block knock-out singles one out. In the other three (Qwen2.5-1.5B, Qwen3-0.6B, gemma-2-2b) the collect stage is spread over several blocks, so the single-block test here has no clear minimum.
 
 ## Method and caveats
 
