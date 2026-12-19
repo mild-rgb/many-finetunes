@@ -1,0 +1,49 @@
+[  0.1 min] Qwen/Qwen2.5-0.5B-Instruct: 24 layers, width 896, 14 heads x 64, 2 kv heads, dtype torch.float32, params 0.49B
+[  0.2 min] minus tokens ['-', 'Ġ-'] | digit tokens 10 | space tokens ['Ġ']
+[  0.2 min] beh sp 2 {'ld_neg': -4.07, 'ld_pos': -16.19, 'gap': 12.12, 'auc': 0.99, 'minus_on_neg': 0.12, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 2}
+[  0.2 min] beh sp 3 {'ld_neg': -0.73, 'ld_pos': -14.86, 'gap': 14.13, 'auc': 1.0, 'minus_on_neg': 0.41, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 3}
+[  0.2 min] beh sp 4 {'ld_neg': -1.4, 'ld_pos': -14.69, 'gap': 13.29, 'auc': 1.0, 'minus_on_neg': 0.21, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 4}
+[  0.2 min] beh sp 5 {'ld_neg': -3.13, 'ld_pos': -13.58, 'gap': 10.45, 'auc': 0.99, 'minus_on_neg': 0.11, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 5}
+[  0.2 min] beh sp 6 {'ld_neg': -8.74, 'ld_pos': -12.98, 'gap': 4.23, 'auc': 0.85, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 6}
+[  0.2 min] beh sp 7 {'ld_neg': -7.68, 'ld_pos': -11.81, 'gap': 4.13, 'auc': 0.86, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 7}
+[  0.2 min] beh sp 8 {'ld_neg': -7.98, 'ld_pos': -12.11, 'gap': 4.12, 'auc': 0.9, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 8}
+[  0.2 min] beh nosp 2 {'ld_neg': 0.48, 'ld_pos': -6.93, 'gap': 7.41, 'auc': 0.95, 'minus_on_neg': 0.61, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 2}
+[  0.2 min] beh nosp 3 {'ld_neg': 3.38, 'ld_pos': -6.28, 'gap': 9.66, 'auc': 1.0, 'minus_on_neg': 0.96, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 3}
+[  0.2 min] beh nosp 4 {'ld_neg': 2.95, 'ld_pos': -7.23, 'gap': 10.18, 'auc': 0.99, 'minus_on_neg': 0.92, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 4}
+[  0.2 min] beh nosp 5 {'ld_neg': 1.93, 'ld_pos': -8.39, 'gap': 10.32, 'auc': 1.0, 'minus_on_neg': 0.84, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 5}
+[  0.2 min] beh nosp 6 {'ld_neg': -2.8, 'ld_pos': -8.05, 'gap': 5.26, 'auc': 0.96, 'minus_on_neg': 0.15, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 6}
+[  0.2 min] beh nosp 7 {'ld_neg': -2.45, 'ld_pos': -6.65, 'gap': 4.2, 'auc': 0.96, 'minus_on_neg': 0.13, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 7}
+[  0.2 min] beh nosp 8 {'ld_neg': -1.87, 'ld_pos': -5.24, 'gap': 3.37, 'auc': 0.95, 'minus_on_neg': 0.15, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 8}
+[  0.2 min] wrote beh.json (0.00 MB)
+[  0.2 min] cal set: D=4, prefill 'sp', 2000 pairs kept (1.00), T=24, one digit per token: True, positions ["'Ġ'", 'x0', 'x1', 'x2', 'x3', 'op', 'y0', 'y1', 'y2', 'y3', "'<|im_end|>'", "'Ċ'", "'<|im_start|>'", "'assistant'", "'Ċ'", "'The'", "'Ġanswer'", "'Ġis'", 'ANS']
+[  0.2 min] === stage cal
+[  0.3 min] wrote cal.json (0.01 MB)
+[  0.3 min] wrote cal_ld.json (0.13 MB)
+[  0.3 min] cal: LD {'ld_neg': -2.49, 'ld_pos': -13.35, 'gap': 10.86, 'auc': 0.99, 'minus_on_neg': 0.15, 'minus_on_pos': 0.0, 'n': 2000} | AUC at Y's last token by layer [0.45, 0.52, 0.53, 0.6, 0.64, 0.62, 0.61, 0.59, 0.6, 0.65, 0.68, 0.74, 0.73, 1.0, 1.0, 0.99, 0.98, 0.97, 0.97, 0.97, 0.97, 0.96, 0.96, 0.96, 0.96]
+[  0.3 min] AUC at the answer position by layer [0.0, 0.6, 0.58, 0.58, 0.59, 0.62, 0.61, 0.59, 0.59, 0.59, 0.62, 0.63, 0.66, 0.77, 0.9, 1.0, 1.0, 0.97, 0.97, 0.98, 1.0, 1.0, 0.99, 0.99, 0.99]
+[  0.3 min] === cal done in 0.1 min
+[  0.3 min] === stage locate
+[  1.3 min] wrote locate.json (0.01 MB)
+[  1.3 min] locate summary {'compare_layer': 9, 'collect_layer': 12, 'collect_peak': 0.7964627146720886, 'copy_layer': 14, 'n_prompts': 400, 'gap': 10.636332511901855}
+[  1.3 min]   a_op       [0.5, 0.5, 0.5, 0.47, 0.47, 0.47, 0.47, 0.45, 0.43, 0.09, 0.09, 0.1, 0.1, 0.1, 0.1, 0.1, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  1.3 min]   a          [0.5, 0.5, 0.5, 0.48, 0.48, 0.47, 0.47, 0.45, 0.37, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  1.3 min]   op         [-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.03, -0.01, -0.01, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  1.3 min]   b          [0.5, 0.5, 0.5, 0.53, 0.53, 0.53, 0.53, 0.55, 0.57, 0.91, 0.91, 0.9, 0.89, 0.88, 0.11, 0.11, 0.0, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  1.3 min]   b_notlast  [0.52, 0.52, 0.52, 0.51, 0.5, 0.5, 0.49, 0.49, 0.47, 0.78, 0.72, 0.71, 0.21, 0.2, 0.12, 0.12, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  1.3 min]   b_last     [0.01, 0.01, 0.05, -0.0, -0.0, -0.0, 0.01, 0.02, 0.08, 0.14, 0.22, 0.24, 0.8, 0.78, 0.01, 0.01, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, 0.0]
+[  1.3 min]   mid        [0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.15, 0.14, 0.14, 0.14, 0.11, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  1.3 min]   last       [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.01, 0.02, 0.75, 0.77, 0.86, 0.86, 0.89, 1.0, 1.01, 1.01, 1.0, 1.0]
+[  1.3 min]   b_last_dir [-0.0, 0.0, 0.01, 0.01, 0.02, 0.03, 0.04, 0.05, 0.12, 0.16, 0.24, 0.22, 0.81, 0.81, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  1.3 min]   last_dir   [-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.01, 0.72, 0.73, 0.69, 0.7, 0.74, 0.91, 0.89, 0.88, 0.85, 0.74]
+[  1.3 min] === locate done in 1.0 min
+[  1.3 min] ALL DONE
+[  0.1 min] Qwen/Qwen2.5-0.5B-Instruct: 24 layers, width 896, 14 heads x 64, 2 kv heads, dtype torch.float32, params 0.49B
+[  0.1 min] minus tokens ['-', 'Ġ-'] | digit tokens 10 | space tokens ['Ġ']
+[  0.1 min] cal set: D=4, prefill 'sp', 2000 pairs kept (1.00), T=24, one digit per token: True, positions ["'Ġ'", 'x0', 'x1', 'x2', 'x3', 'op', 'y0', 'y1', 'y2', 'y3', "'<|im_end|>'", "'Ċ'", "'<|im_start|>'", "'assistant'", "'Ċ'", "'The'", "'Ġanswer'", "'Ġis'", 'ANS']
+[  0.1 min] === stage transfer
+[  0.1 min] transfer from Qwen/Qwen2.5-0.5B-Instruct | same vocabulary: True
+[  0.2 min] transfer in_lstsq | AUC at Y's last (mapped layer) [0.44, 0.53, 0.55, 0.68, 0.66, 0.68, 0.68, 0.68, 0.69, 0.77, 0.81, 0.84, 0.83, 1.0, 1.0, 0.99, 0.98, 0.98, 0.97, 0.97, 0.97, 0.96, 0.96, 0.96, 0.96] | swap [-0.0, 0.0, 0.01, 0.01, 0.02, 0.03, 0.04, 0.05, 0.12, 0.16, 0.24, 0.22, 0.81, 0.81, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  0.3 min] transfer in_procrustes | AUC at Y's last (mapped layer) [0.44, 0.53, 0.55, 0.68, 0.66, 0.68, 0.68, 0.68, 0.69, 0.77, 0.81, 0.84, 0.83, 1.0, 1.0, 0.99, 0.98, 0.98, 0.97, 0.97, 0.97, 0.96, 0.96, 0.96, 0.96] | swap [-0.0, 0.0, 0.01, 0.01, 0.02, 0.03, 0.04, 0.05, 0.12, 0.16, 0.24, 0.22, 0.81, 0.81, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  0.4 min] transfer out_lstsq | AUC at Y's last (mapped layer) [0.44, 0.53, 0.55, 0.68, 0.66, 0.68, 0.68, 0.68, 0.69, 0.77, 0.81, 0.84, 0.83, 1.0, 1.0, 0.99, 0.98, 0.98, 0.97, 0.97, 0.97, 0.96, 0.96, 0.96, 0.96] | swap [-0.0, 0.0, 0.01, 0.01, 0.02, 0.03, 0.04, 0.05, 0.12, 0.16, 0.24, 0.22, 0.81, 0.81, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[  0.5 min] transfer shuffled_control | AUC at Y's last (mapped layer) [0.44, 0.49, 0.46, 0.53, 0.51, 0.45, 0.52, 0.47, 0.41, 0.45, 0.53, 0.48, 0.42, 0.45, 0.33, 0.26, 0.41, 0.53, 0.48, 0.38, 0.49, 0.53, 0.34, 0.21, 0.36] | swap [0.0, 0.0, 0.0, 0.0, -0.0, 0.0, -0.0, -0.0, 0.0, 0.0, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  0.5 min] wrote transfer.json (0.10 MB)

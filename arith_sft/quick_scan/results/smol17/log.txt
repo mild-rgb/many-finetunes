@@ -1,0 +1,92 @@
+[  0.3 min] HuggingFaceTB/SmolLM2-1.7B-Instruct: 24 layers, width 2048, 32 heads x 64, 32 kv heads, dtype torch.float32, params 1.71B
+[  0.3 min] minus tokens ['-', 'Ġ-'] | digit tokens 10 | space tokens ['Ġ']
+[  0.4 min] beh sp 2 {'ld_neg': -4.55, 'ld_pos': -12.71, 'gap': 8.15, 'auc': 1.0, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 2}
+[  0.4 min] beh sp 3 {'ld_neg': -4.77, 'ld_pos': -12.25, 'gap': 7.48, 'auc': 1.0, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 3}
+[  0.4 min] beh sp 4 {'ld_neg': -6.25, 'ld_pos': -12.0, 'gap': 5.75, 'auc': 0.99, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 4}
+[  0.4 min] beh sp 5 {'ld_neg': -7.34, 'ld_pos': -11.25, 'gap': 3.9, 'auc': 0.95, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 5}
+[  0.4 min] beh sp 6 {'ld_neg': -7.4, 'ld_pos': -10.86, 'gap': 3.46, 'auc': 0.94, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 6}
+[  0.4 min] beh sp 7 {'ld_neg': -7.23, 'ld_pos': -10.1, 'gap': 2.87, 'auc': 0.91, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 7}
+[  0.5 min] beh sp 8 {'ld_neg': -6.73, 'ld_pos': -8.85, 'gap': 2.12, 'auc': 0.86, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 8}
+[  0.5 min] beh nosp 2 {'ld_neg': -0.11, 'ld_pos': -6.27, 'gap': 6.16, 'auc': 1.0, 'minus_on_neg': 0.53, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 2}
+[  0.5 min] beh nosp 3 {'ld_neg': -0.19, 'ld_pos': -6.12, 'gap': 5.94, 'auc': 1.0, 'minus_on_neg': 0.47, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 3}
+[  0.5 min] beh nosp 4 {'ld_neg': -1.86, 'ld_pos': -5.7, 'gap': 3.85, 'auc': 0.99, 'minus_on_neg': 0.09, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 4}
+[  0.5 min] beh nosp 5 {'ld_neg': -2.19, 'ld_pos': -4.78, 'gap': 2.6, 'auc': 0.96, 'minus_on_neg': 0.04, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 5}
+[  0.5 min] beh nosp 6 {'ld_neg': -1.53, 'ld_pos': -3.71, 'gap': 2.18, 'auc': 0.96, 'minus_on_neg': 0.08, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 6}
+[  0.5 min] beh nosp 7 {'ld_neg': -1.02, 'ld_pos': -2.87, 'gap': 1.86, 'auc': 0.96, 'minus_on_neg': 0.11, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 7}
+[  0.6 min] beh nosp 8 {'ld_neg': -0.61, 'ld_pos': -1.9, 'gap': 1.29, 'auc': 0.92, 'minus_on_neg': 0.18, 'minus_on_pos': 0.0, 'n': 200, 'kept': 1.0, 'x_tokens': 8}
+[  0.6 min] wrote beh.json (0.00 MB)
+[  0.6 min] cal set: D=4, prefill 'sp', 2000 pairs kept (1.00), T=25, one digit per token: True, positions ["'Ġ'", 'x0', 'x1', 'x2', 'x3', 'op', 'y0', 'y1', 'y2', 'y3', "'<|im_end|>'", "'Ċ'", "'<|im_start|>'", "'ass'", "'istant'", "'Ċ'", "'The'", "'Ġanswer'", "'Ġis'", 'ANS']
+[  0.6 min] === stage cal
+[  0.8 min] wrote cal.json (0.01 MB)
+[  0.8 min] wrote cal_ld.json (0.13 MB)
+[  0.8 min] cal: LD {'ld_neg': -7.06, 'ld_pos': -11.37, 'gap': 4.31, 'auc': 0.97, 'minus_on_neg': 0.0, 'minus_on_pos': 0.0, 'n': 2000} | AUC at Y's last token by layer [0.45, 0.62, 0.58, 0.64, 0.61, 0.62, 0.64, 0.65, 0.67, 0.67, 0.69, 0.73, 0.95, 0.96, 1.0, 1.0, 1.0, 1.0, 1.0, 0.99, 0.99, 0.98, 0.98, 0.98, 0.97]
+[  0.8 min] AUC at the answer position by layer [0.0, 0.57, 0.58, 0.65, 0.64, 0.62, 0.61, 0.61, 0.63, 0.69, 0.69, 0.69, 0.87, 0.94, 0.95, 1.0, 0.99, 0.99, 0.99, 0.98, 0.97, 0.98, 0.98, 0.98, 0.97]
+[  0.8 min] === cal done in 0.2 min
+[  0.8 min] === stage locate
+[  4.3 min] wrote locate.json (0.01 MB)
+[  4.3 min] locate summary {'compare_layer': 8, 'collect_layer': 13, 'collect_peak': 0.5802671909332275, 'copy_layer': 16, 'n_prompts': 400, 'gap': 4.393501281738281}
+[  4.3 min]   a_op       [0.51, 0.51, 0.51, 0.5, 0.49, 0.49, 0.49, 0.33, 0.18, 0.16, 0.09, 0.08, 0.09, 0.09, 0.09, 0.08, 0.08, 0.05, 0.03, 0.01, 0.0, 0.0, 0.0, 0.0]
+[  4.3 min]   a          [0.51, 0.51, 0.51, 0.5, 0.49, 0.5, 0.5, 0.33, 0.16, 0.18, 0.09, 0.09, 0.09, 0.09, 0.09, 0.08, 0.09, 0.05, 0.03, 0.01, 0.0, 0.0, 0.0, 0.0]
+[  4.3 min]   op         [-0.0, 0.0, 0.01, 0.01, 0.01, 0.0, 0.0, -0.0, 0.0, -0.03, -0.01, -0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0]
+[  4.3 min]   b          [0.5, 0.5, 0.5, 0.5, 0.51, 0.51, 0.51, 0.68, 0.82, 0.84, 0.92, 0.9, 0.9, 0.88, 0.84, 0.4, 0.06, -0.01, -0.02, -0.01, -0.0, -0.0, -0.0, 0.0]
+[  4.3 min]   b_notlast  [0.5, 0.5, 0.51, 0.5, 0.51, 0.5, 0.5, 0.6, 0.74, 0.74, 0.81, 0.71, 0.68, 0.34, 0.33, 0.25, 0.03, -0.02, -0.02, -0.01, -0.0, -0.0, -0.0, 0.0]
+[  4.3 min]   b_last     [0.01, 0.01, -0.02, 0.0, 0.01, 0.03, 0.03, 0.08, 0.06, 0.1, 0.16, 0.25, 0.27, 0.58, 0.52, 0.16, 0.03, 0.02, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0]
+[  4.3 min]   mid        [-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.01, 0.02, 0.16, 0.3, 0.29, 0.31, 0.25, 0.26, 0.18, 0.13, 0.0]
+[  4.3 min]   last       [0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.02, 0.02, 0.04, 0.06, 0.41, 0.6, 0.68, 0.68, 0.76, 0.74, 0.82, 0.87, 1.0]
+[  4.3 min]   b_last_dir [-0.0, -0.0, 0.0, 0.0, 0.0, 0.01, 0.02, 0.04, 0.06, 0.08, 0.13, 0.21, 0.23, 0.52, 0.47, 0.15, 0.03, 0.02, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0]
+[  4.3 min]   last_dir   [0.0, 0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.02, 0.02, 0.04, 0.05, 0.33, 0.53, 0.49, 0.53, 0.61, 0.6, 0.69, 0.77, 0.6]
+[  4.3 min] === locate done in 3.4 min
+[  4.3 min] === stage comp
+[  0.1 min] HuggingFaceTB/SmolLM2-1.7B-Instruct: 24 layers, width 2048, 32 heads x 64, 32 kv heads, dtype torch.float32, params 1.71B
+[  0.1 min] minus tokens ['-', 'Ġ-'] | digit tokens 10 | space tokens ['Ġ']
+[  0.1 min] cal set: D=4, prefill 'sp', 2000 pairs kept (1.00), T=25, one digit per token: True, positions ["'Ġ'", 'x0', 'x1', 'x2', 'x3', 'op', 'y0', 'y1', 'y2', 'y3', "'<|im_end|>'", "'Ċ'", "'<|im_start|>'", "'ass'", "'istant'", "'Ċ'", "'The'", "'Ġanswer'", "'Ġis'", 'ANS']
+[  0.1 min] === stage comp
+[  1.1 min] comp layer 0 {'a_op': 0.49, 'b': 0.5, 'b_last': 0.01, 'last': 0.0}
+[  4.9 min] comp layer 4 {'a_op': 0.05, 'b': 0.02, 'b_last': 0.01, 'last': 0.0}
+[  8.7 min] comp layer 8 {'a_op': 0.03, 'b': 0.34, 'b_last': 0.0, 'last': 0.0}
+[ 12.6 min] comp layer 12 {'a_op': 0.01, 'b': 0.04, 'b_last': 0.03, 'last': -0.02}
+[ 16.4 min] comp layer 16 {'a_op': 0.03, 'b': 0.02, 'b_last': 0.0, 'last': 0.05}
+[ 20.2 min] comp layer 20 {'a_op': 0.0, 'b': -0.0, 'b_last': -0.0, 'last': 0.11}
+[ 23.1 min] wrote comp.json (0.03 MB)
+[ 23.1 min] top heads a_op [('0.6', 0.04), ('2.0', 0.03), ('4.27', 0.01), ('0.12', 0.01), ('16.26', 0.01), ('9.12', 0.01)] | top MLPs [(0.49, 0), (0.15, 1), (0.07, 2), (0.06, 3), (0.05, 4)]
+[ 23.1 min] top heads b [('13.1', 0.31), ('9.19', 0.07), ('11.8', 0.06), ('8.6', 0.03), ('13.28', 0.02), ('11.11', 0.02)] | top MLPs [(0.52, 11), (0.5, 0), (0.34, 8), (0.23, 14), (0.15, 10)]
+[ 23.1 min] top heads b_last [('13.1', 0.29), ('11.8', 0.03), ('10.20', 0.02), ('8.6', 0.02), ('10.15', 0.01), ('10.6', 0.01)] | top MLPs [(0.15, 14), (0.12, 11), (0.05, 13), (0.05, 10), (0.03, 15)]
+[ 23.1 min] top heads last [('15.12', 0.28), ('16.12', 0.15), ('21.29', 0.1), ('22.7', 0.08), ('19.11', 0.07), ('23.1', 0.07)] | top MLPs [(0.32, 19), (0.32, 17), (0.16, 23), (0.16, 18), (0.11, 21)]
+[ 23.1 min] === comp done in 23.0 min
+[ 23.1 min] === stage weights
+[ 23.1 min] wrote weights.json (0.05 MB)
+[ 23.1 min] weights top copy_z [('14.7', 66.94), ('15.12', 45.55), ('11.10', 35.3), ('15.6', 23.55), ('0.12', 18.83), ('16.9', 18.18), ('12.7', 18.16), ('11.2', 16.91)]
+[ 23.1 min] weights top copy_raw [('15.12', 114.1), ('23.14', 64.64), ('16.12', 52.32), ('16.9', 46.59), ('23.20', 42.39), ('23.21', 41.35), ('14.7', 41.06), ('15.6', 36.32)]
+[ 23.1 min] weights top collect_z [('11.8', 70.29), ('13.1', 62.38), ('0.15', 17.83), ('13.28', 17.6), ('10.15', 14.23), ('12.23', 10.94), ('11.11', 9.16), ('9.27', 7.64)]
+[ 23.1 min] === weights done in 0.0 min
+[ 23.1 min] === stage sig
+[ 23.2 min] attention top place [('14.9', 0.71), ('10.1', 0.61), ('8.6', 0.56), ('13.4', 0.52), ('11.13', 0.48), ('18.23', 0.47)]
+[ 23.2 min] attention top bus [('14.7', 0.68), ('15.12', 0.67), ('15.10', 0.42), ('16.9', 0.38), ('11.10', 0.36), ('12.7', 0.34)]
+[ 23.2 min] attention top collect [('13.1', 0.69), ('0.6', 0.25), ('0.12', 0.25), ('12.10', 0.24), ('11.8', 0.24), ('11.11', 0.23)]
+[ 23.2 min] gap left after removing step at the deciding digit, by place: [0.82, 0.83, 0.89, 0.8]
+[ 23.2 min] gap left after removing clock at the deciding digit, by place: [0.85, 0.86, 0.96, 0.97]
+[ 23.3 min] gap left after removing rand1 at the deciding digit, by place: [1.0, 1.0, 1.0, 1.0]
+[ 23.3 min] gap left after removing rand3 at the deciding digit, by place: [1.0, 0.98, 0.99, 0.98]
+[ 23.3 min] gating {'r2_sign_x_place': np.float64(0.685), 'r2_sum_of_local': np.float64(0.469), 'r2_with_later_places': np.float64(0.689), 'coef_deciding': [2.707, 2.289, 2.172, 1.465], 'coef_later_places': [0.0, 0.052, 0.135, 0.157]}
+[ 23.3 min] wrote sig.json (0.05 MB)
+[ 23.3 min] === sig done in 0.2 min
+[ 23.3 min] === stage transplant
+[ 23.3 min] transplant D=4 none         digits neg/pos 0.579 0.934 kept 1.0
+[ 23.4 min] transplant D=4 push_neg_x1  digits neg/pos 0.603 0.918 kept 1.0
+[ 23.4 min] transplant D=4 push_neg_x2  digits neg/pos 0.679 0.89 kept 1.0
+[ 23.4 min] transplant D=4 push_pos_x1  digits neg/pos 0.248 0.933 kept 1.0
+[ 23.4 min] transplant D=4 push_pos_x2  digits neg/pos 0.153 0.916 kept 1.0
+[ 23.5 min] transplant D=4 random_x2    digits neg/pos 0.575 0.928 kept 1.0
+[ 23.5 min] transplant D=6 none         digits neg/pos 0.213 0.831 kept 1.0
+[ 23.5 min] transplant D=6 push_neg_x1  digits neg/pos 0.259 0.826 kept 1.0
+[ 23.6 min] transplant D=6 push_neg_x2  digits neg/pos 0.317 0.799 kept 1.0
+[ 23.6 min] transplant D=6 push_pos_x1  digits neg/pos 0.135 0.823 kept 1.0
+[ 23.6 min] transplant D=6 push_pos_x2  digits neg/pos 0.127 0.801 kept 1.0
+[ 23.7 min] transplant D=6 random_x2    digits neg/pos 0.201 0.808 kept 1.0
+[ 23.7 min] transplant D=7 none         digits neg/pos 0.172 0.749 kept 1.0
+[ 23.7 min] transplant D=7 push_neg_x1  digits neg/pos 0.22 0.725 kept 1.0
+[ 23.8 min] transplant D=7 push_neg_x2  digits neg/pos 0.271 0.704 kept 1.0
+[ 23.8 min] transplant D=7 push_pos_x1  digits neg/pos 0.125 0.748 kept 1.0
+[ 23.8 min] transplant D=7 push_pos_x2  digits neg/pos 0.121 0.747 kept 1.0
+[ 23.9 min] transplant D=7 random_x2    digits neg/pos 0.168 0.709 kept 1.0
+[ 23.9 min] wrote transplant.json (0.01 MB)
