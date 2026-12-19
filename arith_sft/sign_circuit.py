@@ -24,6 +24,8 @@ Stages (python sign_circuit.py OUT stage ...):
   cmp      how the compare stage works (4-digit minus 4-digit, stratified by the first digit that differs): the table of the residual
            stream at b_k over (a_k, b_k) and which heads / MLPs write it, probes for digits and running verdicts, Gram matrices of the
            digit means (for Fourier spectra), attention knock-outs between digits, the route of a_k to b_k, other operand lengths
+  ptr      the sub -> add probe transfer re-scored: AUC, threshold refitted on addition, where the addition classes sit
+           along the subtraction direction, cosine between the subtraction and addition directions (layers 0-23)
 Outputs: OUT/<stage>.json (+ .pt files with the raw tensors, kept on the pod), OUT/log.txt.
 Env: GDIR (G_stepsXX.safetensors + G_scales.json), ARITH_DATA (val.jsonl), SMOKE=1, SC_UPLOAD=repo:path, SC_TF32=1 (faster matmul after the
 accuracy check), SC_SETS=DIGb,DIGa,LEN (patch stage: only these sets), SC_TAG (suffix of patch.json, for runs split over pods).
@@ -982,6 +984,56 @@ def stage_cmp():
                                                "attn": {f"{l}.{h}": TL(c["attn"][l][:, h, 1 + da: 1 + da + db, 6: 7 + da + db].mean(0), 3) for l, h in short}}
     dump("cmp", res); C.attn_from = 15
 
+# ================================================================== stage ptr (probe transfer between subtraction and addition, re-scored)
+def auc(s, y):
+    """s [N, P] scores, y [N] bool -> AUC per column (P(score of a y=1 row > score of a y=0 row), ties count half)."""
+    a, b = s[y], s[~y]; out = []
+    for p in range(s.shape[1]):
+        c = (a[:, p, None] > b[None, :, p]).float().mean() + 0.5 * (a[:, p, None] == b[None, :, p]).float().mean(); out.append(c)
+    return torch.stack(out)
+def best_thr(s, y):
+    """Threshold per column that maximises training accuracy of (s > t) == y."""
+    o = s.argsort(0); ys = y[o].float(); n = s.shape[0]
+    # predicting 1 for rows ranked above i: correct = (#y0 at or below i) + (#y1 above i)
+    c0 = (1 - ys).cumsum(0); c1 = ys.cumsum(0); acc = (c0 + (c1[-1] - c1)) / n; i = acc.argmax(0)
+    ss = s.gather(0, o); nx = torch.minimum(i + 1, torch.tensor(n - 1, device=s.device))
+    return (ss.gather(0, i[None])[0] + ss.gather(0, nx[None])[0]) / 2
+def stage_ptr():
+    """The probe for a < b fitted on subtraction prompts, scored on addition prompts (and back): accuracy with its own threshold,
+    AUC (no threshold), accuracy with the threshold refitted on addition training prompts (direction kept), where the addition
+    classes sit along the subtraction direction, and the cosine between the two directions. Layers 0-23 (24 is after the final norm)."""
+    N = 600 if SMOKE else 4000; ntr = N * 3 // 4
+    sub, add = probe_sets(N); y = torch.tensor([r["neg"] for r in sub], device=dev).bool()
+    tr = torch.arange(N, device=dev) < ntr; te = ~tr; ytr, yte = y[tr], y[te]
+    res = {"pnames": PNAMES, "N": N, "ntr": ntr, "layers": list(range(NL)), "models": {}}
+    KEYS = ["acc_mid", "acc_refit_mid", "acc_refit_best", "auc", "auc_own", "acc_own", "shift", "own_gap", "neg_mean", "pos_mean", "own_neg_mean", "own_pos_mean"]
+    for key in ["base", "G3", "G6"] + ([] if SMOKE else ["G50"]):
+        set_model(key); Xs, _, _ = get_acts(sub); Xa, _, _ = get_acts(add); log(f"ptr {key}: activations cached")
+        r = {"cos_dm": [], "cos_w": [], "cos_dm_add_vs_mean_shift": []}
+        for d in ("sub2add", "add2sub"): r[d] = {k_: [] for k_ in KEYS}
+        for l in range(NL):
+            XS, XA = Xs[:, l].to(dev), Xa[:, l].to(dev)
+            pS, pA = fit_probes(XS[tr], ytr), fit_probes(XA[tr], ytr)
+            r["cos_dm"].append(TL(F.cosine_similarity(pS[0], pA[0], dim=-1))); r["cos_w"].append(TL(F.cosine_similarity(pS[1], pA[1], dim=-1)))
+            r["cos_dm_add_vs_mean_shift"].append(TL(F.cosine_similarity(XA.mean(0) - XS.mean(0), pS[1], dim=-1)))   # does the operator move activations along the sub probe?
+            for d, (Xf, pf, Xt) in {"sub2add": (XS, pS, XA), "add2sub": (XA, pA, XS)}.items():
+                dm, w, mid = pf; o = r[d]
+                sf = ((Xf - mid) * w).sum(-1); st = ((Xt - mid) * w).sum(-1)            # projections, own set and other set [N, P]
+                sd = sf[te].std(0)                                                        # unit: spread of the own test projections
+                o["acc_own"].append(TL(((sf[te] > 0) == yte[:, None]).float().mean(0))); o["auc_own"].append(TL(auc(sf[te], yte)))
+                o["acc_mid"].append(TL(((st[te] > 0) == yte[:, None]).float().mean(0))); o["auc"].append(TL(auc(st[te], yte)))
+                tm = (st[tr][ytr].mean(0) + st[tr][~ytr].mean(0)) / 2
+                o["acc_refit_mid"].append(TL(((st[te] > tm) == yte[:, None]).float().mean(0)))
+                o["acc_refit_best"].append(TL(((st[te] > best_thr(st[tr], ytr)) == yte[:, None]).float().mean(0)))
+                o["shift"].append(TL((st[te].mean(0) - sf[te].mean(0)) / sd))
+                o["own_gap"].append(TL((sf[te][yte].mean(0) - sf[te][~yte].mean(0)) / sd))
+                o["neg_mean"].append(TL(st[te][yte].mean(0) / sd)); o["pos_mean"].append(TL(st[te][~yte].mean(0) / sd))
+                o["own_neg_mean"].append(TL(sf[te][yte].mean(0) / sd)); o["own_pos_mean"].append(TL(sf[te][~yte].mean(0) / sd))
+        res["models"][key] = r; Pl = len(PNAMES) - 1
+        log(f"ptr {key} LAST by layer: acc_mid", [x[Pl] for x in r["sub2add"]["acc_mid"]], "auc", [x[Pl] for x in r["sub2add"]["auc"]],
+            "refit", [x[Pl] for x in r["sub2add"]["acc_refit_mid"]], "cos_w", [x[Pl] for x in r["cos_w"]])
+        del Xs, Xa; dump("ptr", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr}[st](); set_model("base")
 log("ALL DONE")
