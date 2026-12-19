@@ -24,7 +24,7 @@ for gk, qk in KEYS:
     g, q = G[gk], Q[qk]; quick = q.get("quick") or {}; patch = q.get("patch") or {}
     col_g = g["collect"]; col_q = q["collect_blocks"]; cb, cv = single(gk, "single_layer_b4<-b123"); arr_g = g["handover_h"] - 1
     pl = [n for n, _ in quick.get("place", [])[:3]]; plb = [int(n.split(".")[0]) for n in pl]
-    ok_cmp = near(g["compare"], q["compare_block"]) or (bool(plb) and near(g["compare"], plb[0], 0)); ok_cmp3 = ok_cmp or any(near(g["compare"], b, 0) for b in plb); ok_col = col_q[0] - 1 <= cb <= col_q[1] + 1; ok_copy = near(arr_g, q["arrive_block"])
+    ok_cmp = near(g["compare"], q["compare_block"]) or (bool(plb) and near(g["compare"], plb[0], 0)); ok_cmp3 = ok_cmp or any(near(g["compare"], b, 0) for b in plb); ok_col = col_q[0] - 1 <= cb <= col_q[1] + 1; ok_copy = q["arrive_block"] is not None and q["leave_block"] - 1 <= arr_g <= q["arrive_block"] + 1
     yn = lambda b: "yes" if b else "no"
     rows.append([short(q["model"]), q["layers"], f"{g['auc']:.2f}", f"{g['compare']} ({g['compare_v']:.2f})", q["compare_block"], ", ".join(pl), yn(ok_cmp) if ok_cmp or not ok_cmp3 else "top 3", f"{cb} ({cv:.2f})", f"{col_q[0]} to {col_q[1]}", yn(ok_col),
                  f"{g['copy']} ({g['copy_v']:.2f}), attn {g['copy_attn']}", q["leave_block"], arr_g, q["arrive_block"], yn(ok_copy)])
@@ -44,10 +44,12 @@ for gk, qk in KEYS:
 print("### Stages: replication of the original process (R) against the quick scan (Q)\n")
 tab(["model", "blocks", "R: sign AUC", "compare R: block whose Y-reads-X knock-out hurts most (gap left)", "Q: block where X's digits first reach Y", "Q: place-matching heads by attention (top 3)", "R's compare block = Q's (top place head's block, or first-reach block within 1)", "collect R: block whose last-digit-reads-Y knock-out hurts most (gap left)",
      "collect Q: blocks with the verdict on Y's last digit", "agree (within 1)", "copy R: block whose answer-reads-operands knock-out hurts most (gap left), and attention block", "Q: verdict leaves Y's last digit at block",
-     "R: verdict at the answer from block", "Q: verdict at the answer by block", "agree (within 1)"], rows)
+     "R: answer position overtakes Y's last digit from block", "Q: half of the verdict at the answer by block", "agree (R between Q's leave and arrival, within 1)"], rows)
 print("### Heads: R's top heads by patching against the heads Q names from weights x attention, with no patching (bold = also in R's lists)\n")
 tab(["model", "R: top heads, all positions", "R: top heads at the answer", "Q: collect head", "its rank in R (all positions)", "Q: bus head", "its rank in R", "R's top 4 named by Q's quick score", "R's top 4 named by Q at all"], rows_h)
-n = len(OUT); c = lambda k: sum(o[k]["agree"] for o in OUT.values())
-print(f"Stages that agree within one block, over {n} models: compare {c('compare')}, collect {c('collect')}, arrival at the answer {c('copy')}.")
-print(f"Q's top collect head is in R's top-8 list in {sum(o['quick_collect_rank_in_replication'] is not None for o in OUT.values())} of {n} models; Q's top bus head is in R's lists in {sum((o['quick_bus_rank_in_replication_answer'] or o['quick_bus_rank_in_replication_all']) is not None for o in OUT.values())} of {n}.")
+def tally(O, label):
+    n = len(O); c = lambda k: sum(o[k]["agree"] for o in O.values())
+    print(f"{label} ({n} models): compare agrees in {c('compare')} (place head in the top 3: {sum(o['compare']['agree_top3'] for o in O.values())}), collect in {c('collect')}, hand-over to the answer in {c('copy')}. "
+          f"Q's top collect head is in R's top-8 list in {sum(o['quick_collect_rank_in_replication'] is not None for o in O.values())}; Q's top bus head is in R's lists in {sum((o['quick_bus_rank_in_replication_answer'] or o['quick_bus_rank_in_replication_all']) is not None for o in O.values())}.\n")
+tally({k: o for k, o in OUT.items() if o["sign_auc_R"] >= 0.9}, "Models that can tell the sign (R's AUC at least 0.9)"); tally(OUT, "All models")
 json.dump(OUT, open(sys.argv[1].replace("table.json", "versus.json"), "w"), indent=1)

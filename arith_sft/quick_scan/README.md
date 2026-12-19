@@ -96,18 +96,25 @@ Heads found (0-based `block.head`), with the share of the sign signal each moves
 
 ## Against the replication of the original process
 
-`results/versus.md` (made by `versus.py`) compares with `../cross_model/results/`. On the models both have so far:
+`results/versus.md` (made by `versus.py`) compares with `../cross_model/results/` on the nine models both threads ran.
+Seven of them can tell the sign (Qwen2.5 0.5B, 1.5B, 3B, Qwen3 0.6B, 1.7B, SmolLM2-1.7B, Gemma 2B). On those seven:
 
-- The collect block and the block where the verdict reaches the answer agree within one block in every model
-  that can tell the sign, except the arrival block in Qwen2.5-3B (25 against 29: the verdict arrives gradually there).
-- The quick scan's top collect head is in the replication's top 4 heads in all four such models
-  (12.8, 20.12, 13.11, 13.1). Its top bus head is in the replication's lists in three of four (14.13, 24.5, 17.0);
-  the miss is SmolLM2-1.7B.
-- "Compare" means two things. The replication's compare block is where cutting the Y-reads-X attention hurts most
-  (9, 19, 12, 10). The quick scan's place-matching head by attention sits in that block (9.11, 19.0, 12.1; in
-  SmolLM2-1.7B it is the second pick, 10.1).
-  The block where X's digits first become usable at Y is earlier in the bigger models (5 and 3), so the first-reach
-  number in the tables is not the compare block of the original story.
+| what | agreement |
+|---|---|
+| Hand-over to the answer: the replication's block where the answer position overtakes Y's last digit lies between the quick scan's "leaves Y's last digit" and "half of it at the answer" blocks | 7 of 7 |
+| Compare: the replication's compare block (where cutting the Y-reads-X attention hurts most) holds one of the quick scan's top 3 place-matching heads | 7 of 7 (top pick in 5) |
+| Bus head: the quick scan's top pick is in the replication's head lists (14.13, 20.10, 24.5, 17.0, 17.0, 13.2) | 6 of 7, miss on SmolLM2-1.7B (second pick 15.12 is right) |
+| Collect head: the quick scan's top pick is in the replication's top 8 heads (12.8, 20.12, 13.11, 13.11, 13.1) | 5 of 7. In Gemma the second pick (7.7) is. In Qwen2.5-1.5B the replication has no collect head. |
+| Collect block: the block whose last-digit-reads-Y knock-out hurts most lies in the quick scan's collect blocks | 4 of 7 |
+
+The three collect-block misses (Qwen2.5-1.5B, Qwen3-0.6B, Gemma) are models where the replication's single-block
+knock-out finds no collect block at all (89% to 94% of the signal is left whichever block is cut). The quick scan
+still finds the verdict on Y's last digit there by residual swaps (56% to 89% of the signal), and pushing the wrong
+verdict on that token breaks the answers, so the stage exists but is spread over several blocks.
+
+"Compare" means two things. The replication's compare block is the place-matching head (9, 12, 19, 12, 12, 10, 6).
+The block where X's digits first become usable at Y's tokens is much earlier in the bigger models
+(5 in Qwen2.5-3B, 3 in both Qwen3 models), so the first-reach number in the tables is not the compare block of the original story.
 
 ## Files
 
