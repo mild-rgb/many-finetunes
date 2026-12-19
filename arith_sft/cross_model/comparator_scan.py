@@ -27,6 +27,7 @@ CHATML = "<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n"
 MODELS = {  # key: (hub id, prompt template before the prefill). No system prompt, as in the original runs.
     "qwen25_05": ("Qwen/Qwen2.5-0.5B-Instruct", CHATML),
     "qwen25_15": ("Qwen/Qwen2.5-1.5B-Instruct", CHATML),
+    "qwen25_3": ("Qwen/Qwen2.5-3B-Instruct", CHATML),
     "qwen3_06": ("Qwen/Qwen3-0.6B", CHATML + "<think>\n\n</think>\n\n"),          # Qwen3's own format with thinking switched off
     "qwen3_17": ("Qwen/Qwen3-1.7B", CHATML + "<think>\n\n</think>\n\n"),
     "smol_135": ("HuggingFaceTB/SmolLM2-135M-Instruct", CHATML),
@@ -110,6 +111,8 @@ for ly in LY:
     if getattr(ly.self_attn, "config", None) is not None: ly.self_attn.config._attn_implementation = "scan"
 C.save_attn = {}; _new = raw_fwd(_ref_ids); assert len(C.save_attn) == NL, "the custom attention function is not in use"; C.save_attn = None
 _d = (_new - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < 5e-3
+if os.environ.get("CS_TF32", "1") == "1":  # about twice as fast; logits move by a few hundredths, small against LD gaps of 3 to 10
+    torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True; log("TF32 on, max logit difference now", (raw_fwd(_ref_ids) - _ref).abs().max().item())
 fwd = raw_fwd
 ld = lambda lg: lg[:, MINUS] - lg[:, DIG].max(1).values
 HS = lambda h: slice(h * HD, (h + 1) * HD)
@@ -279,7 +282,7 @@ def block_mask(edges, Tn=None):
             for s_ in S_: m[d_, s_] = float("-inf")
     return m[None, None]
 def stage_patch():
-    n = 24 if SMOKE else 200; S = aligned_sets(n); res = {"model": MID, "posn": POSN, "n": n, "P0": P0, "sets": {}}
+    n = 24 if SMOKE else int(os.environ.get("CS_NPAIR", 100)); S = aligned_sets(n); res = {"model": MID, "posn": POSN, "n": n, "P0": P0, "sets": {}}
     LS = list(range(NL)) if not SMOKE else [0, NL // 2, NL - 1]; HL = range(NH) if not SMOKE else range(2)
     for sname, pairs in S.items():
         idc = torch.tensor([p[0]["ids"] for p in pairs], device=dev); idx = torch.tensor([p[1]["ids"] for p in pairs], device=dev)
@@ -288,12 +291,6 @@ def stage_patch():
         to_neg = lambda L: R(((L - cx["ld"]).mean() / gap), 4); to_pos = lambda L: R(((cc["ld"] - L).mean() / gap), 4)
         diffpos = [p for p in range(TN) if (idc[:, p] != idx[:, p]).any()]; later = [p for p in range(TN) if p >= min(diffpos)]; r["resid_pos"] = later
         r["resid"] = {l + 1: [to_neg(run_with(idx, resid={l + 1: [([p], cc["hid"][l + 1])]})) for p in later] for l in LS}
-        Hd = torch.zeros(NL, NH, 4)
-        for l in LS:
-            for h in HL:
-                Hd[l, h, 0] = to_neg(run_with(idx, zp={l: [(HS(h), None, cc["z"][l])]})); Hd[l, h, 1] = to_pos(run_with(idc, zp={l: [(HS(h), None, cx["z"][l])]}))
-                Hd[l, h, 2] = to_neg(run_with(idx, zp={l: [(HS(h), LAST, cc["z"][l])]})); Hd[l, h, 3] = to_pos(run_with(idc, zp={l: [(HS(h), LAST, cx["z"][l])]}))
-        r["head_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last"]; r["head"] = TL(Hd, 4)
         r["layer_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last", "to_neg notlast", "to_pos notlast"]; r["attn_layer"], r["mlp_layer"] = [], []
         allc = slice(0, DM); nl_ = list(range(LAST))
         for l in LS:
@@ -303,6 +300,17 @@ def stage_patch():
                 pm = None if pos is None else ([pos] if isinstance(pos, int) else pos)
                 m_ += [to_neg(run_with(idx, mlp={l: (pm, cc["mlp"][l])})), to_pos(run_with(idc, mlp={l: (pm, cx["mlp"][l])}))]
             r["attn_layer"].append(a_); r["mlp_layer"].append(m_)
+        # heads: only in layers whose whole attention output moves at least 2% of the gap (all positions / at the answer position)
+        Hd = torch.zeros(NL, NH, 4); TH = 0.0 if SMOKE else 0.02; tested = [[], []]
+        for li, l in enumerate(LS):
+            a_ = r["attn_layer"][li]; do_all = max(abs(a_[0]), abs(a_[1])) >= TH; do_last = max(abs(a_[2]), abs(a_[3])) >= TH
+            if do_all: tested[0].append(l)
+            if do_last: tested[1].append(l)
+            for h in HL:
+                if do_all: Hd[l, h, 0] = to_neg(run_with(idx, zp={l: [(HS(h), None, cc["z"][l])]})); Hd[l, h, 1] = to_pos(run_with(idc, zp={l: [(HS(h), None, cx["z"][l])]}))
+                if do_last: Hd[l, h, 2] = to_neg(run_with(idx, zp={l: [(HS(h), LAST, cc["z"][l])]})); Hd[l, h, 3] = to_pos(run_with(idc, zp={l: [(HS(h), LAST, cx["z"][l])]}))
+        r["head_layers_tested"] = {"all": tested[0], "last": tested[1]}
+        r["head_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last"]; r["head"] = TL(Hd, 4)
         # attention patterns (neg run, mean over prompts): from the answer position and from each of b's digits
         At = torch.stack([cc["attn"][l].mean(0) for l in range(NL)])                       # [L, H, T, T]
         r["attn_from_last"] = TL(At[:, :, LAST], 2); r["attn_from_b"] = TL(At[:, :, B_], 2)
@@ -371,7 +379,7 @@ def stage_cmp():
         H[i:i + 400] = torch.stack([hid[l][:, B_] for l in range(NL + 1)], 1).half().cpu(); L[i:i + 400] = ld(lg)
     res = {"model": MID, "n": N, "ld_by_fd": {k: [R(L[(FD == k) & NEG].mean()), R(L[(FD == k) & ~NEG].mean()), R(auc(L[FD == k].cpu(), NEG[FD == k].cpu()))] for k in range(1, 5)}, "cell": {}, "steer": {}}
     log("cmp: LD neg, LD pos, AUC by first differing digit", res["ld_by_fd"])
-    LSTEER = list(range(max(2, NL // 5), int(0.75 * NL) + 1)) if not SMOKE else [NL // 2]; gcpu = torch.Generator().manual_seed(1); gg = torch.Generator(device=dev).manual_seed(3)
+    LSTEER = list(range(max(2, NL // 5), int(0.75 * NL) + 1, 1 if NL <= 24 else 2)) if not SMOKE else [NL // 2]; gcpu = torch.Generator().manual_seed(1); gg = torch.Generator(device=dev).manual_seed(3)
     for k in range(1, 5):
         off = 1 if k == 1 else 0; nl = 10 - off; idx = (FD >= k).nonzero()[:, 0]; x = DA[idx, k - 1] - off; yv = DB[idx, k - 1] - off; cell = x * nl + yv; TP = cmp_templates(nl)
         half = (torch.rand(len(idx), generator=gcpu) < 0.5).to(dev); ten = lambda B, R1, R2: (((B @ R1) * (B @ R2)).sum() / nl ** 2).item()
@@ -388,12 +396,12 @@ def stage_cmp():
             if li in LSTEER: vec[li] = dict(step=(TP["step"] @ Rt)[0], eq=(TP["eq"] @ Rt)[0], clock=torch.cat([TP["four1"] @ Rt, TP["four5"] @ Rt]))
         res["cell"][k] = o
         # causal checks at the deciding digit: remove directions from the residual stream of b_k after layer li - 1, prompts of stratum k
-        rk = (FD == k).nonzero()[:, 0]; ng = NEG[rk]; pk = B_[k - 1]; ii = ids_all[rk]; so = {}
+        rk = (FD == k).nonzero()[:, 0]; ngk = NEG[rk]; pk = B_[k - 1]; ii = ids_all[rk][:600]; ng = ngk[:600]; so = {}          # directions from all prompts of the stratum, runs on 600 of them
         def run(f, li):
             Lr = torch.cat([run_with(ii[i:i + 800], fn=({li: f} if f else None)) for i in range(0, len(ii), 800)]); return Lr[ng].mean().item() - Lr[~ng].mean().item()
         g0 = run(None, 0)
         for li in LSTEER:
-            Xk = H[rk.cpu(), li, k - 1].float().to(dev); mu = Xk.mean(0); gapv = Xk[ng].mean(0) - Xk[~ng].mean(0); vs, ve, ck = unit(vec[li]["step"]), unit(vec[li]["eq"]), vec[li]["clock"]
+            Xk = H[rk.cpu(), li, k - 1].float().to(dev); mu = Xk.mean(0); gapv = Xk[ngk].mean(0) - Xk[~ngk].mean(0); vs, ve, ck = unit(vec[li]["step"]), unit(vec[li]["eq"]), vec[li]["clock"]
             ck = ck - (ck @ vs)[:, None] * vs; Qc = torch.linalg.qr(ck.T)[0].T; rnd = torch.randn(4, DMOD, device=dev, generator=gg); Qr3 = torch.linalg.qr(rnd[1:].T)[0].T
             def abl(Q):
                 def f(h): h = h.clone(); xx = h[:, pk]; h[:, pk] = xx - ((xx - mu) @ Q.T) @ Q; return h
