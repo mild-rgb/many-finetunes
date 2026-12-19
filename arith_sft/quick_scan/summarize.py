@@ -1,4 +1,4 @@
-"""Summarise comparator_scan.py outputs: python summarize_scan.py DIR [tag ...]  (DIR/<tag>/*.json). Writes DIR/summary.txt and DIR/summary.json."""
+"""Summarise comparator_scan.py outputs: python summarize.py DIR [tag ...]  (DIR/<tag>/*.json). Writes DIR/summary.txt and DIR/summary.json."""
 import sys, json, os
 import numpy as np
 

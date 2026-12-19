@@ -1,6 +1,6 @@
 """Comparator scan: is there a sign comparator like the one in Qwen2.5-0.5B (RESEARCH_STORY.md, Ch. 9-12) in another model, and where?
 
-    python comparator_scan.py MODEL_ID OUT [stage ...]
+    python quick_scan.py MODEL_ID OUT [stage ...]
 
 Works on any HuggingFace causal LM with Llama-style blocks (model.model.layers[i].self_attn.{q,k,v,o}_proj, .mlp): Qwen, Llama, Gemma, Mistral.
 Prompts are "what is X-Y" in the model's chat format with the reply started for it ("The answer is "). A prompt is "neg" when X < Y.
