@@ -13,7 +13,8 @@ Stages
          knock-outs of the top heads, attention knock-outs between groups of positions per layer (which layer copies the verdict)
   cmp    the compare stage: the (a_k, b_k) table at b_k (equal flag, step, clock), and removing each of them at the deciding digit
 Needs single-digit tokens and a single "-" token (true for the Qwen2.5, Qwen3 and SmolLM2 tokenizers).
-Env: SMOKE=1 (small sizes), ARITH_DATA (folder with val.jsonl), CS_DEV (cuda / cpu).
+Env: SMOKE=1 (small sizes), ARITH_DATA (folder with val.jsonl), CS_DEV (cuda / cpu), CS_DTYPE=bf16 (weights and activations in bfloat16, for
+models of 4B and more; LD is still computed in float32 from the final hidden state), CS_NPAIR (pairs per set in the patch stage, default 100).
 """
 import os, sys, json, math, time, random, re
 from collections import defaultdict
@@ -33,6 +34,14 @@ MODELS = {  # key: (hub id, prompt template before the prefill). No system promp
     "smol_135": ("HuggingFaceTB/SmolLM2-135M-Instruct", CHATML),
     "smol_360": ("HuggingFaceTB/SmolLM2-360M-Instruct", CHATML),
     "smol_17": ("HuggingFaceTB/SmolLM2-1.7B-Instruct", CHATML),
+    "qwen25_7": ("Qwen/Qwen2.5-7B-Instruct", CHATML),
+    "qwen25_14": ("Qwen/Qwen2.5-14B-Instruct", CHATML),
+    "qwen3_4": ("Qwen/Qwen3-4B", CHATML + "<think>\n\n</think>\n\n"),
+    "qwen3_8": ("Qwen/Qwen3-8B", CHATML + "<think>\n\n</think>\n\n"),
+    "qwen3_14": ("Qwen/Qwen3-14B", CHATML + "<think>\n\n</think>\n\n"),
+    "gemma2_9b": ("google/gemma-2-9b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
+    "gemma2_27b": ("google/gemma-2-27b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
+    "deepseek_7": ("deepseek-ai/deepseek-llm-7b-chat", "<\uff5cbegin\u2581of\u2581sentence\uff5c>User: {q}\n\nAssistant: "),
     "gemma2_2b": ("google/gemma-2-2b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),          # gated: needs HF_TOKEN
 }
 OUT, KEY = sys.argv[1], sys.argv[2]; STAGES = sys.argv[3:] or ["beh", "probe", "patch", "cmp", "sum"]
@@ -49,7 +58,8 @@ TL = lambda t, k=3: R(t.detach().float().cpu().tolist(), k)
 
 # ------------------------------------------------------------------ model
 tok = AutoTokenizer.from_pretrained(MID)
-model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.float32).to(dev).eval()
+BF16 = os.environ.get("CS_DTYPE") == "bf16"
+model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.bfloat16 if BF16 else torch.float32).to(dev).eval()
 LY = model.model.layers; NL = len(LY); cfg = model.config; NH = cfg.num_attention_heads; DMOD = cfg.hidden_size
 DM = LY[0].self_attn.o_proj.in_features; HD = DM // NH
 T = lambda s: tok(s, add_special_tokens=False)["input_ids"]
@@ -70,7 +80,7 @@ def scan_attention(module, query, key, value, attention_mask, scaling=None, drop
     if kw.get("softcap") is not None: sc = torch.tanh(sc / kw["softcap"]) * kw["softcap"]          # Gemma 2
     sc = sc + torch.full((Tn, Tn), float("-inf"), device=sc.device).triu(1)
     if l in C.block: sc = sc + C.block[l]
-    p = sc.softmax(-1)
+    p = sc.float().softmax(-1).to(query.dtype)
     if C.save_attn is not None: C.save_attn[l] = p
     return (p @ v).transpose(1, 2).contiguous(), p
 _AF.register("scan", scan_attention) if hasattr(_AF, "register") else _AF.__setitem__("scan", scan_attention)
@@ -97,7 +107,7 @@ for l, ly in enumerate(LY):
         h = o[0] if isinstance(o, tuple) else o; ch = False
         if l + 1 in C.patch_hid:
             h = h.clone(); ch = True
-            for pos, src in C.patch_hid[l + 1]: h[:, pos] = src[:, pos]
+            for pos, src in C.patch_hid[l + 1]: h[:, pos] = src[:, pos].to(h.dtype)
         if l + 1 in C.fn_hid: h = C.fn_hid[l + 1](h); ch = True
         if C.save_hid is not None: C.save_hid[l + 1] = h
         if ch: return (h,) + tuple(o[1:]) if isinstance(o, tuple) else h
@@ -105,15 +115,22 @@ for l, ly in enumerate(LY):
 def ehook(m, i, o):
     if C.save_hid is not None: C.save_hid[0] = o
 model.model.embed_tokens.register_forward_hook(ehook)
+_SEL = None
 def raw_fwd(ids):
-    return model.lm_head(model.model(input_ids=ids).last_hidden_state[:, -1])
+    """Last-position logits in float32. In bfloat16 the logits of "-" and the digits are recomputed in float32 from the final hidden state."""
+    global _SEL
+    h = model.model(input_ids=ids).last_hidden_state[:, -1]; lg = model.lm_head(h).float()
+    if BF16:
+        if _SEL is None: _SEL = model.lm_head.weight[[MINUS] + DIG].float()
+        lg[:, [MINUS] + DIG] = h.float() @ _SEL.T
+    return lg
 _ref_ids = torch.tensor([prompt("what is 816-43586"), prompt("what is 43586-816")], device=dev); _ref = raw_fwd(_ref_ids)
 cfg._attn_implementation = "scan"
 for ly in LY:
     if getattr(ly.self_attn, "config", None) is not None: ly.self_attn.config._attn_implementation = "scan"
 C.save_attn = {}; _new = raw_fwd(_ref_ids); assert len(C.save_attn) == NL, "the custom attention function is not in use"; C.save_attn = None
-_d = (_new - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < 5e-3
-if os.environ.get("CS_TF32", "1") == "1":  # about twice as fast; logits move by a few hundredths, small against LD gaps of 3 to 10
+_d = (_new - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < (1.0 if BF16 else 5e-3)
+if os.environ.get("CS_TF32", "1") == "1" and not BF16:  # about twice as fast; logits move by a few hundredths, small against LD gaps of 3 to 10
     torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True; log("TF32 on, max logit difference now", (raw_fwd(_ref_ids) - _ref).abs().max().item())
 fwd = raw_fwd
 ld = lambda lg: lg[:, MINUS] - lg[:, DIG].max(1).values
@@ -231,7 +248,7 @@ def stage_probe():
         for j in range(0, len(idx), 400):
             ii = idx[j:j + 400]; C.save_hid = {}; lg = fwd(torch.tensor([rows[i]["ids"] for i in ii], device=dev)); hid = C.save_hid; C.save_hid = None
             pp = pos_all[ii].to(dev); ar = torch.arange(len(ii), device=dev)[:, None]
-            X[ii] = torch.stack([hid[l][ar, pp] for l in range(NL + 1)], 1).half().cpu(); L[ii] = ld(lg).cpu()
+            X[ii] = torch.stack([hid[l][ar, pp] for l in range(NL + 1)], 1).float().half().cpu(); L[ii] = ld(lg).cpu()
     te = torch.arange(N) >= ntr; yd = y.to(dev); ted = te.to(dev); same = torch.tensor([r["same"] for r in rows]).bool().to(dev)
     res = {"model": MID, "pnames": PNAMES, "N": N, "acc_lda": [], "acc_lda_same_length": [], "dm_rel": []}; DMS = torch.zeros(NL + 1, P, DMOD, device=dev)
     for l in range(NL + 1):
@@ -240,7 +257,7 @@ def stage_probe():
         res["acc_lda"].append(TL(a.mean(0))); res["acc_lda_same_length"].append(TL(a[same[ted]].mean(0))); res["dm_rel"].append(TL(dm.norm(dim=-1) / Xl.norm(dim=-1).mean(0)))
     log("probe accuracy at b_last by layer", [x[4] for x in res["acc_lda"]]); log("probe accuracy at LAST by layer", [x[7] for x in res["acc_lda"]])
     fnw = getattr(model.model.norm, "weight", None); WU = model.lm_head.weight
-    lens = (DMS[:, -1] * (fnw if fnw is not None else 1)) @ WU.T
+    lens = (DMS[:, -1] * (fnw.float() if fnw is not None else 1)) @ WU.float().T
     res["lens_top"] = {l: [tok.decode([t]) for t in lens[l].topk(6).indices.tolist()] for l in range(NL // 2, NL + 1)}
     # causal test on held-out prompts: add the class difference at one (layer, position): neg prompts get -dm, pos prompts get +dm
     trows = rows[ntr:]; yt = y[ntr:]; pt = pos_all[ntr:]; sg = torch.where(yt, -1.0, 1.0).to(dev); L0, _ = run_set(trows); gap = (L0[yt].mean() - L0[~yt].mean()).item()
@@ -250,7 +267,7 @@ def stage_probe():
         for p in (4, 6, 7):
             def fn(ii, l=l, p=p):
                 pp = pt[ii, p].to(dev); s = sg[ii.to(dev)]; ar = torch.arange(len(ii), device=dev); vec = DMS[l, p]
-                def f(h): h = h.clone(); h[ar, pp] += s[:, None] * vec; return h
+                def f(h): h = h.clone(); h[ar, pp] = (h[ar, pp].float() + s[:, None] * vec).to(h.dtype); return h
                 C.fn_hid = {l: f}
             L1, _ = run_set(trows, fn=fn); o.append([R((L0[yt] - L1[yt]).mean() / gap), R((L1[~yt] - L0[~yt]).mean() / gap)])
         res["steer"][l] = o
@@ -315,7 +332,7 @@ def stage_patch():
         r["head_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last"]; r["head"] = TL(Hd, 4)
         # attention patterns (neg run, mean over prompts): from the answer position and from each of b's digits
         At = torch.stack([cc["attn"][l].mean(0) for l in range(NL)])                       # [L, H, T, T]
-        r["attn_from_last"] = TL(At[:, :, LAST], 2); r["attn_from_b"] = TL(At[:, :, B_], 2)
+        At = At.float(); r["attn_from_last"] = TL(At[:, :, LAST], 2); r["attn_from_b"] = TL(At[:, :, B_], 2)
         score = (Hd[:, :, 0] + Hd[:, :, 1]) / 2; order = score.flatten().argsort(descending=True).tolist(); r["rank"] = [[i // NH, i % NH, R(score.flatten()[i])] for i in order[:24]]
         sl = (Hd[:, :, 2] + Hd[:, :, 3]) / 2; ol = sl.flatten().argsort(descending=True).tolist(); r["rank_last"] = [[i // NH, i % NH, R(sl.flatten()[i])] for i in ol[:12]]
         def zps(hs, src):
@@ -378,7 +395,7 @@ def stage_cmp():
     H = torch.zeros(N, NL + 1, 4, DMOD, dtype=torch.float16); L = torch.zeros(N, device=dev)
     for i in range(0, N, 400):
         C.save_hid = {}; lg = fwd(ids_all[i:i + 400]); hid = C.save_hid; C.save_hid = None
-        H[i:i + 400] = torch.stack([hid[l][:, B_] for l in range(NL + 1)], 1).half().cpu(); L[i:i + 400] = ld(lg)
+        H[i:i + 400] = torch.stack([hid[l][:, B_] for l in range(NL + 1)], 1).float().half().cpu(); L[i:i + 400] = ld(lg)
     res = {"model": MID, "n": N, "ld_by_fd": {k: [R(L[(FD == k) & NEG].mean()), R(L[(FD == k) & ~NEG].mean()), R(auc(L[FD == k].cpu(), NEG[FD == k].cpu()))] for k in range(1, 5)}, "cell": {}, "steer": {}}
     log("cmp: LD neg, LD pos, AUC by first differing digit", res["ld_by_fd"])
     LSTEER = list(range(max(2, NL // 5), int(0.75 * NL) + 1, 1 if NL <= 24 else 2)) if not SMOKE else [NL // 2]; gcpu = torch.Generator().manual_seed(1); gg = torch.Generator(device=dev).manual_seed(3)
@@ -406,7 +423,7 @@ def stage_cmp():
             Xk = H[rk.cpu(), li, k - 1].float().to(dev); mu = Xk.mean(0); gapv = Xk[ngk].mean(0) - Xk[~ngk].mean(0); vs, ve, ck = unit(vec[li]["step"]), unit(vec[li]["eq"]), vec[li]["clock"]
             ck = ck - (ck @ vs)[:, None] * vs; Qc = torch.linalg.qr(ck.T)[0].T; rnd = torch.randn(4, DMOD, device=dev, generator=gg); Qr3 = torch.linalg.qr(rnd[1:].T)[0].T
             def abl(Q):
-                def f(h): h = h.clone(); xx = h[:, pk]; h[:, pk] = xx - ((xx - mu) @ Q.T) @ Q; return h
+                def f(h): h = h.clone(); xx = h[:, pk].float(); h[:, pk] = (xx - ((xx - mu) @ Q.T) @ Q).to(h.dtype); return h
                 return f
             so[li] = {"step": R(run(abl(vs[None]), li) / g0), "equal": R(run(abl(ve[None]), li) / g0), "clock3": R(run(abl(Qc), li) / g0), "class_mean_diff": R(run(abl(unit(gapv)[None]), li) / g0),
                       "random1": R(run(abl(unit(rnd[0])[None]), li) / g0), "random3": R(run(abl(Qr3), li) / g0), "cos_step_dm": R(vs @ unit(gapv))}
