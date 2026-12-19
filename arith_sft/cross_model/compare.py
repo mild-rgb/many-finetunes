@@ -63,6 +63,7 @@ P(f"{'model':<18}{'digit':>6}{'gap':>6}{'at h':>6} | {'step':>6}{'equal':>7}{'cl
 for k, s in S.items():
     for d, o in s["cmp"]["digits"].items():
         r = o["left_after_removing"]; e = o["table_energy_at_best"]
+        if abs(o["gap"]) < 1.0: P(f"{name(k) if d == '1' else '':<18}{d:>6}{o['gap']:>6.1f}     - | no sign gap to remove at this digit (|gap| < 1)"); continue
         P(f"{name(k) if d == '1' else '':<18}{d:>6}{o['gap']:>6.1f}{o['best_layer']:>6} | {r['step']:>6.2f}{r['equal']:>7.2f}{r['clock3']:>9.2f}{r['random3']:>10.2f}{r['class_mean_diff']:>10.2f} | {e['step']:.2f}, {e['eq']:.2f}, {e['four1']:.2f}, {e['four5']:.2f}, {e['tot']:.2f}")
 json.dump({k: {"model": S[k]["model"], "layers": S[k]["layers"], "auc": S[k]["beh"]["grid"][3], "gap": S[k]["beh"]["grid"][2], "handover_h": S[k]["probe"]["handover"], **LM[k],
                "top_heads_DIGa": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa"]["top_heads"][:8]], "top_heads_at_answer": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa"]["top_heads_at_LAST"][:4]],

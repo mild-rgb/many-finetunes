@@ -1,0 +1,38 @@
+[  0.3 min] google/gemma-2-2b-it: 26 layers, 8 heads x 256, width 2304, device cuda, transformers 5.27.1
+[  0.3 min] prompt tokens: ['<bos>', '<start_of_turn>', 'user', '\n', 'what', ' is', ' ', '3', '4', '7', '1', '-', '6', '3', '0', '5', '<end_of_turn>', '\n', '<start_of_turn>', 'model', '\n', 'The', ' answer', ' is', ' ']
+[  0.3 min] own attention vs stock forward, max logit difference 0.0
+[  0.3 min] TF32 on, max logit difference now 0.011661529541015625
+[  0.3 min] 4-4 prompt: 25 tokens, a at [7, 8, 9, 10], b at [12, 13, 14, 15], answer position 24
+[  0.3 min] === stage beh
+[  0.8 min] beh grid {'ld_neg': -18.342, 'ld_pos': -25.604, 'gap': 7.262, 'auc': 0.988, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 2000}
+[  0.8 min] beh same length {'ld_neg': -18.681, 'ld_pos': -27.552, 'gap': 8.871, 'auc': 0.972, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 400}
+[  0.8 min] beh addition control {'ld_neg': -24.86, 'ld_pos': -25.879, 'gap': 1.019, 'auc': 0.646, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 480}
+[  0.8 min] first tokens on negatives [('1', 129), ('6', 108), ('2', 105), ('4', 101), ('3', 101), ('8', 98)]
+[  0.8 min] beh samek AUC {'3|1': 0.996, '3|2': 0.993, '3|3': 0.99, '4|1': 0.998, '4|2': 0.994, '4|3': 0.99, '4|4': 0.998, '5|1': 0.971, '5|2': 0.984, '5|3': 0.999, '5|4': 0.989, '5|5': 0.999}
+[  3.0 min] val accuracy {'acc': 0.6295, 'add': 0.791015625, 'div': 0.622093023255814, 'mul': 0.6794871794871795, 'sub_neg': 0.05928853754940711, 'sub_pos': 0.796812749003984}
+[  3.0 min] wrote beh.json (0.00 MB)
+[  3.0 min] === stage probe
+[  3.7 min] probe accuracy at b_last by layer [0.498, 0.77, 0.868, 0.892, 0.892, 0.922, 0.945, 0.968, 0.99, 0.992, 0.997, 0.997, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995]
+[  3.7 min] probe accuracy at LAST by layer [0.5, 0.727, 0.903, 0.92, 0.943, 0.923, 0.945, 0.96, 0.977, 0.993, 0.99, 0.995, 0.997, 0.993, 0.993, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995, 0.995]
+[  8.5 min] steer (share of gap moved: neg to pos, pos to neg) at b_last by layer [[-0.001, -0.004], [-0.001, -0.005], [0.006, -0.002], [0.022, -0.002], [0.049, 0.013], [0.1, 0.03], [0.295, 0.404], [0.373, 0.636], [0.437, 0.754], [0.492, 0.868], [0.47, 0.836], [0.454, 0.836], [0.432, 0.902], [0.156, 0.62], [0.135, 0.364], [0.118, 0.317], [0.085, 0.035], [-0.001, 0.014], [-0.001, 0.0], [-0.001, 0.0], [0.001, 0.005], [0.0, 0.003], [-0.0, 0.003], [0.001, 0.003], [0.001, 0.002], [0.0, 0.0]]
+[  8.5 min] steer at LAST by layer [[-0.0, 0.0], [-0.0, -0.0], [-0.001, -0.0], [-0.001, -0.0], [-0.0, -0.0], [-0.002, 0.0], [-0.001, 0.003], [0.002, 0.005], [-0.005, 0.008], [-0.009, 0.017], [-0.003, 0.032], [-0.009, 0.045], [-0.019, 0.088], [-0.092, 0.374], [-0.047, 0.564], [-0.051, 0.585], [0.014, 0.634], [0.108, 0.743], [0.167, 0.768], [0.189, 0.782], [0.146, 0.696], [0.386, 0.812], [0.422, 0.906], [0.677, 0.916], [0.397, 0.736], [0.181, 0.236]]
+[  8.5 min] wrote probe.json (0.01 MB)
+[  8.5 min] === stage patch
+[ 20.1 min] patch DIGb: LD neg -18.171 pos -27.204 gap 9.033 AUC 0.99 | top heads [[13, 2, 0.288], [7, 7, 0.197], [21, 6, 0.196], [23, 0, 0.176], [25, 1, 0.149], [16, 1, 0.141], [14, 2, 0.111], [15, 1, 0.11]] | top heads writing at LAST [[21, 6, 0.187], [23, 0, 0.169], [25, 1, 0.149], [13, 2, 0.121], [15, 1, 0.099]]
+[ 20.1 min] patch DIGb: top-8 joint to_pos 0.8862, to_neg 0.897 | LAST<-operands by single layer [1.001, 1.003, 1.001, 1.002, 0.992, 1.004, 1.033, 0.999, 0.99, 1.003, 1.038, 1.002, 0.962, 0.81, 0.864, 0.816, 0.731, 0.871, 0.824, 1.0, 1.007, 0.984, 1.061, 1.067, 1.02, 1.016]
+[ 20.1 min] wrote patch.json (0.16 MB)
+[ 28.2 min] patch DIGa: LD neg -17.736 pos -28.318 gap 10.581 AUC 0.986 | top heads [[6, 5, 0.427], [13, 2, 0.316], [7, 7, 0.239], [15, 1, 0.186], [21, 6, 0.175], [5, 0, 0.173], [2, 2, 0.162], [16, 1, 0.156]] | top heads writing at LAST [[13, 2, 0.189], [15, 1, 0.175], [21, 6, 0.169], [23, 0, 0.127], [16, 5, 0.111]]
+[ 28.2 min] patch DIGa: top-8 joint to_pos 0.8371, to_neg 0.9591 | LAST<-operands by single layer [1.001, 1.0, 1.0, 1.002, 0.989, 1.004, 1.022, 0.987, 0.991, 1.008, 1.038, 1.008, 0.978, 0.776, 0.893, 0.776, 0.713, 0.934, 0.842, 1.001, 1.003, 0.987, 1.035, 1.043, 1.024, 1.008]
+[ 28.2 min] wrote patch.json (0.32 MB)
+[ 28.2 min] === stage cmp
+[ 28.5 min] cmp: LD neg, LD pos, AUC by first differing digit {1: [-17.664, -27.624, 0.994], 2: [-19.553, -29.172, 0.993], 3: [-18.859, -27.693, 0.996], 4: [-17.312, -23.07, 0.994]}
+[ 29.8 min] cmp digit 1: gap 9.90; removing the step is strongest at h7: {'step': 0.964, 'equal': 1.008, 'clock3': 0.996, 'class_mean_diff': 0.942, 'random1': 1.0, 'random3': 1.001, 'cos_step_dm': 0.488}
+[ 29.8 min] wrote cmp.json (0.01 MB)
+[ 31.1 min] cmp digit 2: gap 9.56; removing the step is strongest at h7: {'step': 0.74, 'equal': 1.014, 'clock3': 1.062, 'class_mean_diff': 0.495, 'random1': 1.0, 'random3': 1.0, 'cos_step_dm': 0.717}
+[ 31.1 min] wrote cmp.json (0.02 MB)
+[ 32.5 min] cmp digit 3: gap 9.06; removing the step is strongest at h9: {'step': 0.62, 'equal': 1.008, 'clock3': 1.056, 'class_mean_diff': 0.537, 'random1': 1.0, 'random3': 1.0, 'cos_step_dm': 0.952}
+[ 32.5 min] wrote cmp.json (0.03 MB)
+[ 33.8 min] cmp digit 4: gap 5.63; removing the step is strongest at h13: {'step': -0.021, 'equal': 1.0, 'clock3': 1.179, 'class_mean_diff': -0.029, 'random1': 1.002, 'random3': 0.996, 'cos_step_dm': 0.987}
+[ 33.8 min] wrote cmp.json (0.03 MB)
+[ 33.8 min] === stage sum
+[ 33.8 min] ALL DONE
