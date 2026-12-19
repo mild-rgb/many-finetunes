@@ -102,7 +102,7 @@ Seven of them can tell the sign (Qwen2.5 0.5B, 1.5B, 3B, Qwen3 0.6B, 1.7B, SmolL
 | what | agreement |
 |---|---|
 | Hand-over to the answer: the replication's block where the answer position overtakes Y's last digit lies between the quick scan's "leaves Y's last digit" and "half of it at the answer" blocks | 7 of 7 |
-| Compare: the replication's compare block (where cutting the Y-reads-X attention hurts most) holds one of the quick scan's top 3 place-matching heads | 7 of 7 (top pick in 5) |
+| Compare: the replication's compare block (where cutting the Y-reads-X attention hurts most) holds one of the quick scan's top 3 place-matching heads | 7 of 7 (top pick in 4) |
 | Bus head: the quick scan's top pick is in the replication's head lists (14.13, 20.10, 24.5, 17.0, 17.0, 13.2) | 6 of 7, miss on SmolLM2-1.7B (second pick 15.12 is right) |
 | Collect head: the quick scan's top pick is in the replication's top 8 heads (12.8, 20.12, 13.11, 13.11, 13.1) | 5 of 7. In Gemma the second pick (7.7) is. In Qwen2.5-1.5B the replication has no collect head. |
 | Collect block: the block whose last-digit-reads-Y knock-out hurts most lies in the quick scan's collect blocks | 4 of 7 |
