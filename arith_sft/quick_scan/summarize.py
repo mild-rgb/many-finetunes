@@ -80,6 +80,20 @@ for tag in TAGS:
         if "gating" in sig:
             g = sig["gating"]; P(f"  LD ~ sign x deciding place R2 {g['r2_sign_x_place']:.3f} | LD ~ sum of local comparisons R2 {g['r2_sum_of_local']:.3f} | later places' coefficients {row(g['coef_later_places'])} vs deciding {row(g['coef_deciding'])}")
             S["sig"]["gating"] = g
+    if wts and sig and "attention" in sig:
+        A = sig["attention"]; w = wts["res"]; NHh = len(w["copy_z"][0])
+        cz = np.clip(np.array(w["copy_z"], float), 0, None) * np.array(A["bus"], float)
+        kz = np.clip(np.array(w["collect_z"], float), 0, None) * np.clip(np.array(A["collect"], float) - np.array(A["collect_other"], float), 0, None)
+        pl = np.array(A["same"], float) + np.array(A["next"], float) - np.array(A["other"], float)
+        P("\nQUICK SCORES (no patching): weight score x attention")
+        S["quick"] = {}
+        for nm, M, g in (("bus head     = copy score x attention(answer -> Y's last token)", cz, "last"), ("collect head = collect score x attention(Y's last -> deciding digit)", kz, "b_last"), ("place head   = attention(Y digit j -> X digit j or the token after it)", pl, "b")):
+            t = topk(M.tolist(), 5); line = f"  {nm}: " + " ".join(f"{n}:{v:.2f}" for v, n in t); key = nm.split("=")[0].strip()
+            S["quick"][key] = dict(top=[(n, round(v, 2)) for v, n in t])
+            if comp and g in comp["res"]["head"]:
+                tpm = topk(comp["res"]["head"][g], 3); rk = (-M.ravel()).argsort().argsort(); ranks = [int(rk[int(x.split(".")[0]) * NHh + int(x.split(".")[1])]) + 1 for v, x in tpm]
+                line += f"   | patch top-3 at {g}: {' '.join(f'{x}:{v:.2f}' for v, x in tpm)}, their rank here {ranks}"; S["quick"][key].update(patch_top=[(x, round(v, 3)) for v, x in tpm], ranks=ranks)
+            P(line)
     if tp:
         P(f"\nTRANSPLANT  push along the verdict direction at Y's last token, output of block {tp['layer_output']}; teacher-forced digit accuracy (neg answers / pos answers)")
         S["transplant"] = {}

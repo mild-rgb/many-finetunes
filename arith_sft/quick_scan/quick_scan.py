@@ -81,7 +81,9 @@ COMP = {"sp": torch.tensor(DIGS, device=dev), "nosp": torch.tensor(DIGS + SPACE,
 log("minus tokens", [vocab[i] for i in MINUS.tolist()][:12], "| digit tokens", len(DIGS), "| space tokens", [vocab[i] for i in SPACE][:4])
 
 def chat(q, pf):
-    if "qwen" in MID.lower(): s = f"<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n"          # no system prompt, as in the repo
+    ml = MID.lower()
+    if "qwen" in ml or "smollm" in ml:                                                                   # ChatML with no system prompt, as in the repo
+        s = f"<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n" + ("<think>\n\n</think>\n\n" if "qwen3" in ml else "")
     elif tok.chat_template: s = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False, add_generation_prompt=True)
     else: s = f"Question: {q}\nAnswer: "
     return s + PFS[pf]
@@ -483,9 +485,9 @@ def stage_sig():
 
 # ------------------------------------------------------------------ transplant
 def stage_transplant():
-    S0 = CAL; V = torch.load(f"{OUT}/V.pt"); loc = load("locate"); cl = loc["summary"]["copy_layer"] if loc else None
-    if cl is None or cl == 0: log("transplant: no copy layer found, using the collect layer"); cl = (loc["summary"]["collect_layer"] + 1) if loc else NL // 2
-    li = cl - 1                                                                   # push at the output of the block before the copy
+    S0 = CAL; V = torch.load(f"{OUT}/V.pt"); loc = load("locate")
+    if loc: bl = loc["res"]["b_last"]; li = max(l for l in range(NL) if bl[l] >= 0.8 * max(bl))      # last block whose output still holds the verdict on Y's last token
+    else: li = NL // 2
     vh = unit(V["v_b"][li + 1].to(dev).float()); pm = (V["mu_b"][:, li + 1].to(dev).float() @ vh); mid = pm.mean(); gen = torch.Generator().manual_seed(1)
     rh = unit(torch.randn(DM, generator=gen).to(dev)); out = {}
     for D in sorted({S0.D, S0.D + 2, S0.D + 3}):
@@ -510,19 +512,19 @@ def stage_transplant():
 # ------------------------------------------------------------------ transfer
 def stage_transfer():
     REF = E("REF"); Vr = torch.load(f"{REF}/V.pt"); Er = torch.load(f"{REF}/E.pt"); Vt = torch.load(f"{OUT}/V.pt"); X = torch.load(f"{OUT}/Xtest.pt")
-    same_vocab = Er["probe"] == vocab[:2000] and Er["n"] == len(vocab); log("transfer from", Vr["model"], "| same vocabulary:", same_vocab)
+    same_vocab = Er["probe"] == vocab[:2000] and abs(Er["n"] - len(vocab)) < 500; nv = min(Er["n"], len(vocab)); log("transfer from", Vr["model"], "| same vocabulary:", same_vocab)
     if not same_vocab: dump("transfer", dict(model=MID, ref=Vr["model"], same_vocab=False)); return
     Lr = Vr["NL"]; neg = X["neg"].to(dev); inkb = X["inkb"].to(dev); Xb = X["Xb"].to(dev).float(); Xa = X["Xa"].to(dev).float(); res = dict(model=MID, ref=Vr["model"], same_vocab=True, maps={})
     lmap = [min(Lr, round(l * Lr / NL)) for l in range(NL + 1)]
     own = dict(b=auc((Xb[inkb] * Vt["v_b"].to(dev)).sum(-1), neg[inkb]), ans=auc((Xa * Vt["v_ans"].to(dev)).sum(-1), neg)); res["auc_own"] = own; res["layer_map"] = lmap
     Et_in = model.get_input_embeddings().weight.float(); Et_out = lm_head.weight.float(); gen = torch.Generator().manual_seed(0)
     def fit(A, B, kind):
-        A = A.to(dev).float(); A = A - A.mean(0); B = B - B.mean(0)
+        A = A[:nv].to(dev).float(); B = B[:nv]; A = A - A.mean(0); B = B - B.mean(0)
         if kind == "lstsq": return torch.linalg.solve(A.T @ A + 1e-3 * (A.T @ A).diagonal().mean() * torch.eye(A.shape[1], device=dev), A.T @ B)      # [d_ref, d_tgt]
         U, _, Vh = torch.linalg.svd(A.T @ B, full_matrices=False); return U @ Vh                                                                        # orthogonal Procrustes
     cands = {"in_lstsq": (Er["E_in"], Et_in, "lstsq"), "in_procrustes": (Er["E_in"], Et_in, "proc"),
              "out_lstsq": (Er["E_out"] if Er["E_out"] is not None else Er["E_in"], Et_out, "lstsq"),
-             "shuffled_control": (Er["E_in"][torch.randperm(Er["n"], generator=gen)], Et_in, "lstsq")}
+             "shuffled_control": (Er["E_in"][:nv][torch.randperm(nv, generator=gen)], Et_in, "lstsq")}
     rl = json.load(open(f"{REF}/locate.json"))["summary"]; rc, rk = rl["copy_layer"], rl["collect_layer"]; res["ref_copy_layer"] = rc; res["ref_collect_layer"] = rk
     S = patch_set(CAL); cache(S); loc = load("locate"); kbm = torch.isin(S.k, torch.tensor(S.kb, device=dev))
     for name, (A, B, kind) in cands.items():
