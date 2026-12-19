@@ -42,6 +42,17 @@ MODELS = {  # key: (hub id, prompt template before the prefill). No system promp
     "gemma2_9b": ("google/gemma-2-9b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
     "gemma2_27b": ("google/gemma-2-27b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
     "deepseek_7": ("deepseek-ai/deepseek-llm-7b-chat", "<\uff5cbegin\u2581of\u2581sentence\uff5c>User: {q}\n\nAssistant: "),
+    # 2025-26 releases with one token per digit. Gemma 3 and 4: Gemma turn format. Qwen3.5: three blocks in four mix tokens with a
+    # gated delta rule (no attention pattern, cannot be masked), every fourth block is ordinary attention.
+    "gemma3_1b": ("google/gemma-3-1b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
+    "gemma3_4b": ("google/gemma-3-4b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
+    "gemma3_12b": ("google/gemma-3-12b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),
+    "gemma4_e2b": ("google/gemma-4-E2B-it", "<bos><|turn>user\n{q}<turn|>\n<|turn>model\n"),
+    "gemma4_e4b": ("google/gemma-4-E4B-it", "<bos><|turn>user\n{q}<turn|>\n<|turn>model\n"),
+    "qwen35_08": ("Qwen/Qwen3.5-0.8B", CHATML + "<think>\n\n</think>\n\n"),
+    "qwen35_2": ("Qwen/Qwen3.5-2B", CHATML + "<think>\n\n</think>\n\n"),
+    "qwen35_4": ("Qwen/Qwen3.5-4B", CHATML + "<think>\n\n</think>\n\n"),
+    "qwen35_9": ("Qwen/Qwen3.5-9B", CHATML + "<think>\n\n</think>\n\n"),
     "gemma2_2b": ("google/gemma-2-2b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),          # gated: needs HF_TOKEN
 }
 OUT, KEY = sys.argv[1], sys.argv[2]; STAGES = sys.argv[3:] or ["beh", "probe", "patch", "cmp", "sum"]
@@ -60,14 +71,18 @@ TL = lambda t, k=3: R(t.detach().float().cpu().tolist(), k)
 tok = AutoTokenizer.from_pretrained(MID)
 BF16 = os.environ.get("CS_DTYPE") == "bf16"
 model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.bfloat16 if BF16 else torch.float32).to(dev).eval()
-LY = model.model.layers; NL = len(LY); cfg = model.config; NH = cfg.num_attention_heads; DMOD = cfg.hidden_size
-DM = LY[0].self_attn.o_proj.in_features; HD = DM // NH
+TM = model.model.language_model if hasattr(model.model, "language_model") else model.model          # text decoder (multimodal wrappers)
+LY = TM.layers; NL = len(LY); cfg = TM.config; DMOD = cfg.hidden_size
+MIX = [ly.self_attn if hasattr(ly, "self_attn") else ly.linear_attn for ly in LY]                    # token mixer of each block
+ISATT = [hasattr(ly, "self_attn") for ly in LY]; OPROJ = [m.o_proj if a else m.out_proj for m, a in zip(MIX, ISATT)]
+NHL = [cfg.num_attention_heads if a else m.num_v_heads for m, a in zip(MIX, ISATT)]; HDL = [o.in_features // n for o, n in zip(OPROJ, NHL)]
+NH = max(NHL); HD = HDL[ISATT.index(True)]; NATT = sum(ISATT)
 T = lambda s: tok(s, add_special_tokens=False)["input_ids"]
 prompt = lambda q: T(TEMPLATE.format(q=q) + "The answer is ")
 def one(s):
     i = T(s); assert len(i) == 1, (s, i); return i[0]
 MINUS, PLUS, DIG = one("-"), one("+"), [one(str(d)) for d in range(10)]
-log(f"{MID}: {NL} layers, {NH} heads x {HD}, width {DMOD}, device {dev}, transformers {transformers.__version__}")
+log(f"{MID}: {NL} layers ({NATT} attention), heads per layer {sorted(set(NHL))} x {sorted(set(HDL))}, width {DMOD}, device {dev}, transformers {transformers.__version__}")
 log("prompt tokens:", [tok.decode([i]) for i in prompt("what is 3471-6305")])
 
 class Ctl: pass
@@ -76,7 +91,7 @@ def scan_attention(module, query, key, value, attention_mask, scaling=None, drop
     """Eager attention with this script's own causal mask (prompts are never padded), per-layer knock-outs and saved patterns."""
     l = module._scan_idx; g = query.shape[1] // key.shape[1]; Tn = query.shape[2]
     k = key.repeat_interleave(g, 1); v = value.repeat_interleave(g, 1)
-    sc = query @ k.transpose(2, 3) * (scaling if scaling is not None else HD ** -0.5)
+    sc = query @ k.transpose(2, 3) * (scaling if scaling is not None else query.shape[-1] ** -0.5)
     if kw.get("softcap") is not None: sc = torch.tanh(sc / kw["softcap"]) * kw["softcap"]          # Gemma 2
     sc = sc + torch.full((Tn, Tn), float("-inf"), device=sc.device).triu(1)
     if l in C.block: sc = sc + C.block[l]
@@ -85,7 +100,7 @@ def scan_attention(module, query, key, value, attention_mask, scaling=None, drop
     return (p @ v).transpose(1, 2).contiguous(), p
 _AF.register("scan", scan_attention) if hasattr(_AF, "register") else _AF.__setitem__("scan", scan_attention)
 for l, ly in enumerate(LY):
-    ly.self_attn._scan_idx = l
+    MIX[l]._scan_idx = l
     def zpre(m, args, l=l):
         z = args[0]
         if C.save_z is not None: C.save_z[l] = z.clone()
@@ -95,7 +110,7 @@ for l, ly in enumerate(LY):
                 if pos is None: z[:, :, cols] = src[:, :, cols]
                 else: z[:, pos, cols] = src[:, pos, cols]
             return (z,)
-    ly.self_attn.o_proj.register_forward_pre_hook(zpre)
+    OPROJ[l].register_forward_pre_hook(zpre)
     def mhook(m, i, o, l=l):
         if C.save_mlp is not None: C.save_mlp[l] = o.clone()
         if l in C.patch_mlp:
@@ -114,7 +129,7 @@ for l, ly in enumerate(LY):
     ly.register_forward_hook(lhook)
 def ehook(m, i, o):
     if C.save_hid is not None: C.save_hid[0] = o
-model.model.embed_tokens.register_forward_hook(ehook)
+TM.embed_tokens.register_forward_hook(ehook)
 _SEL = None
 def raw_fwd(ids):
     """Last-position logits in float32. In bfloat16 the logits of "-" and the digits are recomputed in float32 from the final hidden state."""
@@ -126,15 +141,15 @@ def raw_fwd(ids):
     return lg
 _ref_ids = torch.tensor([prompt("what is 816-43586"), prompt("what is 43586-816")], device=dev); _ref = raw_fwd(_ref_ids)
 cfg._attn_implementation = "scan"
-for ly in LY:
-    if getattr(ly.self_attn, "config", None) is not None: ly.self_attn.config._attn_implementation = "scan"
-C.save_attn = {}; _new = raw_fwd(_ref_ids); assert len(C.save_attn) == NL, "the custom attention function is not in use"; C.save_attn = None
+for m in MIX:
+    if getattr(m, "config", None) is not None: m.config._attn_implementation = "scan"
+C.save_attn = {}; _new = raw_fwd(_ref_ids); assert len(C.save_attn) == NATT, "the custom attention function is not in use"; C.save_attn = None
 _d = (_new - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < (1.0 if BF16 else 5e-3)
 if os.environ.get("CS_TF32", "1") == "1" and not BF16:  # about twice as fast; logits move by a few hundredths, small against LD gaps of 3 to 10
     torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True; log("TF32 on, max logit difference now", (raw_fwd(_ref_ids) - _ref).abs().max().item())
 fwd = raw_fwd
 ld = lambda lg: lg[:, MINUS] - lg[:, DIG].max(1).values
-HS = lambda h: slice(h * HD, (h + 1) * HD)
+HS = lambda h, l: slice(h * HDL[l], (h + 1) * HDL[l])
 def auc(x, y):
     """P(score of a neg prompt > score of a pos prompt); x scores, y bool."""
     x = torch.as_tensor(x).double(); y = torch.as_tensor(y).bool(); r = torch.empty_like(x); o = x.argsort(); r[o] = torch.arange(1, len(x) + 1, dtype=torch.float64)
@@ -256,7 +271,7 @@ def stage_probe():
         a = ((((Xl[ted] - mid) * w).sum(-1) > 0) == yd[ted][:, None]).float()
         res["acc_lda"].append(TL(a.mean(0))); res["acc_lda_same_length"].append(TL(a[same[ted]].mean(0))); res["dm_rel"].append(TL(dm.norm(dim=-1) / Xl.norm(dim=-1).mean(0)))
     log("probe accuracy at b_last by layer", [x[4] for x in res["acc_lda"]]); log("probe accuracy at LAST by layer", [x[7] for x in res["acc_lda"]])
-    fnw = getattr(model.model.norm, "weight", None); WU = model.lm_head.weight
+    fnw = getattr(TM.norm, "weight", None); WU = model.lm_head.weight
     lens = (DMS[:, -1] * (fnw.float() if fnw is not None else 1)) @ WU.float().T
     res["lens_top"] = {l: [tok.decode([t]) for t in lens[l].topk(6).indices.tolist()] for l in range(NL // 2, NL + 1)}
     # causal test on held-out prompts: add the class difference at one (layer, position): neg prompts get -dm, pos prompts get +dm
@@ -311,7 +326,7 @@ def stage_patch():
         diffpos = [p for p in range(TN) if (idc[:, p] != idx[:, p]).any()]; later = [p for p in range(TN) if p >= min(diffpos)]; r["resid_pos"] = later
         r["resid"] = {l + 1: [to_neg(run_with(idx, resid={l + 1: [([p], cc["hid"][l + 1])]})) for p in later] for l in LS}
         r["layer_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last", "to_neg notlast", "to_pos notlast"]; r["attn_layer"], r["mlp_layer"] = [], []
-        allc = slice(0, DM); nl_ = list(range(LAST))
+        allc = slice(None); nl_ = list(range(LAST))
         for l in LS:
             a_, m_ = [], []
             for pos in (None, LAST, nl_):
@@ -326,18 +341,20 @@ def stage_patch():
             if do_all: tested[0].append(l)
             if do_last: tested[1].append(l)
             for h in HL:
-                if do_all: Hd[l, h, 0] = to_neg(run_with(idx, zp={l: [(HS(h), None, cc["z"][l])]})); Hd[l, h, 1] = to_pos(run_with(idc, zp={l: [(HS(h), None, cx["z"][l])]}))
-                if do_last: Hd[l, h, 2] = to_neg(run_with(idx, zp={l: [(HS(h), LAST, cc["z"][l])]})); Hd[l, h, 3] = to_pos(run_with(idc, zp={l: [(HS(h), LAST, cx["z"][l])]}))
+                if h >= NHL[l]: break
+                if do_all: Hd[l, h, 0] = to_neg(run_with(idx, zp={l: [(HS(h, l), None, cc["z"][l])]})); Hd[l, h, 1] = to_pos(run_with(idc, zp={l: [(HS(h, l), None, cx["z"][l])]}))
+                if do_last: Hd[l, h, 2] = to_neg(run_with(idx, zp={l: [(HS(h, l), LAST, cc["z"][l])]})); Hd[l, h, 3] = to_pos(run_with(idc, zp={l: [(HS(h, l), LAST, cx["z"][l])]}))
         r["head_layers_tested"] = {"all": tested[0], "last": tested[1]}
         r["head_cols"] = ["to_neg all", "to_pos all", "to_neg last", "to_pos last"]; r["head"] = TL(Hd, 4)
         # attention patterns (neg run, mean over prompts): from the answer position and from each of b's digits
-        At = torch.stack([cc["attn"][l].mean(0) for l in range(NL)])                       # [L, H, T, T]
-        At = At.float(); r["attn_from_last"] = TL(At[:, :, LAST], 2); r["attn_from_b"] = TL(At[:, :, B_], 2)
+        At = torch.zeros(NL, NH, TN, TN)                                                   # [L, H, T, T]; zero where a block has no attention
+        for l in cc["attn"]: At[l, :NHL[l]] = cc["attn"][l].float().mean(0).cpu()
+        r["attn_from_last"] = TL(At[:, :, LAST], 2); r["attn_from_b"] = TL(At[:, :, B_], 2)
         score = (Hd[:, :, 0] + Hd[:, :, 1]) / 2; order = score.flatten().argsort(descending=True).tolist(); r["rank"] = [[i // NH, i % NH, R(score.flatten()[i])] for i in order[:24]]
         sl = (Hd[:, :, 2] + Hd[:, :, 3]) / 2; ol = sl.flatten().argsort(descending=True).tolist(); r["rank_last"] = [[i // NH, i % NH, R(sl.flatten()[i])] for i in ol[:12]]
         def zps(hs, src):
             d = defaultdict(list)
-            for i in hs: d[i // NH].append((HS(i % NH), None, src[i // NH]))
+            for i in hs: d[i // NH].append((HS(i % NH, i // NH), None, src[i // NH]))
             return d
         r["topk"] = {k: {"to_neg": to_neg(run_with(idx, zp=zps(order[:k], cc["z"]))), "to_pos": to_pos(run_with(idc, zp=zps(order[:k], cx["z"]))),
                          "sum_to_neg": R(sum(Hd[i // NH, i % NH, 0] for i in order[:k]), 4), "sum_to_pos": R(sum(Hd[i // NH, i % NH, 1] for i in order[:k]), 4)} for k in (1, 2, 4, 8, 16, 32)}

@@ -78,6 +78,41 @@ Qwen3-0.6B and the two small SmolLM2 models are left out because they have no si
 
 **One surprise.** Qwen3-0.6B and Qwen3-1.7B use heads with the same indices: 12.1 and 13.11 to compare, 17.0 and 17.11 to copy, 0.7, 15.9 and 24.9 in the top eight of both. Both have 28 blocks of 16 heads. The Qwen2.5 sizes share no such indices. This suggests the two Qwen3 models are related by more than architecture (for example distillation or a shared initialisation), which was not checked.
 
+## Second round: larger and newer models (19 Dec 2026)
+
+Same script, full precision (float32), on eleven more models. `results/comparison.txt` and `landmarks.json` now cover all twenty that produced a summary.
+
+| Model | Released | Sign AUC (same length) | LD gap | Compare block | Copy block (depth) | Step left at digits 1-4 | Data |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B | 2024 | 0.99 (0.99) | 12.7 | 14 of 28 | 21 (75%) | 1.00 / 0.76 / 0.82 / 0.03 | full |
+| Qwen2.5-14B | 2024 | 1.00 (0.99) | 16.1 | 16 of 48 | 27 (56%) | not run | DIGb pairs only |
+| Qwen3-4B | 2025 | 0.99 (0.99) | 20.3 | 12 of 36 | 22 (61%) | 0.98 / 0.78 / 0.56 / 0.25 | full |
+| Qwen3-14B | 2025 | 1.00 (0.99) | 13.9 | 13 of 40 | 24 (60%) | not run | DIGb pairs only |
+| gemma-2-9b-it | 2024 | 1.00 (1.00) | 13.5 | 12 of 42 | 28 (67%) | 0.99 / 0.82 / 0.78 / 0.18 | full |
+| deepseek-llm-7b-chat | 2023 | 0.94 (0.85) | 6.3 | 6 of 30 | 15 (50%) | not run | no step / clock stage |
+| gemma-4-E2B-it | Mar 2026 | 1.00 (0.98) | 19.2 | 5 of 35 | 24 (69%) | 1.00 / 1.00 / 1.00 / 0.71 | full |
+| gemma-3-1b-it | Mar 2025 | 0.71 (0.58) | 4.1 | not meaningful | not meaningful | no gap | full |
+| Qwen3.5-0.8B | Feb 2026 | 0.49 (0.67) | -0.1 | see below | see below | 0.93 / 0.56 / 0.42 / no gap | full |
+| Qwen3.5-2B | Feb 2026 | 0.54 (0.70) | 0.3 | see below | see below | 0.95 / 0.35 / no gap / 0.33 | full |
+| gemma-3-4b-it | Mar 2025 | 0.16 (0.26) | -8.6 | behaviour only | behaviour only | not run | probe stage failed |
+
+What this adds:
+
+- **Larger models keep the comparator and the route.** All six larger models separate the sign almost perfectly, the verdict sits on b's last digit and is copied to the answer position at 50-75% of depth, and cutting every template-reads-operands edge removes the whole signal (0.00 left) in each of them.
+- **Redundancy grows with size.** Knocking out the best single compare block leaves 0.62 of the gap in Qwen2.5-7B, 0.90 in Qwen2.5-14B, 0.89 in Qwen3-14B and 0.99 in gemma-2-9b. Even cutting b-reads-a in every block leaves 0.5-0.8 on the DIGb pairs in the 14B models and gemma-2-9b, so the comparison is no longer done only on b's digits.
+- **Step, not clock, where it could be tested.** Removing the step pattern at the last digit leaves 0.03 (Qwen2.5-7B), 0.25 (Qwen3-4B) and 0.18 (gemma-2-9b); removing clock modes leaves about 1.0 everywhere.
+- **Gemma 4 E2B has a strong comparator on the same route** (b4, then the answer position from h15, copy block 24 with heads 24.5 and 19.1), but the step ablation does nothing at digits 1-3 and no more than a random direction at digit 4. Like Qwen2.5-3B, it resists the single-direction test.
+- **Qwen3.5 0.8B and 2B do not put the sign into the "-" logit** in general (AUC about 0.5), although Qwen2.5-1.5B and Qwen3-1.7B do. On 4-digit against 4-digit pairs a weak signal exists (gap 2.0-2.5 logits, AUC 0.81-0.85) and it follows the usual path (b4 up to h13, the answer position from h14), with a step code at digits 2-3. In the 2B model no attention knock-out touches it (0.9-1.0 left), which means the transport runs through the gated-delta-rule blocks.
+- **Gemma 3 is the odd family.** The 1B model mostly compares lengths. The 4B model has the sign *inverted* in this measure (AUC 0.16: the "-" logit is higher when the answer is positive) and never writes "-" on negative answers, although it gets 84% of positive subtractions right.
+
+Caveats of this round:
+
+- Qwen2.5-14B and Qwen3-14B were stopped for budget after the first pair set (DIGb) of the patching stage and have no step / clock stage. DeepSeek ran out of memory in the step / clock stage on an A40.
+- Qwen3.5: 18 of 24 blocks mix tokens with a gated delta rule instead of attention. Those blocks are patched like the others (whole output and per value head), but they have no attention pattern and cannot be masked, so the edge knock-outs only act on the 6 attention blocks. "Heads" there are the 16 value heads of the delta rule.
+- gemma-3-4b-it fails in the probe stage (singular within-class covariance); only its behaviour numbers are in `results/gemma3_4b/`.
+- Not run: Qwen3-8B, Qwen3.5 4B and 9B, gemma-3-12b-it, gemma-4-E4B-it. Qwen3-8B, Qwen3.5-4B and gemma-2-9b do not fit an A40 (48 GB) in float32; they need an 80-96 GB card.
+- Other 2026 releases checked and left out because their tokenizers chunk digits: Granite 4.2, LFM3, Aion 1.0, MiniCPM5, K2-Horizon.
+
 ## Against the accelerated scan
 
 The other thread's quick scan (`../quick_scan/`) was run on the same models. Its `versus.py` lines its output up against the `landmarks.json` here and writes `../quick_scan/results/versus.md`. On the seven models that can tell the sign it agrees on the hand-over to the answer and on the compare block (place-matching head) in all seven, names the copy head in six and the collect head in five, and agrees on the collect block in the four models where a single-block knock-out singles one out. In the other three (Qwen2.5-1.5B, Qwen3-0.6B, gemma-2-2b) the collect stage is spread over several blocks, so the single-block test here has no clear minimum.

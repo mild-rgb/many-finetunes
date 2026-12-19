@@ -1,0 +1,14 @@
+[  0.6 min] google/gemma-3-4b-it: 34 layers (34 attention), heads per layer [8] x [256], width 2560, device cuda, transformers 5.27.1
+[  0.6 min] prompt tokens: ['<bos>', '<start_of_turn>', 'user', '\n', 'what', ' is', ' ', '3', '4', '7', '1', '-', '6', '3', '0', '5', '<end_of_turn>', '\n', '<start_of_turn>', 'model', '\n', 'The', ' answer', ' is', ' ']
+[  0.6 min] own attention vs stock forward, max logit difference 0.0
+[  0.6 min] TF32 on, max logit difference now 0.055072784423828125
+[  0.6 min] 4-4 prompt: 25 tokens, a at [7, 8, 9, 10], b at [12, 13, 14, 15], answer position 24
+[  0.6 min] === stage beh
+[  0.9 min] beh grid {'ld_neg': -41.656, 'ld_pos': -33.032, 'gap': -8.624, 'auc': 0.16, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 2000}
+[  0.9 min] beh same length {'ld_neg': -37.844, 'ld_pos': -33.171, 'gap': -4.673, 'auc': 0.262, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 400}
+[  0.9 min] beh addition control {'ld_neg': -34.064, 'ld_pos': -32.868, 'gap': -1.196, 'auc': 0.405, 'minus_neg': 0.0, 'minus_pos': 0.0, 'n': 480}
+[  0.9 min] first tokens on negatives [('1', 141), ('6', 134), ('4', 132), ('3', 110), ('2', 109), ('5', 99)]
+[  0.9 min] beh samek AUC {'3|1': 0.287, '3|2': 0.277, '3|3': 0.264, '4|1': 0.201, '4|2': 0.409, '4|3': 0.611, '4|4': 0.174, '5|1': 0.455, '5|2': 0.382, '5|3': 0.69, '5|4': 0.704, '5|5': 0.243}
+[  2.4 min] val accuracy {'acc': 0.669, 'add': 0.81640625, 'div': 0.7151162790697675, 'mul': 0.7264957264957265, 'sub_neg': 0.0, 'sub_pos': 0.8406374501992032}
+[  2.4 min] wrote beh.json (0.00 MB)
+[  2.4 min] === stage probe

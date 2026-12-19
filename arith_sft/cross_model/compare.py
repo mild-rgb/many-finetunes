@@ -7,7 +7,9 @@ A "share of the gap left" of 1.0 means the intervention changed nothing; 0 means
 import sys, os, json
 import numpy as np
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__)) + "/results"
-ORDER = ["qwen25_05", "qwen25_15", "qwen25_3", "qwen3_06", "qwen3_17", "smol_135", "smol_360", "smol_17", "gemma2_2b"]
+ORDER = ["qwen25_05", "qwen25_15", "qwen25_3", "qwen25_7", "qwen25_14", "qwen3_06", "qwen3_17", "qwen3_4", "qwen3_8", "qwen3_14", "smol_135", "smol_360", "smol_17",
+         "gemma2_2b", "gemma2_9b", "deepseek_7", "gemma3_1b", "gemma3_4b", "gemma3_12b", "gemma4_e2b", "gemma4_e4b", "qwen35_08", "qwen35_2", "qwen35_4", "qwen35_9"]
+# Some of the larger runs were cut short: a summary may hold only the DIGb pair set and may have no step / clock stage ("cmp").
 S = {k: json.load(open(f"{D}/{k}/summary.json")) for k in ORDER if os.path.exists(f"{D}/{k}/summary.json")}
 P = print; name = lambda k: S[k]["model"].split("/")[-1].replace("-Instruct", "")
 def rle(route):
@@ -44,15 +46,15 @@ P("  [x.xx] = block / number of blocks. 'verdict at answer from' = first hidden 
 P("\n  knock-outs in every block at once (share of the gap left, DIGb pairs / DIGa pairs)")
 KN = ["B<-A", "b_j<-earlier b", "b4<-b1..b3", "all template<-operands", "LAST<-operands", "template before LAST<-operands", "LAST<-b4", "all template<-A", "all template<-B"]
 P(f"{'model':<18}" + "".join(f"{c[:20]:>22}" for c in KN))
-for k, s in S.items(): P(f"{name(k):<18}" + "".join(f"{s['patch']['DIGb']['knock'][c]:>11.2f}/{s['patch']['DIGa']['knock'][c]:<10.2f}" for c in KN))
+for k, s in S.items(): P(f"{name(k):<18}" + "".join(f"{s['patch']['DIGb']['knock'][c]:>11.2f}/" + (f"{s['patch']['DIGa']['knock'][c]:<10.2f}" if "DIGa" in s["patch"] else f"{'n/a':<10}") for c in KN))
 P("\n  route of the sign in the residual stream: the position whose residual, patched from the negative prompt, moves most of the gap (range of the share moved)")
 for k, s in S.items():
-    for x in ("DIGb", "DIGa"): P(f"  {name(k):<18}{x} (gap {s['patch'][x]['gap']:.1f}, AUC {s['patch'][x]['auc']:.2f}): {rle(s['patch'][x]['route'])}")
+    for x in [x for x in ("DIGb", "DIGa") if x in s["patch"]]: P(f"  {name(k):<18}{x} (gap {s['patch'][x]['gap']:.1f}, AUC {s['patch'][x]['auc']:.2f}): {rle(s['patch'][x]['route'])}")
 
 P("\n" + "=" * 110); P("3. HEADS (patching one head's output between the paired prompts; score = share of the gap moved, mean of both directions)"); P("=" * 110)
 for k, s in S.items():
     P(f"\n  {name(k)}")
-    for x in ("DIGa", "DIGb"):
+    for x in [x for x in ("DIGa", "DIGb") if x in s["patch"]]:
         pa = s["patch"][x]
         P(f"    {x} all positions : " + "  ".join(f"{l}.{h} {sc:.2f}" for l, h, sc, *_ in pa["top_heads"][:8]))
         P(f"    {x} at the answer : " + "  ".join(f"{l}.{h} {sc:.2f} (looks at {p.strip() or 'answer'} {a:.2f})" for l, h, sc, p, a in pa["top_heads_at_LAST"][:4]))
@@ -61,11 +63,12 @@ for k, s in S.items():
 P("\n" + "=" * 110); P("4. INSIDE THE COMPARE STAGE: remove one pattern from the residual stream at the deciding digit of b; share of the sign gap left"); P("=" * 110)
 P(f"{'model':<18}{'digit':>6}{'gap':>6}{'at h':>6} | {'step':>6}{'equal':>7}{'clock(3)':>9}{'random(3)':>10}{'mean diff':>10} | energy of the (a_k, b_k) table at that layer: step, equal flag, clock mode 1, parity, total")
 for k, s in S.items():
+    if not s.get("cmp"): P(f"{name(k):<18} step / clock stage not run"); continue
     for d, o in s["cmp"]["digits"].items():
         r = o["left_after_removing"]; e = o["table_energy_at_best"]
         if abs(o["gap"]) < 1.0: P(f"{name(k) if d == '1' else '':<18}{d:>6}{o['gap']:>6.1f}     - | no sign gap to remove at this digit (|gap| < 1)"); continue
         P(f"{name(k) if d == '1' else '':<18}{d:>6}{o['gap']:>6.1f}{o['best_layer']:>6} | {r['step']:>6.2f}{r['equal']:>7.2f}{r['clock3']:>9.2f}{r['random3']:>10.2f}{r['class_mean_diff']:>10.2f} | {e['step']:.2f}, {e['eq']:.2f}, {e['four1']:.2f}, {e['four5']:.2f}, {e['tot']:.2f}")
 json.dump({k: {"model": S[k]["model"], "layers": S[k]["layers"], "auc": S[k]["beh"]["grid"][3], "gap": S[k]["beh"]["grid"][2], "handover_h": S[k]["probe"]["handover"], **LM[k],
-               "top_heads_DIGa": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa"]["top_heads"][:8]], "top_heads_at_answer": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa"]["top_heads_at_LAST"][:4]],
-               "step_left": {d: o["left_after_removing"]["step"] for d, o in S[k]["cmp"]["digits"].items()}, "clock_left": {d: o["left_after_removing"]["clock3"] for d, o in S[k]["cmp"]["digits"].items()},
-               "step_layer_h": {d: o["best_layer"] for d, o in S[k]["cmp"]["digits"].items()}} for k in S}, open(f"{D}/landmarks.json", "w"), indent=1)
+               "top_heads_DIGa": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa" if "DIGa" in S[k]["patch"] else "DIGb"]["top_heads"][:8]], "top_heads_at_answer": [f"{l}.{h}" for l, h, *_ in S[k]["patch"]["DIGa" if "DIGa" in S[k]["patch"] else "DIGb"]["top_heads_at_LAST"][:4]],
+               "step_left": {d: o["left_after_removing"]["step"] for d, o in (S[k].get("cmp") or {"digits": {}})["digits"].items()}, "clock_left": {d: o["left_after_removing"]["clock3"] for d, o in (S[k].get("cmp") or {"digits": {}})["digits"].items()},
+               "step_layer_h": {d: o["best_layer"] for d, o in (S[k].get("cmp") or {"digits": {}})["digits"].items()}} for k in S}, open(f"{D}/landmarks.json", "w"), indent=1)
