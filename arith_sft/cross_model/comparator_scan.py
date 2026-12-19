@@ -33,6 +33,7 @@ MODELS = {  # key: (hub id, prompt template before the prefill). No system promp
     "smol_135": ("HuggingFaceTB/SmolLM2-135M-Instruct", CHATML),
     "smol_360": ("HuggingFaceTB/SmolLM2-360M-Instruct", CHATML),
     "smol_17": ("HuggingFaceTB/SmolLM2-1.7B-Instruct", CHATML),
+    "gemma2_2b": ("google/gemma-2-2b-it", "<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n"),          # gated: needs HF_TOKEN
 }
 OUT, KEY = sys.argv[1], sys.argv[2]; STAGES = sys.argv[3:] or ["beh", "probe", "patch", "cmp", "sum"]
 MID, TEMPLATE = MODELS[KEY]; SMOKE = bool(os.environ.get("SMOKE")); DATA = os.environ.get("ARITH_DATA", os.path.dirname(os.path.abspath(__file__)) + "/..")
@@ -66,6 +67,7 @@ def scan_attention(module, query, key, value, attention_mask, scaling=None, drop
     l = module._scan_idx; g = query.shape[1] // key.shape[1]; Tn = query.shape[2]
     k = key.repeat_interleave(g, 1); v = value.repeat_interleave(g, 1)
     sc = query @ k.transpose(2, 3) * (scaling if scaling is not None else HD ** -0.5)
+    if kw.get("softcap") is not None: sc = torch.tanh(sc / kw["softcap"]) * kw["softcap"]          # Gemma 2
     sc = sc + torch.full((Tn, Tn), float("-inf"), device=sc.device).triu(1)
     if l in C.block: sc = sc + C.block[l]
     p = sc.softmax(-1)
