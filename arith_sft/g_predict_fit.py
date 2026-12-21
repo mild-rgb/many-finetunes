@@ -240,6 +240,12 @@ def main():
         m2 = ((G6[j200, j50] - G6[j200, j50 - 1]) - (G6[j50, j50] - G6[j50, j50 - 1])) / (G6[j50, j50] - 2 * G6[j50, j50 - 1] + G6[j50 - 1, j50 - 1])
         add("200|oracle-trend", "oracle-trend", {"all": np.array([[1 + m2, -m2]])}, "global", steps[:i50 + 1], 1, 200, 50, "oracle")
         add("diag200|G50+resid-trend", "diag", {"all": np.array([[1.0, -m2, m2]])}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
+        # the straight line G50 -> G200 and the two G's at each other's size (do direction or size carry the gain?)
+        for t in (0.25, 0.5, 0.75, 1.5):
+            add(f"line200|t{t}", "line", {"all": np.array([[t, 1 - t]])}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
+        r = float(np.sqrt(G6[j200, j200] / G6[j50, j50]))
+        add("size200|G200 at the size of G50", "size", {"all": np.array([[1 / r, 0.0]])}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
+        add("size200|G50 at the size of G200", "size", {"all": np.array([[0.0, r]])}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
         for lam in (2, 3, 5):
             add(f"noise|G200|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "noise", lam=lam)
     json.dump(specs, open(f"{out}/specs.json", "w"))

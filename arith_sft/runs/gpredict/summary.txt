@@ -1,0 +1,328 @@
+=== The measured G's (noise-corrected: every inner product is between an even-seed mean and an odd-seed mean)
+steps   LoRAs  |G| rel. to G50   mean |dW|^2 per LoRA   rho    cosine(mean, true G)   accuracy | add sub+ sub- mul div | loss
+    3    350      0.246              0.837         80.2        0.902             59.6 |  79.1  78.9   3.6  57.1  60.7 | 2.631
+    6    294      0.354              1.472         67.9        0.901             74.2 |  85.5  86.5  78.7  62.6  65.1 | 1.087
+   12    231      0.540              2.723         53.7        0.901             77.8 |  89.8  90.0  84.2  65.6  67.8 | 0.885
+   25    199      0.787              4.994         46.2        0.901             81.2 |  92.6  92.8  87.4  67.9  73.4 | 0.746
+   50    200      1.000              7.927         45.4        0.903             83.2 |  93.4  94.4  90.5  70.5  75.4 | 0.683
+  200    200      1.666             17.173         35.2        0.922             85.3 |  95.1  96.0  92.5  70.9  79.8 | 0.553
+base                                                                                     54.9 |  69.3  67.3   5.5  58.8  55.0 | 4.718
+
+cosine between G's:
+             3       6      12      25      50     200
+     3  1.0000  0.9651  0.8712  0.7624  0.6642  0.5727
+     6  0.9651  1.0000  0.9633  0.8786  0.7745  0.6344
+    12  0.8712  0.9633  1.0000  0.9652  0.8716  0.6847
+    25  0.7624  0.8786  0.9652  1.0000  0.9567  0.7506
+    50  0.6642  0.7745  0.8716  0.9567  1.0000  0.8357
+   200  0.5727  0.6344  0.6847  0.7506  0.8357  1.0000
+
+size ratio per doubling |G_2s| / |G_s|: 3->6: 1.439  6->12: 1.528  12->25: 1.457  25->50: 1.271  50->200: 1.666
+cosine between one step of the path and the next (step = G_next - G_prev): (3->6, 6->12): 0.925  (6->12, 12->25): 0.873  (12->25, 25->50): 0.721  (25->50, 50->200): 0.480
+
+50-step LoRAs trained on Colab (seeds 0-189) vs on a pod (190-199): |dW|^2 7.924 +- 0.121 vs 7.968 +- 0.155 | <dW, mean of the others> 0.1706 +- 0.0049 vs 0.1731 +- 0.0060
+G50 half0:  83.3 |  93.8  94.0  90.5  70.9  75.4 | 0.684
+G50 half1:  83.0 |  93.2  94.0  90.9  70.5  75.0 | 0.683
+G50 single LoRAs (8): mean accuracy 81.8 (min 81.0, max 82.6)
+G200 half0:  85.1 |  94.9  96.0  92.5  70.7  79.5 | 0.553
+G200 half1:  85.3 |  95.3  95.6  92.5  71.2  79.7 | 0.552
+G200 single LoRAs (8): mean accuracy 84.9 (min 84.4, max 85.2)
+
+=== G50 predicted from G3, G6, G12, G25 (one doubling ahead; skill is against 'G50 = G25')
+(noise: noise energy left in the predicted matrix / its signal energy; a plain mean of ~200 LoRAs has 0.23. Rows marked r16 keep the top
+ 16 input-side directions per module; their cosine and skill are not shown because the even-odd estimate is biased for them.)
+prediction                           cosine  skill   size  noise | accuracy | add sub+ sub- mul div | loss | same right/wrong as the real G
+50|persist                           0.9567  0.000  0.787   0.23 |  81.2 |  92.6  92.8  87.4  67.9  73.4 | 0.746 | 96.1%
+50|loglin                            0.9746  0.491  1.062   0.26 |  81.2 |  91.6  92.8  88.9  67.7  73.4 | 0.754 | 96.4%
+50|logquad                           0.9816  0.455  1.141   0.31 |  80.2 |  92.0  91.2  88.9  66.7  71.1 | 0.814 | 94.5%
+50|p1.k0.global                      0.9567  0.027  1.117   0.23 |  81.1 |  91.6  93.6  88.1  66.7  74.2 | 0.779 | 96.0%
+50|p2.k0.global                      0.9770  0.370  1.139   0.28 |  80.3 |  91.2  92.0  88.1  66.9  72.1 | 0.788 | 95.2%
+50|p3.k0.global                      0.9832  0.669  1.049   0.34 |  80.7 |  92.2  90.8  88.5  67.7  72.1 | 0.820 | 95.2%
+50|p3.k0.type.lam1                   0.9833  0.673  1.046   0.35 |  80.7 |  92.2  90.8  88.5  67.5  72.3 | 0.820 | 95.3%
+50|p3.k1.global                      0.9803  0.650  1.009   0.40 |  80.7 |  92.6  90.8  88.1  67.9  71.9 | 0.819 | 95.2%
+50|decay-lin                         0.9733  0.520  1.017   0.26 |  81.6 |  92.2  92.8  89.3  68.2  74.0 | 0.747 | 96.9%
+50|decay-geo                         0.9740  0.511  1.039   0.26 |  81.5 |  92.2  92.8  89.3  67.9  74.0 | 0.750 | 96.8%
+50|oracle2                           0.9770  0.600  0.977   0.28 |  80.8 |  91.2  91.6  87.4  68.4  73.4 | 0.761 | 95.9%
+50|oracle3                           0.9840  0.720  0.984   0.34 |  81.0 |  92.6  91.2  88.5  67.7  72.7 | 0.798 | 95.8%
+50|oracle4                           0.9848  0.735  0.985   0.38 |  80.5 |  90.6  92.4  88.5  68.4  71.7 | 0.834 | 95.0%
+50|persist|r16                            -      -      -      - |  80.5 |  92.2  92.4  86.6  67.1  72.1 | 0.768 | 95.2%
+50|loglin|r16                             -      -      -      - |  81.5 |  92.4  92.4  88.5  68.2  73.8 | 0.751 | 96.5%
+50|p3.k0.global|r16                       -      -      -      - |  80.4 |  92.4  90.4  87.4  67.5  71.9 | 0.793 | 95.3%
+50|decay-lin|r16                          -      -      -      - |  81.3 |  92.2  92.8  88.9  67.9  73.4 | 0.748 | 96.5%
+50|oracle4|r16                            -      -      -      - |  80.7 |  91.0  92.0  87.7  68.8  72.3 | 0.791 | 95.3%
+the real G50                         1.0000  1.000  1.000 |  83.2 |  93.4  94.4  90.5  70.5  75.4 | 0.683
+
+=== G50 predicted from G3, G6, G12 only (two doublings ahead, the same distance as 50 -> 200; skill is against 'G50 = G12')
+(noise: noise energy left in the predicted matrix / its signal energy; a plain mean of ~200 LoRAs has 0.23. Rows marked r16 keep the top
+ 16 input-side directions per module; their cosine and skill are not shown because the even-odd estimate is biased for them.)
+prediction                           cosine  skill   size  noise | accuracy | add sub+ sub- mul div | loss | same right/wrong as the real G
+h50|roll|persist                     0.8716  0.000  0.540   0.23 |  77.8 |  89.8  90.0  84.2  65.6  67.8 | 0.885 | 91.8%
+h50|roll|loglin                      0.9024  0.461  0.958   0.30 |  78.0 |  88.1  86.5  83.8  65.4  72.3 | 0.920 | 91.8%
+h50|roll|logquad                     0.9104  0.211  1.234   0.48 |  67.8 |  72.3  69.7  73.1  59.4  67.2 | 1.681 | 81.3%
+h50|roll|p1.k0.global                0.8716  0.164  1.101   0.23 |  72.8 |  84.4  78.9  75.1  61.8  67.2 | 1.155 | 87.1%
+h50|roll|p2.k0.global                0.9008 -0.134  1.357   0.38 |  64.2 |  72.1  52.2  63.6  59.4  66.9 | 1.443 | 78.0%
+h50|direct|p1.k16.module.lam0        0.9678  0.813  1.014 110.60 |  18.9 |  22.5   7.2  17.0  12.6  27.9 | 6.229 | 35.8%
+h50|direct|p1.k0.global              0.8716  0.228  1.045   0.23 |  73.9 |  85.2  82.1  76.3  61.8  68.4 | 1.100 | 88.4%
+h50|direct|p2.k0.global              0.9038  0.220  1.204   0.36 |  70.7 |  81.4  64.5  73.1  62.6  69.0 | 1.172 | 84.1%
+the real G50                         1.0000  1.000  1.000 |  83.2 |  93.4  94.4  90.5  70.5  75.4 | 0.683
+
+=== Predicted G100 (not trained)
+(noise: noise energy left in the predicted matrix / its signal energy; a plain mean of ~200 LoRAs has 0.23. Rows marked r16 keep the top
+ 16 input-side directions per module; their cosine and skill are not shown because the even-odd estimate is biased for them.)
+prediction                           size/G50 cos(G50) noise | accuracy | add sub+ sub- mul div | loss
+100|p3.k0.type.lam1                    1.142   0.9285  0.26 |  81.0 |  92.4  92.0  90.1  67.1  72.7 | 0.798
+100|p2.k0.global                       1.246   0.9563  0.23 |  82.5 |  92.4  92.4  91.7  69.9  74.6 | 0.710
+100|loglin                             1.268   0.9836  0.23 |  82.9 |  92.8  92.4  92.1  70.7  75.0 | 0.690
+
+=== G200 predicted from G3 .. G50 vs the trained G200 (skill is against 'G200 = G50')
+(noise: noise energy left in the predicted matrix / its signal energy; a plain mean of ~200 LoRAs has 0.23. Rows marked r16 keep the top
+ 16 input-side directions per module; their cosine and skill are not shown because the even-odd estimate is biased for them.)
+prediction                           cosine  skill   size  noise | accuracy | add sub+ sub- mul div | loss | same right/wrong as the real G
+200|roll|persist                     0.8357  0.000  0.600   0.23 |  83.2 |  93.4  94.4  90.5  70.5  75.4 | 0.683 | 96.0%
+200|roll|loglin                      0.8483  0.192  0.939   0.23 |  82.0 |  91.6  91.2  91.7  69.0  74.8 | 0.737 | 93.8%
+200|roll|logquad                     0.7772 -0.368  1.081   0.30 |  70.8 |  83.2  88.0  70.4  57.5  62.2 | 1.457 | 83.0%
+200|roll|p1.k0.global                0.8357 -0.049  1.106   0.23 |  81.2 |  91.4  90.8  92.1  68.2  72.9 | 0.785 | 92.9%
+200|roll|p2.k0.global                0.7827 -0.136  0.917   0.24 |  77.8 |  88.7  89.2  85.8  63.9  70.0 | 0.995 | 89.6%
+200|roll|p3.k0.global                0.7545 -0.207  0.741   0.51 |  59.8 |  73.0  78.9  45.1  50.4  53.1 | 2.817 | 72.1%
+200|roll|p3.k0.type.lam1             0.7531 -0.213  0.739   0.51 |  59.9 |  73.0  79.3  45.5  50.4  53.1 | 3.042 | 72.2%
+200|roll|p3.k1.global                0.7044 -0.417  0.748   0.49 |  64.3 |  84.2  88.0  22.1  58.3  59.3 | 3.477 | 77.0%
+200|decay-lin                        0.8477  0.123  0.670   0.23 |  83.2 |  93.2  93.6  91.7  70.7  75.2 | 0.680 | 95.5%
+200|decay-geo                        0.8512  0.180  0.720   0.23 |  82.7 |  92.6  92.4  91.7  70.7  74.6 | 0.684 | 94.9%
+200|direct|p1.k16.module.lam0        0.8233 -0.224  1.162   0.23 |  81.0 |  91.6  90.8  92.5  67.5  72.5 | 0.791 | 93.0%
+200|direct|p1.k0.global              0.8357 -0.014  1.081   0.23 |  81.2 |  91.6  90.8  92.1  67.9  73.1 | 0.778 | 93.0%
+200|direct|p2.k0.global              0.8255  0.060  0.956   0.24 |  80.5 |  90.0  92.0  90.1  67.7  72.3 | 0.823 | 92.4%
+200|direct|p3.k0.global              0.7987 -0.015  0.786   0.36 |  72.2 |  83.8  88.0  79.1  58.3  62.2 | 1.345 | 84.0%
+200|roll|persist|r16                      -      -      -      - |  83.0 |  93.8  93.2  88.9  70.7  75.6 | 0.698 | 95.7%
+200|roll|loglin|r16                       -      -      -      - |  82.5 |  92.4  92.4  91.7  69.7  74.8 | 0.721 | 94.5%
+200|roll|p3.k0.global|r16                 -      -      -      - |  61.7 |  75.8  80.9  45.1  52.1  55.0 | 2.541 | 73.9%
+200|decay-lin|r16                         -      -      -      - |  83.0 |  93.8  92.8  90.5  70.5  75.0 | 0.689 | 95.7%
+200|decay-geo|r16                         -      -      -      - |  83.0 |  93.6  93.2  90.9  70.5  75.2 | 0.689 | 95.8%
+200|direct|p2.k0.global|r16               -      -      -      - |  81.3 |  91.8  91.6  90.5  67.9  73.6 | 0.784 | 93.2%
+200|oracle1                          0.8357  0.155  0.836   0.23 |  82.8 |  92.6  93.6  92.1  70.1  74.6 | 0.714 | 94.5%
+200|oracle1|r16                           -      -      -      - |  82.7 |  93.2  93.6  91.7  69.9  74.0 | 0.712 | 95.2%
+200|oracle2                          0.8525  0.234  0.852   0.23 |  82.8 |  92.4  92.0  92.9  69.9  75.6 | 0.703 | 94.8%
+200|oracle2|r16                           -      -      -      - |  82.8 |  92.4  92.0  92.5  70.7  75.0 | 0.699 | 94.9%
+200|oracle3                          0.8688  0.313  0.869   0.26 |  78.8 |  90.4  88.4  85.8  66.2  70.3 | 0.893 | 90.8%
+200|oracle3|r16                           -      -      -      - |  79.7 |  91.8  89.6  88.1  66.5  70.7 | 0.847 | 91.8%
+200|oracle5                          0.8699  0.318  0.870   0.29 |  77.8 |  90.4  88.4  87.4  63.2  68.8 | 0.964 | 89.2%
+200|oracle5|r16                           -      -      -      - |  78.2 |  89.8  88.0  85.4  65.4  70.0 | 0.901 | 89.6%
+200|oracle-trend                     0.8519  0.231  0.834   0.23 |  82.8 |  92.6  92.0  92.9  69.7  75.4 | 0.706 | 94.7%
+the real G200                        1.0000  1.000  1.000 |  85.3 |  95.1  96.0  92.5  70.9  79.8 | 0.553
+
+=== Noise controls: a measured G plus lam x (even-seed mean - odd-seed mean) / 2, i.e. the same G with (1 + lam^2) times its noise
+model                                noise | accuracy | add sub+ sub- mul div | loss
+noise|G25|lam2                        1.16 |  81.3 |  92.2  92.8  87.7  67.9  74.0 | 0.749
+noise|G25|lam3                        2.31 |  81.3 |  92.4  92.8  88.1  67.9  73.6 | 0.752
+noise|G25|lam5                        6.03 |  81.3 |  92.6  91.6  88.1  67.9  74.0 | 0.761
+noise|G25|lam8                       15.08 |  80.5 |  92.2  90.8  86.2  67.3  73.1 | 0.779
+noise|G50|lam2                        1.13 |  83.2 |  93.6  94.0  90.5  71.2  75.2 | 0.685
+noise|G50|lam3                        2.25 |  83.2 |  93.8  94.0  90.1  70.9  75.2 | 0.687
+noise|G50|lam5                        5.88 |  83.0 |  93.4  94.0  88.9  71.2  75.4 | 0.691
+noise|G50|lam8                       14.71 |  82.3 |  92.8  94.0  89.3  70.1  74.0 | 0.701
+noise|G200|lam2                       0.87 |  85.2 |  94.9  96.4  92.5  70.7  79.7 | 0.554
+noise|G200|lam3                       1.75 |  85.0 |  94.7  96.4  92.1  70.3  79.8 | 0.556
+noise|G200|lam5                       4.55 |  85.0 |  95.1  96.0  91.7  70.3  79.5 | 0.559
+
+=== Diagnostics that use the target itself: the newest earlier G plus only the part of the real step that the trend / the span of the earlier G's does not explain
+diag50|G25+resid-trend               |  82.2 |  93.6  94.4  87.7  69.0  74.0 | 0.724
+diag50|G25+resid-oracle4             |  79.0 |  88.7  90.8  87.0  66.7  70.9 | 0.900
+diag200|G50+resid-oracle5            |  80.5 |  91.0  91.2  85.8  67.3  74.0 | 0.932
+diag200|G50+resid-trend              |  84.5 |  94.9  94.4  91.3  69.7  79.5 | 0.613
+line200|t0.25                        |  83.8 |  94.1  94.4  91.3  70.7  76.4 | 0.640
+line200|t0.5                         |  84.4 |  94.9  95.2  92.1  71.2  76.9 | 0.605
+line200|t0.75                        |  84.6 |  94.9  96.4  92.5  70.7  77.3 | 0.575
+line200|t1.5                         |  85.5 |  95.5  94.8  92.9  70.3  81.2 | 0.539
+size200|G200 at the size of G50      |  83.5 |  94.5  93.2  89.3  70.5  76.9 | 0.634
+size200|G50 at the size of G200      |  81.8 |  92.0  92.4  92.5  68.4  73.6 | 0.754
+
+G200 cut to rank 16 per module:  84.6 |  95.1  94.8  91.7  70.5  78.5 | 0.586
+
+=== After the fact: the best any fixed combination of G3..G50 could have done for G200 (fitted on G200 itself)
+  newest 1 G's: weights (oldest first) [1.39] cosine 0.8357 skill 0.155
+  newest 2 G's: weights (oldest first) [-1.22, 2.31] cosine 0.8525 skill 0.234
+  newest 3 G's: weights (oldest first) [2.71, -4.1, 3.21] cosine 0.8688 skill 0.313
+  newest 4 G's: weights (oldest first) [0.18, 2.46, -3.98, 3.18] cosine 0.8689 skill 0.313
+  newest 5 G's: weights (oldest first) [2.22, -3.06, 4.18, -4.47, 3.27] cosine 0.8699 skill 0.318
+
+Per layer type: cosine(G50, G200), size ratio, and cosine of the primary prediction with G200
+  q     cos(G50,G200) 0.8142 size G200/G50 1.855 | prediction: cos 0.8525 size 0.843
+  k     cos(G50,G200) 0.8208 size G200/G50 1.933 | prediction: cos 0.8638 size 0.851
+  v     cos(G50,G200) 0.7648 size G200/G50 1.848 | prediction: cos 0.8262 size 0.878
+  o     cos(G50,G200) 0.7973 size G200/G50 1.832 | prediction: cos 0.8556 size 0.894
+  gate  cos(G50,G200) 0.8551 size G200/G50 1.616 | prediction: cos 0.8602 size 0.944
+  up    cos(G50,G200) 0.8556 size G200/G50 1.621 | prediction: cos 0.8646 size 0.940
+  down  cos(G50,G200) 0.7820 size G200/G50 1.694 | prediction: cos 0.7806 size 1.012
+
+=== Question set 'hard' (4625 questions): accuracy in %; pred:loglin is the prediction chosen before G200 existed
+                                           base           G3           G6          G12          G25          G50         G200 pred:persist  pred:loglin pred:decay-l pred:oracle2 pred:oracle5 pred:oracle-
+all                                        10.7         13.5         22.3         31.0         37.1         39.6         42.0         39.6         36.6         39.7         37.4         32.3         38.1
+loss (teacher forced)                    14.377        9.445        6.037        4.531        3.749        3.492        3.393        3.492        3.844        3.491        3.735        4.799        3.652
+-- by operation
+add                                        15.5         26.0         37.1         43.6         47.0         48.5         50.6         48.5         44.5         48.4         46.4         39.1         47.2
+sub_pos                                    17.3         18.8         26.3         38.9         49.2         53.8         53.5         53.8         49.1         53.2         50.0         45.3         50.7
+sub_neg                                     1.7          0.5         15.0         27.5         35.4         38.5         42.9         38.5         35.9         39.6         36.3         31.3         37.2
+mul                                        14.7         16.0         17.6         19.2         20.6         21.4         22.7         21.4         20.3         21.6         20.8         16.0         20.6
+div                                         3.8          5.4          7.2         10.0         13.2         13.8         19.2         13.8         13.2         12.8         13.4         10.8         14.0
+-- by suite
+in_range_hard                              15.0         18.8         23.0         27.3         30.2         32.6         38.9         32.6         31.3         32.3         31.2         32.9         31.6
+longer                                      9.9         13.4         23.2         36.3         42.7         44.0         43.7         44.0         40.2         43.4         41.2         30.8         41.9
+longer_hard                                 1.3          1.1          3.4          6.2         14.2         19.5         24.3         19.5         16.0         21.6         16.8         17.6         18.4
+new_form                                   16.8         17.2         40.6         44.8         54.8         59.6         63.0         59.6         57.0         61.4         59.4         56.2         59.4
+-- by level
+2d-5d borrow-chain                          0.0          0.0          7.2         11.2         12.8         13.6         19.2         13.6         16.0         15.2         16.0         22.4         16.0
+3 operands + (3d)                          38.4         50.4         51.2         48.0         55.2         61.6         67.2         61.6         58.4         64.8         60.0         52.0         60.8
+3 operands +- (3d)                          0.0          0.8          0.8          2.4          6.4          8.8         12.8          8.8          7.2         11.2         10.4         11.2          9.6
+3d quotient /3d                             5.6          8.0         10.4         15.2         24.8         24.8         36.8         24.8         20.0         21.6         20.8         19.2         22.4
+3d*3d                                       0.8          2.4          3.2          1.6          1.6          2.4          3.2          2.4          2.4          2.4          2.4          1.6          2.4
+3d+8d                                       1.6          0.0          2.4          2.4          2.4          4.0          2.4          4.0          8.8          5.6          6.4          0.8          7.2
+4d quotient /2d                             4.8          7.2          8.0         11.2         13.6         16.0         20.8         16.0         16.0         15.2         16.0         12.8         16.8
+4d quotient /3d                             1.6          0.8          0.8          0.8          1.6          1.6          4.8          1.6          2.4          1.6          2.4          1.6          2.4
+4d*1d                                      67.2         65.6         68.8         78.4         84.8         86.4         88.0         86.4         84.0         87.2         85.6         69.6         84.8
+4d*2d                                       5.6         10.4         14.4         13.6         15.2         16.0         17.6         16.0         13.6         16.0         14.4          5.6         14.4
+4d*3d                                       0.0          1.6          1.6          1.6          1.6          2.4          4.8          2.4          1.6          2.4          1.6          3.2          1.6
+4d*4d                                       0.0          0.0          0.0          0.8          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0
+4d-7d                                       0.0          0.0          7.2         13.6         26.4         26.4         25.6         26.4         30.4         28.8         28.8          7.2         30.4
+5d quotient /2d                             3.2          5.6          9.6         12.8         12.8         12.8         14.4         12.8         14.4         12.8         14.4          9.6         14.4
+5d+5d carry-chain                          43.2         68.0         65.6         56.8         31.2         29.6         38.4         29.6         31.2         28.8         30.4         53.6         29.6
+5d-2d borrow-chain                         20.8         39.2         40.8         41.6         23.2         26.4         33.6         26.4         37.6         28.0         33.6         48.8         34.4
+5d-5d borrow-chain neg                      0.0          0.8         24.8         30.4         35.2         39.2         63.2         39.2         33.6         36.0         36.0         54.4         33.6
+5d-5d borrow-chain pos                     23.2         25.6         29.6         44.8         66.4         67.2         68.8         67.2         55.2         67.2         57.6         69.6         57.6
+5d-5d cancel neg                            0.0          0.0          4.8         16.0         24.0         24.8         36.8         24.8         23.2         26.4         23.2          5.6         24.8
+5d-5d cancel pos                           42.4         26.4         23.2         32.0         64.0         74.4         66.4         74.4         66.4         71.2         65.6         27.2         69.6
+6d+6d                                      20.0         56.8         78.4         77.6         80.8         86.4         88.0         86.4         86.4         84.8         84.8         78.4         84.0
+6d-6d neg                                   0.0          0.0         22.4         59.2         72.0         76.0         79.2         76.0         75.2         77.6         75.2         66.4         75.2
+6d-6d pos                                  23.2         26.4         54.4         70.4         80.8         86.4         86.4         86.4         80.0         85.6         80.8         68.0         80.0
+7d+7d                                      10.4         21.6         47.2         68.8         72.8         67.2         69.6         67.2         60.0         66.4         67.2         40.0         68.0
+7d-4d                                       9.6         29.6         31.2         52.0         57.6         60.8         58.4         60.8         56.0         59.2         56.8         53.6         55.2
+7d-7d neg                                   0.0          0.0          8.8         44.8         62.4         68.0         54.4         68.0         50.4         62.4         52.0         36.0         55.2
+7d-7d pos                                  12.8          4.8         28.8         60.8         68.0         76.0         72.0         76.0         67.2         73.6         69.6         60.0         70.4
+8d+8d                                       3.2          6.4         16.0         42.4         55.2         48.0         44.0         48.0         32.0         42.4         36.8         14.4         39.2
+8d+8d carry-chain                           1.6          0.8         11.2         16.0         20.8         25.6         28.0         25.6         19.2         28.8         20.0          8.0         24.0
+8d-8d borrow-chain neg                      0.0          0.0          0.8          3.2         14.4         28.8         43.2         28.8         24.8         34.4         24.8         29.6         27.2
+8d-8d borrow-chain pos                      4.0          4.0          4.8         11.2         36.0         43.2         50.4         43.2         36.0         44.8         39.2         49.6         40.8
+8d-8d cancel neg                            0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.0
+8d-8d cancel pos                            0.8          0.8          0.0          0.8          0.0          0.0          0.0          0.0          0.0          0.0          0.0          0.8          0.0
+8d-8d neg                                   0.0          0.0          6.4         27.2         32.0         29.6         24.8         29.6         24.8         33.6         25.6         10.4         28.8
+8d-8d pos                                  24.0         17.6         31.2         48.0         59.2         63.2         59.2         63.2         56.8         62.4         60.0         41.6         61.6
+neg first operand + (4d)                   11.2         12.8         37.6         50.4         71.2         77.6         77.6         77.6         70.4         76.0         74.4         74.4         75.2
+neg first operand - (4d)                   17.6          4.8         72.8         78.4         86.4         90.4         94.4         90.4         92.0         93.6         92.8         87.2         92.0
+pred:persist vs trained G200: same right/wrong on 89.3% of questions; only the prediction right 193, only G200 right 304
+pred:loglin vs trained G200: same right/wrong on 87.9% of questions; only the prediction right 154, only G200 right 405
+pred:decay-lin vs trained G200: same right/wrong on 90.0% of questions; only the prediction right 177, only G200 right 285
+pred:oracle2 vs trained G200: same right/wrong on 88.9% of questions; only the prediction right 151, only G200 right 362
+pred:oracle5 vs trained G200: same right/wrong on 81.6% of questions; only the prediction right 200, only G200 right 650
+pred:oracle-trend vs trained G200: same right/wrong on 89.1% of questions; only the prediction right 162, only G200 right 343
+G50 vs trained G200: same on 89.3%; only G50 right 193, only G200 right 304
+G200|half0                         42.2  loss 3.370
+G200|half1                         41.9  loss 3.419
+G200|r16                           42.3  loss 3.488
+noise|G200|lam2                    42.4  loss 3.348
+noise|G200|lam3                    42.4  loss 3.329
+noise|G200|lam5                    42.7  loss 3.297
+
+=== Question set 'hard_extra' (1000 questions): accuracy in %; pred:loglin is the prediction chosen before G200 existed
+                                           base           G3           G6          G12          G25          G50         G200 pred:persist  pred:loglin pred:decay-l pred:oracle2 pred:oracle5 pred:oracle-
+all                                        20.3         20.7         23.9         28.1         32.8         34.9         40.9         34.9         35.2         35.0         36.0         23.3         36.1
+loss (teacher forced)                     7.642        6.151        4.921        4.345        4.171        3.971        3.761        3.971        4.206        3.942        4.104        4.952        4.043
+-- by operation
+add                                         4.0          2.4          8.0         13.6         20.8         24.8         35.2         24.8         40.0         25.6         37.6         15.2         38.4
+sub_pos                                    12.8          3.2          2.4          5.6         12.0         16.8         16.0         16.8         13.6         17.6         16.0          0.0         16.0
+sub_neg                                     0.0          0.0          0.0          0.0          0.0          0.0          0.8          0.0          0.0          0.8          0.0          0.0          0.0
+mul                                        27.2         29.3         33.3         38.9         41.3         42.9         44.5         42.9         41.3         43.2         42.7         29.3         42.4
+div                                        32.0         36.0         40.4         44.4         52.8         54.4         70.8         54.4         52.0         53.2         53.2         41.6         53.6
+-- by suite
+in_range_hard                              14.7         16.5         18.9         22.7         26.9         28.0         38.4         28.0         26.9         28.3         27.5         19.5         28.3
+longer                                     35.2         37.6         44.0         50.4         56.5         59.5         65.1         59.5         62.4         58.9         63.2         42.7         62.7
+longer_hard                                 6.4          1.6          1.2          2.8          6.0          8.4          8.4          8.4          6.8          9.2          8.0          0.0          8.0
+-- by level
+2d quotient /3d                            51.2         56.8         60.8         68.8         76.8         80.0         86.4         80.0         76.0         77.6         78.4         56.8         77.6
+2d*3d                                      18.4         18.4         20.8         26.4         27.2         31.2         33.6         31.2         30.4         31.2         30.4         16.8         30.4
+3d quotient /2d                            12.8         15.2         20.0         20.0         28.8         28.8         55.2         28.8         28.0         28.8         28.0         26.4         29.6
+3d*2d                                      12.8         16.0         16.0         21.6         24.8         24.0         26.4         24.0         22.4         24.8         24.0         15.2         24.8
+5d*1d                                      50.4         53.6         63.2         68.8         72.0         73.6         73.6         73.6         71.2         73.6         73.6         56.0         72.0
+5d+7d                                       4.0          2.4          8.0         13.6         20.8         24.8         35.2         24.8         40.0         25.6         37.6         15.2         38.4
+6d-6d cancel neg                            0.0          0.0          0.0          0.0          0.0          0.0          0.8          0.0          0.0          0.8          0.0          0.0          0.0
+6d-6d cancel pos                           12.8          3.2          2.4          5.6         12.0         16.8         16.0         16.8         13.6         17.6         16.0          0.0         16.0
+pred:persist vs trained G200: same right/wrong on 89.8% of questions; only the prediction right 21, only G200 right 81
+pred:loglin vs trained G200: same right/wrong on 86.3% of questions; only the prediction right 40, only G200 right 97
+pred:decay-lin vs trained G200: same right/wrong on 90.1% of questions; only the prediction right 20, only G200 right 79
+pred:oracle2 vs trained G200: same right/wrong on 87.7% of questions; only the prediction right 37, only G200 right 86
+pred:oracle5 vs trained G200: same right/wrong on 78.4% of questions; only the prediction right 20, only G200 right 196
+pred:oracle-trend vs trained G200: same right/wrong on 87.4% of questions; only the prediction right 39, only G200 right 87
+G50 vs trained G200: same on 89.8%; only G50 right 21, only G200 right 81
+G200|half0                         40.7  loss 3.702
+G200|half1                         40.9  loss 3.820
+G200|r16                           39.0  loss 4.130
+noise|G200|lam2                    40.8  loss 3.643
+noise|G200|lam3                    40.8  loss 3.585
+noise|G200|lam5                    40.8  loss 3.471
+
+=== Question set 'test' (1600 questions): accuracy in %; pred:loglin is the prediction chosen before G200 existed
+                                           base           G3           G6          G12          G25          G50         G200 pred:persist  pred:loglin pred:decay-l pred:oracle2 pred:oracle5 pred:oracle-
+all                                        50.8         56.2         67.6         70.4         74.1         75.0         78.5         75.0         74.9         75.3         75.3         69.9         75.3
+loss (teacher forced)                     4.692        2.479        1.511        1.324        1.147        1.075        0.922        1.075        1.122        1.066        1.084        1.404        1.087
+-- by operation
+add                                        74.8         88.0         88.5         89.8         93.5         94.0         95.5         94.0         95.0         94.2         94.5         92.0         95.0
+sub_pos                                    77.7         86.7         90.5         92.4         95.7         96.2         96.7         96.2         94.3         96.2         94.3         91.9         94.3
+sub_neg                                     3.7          1.6         82.0         86.8         91.5         92.1         93.7         92.1         93.1         92.1         91.5         89.9         91.5
+mul                                        44.2         44.5         48.2         50.2         50.5         51.5         55.5         51.5         51.5         52.8         52.8         46.8         52.2
+div                                        41.5         46.0         47.0         51.7         58.5         60.2         67.8         60.2         59.5         60.0         61.0         50.0         61.0
+-- by level
+2d quotient /1d                            91.0         99.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0         99.0        100.0
+2d quotient /2d                            61.0         64.0         65.0         76.0         88.0         89.0         96.0         89.0         86.0         89.0         89.0         71.0         89.0
+2d*1d                                      94.0         95.0         98.0         99.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0         98.0        100.0
+2d*2d                                      66.0         57.0         66.0         73.0         71.0         74.0         81.0         74.0         71.0         74.0         74.0         60.0         73.0
+2d+2d                                      97.0         98.0         98.0         98.0         99.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0
+2d-2d                                      54.0         55.0         97.0         99.0        100.0        100.0        100.0        100.0        100.0        100.0        100.0         98.0        100.0
+3d quotient /2d                            10.0         12.0         14.0         23.0         33.0         37.0         55.0         37.0         38.0         37.0         40.0         20.0         40.0
+3d*2d                                      16.0         23.0         24.0         24.0         26.0         28.0         32.0         28.0         29.0         30.0         31.0         23.0         30.0
+3d*3d                                       1.0          3.0          5.0          5.0          5.0          4.0          9.0          4.0          6.0          7.0          6.0          6.0          6.0
+3d+3d                                      86.0         91.0         94.0         93.0         97.0         97.0         97.0         97.0         97.0         97.0         97.0         96.0         97.0
+3d-3d                                      48.0         42.0         91.0         95.0         97.0         98.0         97.0         98.0         98.0         98.0         98.0         93.0         98.0
+4d quotient /2d                             4.0          9.0          9.0          8.0         13.0         15.0         20.0         15.0         14.0         14.0         15.0         10.0         15.0
+4d+4d                                      71.0         85.0         87.0         90.0         92.0         92.0         95.0         92.0         94.0         92.0         92.0         95.0         94.0
+4d-4d                                      48.0         51.0         84.0         88.0         93.0         96.0         96.0         96.0         96.0         96.0         96.0         93.0         96.0
+5d+5d                                      45.0         78.0         75.0         78.0         86.0         87.0         90.0         87.0         89.0         88.0         89.0         77.0         89.0
+5d-5d                                      21.0         38.0         74.0         77.0         85.0         83.0         88.0         83.0         81.0         83.0         78.0         80.0         78.0
+pred:persist vs trained G200: same right/wrong on 94.6% of questions; only the prediction right 15, only G200 right 71
+pred:loglin vs trained G200: same right/wrong on 93.9% of questions; only the prediction right 20, only G200 right 77
+pred:decay-lin vs trained G200: same right/wrong on 95.2% of questions; only the prediction right 13, only G200 right 64
+pred:oracle2 vs trained G200: same right/wrong on 94.4% of questions; only the prediction right 19, only G200 right 70
+pred:oracle5 vs trained G200: same right/wrong on 89.6% of questions; only the prediction right 15, only G200 right 152
+pred:oracle-trend vs trained G200: same right/wrong on 94.8% of questions; only the prediction right 16, only G200 right 67
+G50 vs trained G200: same on 94.6%; only G50 right 15, only G200 right 71
+G200|half0                         78.6  loss 0.922
+G200|half1                         78.7  loss 0.922
+G200|r16                           77.2  loss 0.955
+noise|G200|lam2                    78.4  loss 0.923
+noise|G200|lam3                    78.4  loss 0.924
+noise|G200|lam5                    78.2  loss 0.927
+
+=== Question set 'ood' (400 questions): accuracy in %; pred:loglin is the prediction chosen before G200 existed
+                                           base           G3           G6          G12          G25          G50         G200 pred:persist  pred:loglin pred:decay-l pred:oracle2 pred:oracle5 pred:oracle-
+all                                         9.2         17.8         27.8         38.2         41.0         43.2         44.5         43.2         41.8         44.0         42.0         36.8         42.0
+loss (teacher forced)                    12.304        8.225        5.601        4.680        4.257        4.048        3.676        4.048        4.070        3.993        3.994        4.742        3.995
+-- by operation
+add                                        23.0         51.0         69.0         73.0         73.0         80.0         82.0         80.0         82.0         81.0         78.0         75.0         79.0
+sub_pos                                    27.1         33.3         52.1         70.8         81.2         89.6         85.4         89.6         83.3         89.6         89.6         66.7         89.6
+sub_neg                                     0.0          0.0         21.2         71.2         80.8         76.9         84.6         76.9         69.2         80.8         73.1         59.6         73.1
+mul                                         0.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0
+div                                         1.0          3.0          5.0          8.0          9.0          9.0         10.0          9.0          8.0          9.0          8.0          8.0          7.0
+-- by level
+4d*3d                                       0.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0          1.0
+5d quotient /2d                             1.0          3.0          5.0          8.0          9.0          9.0         10.0          9.0          8.0          9.0          8.0          8.0          7.0
+6d+6d                                      23.0         51.0         69.0         73.0         73.0         80.0         82.0         80.0         82.0         81.0         78.0         75.0         79.0
+6d-6d                                      13.0         16.0         36.0         71.0         81.0         83.0         85.0         83.0         76.0         85.0         81.0         63.0         81.0
+pred:persist vs trained G200: same right/wrong on 95.8% of questions; only the prediction right 6, only G200 right 11
+pred:loglin vs trained G200: same right/wrong on 92.2% of questions; only the prediction right 10, only G200 right 21
+pred:decay-lin vs trained G200: same right/wrong on 96.0% of questions; only the prediction right 7, only G200 right 9
+pred:oracle2 vs trained G200: same right/wrong on 94.0% of questions; only the prediction right 7, only G200 right 17
+pred:oracle5 vs trained G200: same right/wrong on 88.2% of questions; only the prediction right 8, only G200 right 39
+pred:oracle-trend vs trained G200: same right/wrong on 94.5% of questions; only the prediction right 6, only G200 right 16
+G50 vs trained G200: same on 95.8%; only G50 right 6, only G200 right 11
+G200|half0                         44.0  loss 3.680
+G200|half1                         44.5  loss 3.674
+G200|r16                           43.2  loss 3.794
+noise|G200|lam2                    44.0  loss 3.684
+noise|G200|lam3                    44.0  loss 3.689
+noise|G200|lam5                    43.8  loss 3.704

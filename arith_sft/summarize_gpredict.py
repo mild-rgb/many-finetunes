@@ -75,7 +75,7 @@ for k, v in ps.items():
     if k.startswith("noise|"): print(f"{k:36s} {(sum(v['raw']) - sum(v['pp'])) / sum(v['pp']):5.2f} | {accline(k)}")
 print("\n=== Diagnostics that use the target itself: the newest earlier G plus only the part of the real step that the trend / the span of the earlier G's does not explain")
 for k in ps:
-    if k.startswith("diag"): print(f"{k:36s} | {accline(k)}")
+    if k.startswith(("diag", "line200", "size200")): print(f"{k:36s} | {accline(k)}")
 if "G200|r16" in res: print(f"\nG200 cut to rank 16 per module: {accline('G200|r16')}")
 if has200:
     print("\n=== After the fact: the best any fixed combination of G3..G50 could have done for G200 (fitted on G200 itself)")
@@ -94,3 +94,35 @@ if has200:
             pp = np.array(ps[k]["pp"])[ix].sum(); pt = np.array(ps[k]["pg"]["200"])[ix].sum()
             s += f" | prediction: cos {pt / np.sqrt(pp * T[i200, i200]):.4f} size {np.sqrt(pp / T[i200, i200]):.3f}"
         print(s)
+
+# other question sets: python summarize_gpredict.py DIR NAME=DIR2 ... (DIR2 = gpredict/evalset_NAME downloaded from the HF repo)
+SHOW = ["base"] + [f"G{s}" for s in steps]
+def evalset(name, d):
+    rs = {}
+    for l in open(f"{d}/results.jsonl"):
+        r = json.loads(l); rs[r["key"]] = r
+    fit = json.load(open(f"{D}/fit.json")); prim = fit.get("primary200")
+    cols = [k for k in SHOW if k in rs] + [k for k in rs if k.startswith("200|") and "r16" not in k and
+            (k == prim or k in ("200|roll|persist", "200|decay-lin", "200|oracle2", "200|oracle5", "200|oracle-trend"))]
+    cols = list(dict.fromkeys(cols)); short = lambda k: ("pred:" + k.split("|")[-1]) if k.startswith("200|") else k
+    n = rs[cols[0]]["n"]; b = lambda k: np.unpackbits(np.frombuffer(bytes.fromhex(rs[k]["bits"]), dtype=np.uint8))[:n].astype(bool)
+    print(f"\n=== Question set '{name}' ({n} questions): accuracy in %" + (f"; pred:{prim.split('|')[-1]} is the prediction chosen before G200 existed" if prim in rs else ""))
+    print(f"{'':34s} " + " ".join(f"{short(k)[:12]:>12s}" for k in cols))
+    print(f"{'all':34s} " + " ".join(f"{100 * rs[k]['acc']:12.1f}" for k in cols))
+    print(f"{'loss (teacher forced)':34s} " + " ".join(f"{rs[k]['nll']:12.3f}" for k in cols))
+    for fld, ttl in (("acc_g", "by operation"), ("acc_s", "by suite"), ("acc_l", "by level")):
+        ks = list(rs[cols[0]].get(fld, {}))
+        if not ks: continue
+        print(f"-- {ttl}")
+        for g in ks: print(f"{g[:34]:34s} " + " ".join(f"{100 * rs[k][fld].get(g, float('nan')):12.1f}" for k in cols))
+    if prim in rs and "G200" in rs:
+        for k in [c for c in cols if c.startswith("200|")]:
+            x, y = b(k), b("G200")
+            print(f"{short(k)} vs trained G200: same right/wrong on {100 * (x == y).mean():.1f}% of questions; only the prediction right {int((x & ~y).sum())}, only G200 right {int((~x & y).sum())}")
+        if "G50" in rs:
+            x, y = b("G50"), b("G200"); print(f"G50 vs trained G200: same on {100 * (x == y).mean():.1f}%; only G50 right {int((x & ~y).sum())}, only G200 right {int((~x & y).sum())}")
+    for k in rs:
+        if k.startswith("noise|G200") or k == "G200|r16" or k.startswith("G200|half"): print(f"{k:34s} {100 * rs[k]['acc']:.1f}  loss {rs[k]['nll']:.3f}")
+for a in sys.argv[2:]:
+    nm, d = a.split("=", 1)
+    if os.path.exists(f"{d}/results.jsonl"): evalset(nm, d)

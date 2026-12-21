@@ -1,0 +1,381 @@
+steps [3, 6, 12, 25, 50] | 168 modules | cosine(G25, G50) 0.9567, cosine(G12, G25) 0.9652
+
+One doubling ahead. val25: fitted on targets up to 12, scored on 25. test50: fitted on targets up to 25, scored on 50.
+configuration                val25 cos  skill  size   test50 cos  skill  size
+p3.k0.type.lam1                      -      -     -       0.9833  0.673  1.05
+p3.k0.type.lam0.1                    -      -     -       0.9833  0.673  1.05
+p3.k0.global                         -      -     -       0.9832  0.669  1.05
+p3.k0.layer.lam1                     -      -     -       0.9827  0.656  1.05
+p3.k0.module.lam1                    -      -     -       0.9824  0.653  1.05
+p3.k1.global                         -      -     -       0.9803  0.650  1.01
+p3.k0.type.lam0                      -      -     -       0.9819  0.649  1.04
+p3.k2.global                         -      -     -       0.9802  0.648  1.01
+p3.k4.global                         -      -     -       0.9801  0.646  1.01
+p3.k1.type.lam1                      -      -     -       0.9801  0.646  1.01
+p3.k16.global                        -      -     -       0.9801  0.646  1.01
+p3.k8.global                         -      -     -       0.9801  0.646  1.01
+p3.k1.type.lam0.1                    -      -     -       0.9800  0.645  1.01
+p3.k0.layer.lam0.1                   -      -     -       0.9822  0.644  1.05
+p3.k2.type.lam1                      -      -     -       0.9799  0.643  1.01
+p3.k2.type.lam0.1                    -      -     -       0.9798  0.642  1.01
+p3.k4.type.lam1                      -      -     -       0.9798  0.642  1.01
+p3.k8.type.lam1                      -      -     -       0.9798  0.641  1.01
+p3.k16.type.lam1                     -      -     -       0.9798  0.641  1.01
+p3.k4.type.lam0.1                    -      -     -       0.9797  0.639  1.01
+p3.k8.type.lam0.1                    -      -     -       0.9796  0.639  1.01
+p3.k16.type.lam0.1                   -      -     -       0.9796  0.638  1.01
+p3.k0.layer.lam0                     -      -     -       0.9817  0.638  1.05
+p3.k0.module.lam0.1                  -      -     -       0.9818  0.637  1.05
+p3.k1.layer.lam1                     -      -     -       0.9795  0.634  1.01
+p3.k2.layer.lam1                     -      -     -       0.9794  0.631  1.01
+p3.k4.layer.lam1                     -      -     -       0.9793  0.630  1.01
+p3.k8.layer.lam1                     -      -     -       0.9793  0.629  1.01
+p3.k16.layer.lam1                    -      -     -       0.9793  0.629  1.01
+p3.k1.layer.lam0.1                   -      -     -       0.9791  0.626  1.01
+p3.k2.layer.lam0.1                   -      -     -       0.9790  0.622  1.01
+p3.k4.layer.lam0.1                   -      -     -       0.9789  0.622  1.01
+p3.k8.layer.lam0.1                   -      -     -       0.9789  0.621  1.01
+p3.k16.layer.lam0.1                  -      -     -       0.9789  0.621  1.01
+p3.k1.module.lam1                    -      -     -       0.9785  0.615  1.01
+p3.k2.module.lam1                    -      -     -       0.9782  0.611  1.01
+p3.k4.module.lam1                    -      -     -       0.9781  0.609  1.01
+p3.k8.module.lam1                    -      -     -       0.9780  0.607  1.01
+p3.k16.module.lam1                   -      -     -       0.9780  0.606  1.01
+p3.k0.module.lam0                    -      -     -       0.9797  0.603  1.05
+p3.k1.module.lam0.1                  -      -     -       0.9774  0.594  1.02
+p3.k2.module.lam0.1                  -      -     -       0.9771  0.589  1.02
+p3.k4.module.lam0.1                  -      -     -       0.9769  0.586  1.02
+p3.k8.module.lam0.1                  -      -     -       0.9768  0.583  1.02
+p3.k16.module.lam0.1                 -      -     -       0.9766  0.580  1.02
+p3.k1.type.lam0                      -      -     -       0.9728  0.521  1.00
+p3.k2.type.lam0                      -      -     -       0.9726  0.518  1.00
+p3.k4.type.lam0                      -      -     -       0.9724  0.515  1.00
+p3.k8.type.lam0                      -      -     -       0.9723  0.513  1.00
+p3.k16.type.lam0                     -      -     -       0.9722  0.510  1.00
+loglin                          0.9817  0.744  0.95       0.9746  0.491  1.06
+logquad                         0.9863  0.780  1.06       0.9816  0.455  1.14
+p2.k16.type.lam0                0.9822  0.661  1.10       0.9781  0.417  1.13
+p2.k8.type.lam0                 0.9822  0.661  1.10       0.9780  0.416  1.13
+p2.k2.type.lam0                 0.9824  0.664  1.10       0.9780  0.416  1.13
+p2.k4.type.lam0                 0.9823  0.662  1.10       0.9780  0.416  1.13
+p2.k1.type.lam0                 0.9829  0.671  1.10       0.9781  0.416  1.13
+p2.k2.type.lam0.1               0.9824  0.660  1.10       0.9779  0.402  1.13
+p2.k16.type.lam0.1              0.9823  0.658  1.10       0.9780  0.402  1.13
+p2.k4.type.lam0.1               0.9823  0.658  1.10       0.9779  0.402  1.13
+p2.k8.type.lam0.1               0.9822  0.658  1.10       0.9779  0.402  1.13
+p2.k1.type.lam0.1               0.9830  0.669  1.10       0.9780  0.402  1.13
+p2.k16.type.lam1                0.9823  0.660  1.10       0.9778  0.397  1.13
+p2.k8.type.lam1                 0.9823  0.659  1.10       0.9778  0.396  1.13
+p2.k4.type.lam1                 0.9823  0.660  1.10       0.9778  0.396  1.13
+p2.k2.type.lam1                 0.9825  0.662  1.10       0.9778  0.396  1.13
+p2.k1.type.lam1                 0.9830  0.671  1.10       0.9778  0.395  1.14
+p2.k16.global                   0.9824  0.663  1.10       0.9777  0.391  1.14
+p2.k8.global                    0.9824  0.663  1.10       0.9776  0.391  1.14
+p2.k4.global                    0.9824  0.664  1.10       0.9776  0.391  1.14
+p2.k2.global                    0.9826  0.666  1.10       0.9776  0.390  1.14
+p2.k1.global                    0.9831  0.675  1.10       0.9777  0.390  1.14
+p2.k0.type.lam0                 0.9830  0.689  1.09       0.9774  0.384  1.14
+p3.k1.layer.lam0                     -      -     -       0.9661  0.381  1.03
+p2.k0.type.lam0.1               0.9834  0.696  1.09       0.9773  0.379  1.14
+p2.k16.layer.lam1               0.9825  0.662  1.10       0.9773  0.376  1.14
+p2.k8.layer.lam1                0.9824  0.661  1.10       0.9773  0.375  1.14
+p2.k4.layer.lam1                0.9825  0.662  1.10       0.9772  0.375  1.14
+p2.k2.layer.lam1                0.9827  0.664  1.10       0.9772  0.374  1.14
+p2.k0.type.lam1                 0.9836  0.702  1.09       0.9771  0.374  1.14
+p2.k1.layer.lam1                0.9832  0.673  1.10       0.9772  0.372  1.14
+p2.k16.module.lam1              0.9824  0.655  1.11       0.9772  0.370  1.14
+p2.k8.module.lam1               0.9823  0.654  1.11       0.9771  0.370  1.14
+p2.k4.module.lam1               0.9824  0.655  1.11       0.9771  0.370  1.14
+p2.k0.global                    0.9838  0.709  1.09       0.9770  0.370  1.14
+p2.k2.module.lam1               0.9825  0.657  1.11       0.9771  0.369  1.14
+p2.k1.module.lam1               0.9830  0.665  1.11       0.9771  0.368  1.14
+p2.k16.layer.lam0.1             0.9825  0.659  1.11       0.9771  0.365  1.14
+p2.k8.layer.lam0.1              0.9825  0.659  1.11       0.9770  0.364  1.14
+p2.k4.layer.lam0.1              0.9825  0.660  1.11       0.9769  0.363  1.14
+p2.k2.layer.lam0.1              0.9827  0.662  1.10       0.9769  0.363  1.14
+p2.k1.layer.lam0.1              0.9832  0.670  1.10       0.9769  0.361  1.14
+p2.k2.module.lam0.1             0.9824  0.652  1.11       0.9767  0.358  1.14
+p2.k4.module.lam0.1             0.9823  0.650  1.11       0.9767  0.357  1.14
+p2.k8.module.lam0.1             0.9822  0.648  1.11       0.9768  0.356  1.14
+p2.k1.module.lam0.1             0.9829  0.660  1.11       0.9768  0.356  1.14
+p2.k16.module.lam0.1            0.9822  0.648  1.11       0.9768  0.356  1.14
+p3.k2.layer.lam0                     -      -     -       0.9647  0.355  1.03
+p2.k0.layer.lam1                0.9840  0.708  1.09       0.9767  0.355  1.14
+p2.k1.module.lam0               0.9823  0.650  1.11       0.9754  0.352  1.13
+p2.k0.module.lam1               0.9838  0.700  1.09       0.9766  0.352  1.14
+p2.k2.module.lam0               0.9819  0.644  1.11       0.9753  0.351  1.13
+p2.k0.layer.lam0.1              0.9839  0.704  1.09       0.9765  0.346  1.14
+p2.k0.module.lam0               0.9824  0.665  1.10       0.9765  0.346  1.14
+p2.k0.module.lam0.1             0.9835  0.688  1.10       0.9765  0.344  1.14
+p2.k4.module.lam0               0.9436 -0.066  1.16       0.9750  0.344  1.13
+p2.k0.layer.lam0                0.9831  0.685  1.09       0.9764  0.341  1.14
+p2.k8.module.lam0               0.9433 -0.072  1.16       0.9749  0.341  1.13
+p2.k2.layer.lam0                0.9823  0.653  1.11       0.9760  0.338  1.14
+p2.k1.layer.lam0                0.9826  0.659  1.11       0.9761  0.338  1.14
+p2.k16.layer.lam0               0.9821  0.648  1.11       0.9761  0.337  1.14
+p2.k8.layer.lam0                0.9821  0.649  1.11       0.9760  0.337  1.14
+p2.k4.layer.lam0                0.9822  0.651  1.11       0.9760  0.337  1.14
+p2.k16.module.lam0              0.9430 -0.078  1.16       0.9748  0.336  1.13
+p3.k4.layer.lam0                     -      -     -       0.9549  0.154  1.04
+p1.k0.global                    0.9652  0.530  0.98       0.9567  0.027  1.12
+p1.k16.global                   0.9659  0.539  0.98       0.9568  0.009  1.12
+p1.k0.layer.lam1                0.9658  0.537  0.98       0.9564  0.007  1.12
+p1.k1.global                    0.9657  0.537  0.98       0.9565  0.006  1.12
+p1.k8.global                    0.9658  0.537  0.98       0.9566  0.006  1.12
+p1.k4.global                    0.9658  0.537  0.98       0.9565  0.005  1.12
+p1.k2.global                    0.9658  0.537  0.98       0.9565  0.005  1.12
+p1.k0.type.lam1                 0.9664  0.544  0.99       0.9569  0.004  1.13
+persist                         0.9652  0.000  0.69       0.9567  0.000  0.79
+p1.k1.layer.lam1                0.9663  0.544  0.99       0.9563 -0.016  1.13
+p1.k16.layer.lam1               0.9664  0.544  0.99       0.9567 -0.016  1.13
+p1.k0.module.lam1               0.9670  0.551  0.99       0.9567 -0.018  1.13
+p1.k0.layer.lam0.1              0.9658  0.536  0.99       0.9559 -0.019  1.13
+p1.k8.layer.lam1                0.9663  0.543  0.99       0.9564 -0.019  1.13
+p1.k16.type.lam1                0.9671  0.552  0.99       0.9569 -0.019  1.13
+p1.k4.layer.lam1                0.9663  0.543  0.99       0.9563 -0.020  1.13
+p1.k2.layer.lam1                0.9663  0.544  0.99       0.9562 -0.020  1.13
+p1.k1.type.lam1                 0.9670  0.551  0.99       0.9566 -0.021  1.13
+p1.k8.type.lam1                 0.9670  0.551  0.99       0.9567 -0.021  1.13
+p1.k4.type.lam1                 0.9670  0.551  0.99       0.9566 -0.023  1.13
+p1.k2.type.lam1                 0.9670  0.551  0.99       0.9565 -0.023  1.13
+p1.k0.layer.lam0                0.9658  0.536  0.99       0.9557 -0.025  1.13
+p1.k0.type.lam0.1               0.9662  0.540  0.99       0.9561 -0.037  1.13
+p1.k1.layer.lam0.1              0.9664  0.543  0.99       0.9558 -0.044  1.13
+p1.k0.type.lam0                 0.9661  0.537  1.00       0.9558 -0.049  1.14
+p1.k1.module.lam1               0.9677  0.558  1.00       0.9564 -0.049  1.14
+p1.k16.layer.lam0.1             0.9662  0.539  0.99       0.9560 -0.050  1.14
+p1.k16.module.lam1              0.9677  0.557  1.00       0.9567 -0.052  1.14
+p1.k1.layer.lam0                0.9663  0.542  0.99       0.9556 -0.052  1.14
+p1.k2.layer.lam0.1              0.9663  0.541  0.99       0.9556 -0.052  1.14
+p1.k8.layer.lam0.1              0.9661  0.538  0.99       0.9558 -0.052  1.14
+p1.k4.layer.lam0.1              0.9661  0.539  0.99       0.9556 -0.054  1.14
+p1.k8.module.lam1               0.9676  0.556  1.00       0.9565 -0.054  1.14
+p1.k2.module.lam1               0.9677  0.558  1.00       0.9563 -0.055  1.14
+p1.k4.module.lam1               0.9676  0.557  1.00       0.9564 -0.055  1.14
+p1.k16.layer.lam0               0.9660  0.537  0.99       0.9558 -0.059  1.14
+p1.k2.layer.lam0                0.9662  0.539  0.99       0.9554 -0.061  1.14
+p1.k8.layer.lam0                0.9659  0.536  0.99       0.9555 -0.061  1.14
+p1.k4.layer.lam0                0.9660  0.537  0.99       0.9554 -0.062  1.14
+p1.k16.type.lam0.1              0.9667  0.543  1.00       0.9559 -0.068  1.14
+p1.k1.type.lam0.1               0.9666  0.543  1.00       0.9556 -0.069  1.14
+p1.k8.type.lam0.1               0.9665  0.542  1.00       0.9557 -0.071  1.14
+p1.k2.type.lam0.1               0.9666  0.542  1.00       0.9556 -0.072  1.14
+p1.k4.type.lam0.1               0.9665  0.542  1.00       0.9556 -0.072  1.14
+p1.k16.type.lam0                0.9664  0.539  1.00       0.9556 -0.082  1.15
+p1.k1.type.lam0                 0.9664  0.539  1.00       0.9553 -0.083  1.14
+p1.k8.type.lam0                 0.9663  0.537  1.00       0.9553 -0.085  1.14
+p1.k2.type.lam0                 0.9663  0.538  1.00       0.9552 -0.086  1.14
+p1.k4.type.lam0                 0.9663  0.537  1.00       0.9553 -0.086  1.14
+p1.k0.module.lam0.1             0.9667  0.542  1.00       0.9552 -0.093  1.15
+p1.k0.module.lam0               0.9664  0.537  1.01       0.9547 -0.114  1.15
+p1.k1.module.lam0.1             0.9668  0.540  1.01       0.9545 -0.141  1.16
+p1.k2.module.lam0.1             0.9666  0.535  1.01       0.9544 -0.152  1.16
+p1.k16.module.lam0.1            0.9664  0.530  1.02       0.9548 -0.152  1.16
+p1.k8.module.lam0.1             0.9663  0.529  1.02       0.9545 -0.155  1.16
+p1.k4.module.lam0.1             0.9664  0.530  1.02       0.9544 -0.155  1.16
+p1.k1.module.lam0               0.9664  0.531  1.01       0.9539 -0.167  1.16
+p1.k2.module.lam0               0.9661  0.525  1.02       0.9538 -0.179  1.16
+p1.k16.module.lam0              0.9658  0.519  1.02       0.9541 -0.181  1.17
+p1.k8.module.lam0               0.9657  0.518  1.02       0.9539 -0.183  1.16
+p1.k4.module.lam0               0.9658  0.520  1.02       0.9538 -0.183  1.16
+p3.k8.layer.lam0                     -      -     -       0.7490 -5.746  1.32
+p3.k16.layer.lam0                    -      -     -       0.6858 -9.043  1.47
+p3.k1.module.lam0                    -      -     -       0.6435 -10.299  1.48
+p3.k2.module.lam0                    -      -     -       0.3063 -73.584  3.06   (not sane)
+p3.k4.module.lam0                    -      -     -       0.2945 -81.962  3.21   (not sane)
+p3.k8.module.lam0                    -      -     -       0.2893 -85.422  3.27   (not sane)
+p3.k16.module.lam0                   -      -     -       0.2868 -87.516  3.31   (not sane)
+
+chosen on val25 (for the G50 test): p2.k0.global -> test50 cos 0.9770 skill 0.370
+best on test50 (primary for G200):  p3.k0.type.lam1 -> cos 0.9833 skill 0.673
+best scalar (k = 0) on test50: p3.k0.type.lam1 | best with modes on test50: p3.k1.global
+
+Two doublings ahead, scored on G50 from G3, G6, G12 (baseline G12). 'direct' = one application of a predictor fitted on
+4x transitions with targets up to 25; 'roll' = a one-doubling scalar predictor fitted on targets up to 12, applied twice.
+configuration                        h50 cos  skill  size
+direct|p1.k16.module.lam0             0.9684  0.816  1.01
+direct|p1.k16.module.lam0.1           0.9523  0.719  1.02
+roll|loglin                           0.9024  0.461  0.96
+direct|p1.k16.module.lam1             0.9000  0.390  1.05
+direct|p1.k16.global                  0.8726  0.229  1.05
+direct|p1.k0.global                   0.8716  0.228  1.05
+direct|p1.k1.global                   0.8720  0.227  1.05
+direct|p1.k8.global                   0.8721  0.227  1.05
+direct|p1.k4.global                   0.8721  0.227  1.05
+direct|p1.k2.global                   0.8720  0.227  1.05
+direct|p1.k1.layer.lam1               0.8732  0.225  1.06
+direct|p1.k0.layer.lam1               0.8725  0.224  1.05
+direct|p1.k16.layer.lam1              0.8736  0.224  1.06
+direct|p1.k0.type.lam1                0.8732  0.223  1.06
+direct|p1.k2.layer.lam1               0.8732  0.222  1.06
+direct|p1.k4.layer.lam1               0.8731  0.221  1.06
+direct|p1.k8.layer.lam1               0.8731  0.221  1.06
+direct|p1.k16.type.lam1               0.8741  0.221  1.07
+direct|p2.k0.global                   0.9038  0.220  1.20
+direct|p1.k1.type.lam1                0.8736  0.220  1.06
+direct|p1.k2.type.lam1                0.8736  0.219  1.06
+direct|p1.k8.type.lam1                0.8736  0.219  1.07
+direct|p1.k0.module.lam1              0.8745  0.219  1.07
+direct|p1.k4.type.lam1                0.8736  0.219  1.07
+direct|p1.k1.module.lam1              0.8752  0.215  1.08
+direct|p1.k1.layer.lam0.1             0.8726  0.212  1.07
+roll|logquad                          0.9104  0.211  1.23
+direct|p1.k2.module.lam1              0.8752  0.211  1.08
+direct|p1.k0.layer.lam0.1             0.8719  0.211  1.06
+direct|p2.k0.layer.lam1               0.9040  0.211  1.21
+direct|p1.k4.module.lam1              0.8750  0.209  1.08
+direct|p1.k8.module.lam1              0.8750  0.208  1.08
+direct|p2.k0.type.lam1                0.9033  0.208  1.21
+direct|p1.k1.layer.lam0               0.8723  0.207  1.07
+direct|p1.k0.layer.lam0               0.8716  0.207  1.07
+direct|p1.k2.layer.lam0.1             0.8723  0.205  1.07
+direct|p1.k16.layer.lam0.1            0.8724  0.202  1.07
+direct|p1.k4.layer.lam0.1             0.8718  0.201  1.07
+direct|p1.k8.layer.lam0.1             0.8718  0.200  1.07
+direct|p1.k2.layer.lam0               0.8719  0.200  1.07
+direct|p1.k0.type.lam0.1              0.8717  0.197  1.07
+direct|p2.k0.layer.lam0.1             0.9035  0.196  1.22
+direct|p2.k0.type.lam0.1              0.9028  0.196  1.21
+direct|p1.k16.layer.lam0              0.8718  0.196  1.08
+direct|p1.k4.layer.lam0               0.8713  0.195  1.07
+direct|p2.k0.module.lam1              0.9038  0.194  1.22
+direct|p1.k8.layer.lam0               0.8713  0.194  1.07
+direct|p1.k0.type.lam0                0.8710  0.189  1.08
+direct|p1.k1.type.lam0.1              0.8716  0.188  1.08
+direct|p1.k16.type.lam0.1             0.8719  0.187  1.08
+direct|p1.k2.type.lam0.1              0.8715  0.187  1.08
+direct|p1.k8.type.lam0.1              0.8714  0.185  1.08
+direct|p2.k0.type.lam0                0.9017  0.185  1.22
+direct|p1.k4.type.lam0.1              0.8714  0.185  1.08
+direct|p1.k1.type.lam0                0.8707  0.178  1.09
+direct|p1.k2.type.lam0                0.8707  0.177  1.09
+direct|p1.k16.type.lam0               0.8710  0.176  1.09
+direct|p1.k8.type.lam0                0.8705  0.174  1.09
+direct|p1.k4.type.lam0                0.8705  0.174  1.09
+direct|p1.k0.module.lam0.1            0.8717  0.170  1.10
+direct|p2.k0.module.lam0.1            0.9026  0.164  1.23
+roll|p1.k0.global                     0.8716  0.164  1.10
+direct|p1.k0.module.lam0              0.8706  0.154  1.10
+direct|p2.k1.global                   0.9015  0.152  1.23
+roll|p1.k0.layer.lam1                 0.8719  0.151  1.11
+direct|p2.k0.layer.lam0               0.9007  0.151  1.23
+direct|p1.k1.module.lam0.1            0.8713  0.149  1.11
+direct|p2.k1.type.lam0                0.9011  0.147  1.23
+direct|p2.k1.type.lam1                0.9013  0.146  1.24
+roll|p1.k0.type.lam1                  0.8729  0.144  1.12
+direct|p2.k1.type.lam0.1              0.9012  0.142  1.24
+direct|p1.k2.module.lam0.1            0.8710  0.140  1.12
+direct|p2.k1.layer.lam1               0.9016  0.140  1.24
+direct|p2.k2.global                   0.9000  0.140  1.23
+direct|p2.k16.global                  0.8998  0.138  1.23
+direct|p2.k4.global                   0.8997  0.138  1.23
+direct|p2.k8.global                   0.8997  0.137  1.23
+direct|p2.k2.type.lam0                0.8998  0.136  1.23
+direct|p2.k4.type.lam0                0.8995  0.134  1.23
+direct|p2.k16.type.lam0               0.8996  0.134  1.24
+direct|p2.k2.type.lam1                0.8999  0.134  1.24
+direct|p2.k8.type.lam0                0.8995  0.134  1.23
+direct|p2.k16.type.lam1               0.8998  0.132  1.24
+direct|p2.k4.type.lam1                0.8996  0.132  1.24
+direct|p2.k8.type.lam1                0.8996  0.132  1.24
+direct|p1.k4.module.lam0.1            0.8701  0.131  1.12
+direct|p2.k2.type.lam0.1              0.8998  0.130  1.24
+direct|p2.k1.layer.lam0.1             0.9013  0.129  1.24
+direct|p2.k2.layer.lam1               0.9002  0.129  1.24
+direct|p1.k8.module.lam0.1            0.8699  0.129  1.12
+direct|p2.k16.type.lam0.1             0.8997  0.128  1.24
+direct|p2.k4.type.lam0.1              0.8996  0.128  1.24
+direct|p1.k1.module.lam0              0.8697  0.128  1.12
+direct|p2.k8.type.lam0.1              0.8996  0.128  1.24
+direct|p2.k16.layer.lam1              0.9003  0.127  1.24
+roll|p1.k0.layer.lam0.1               0.8706  0.127  1.12
+direct|p2.k4.layer.lam1               0.8999  0.127  1.24
+direct|p2.k8.layer.lam1               0.9000  0.126  1.24
+direct|p2.k1.module.lam1              0.9017  0.126  1.25
+roll|p1.k0.module.lam1                0.8731  0.126  1.13
+roll|p1.k0.layer.lam0                 0.8701  0.120  1.13
+direct|p2.k2.layer.lam0.1             0.9001  0.120  1.24
+direct|p2.k2.module.lam1              0.9004  0.117  1.25
+direct|p1.k2.module.lam0              0.8693  0.117  1.12
+direct|p2.k4.layer.lam0.1             0.8999  0.117  1.25
+direct|p2.k16.layer.lam0.1            0.9002  0.116  1.25
+direct|p2.k8.layer.lam0.1             0.9000  0.116  1.25
+direct|p2.k16.module.lam1             0.9005  0.115  1.25
+direct|p2.k4.module.lam1              0.9001  0.115  1.25
+direct|p2.k8.module.lam1              0.9002  0.114  1.25
+direct|p2.k0.module.lam0              0.8994  0.114  1.24
+direct|p2.k1.module.lam0.1            0.9012  0.108  1.25
+direct|p1.k4.module.lam0              0.8682  0.106  1.13
+direct|p1.k8.module.lam0              0.8680  0.104  1.13
+direct|p2.k1.layer.lam0               0.8992  0.101  1.25
+direct|p2.k2.module.lam0.1            0.9001  0.100  1.25
+direct|p2.k4.module.lam0.1            0.8999  0.097  1.26
+direct|p2.k2.layer.lam0               0.8987  0.096  1.25
+direct|p2.k16.module.lam0.1           0.9001  0.094  1.26
+direct|p2.k8.module.lam0.1            0.8999  0.094  1.26
+direct|p2.k4.layer.lam0               0.8987  0.094  1.25
+direct|p2.k8.layer.lam0               0.8985  0.091  1.25
+direct|p2.k16.layer.lam0              0.8986  0.091  1.25
+direct|p2.k1.module.lam0              0.8993  0.086  1.26
+roll|p1.k0.type.lam0.1                0.8692  0.081  1.15
+direct|p2.k2.module.lam0              0.8985  0.076  1.26
+roll|p1.k0.type.lam0                  0.8677  0.059  1.15
+roll|p1.k0.module.lam0.1              0.8664  0.011  1.18
+roll|persist                          0.8716  0.000  0.54
+roll|p1.k0.module.lam0                0.8639 -0.027  1.19
+roll|p2.k0.global                     0.9008 -0.134  1.36
+roll|p2.k0.layer.lam1                 0.9006 -0.162  1.37
+roll|p2.k0.type.lam1                  0.8989 -0.187  1.37
+roll|p2.k0.layer.lam0.1               0.8993 -0.197  1.38
+roll|p2.k0.type.lam0.1                0.8970 -0.232  1.38
+roll|p2.k0.module.lam1                0.8980 -0.235  1.39
+roll|p2.k0.type.lam0                  0.8935 -0.279  1.39
+roll|p2.k0.layer.lam0                 0.8931 -0.322  1.40
+roll|p2.k0.module.lam0.1              0.8942 -0.329  1.41
+roll|p2.k0.module.lam0                0.8859 -0.483  1.44
+direct|p2.k4.module.lam0              0.8428 -0.566  1.35
+direct|p2.k8.module.lam0              0.8419 -0.578  1.35
+direct|p2.k16.module.lam0             0.8390 -0.622  1.36
+
+primary for G200 (best two-doubling forecast of G50 among scalar predictors): roll|loglin | best direct: direct|p1.k16.module.lam0 | best scalar direct: direct|p1.k0.global
+
+Momentum phi of each one-doubling transition (next = newest + phi * (newest - previous)): ->12: 1.536  ->25: 1.188  ->50: 0.809
+  decay-lin: phi predicted for ->50: 0.841 (real 0.809) -> G50 cos 0.9733 skill 0.520 size 1.02 | for ->100: 0.429, ->200: 0.049: G200 = G50 + 0.450 (G50 - G25)
+  decay-geo: phi predicted for ->50: 0.920 (real 0.809) -> G50 cos 0.9740 skill 0.511 size 1.04 | for ->100: 0.550, ->200: 0.374: G200 = G50 + 0.756 (G50 - G25)
+
+80 specs written; primary prediction of G200: 200|roll|loglin
+
+Global scalar recursions (coefficient of the newest G first):
+  p=1 targets<=12: [1.428]  sum 1.428
+  p=1 targets<=25: [1.42]  sum 1.420
+  p=1 targets<=50: [1.357]  sum 1.357
+  p=2 targets<=12: [2.729, -1.875]  sum 0.854
+  p=2 targets<=25: [2.533, -1.686]  sum 0.847
+  p=2 targets<=50: [2.389, -1.591]  sum 0.798
+  p=3 targets<=25: [3.031, -3.64, 1.692]  sum 1.083
+  p=3 targets<=50: [2.912, -3.601, 1.827]  sum 1.138
+
+Global scalar direct (4x) predictors (coefficient of the newest G first):
+  p=1 targets<=25: [1.935]  sum 1.935
+  p=1 targets<=50: [1.801]  sum 1.801
+  p=2 targets<=25: [4.631, -3.989]  sum 0.641
+  p=2 targets<=50: [3.713, -3.029]  sum 0.684
+  p=3 targets<=50: [4.573, -6.978, 3.636]  sum 1.231
+
+Predicted G100 / G200 from scalar predictors fitted on targets up to 50: weights over G3..G50, size relative to G50, cosine with G50:
+  persist                x2: [0.0, 0.0, 0.0, 0.0, 1.0] size 1.000 cos(G50) 1.0000
+  persist                x4: [0.0, 0.0, 0.0, 0.0, 1.0] size 1.000 cos(G50) 1.0000
+  loglin                 x2: [0.0, 0.0, 0.0, -1.0, 2.0] size 1.268 cos(G50) 0.9836
+  loglin                 x4: [0.0, 0.0, 0.0, -2.0, 3.0] size 1.563 cos(G50) 0.9561
+  logquad                x2: [0.0, 0.0, 1.0, -3.0, 3.0] size 1.295 cos(G50) 0.9362
+  logquad                x4: [0.0, 0.0, 3.0, -8.0, 6.0] size 1.800 cos(G50) 0.7724
+  p1.k0.global           x2: [0.0, 0.0, 0.0, 0.0, 1.36] size 1.357 cos(G50) 1.0000
+  p1.k0.global           x4: [0.0, 0.0, 0.0, 0.0, 1.84] size 1.842 cos(G50) 1.0000
+  p2.k0.global           x2: [0.0, 0.0, 0.0, -1.59, 2.39] size 1.246 cos(G50) 0.9563
+  p2.k0.global           x4: [0.0, 0.0, 0.0, -3.8, 4.12] size 1.528 cos(G50) 0.8220
+  p3.k0.global           x2: [0.0, 0.0, 1.83, -3.6, 2.91] size 1.143 cos(G50) 0.9288
+  p3.k0.global           x4: [0.0, 0.0, 5.32, -8.66, 4.88] size 1.233 cos(G50) 0.7014
+  direct predictors, x4:
+  direct|p1.k0.global    x4: [0.0, 0.0, 0.0, 0.0, 1.8] size 1.801 cos(G50) 1.0000
+  direct|p2.k0.global    x4: [0.0, 0.0, 0.0, -3.03, 3.71] size 1.592 cos(G50) 0.9001
+  direct|p3.k0.global    x4: [0.0, 0.0, 3.64, -6.98, 4.57] size 1.309 cos(G50) 0.7886
