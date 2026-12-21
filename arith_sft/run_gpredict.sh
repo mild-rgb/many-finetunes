@@ -6,6 +6,7 @@
 #   bash run_gpredict.sh refit       fit again (after a change to g_predict_fit.py) and apply the new specs
 #   bash run_gpredict.sh g200 N [1]  build G200 from seeds 0..N-1 and measure every prediction against it (1: statistics without modes)
 #   bash run_gpredict.sh up200       upload the 200-step adapters trained so far
+#   bash run_gpredict.sh evalset NAME FILE N   score the G's and the G200 predictions on another question file
 #   bash run_gpredict.sh get200      download the 200-step adapters another pod uploaded
 # Logs: /content/setup.log, /content/train_i.log, /content/data.log, /content/g200.log
 REPO=mild-rgb/qwen2.5-0.5b-arith-lora
@@ -64,6 +65,8 @@ g200)
   python g_predict_fit.py /content/gp/modestats_3-6-12-25-50.json /content/gp > /content/fit.log 2>&1 || echo "FIT FAILED"   # sees no G200
   export GP_UPLOAD=$REPO:gpredict GP_STEPS=3,6,12,25,50,200 GP_N200=$2 GP_FAST=$3
   python g_predict.py /content/gp build stats base apply /content/gp/specs.json save 200; echo "G200 exit $? $(date -u)"
+  python g_predict_fit.py /content/gp/modestats_3-6-12-25-50.json /content/gp /content/gp/modestats_3-6-12-25-50-200.json > /content/fit2.log 2>&1 || echo "FIT2 FAILED"
+  python g_predict.py /content/gp apply /content/gp/specs.json; echo "G200 oracle exit $? $(date -u)"
   python -c "
 from huggingface_hub import HfApi
 HfApi().upload_folder(repo_id='$REPO', folder_path='/content/gp', path_in_repo='gpredict', allow_patterns=['*.safetensors'], commit_message='g_predict: trained and predicted G200')
@@ -75,6 +78,10 @@ up200)
 from huggingface_hub import HfApi
 HfApi().upload_folder(repo_id='$REPO', folder_path='/content/hfdl/steps200', path_in_repo='steps200', allow_patterns=['lora_*/adapter_*', 'valfrom_*.jsonl'], commit_message='200-step LoRAs (train_many.py, fresh examples after step 50)')
 print('ADAPTERS UPLOADED')"; echo "UP200 DONE $(date -u)" ;;
+evalset)   # $2 = name, $3 = question file, $4 = N of G200: the measured G's and the G200 predictions on another question set
+  exec >> /content/evalset_$2.log 2>&1
+  export GP_UPLOAD=$REPO:gpredict/evalset_$2 GP_STEPS=3,6,12,25,50,200 GP_N200=$4 GP_VAL=$3 GP_ONLY="200|,G200|,noise|G200" GP_NEW=${GP_NEW:-10}
+  python g_predict.py /content/gp_$2 base apply /content/gp/specs.json; echo "EVALSET $2 DONE exit $? $(date -u)" ;;
 get200)
   exec >> /content/get200.log 2>&1
   python -c "

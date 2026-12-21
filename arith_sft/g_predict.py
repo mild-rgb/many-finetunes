@@ -28,7 +28,8 @@ Stages (python g_predict.py OUT stage [stage ...]):
   save STEP    write G at STEP as G_stepsXXX.safetensors (float16 after dividing by the RMS) and its scales
 
 Env: ADAPTERS (folder with steps03/ ... many190/ steps50_extra/ steps200/), ARITH_DATA (val.jsonl), GP_CACHE, GP_STEPS
-(default 3,6,12,25,50), GP_N200 (number of 200-step LoRAs to use, seeds 0..N-1), GP_MOCK=1 (no model: weight-space maths
+(default 3,6,12,25,50), GP_VAL (another question file; use another OUT), GP_NEW (new tokens, default 10), GP_ONLY (apply: only
+specs whose name starts with one of these, comma separated), GP_N200 (number of 200-step LoRAs to use, seeds 0..N-1), GP_MOCK=1 (no model: weight-space maths
 only, on whatever halves are in the cache; for tests), GP_FAST=1 (stats: totals only, no modes), GP_UPLOAD=repo:path.
 """
 import os, sys, json, re, time
@@ -71,7 +72,8 @@ if not MOCK:
     tok = AutoTokenizer.from_pretrained(MID)
     model = AutoModelForCausalLM.from_pretrained(MID, dtype=torch.float32).cuda().eval()
     for p in model.parameters(): p.requires_grad_(False)
-    val = [json.loads(l) for l in open(f"{DATA}/val.jsonl")]
+    val = [json.loads(l) for l in open(os.environ.get("GP_VAL", f"{DATA}/val.jsonl"))]       # GP_VAL: another question file, same keys
+    NEW = int(os.environ.get("GP_NEW", 10))                  # new tokens generated per question
     T = lambda s: tok(s, add_special_tokens=False)["input_ids"]
     PROMPT = lambda r: f"<|im_start|>user\n{r['messages'][0]['content']}<|im_end|>\n<|im_start|>assistant\nThe answer is "
     ex = [T(PROMPT(r)) for r in val]
@@ -89,7 +91,7 @@ if not MOCK:
             B = ids.shape[0]
             out = model.model(input_ids=ids, attention_mask=att, use_cache=True); past = out.past_key_values
             nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen = [nxt]; a = att
-            for _ in range(9):
+            for _ in range(NEW - 1):
                 a = torch.cat([a, torch.ones((B, 1), dtype=torch.long, device="cuda")], 1)
                 out = model.model(input_ids=nxt[:, None], attention_mask=a, past_key_values=past, use_cache=True); past = out.past_key_values
                 nxt = model.lm_head(out.last_hidden_state[:, -1]).argmax(-1); gen.append(nxt)
@@ -119,7 +121,7 @@ if not MOCK:
             row = torch.arange(ids.shape[0], device="cuda")[:, None].expand(-1, La)[m]
             res.append(torch.zeros(ids.shape[0], device="cuda").index_add_(0, row, -lp))
         return torch.cat(res)
-    val_tf = tf_batches(val); val_grp = np.array([grp(r) for r in val])
+    val_tf = tf_batches(val); val_grp = np.array([grp(r) for r in val]); val_lvl = np.array([str(r.get("level", "")) for r in val])
     names = [f"layers.{l}.{t}" for l in range(len(model.model.layers)) for t in ORDER]
     def mod(n):
         m = model.model
@@ -137,7 +139,8 @@ if not MOCK:
         r = {"key": key, "acc": float(ok.mean()), "nll": float(nll.mean()),
              "bits": np.packbits(ok).tobytes().hex(), "negbits": np.packbits([p is not None and p < 0 for p in pred]).tobytes().hex(),
              "acc_g": {g: float(ok[val_grp == g].mean()) for g in GROUPS if (val_grp == g).any()},
-             "nll_g": {g: float(nll[val_grp == g].mean()) for g in GROUPS if (val_grp == g).any()}}
+             "nll_g": {g: float(nll[val_grp == g].mean()) for g in GROUPS if (val_grp == g).any()},
+             "acc_l": {l: float(ok[val_lvl == l].mean()) for l in sorted(set(val_lvl)) if l}, "n": len(val)}
         if extra: r.update(extra)
         fout.write(json.dumps(r) + "\n"); fout.flush(); done.add(key)
         log(f"{key:44s} acc {ok.mean():.4f} | " + " ".join(f"{g} {r['acc_g'].get(g, float('nan')):.3f}" for g in GROUPS) + f" | nll {nll.mean():.3f}")
@@ -251,9 +254,10 @@ def predict(spec, n, Xs):
 def st_apply(specfile):
     specs = json.load(open(specfile)); f = f"{OUT}/pstats_{TAG}.json"
     pst = json.load(open(f)) if os.path.exists(f) else {}
+    only = [x for x in os.environ.get("GP_ONLY", "").split(",") if x]
     for spec in specs:
         key = spec["name"]
-        if any(s not in STEPS for s in spec["inputs"]): continue
+        if any(s not in STEPS for s in spec["inputs"]) or (only and not any(key.startswith(x) for x in only)): continue
         need = (not MOCK) and spec.get("eval", True) and key not in done
         if key in pst and not need and not spec.get("save"): continue
         t = time.time(); pp, raw, pg = [], [], {s: [] for s in STEPS}; sv = {}; rms = {}
@@ -289,7 +293,7 @@ def st_base():
             for n in names: mod(n).weight.copy_(W0[n] + H[s][q][n].cuda())
             score(f"G{s}|half{q}", {"steps": s})
     f = f"{CACHE}/single_s{s}.pt"
-    if os.path.exists(f) and f"G{s}|lora{SINGLES - 1}" not in done:
+    if os.path.exists(f) and os.path.exists(f"{OUT}/energy.json") and f"G{s}|lora{SINGLES - 1}" not in done:
         sg = torch.load(f); sc = json.load(open(f"{OUT}/energy.json"))[str(s)]["scale"]
         for k in range(len(sg)):
             if f"G{s}|lora{k}" in done: continue

@@ -10,7 +10,7 @@ res = {}
 if os.path.exists(f"{D}/results.jsonl"):
     for l in open(f"{D}/results.jsonl"):
         r = json.loads(l); res[r["key"]] = r
-bits = lambda k: np.unpackbits(np.frombuffer(bytes.fromhex(res[k]["bits"]), dtype=np.uint8))[:2000].astype(bool)
+bits = lambda k: np.unpackbits(np.frombuffer(bytes.fromhex(res[k]["bits"]), dtype=np.uint8))[:res[k].get("n", 2000)].astype(bool)
 GR = ["add", "sub_pos", "sub_neg", "mul", "div"]
 def accline(k):
     if k not in res: return "   (not scored)"
@@ -45,23 +45,31 @@ for s in steps:
 def table(prefix, title, tgt):
     print(f"\n=== {title}")
     t = steps.index(tgt) if tgt in steps else None
-    print(f"{'prediction':36s} " + ("cosine  skill   size | " if t is not None else "size/G50 cos(G50) | ") + "accuracy | add sub+ sub- mul div | loss" + (" | same answers right/wrong as the real G" if t is not None else ""))
+    print("(noise: noise energy left in the predicted matrix / its signal energy; a plain mean of ~200 LoRAs has 0.23. Rows marked r16 keep the top")
+    print(" 16 input-side directions per module; their cosine and skill are not shown because the even-odd estimate is biased for them.)")
+    print(f"{'prediction':36s} " + ("cosine  skill   size  noise | " if t is not None else "size/G50 cos(G50) noise | ") + "accuracy | add sub+ sub- mul div | loss" + (" | same right/wrong as the real G" if t is not None else ""))
     for k, v in ps.items():
         if not k.startswith(prefix): continue
-        pp = np.array(v["pp"])
+        pp = np.array(v["pp"]); nz = (sum(v["raw"]) - pp.sum()) / pp.sum()
         if t is not None:
             m = F.metrics(pp, np.array(v["pg"][str(tgt)]), t, steps.index(v["persist"]))
             agree = f" | {100 * (bits(k) == bits(f'G{tgt}')).mean():.1f}%" if k in res and f"G{tgt}" in res else ""
-            print(f"{k:36s} {m['cos']:.4f} {m['skill']:6.3f} {m['size']:6.3f} | {accline(k)}{agree}")
+            if "r16" in k: print(f"{k:36s}      -      -      -      - | {accline(k)}{agree}")
+            else: print(f"{k:36s} {m['cos']:.4f} {m['skill']:6.3f} {m['size']:6.3f} {nz:6.2f} | {accline(k)}{agree}")
         else:
             pg = np.array(v["pg"]["50"]).sum()
-            print(f"{k:36s} {np.sqrt(pp.sum() / GG[i50, i50]):7.3f} {pg / np.sqrt(pp.sum() * GG[i50, i50]):8.4f} | {accline(k)}")
+            print(f"{k:36s} {np.sqrt(pp.sum() / GG[i50, i50]):7.3f} {pg / np.sqrt(pp.sum() * GG[i50, i50]):8.4f} {nz:5.2f} | {accline(k)}")
     if t is not None: print(f"{'the real G' + str(tgt):36s} 1.0000  1.000  1.000 | {accline(f'G{tgt}')}")
 table("50|", "G50 predicted from G3, G6, G12, G25 (one doubling ahead; skill is against 'G50 = G25')", 50)
 table("h50|", "G50 predicted from G3, G6, G12 only (two doublings ahead, the same distance as 50 -> 200; skill is against 'G50 = G12')", 50)
 table("100|", "Predicted G100 (not trained)", 100)
 table("200|", "G200 predicted from G3 .. G50" + (" vs the trained G200 (skill is against 'G200 = G50')" if has200 else " (G200 not trained yet)"), 200)
 
+print("\n=== Noise controls: a measured G plus lam x (even-seed mean - odd-seed mean) / 2, i.e. the same G with (1 + lam^2) times its noise")
+print(f"{'model':36s} noise | accuracy | add sub+ sub- mul div | loss")
+for k, v in ps.items():
+    if k.startswith("noise|"): print(f"{k:36s} {(sum(v['raw']) - sum(v['pp'])) / sum(v['pp']):5.2f} | {accline(k)}")
+if "G200|r16" in res: print(f"\nG200 cut to rank 16 per module: {accline('G200|r16')}")
 if has200:
     print("\n=== After the fact: the best any fixed combination of G3..G50 could have done for G200 (fitted on G200 itself)")
     i200 = steps.index(200)
@@ -69,7 +77,7 @@ if has200:
         idx = list(range(i50 + 1 - m, i50 + 1)); w = np.linalg.solve(GG[np.ix_(idx, idx)], GG[idx, i200])
         pp = w @ GG[np.ix_(idx, idx)] @ w; pt = w @ GG[idx, i200]
         e0 = GG[i50, i50] - 2 * GG[i50, i200] + GG[i200, i200]
-        print(f"  newest {m} G's: weights {np.round(w, 2).tolist()} cosine {pt / np.sqrt(pp * GG[i200, i200]):.4f} skill {1 - (pp - 2 * pt + GG[i200, i200]) / e0:.3f}")
+        print(f"  newest {m} G's: weights (oldest first) {np.round(w, 2).tolist()} cosine {pt / np.sqrt(pp * GG[i200, i200]):.4f} skill {1 - (pp - 2 * pt + GG[i200, i200]) / e0:.3f}")
     print("\nPer layer type: cosine(G50, G200), size ratio, and cosine of the primary prediction with G200")
     prim = [k for k in ps if k.startswith("200|") and json.load(open(f"{D}/fit.json"))["primary200"] == k]
     for ty in ["q", "k", "v", "o", "gate", "up", "down"]:

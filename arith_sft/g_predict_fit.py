@@ -14,7 +14,7 @@ Folds, with step counts 3, 6, 12, 25, 50 (indices 0..4):
 Score: cosine with the target, and skill = 1 - |prediction - target|^2 / |previous G - target|^2 (0 = no better than
 "the next G equals the newest one", 1 = perfect). Both noise-corrected.
 
-Usage: python g_predict_fit.py MODESTATS.json OUTDIR          writes OUTDIR/specs.json, fit.json, fit_table.txt
+Usage: python g_predict_fit.py MODESTATS.json OUTDIR [MODESTATS_WITH_200.json]     writes OUTDIR/specs.json, fit.json, fit_table.txt
 """
 import sys, json, itertools
 import numpy as np
@@ -221,6 +221,16 @@ def main():
         for lam in (2, 3, 5, 8):
             add(f"noise|G{st}|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:steps.index(st) + 1], 1, 50, 25, "noise", lam=lam)
     add("G200|r16", "G200|r16", {"all": SPECIAL["persist"]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "truth", rank=16)
+    # E. after G200 exists (third argument: the statistics file that includes it): the best fixed combination of the newest
+    #    m measured G's for G200, fitted on G200 itself. A ceiling for every scalar predictor, not a prediction.
+    if len(sys.argv) > 3:
+        st6, _, _, C6 = load(sys.argv[3]); G6 = C6[:, 0, K].sum(0); j50, j200 = st6.index(50), st6.index(200)
+        for m in (1, 2, 3, 5):
+            idx = [j50 - j for j in range(m)]; w = np.linalg.solve(G6[np.ix_(idx, idx)], G6[idx, j200])
+            add(f"200|oracle{m}", f"oracle{m}", {"all": w[None]}, "global", steps[:i50 + 1], 1, 200, 50, "oracle")
+            specs.append({**specs[-1], "name": f"200|oracle{m}|r16", "cfg": f"oracle{m}|r16", "rank": 16})
+        for lam in (2, 3, 5):
+            add(f"noise|G200|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "noise", lam=lam)
     json.dump(specs, open(f"{out}/specs.json", "w"))
     assert sum("save" in s for s in specs) == 1
     P(f"\n{len(specs)} specs written; primary prediction of G200: {primary}")
