@@ -32,6 +32,10 @@ print("\ncosine between G's:")
 print("       " + " ".join(f"{s:7d}" for s in steps))
 for a, s in enumerate(steps): print(f"{s:6d} " + " ".join(f"{GG[a, b] / np.sqrt(GG[a, a] * GG[b, b]):7.4f}" for b in range(L)))
 print("\nsize ratio per doubling |G_2s| / |G_s|: " + "  ".join(f"{steps[a]}->{steps[a + 1]}: {np.sqrt(GG[a + 1, a + 1] / GG[a, a]):.3f}" for a in range(L - 1)))
+leg = lambda a: (GG[a + 1, a + 1] - 2 * GG[a, a + 1] + GG[a, a])
+legdot = lambda a: (GG[a + 2, a + 1] - GG[a + 2, a] - GG[a + 1, a + 1] + GG[a + 1, a])
+print("cosine between one step of the path and the next (step = G_next - G_prev): " + "  ".join(
+    f"({steps[a]}->{steps[a + 1]}, {steps[a + 1]}->{steps[a + 2]}): {legdot(a) / np.sqrt(leg(a) * leg(a + 1)):.3f}" for a in range(L - 2)))
 if "50" in en:
     e = np.array(en["50"]["e"]); pr = np.array(en["50"]["proj"]); N = len(e); loo = (N * pr - e) / (N - 1)
     print(f"\n50-step LoRAs trained on Colab (seeds 0-189) vs on a pod (190-199): |dW|^2 {e[:190].mean():.3f} +- {e[:190].std():.3f} vs {e[190:].mean():.3f} +- {e[190:].std():.3f}"
@@ -69,6 +73,9 @@ print("\n=== Noise controls: a measured G plus lam x (even-seed mean - odd-seed 
 print(f"{'model':36s} noise | accuracy | add sub+ sub- mul div | loss")
 for k, v in ps.items():
     if k.startswith("noise|"): print(f"{k:36s} {(sum(v['raw']) - sum(v['pp'])) / sum(v['pp']):5.2f} | {accline(k)}")
+print("\n=== Diagnostics that use the target itself: the newest earlier G plus only the part of the real step that the trend / the span of the earlier G's does not explain")
+for k in ps:
+    if k.startswith("diag"): print(f"{k:36s} | {accline(k)}")
 if "G200|r16" in res: print(f"\nG200 cut to rank 16 per module: {accline('G200|r16')}")
 if has200:
     print("\n=== After the fact: the best any fixed combination of G3..G50 could have done for G200 (fitted on G200 itself)")

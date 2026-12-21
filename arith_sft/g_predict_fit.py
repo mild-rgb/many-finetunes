@@ -217,6 +217,12 @@ def main():
         if sp["name"] in ("50|persist", "50|loglin", "50|p3.k0.global", "50|decay-lin", "50|oracle4", "200|roll|persist", "200|roll|loglin",
                           "200|decay-lin", "200|decay-geo", "200|roll|p3.k0.global", "200|direct|p2.k0.global"):
             specs.append({**{k: v for k, v in sp.items() if k != "save"}, "name": sp["name"] + "|r16", "cfg": sp["cfg"] + "|r16", "rank": 16})
+    # diagnostics that use G50 itself: G25 plus only the part of the real step G25 -> G50 that the trend does NOT explain
+    #   resid-trend:  G50 - phi (G25 - G12), phi fitted on this very step;  resid-oracle4: G25 + (G50 - best combination of G3..G25)
+    add("diag50|G25+resid-trend", "diag", {"all": np.array([[1.0, -ph[i50], ph[i50]]])}, "global", steps[:i50 + 1], 1, 50, 25, "diag")
+    w4 = np.linalg.solve(G[:i50, :i50], G[:i50, i50])                      # weights over G3..G25, oldest first
+    c4 = np.concatenate([[1.0], -w4[::-1]]); c4[1] += 1.0                  # newest first: G50, then G25 .. G3
+    add("diag50|G25+resid-oracle4", "diag", {"all": c4[None]}, "global", steps[:i50 + 1], 1, 50, 25, "diag")
     for st in (25, 50):
         for lam in (2, 3, 5, 8):
             add(f"noise|G{st}|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:steps.index(st) + 1], 1, 50, 25, "noise", lam=lam)
@@ -229,6 +235,11 @@ def main():
             idx = [j50 - j for j in range(m)]; w = np.linalg.solve(G6[np.ix_(idx, idx)], G6[idx, j200])
             add(f"200|oracle{m}", f"oracle{m}", {"all": w[None]}, "global", steps[:i50 + 1], 1, 200, 50, "oracle")
             specs.append({**specs[-1], "name": f"200|oracle{m}|r16", "cfg": f"oracle{m}|r16", "rank": 16})
+        w5 = np.linalg.solve(G6[:j200, :j200], G6[:j200, j200]); c5 = np.concatenate([[1.0], -w5[::-1]]); c5[1] += 1.0
+        add("diag200|G50+resid-oracle5", "diag", {"all": c5[None]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
+        m2 = ((G6[j200, j50] - G6[j200, j50 - 1]) - (G6[j50, j50] - G6[j50, j50 - 1])) / (G6[j50, j50] - 2 * G6[j50, j50 - 1] + G6[j50 - 1, j50 - 1])
+        add("200|oracle-trend", "oracle-trend", {"all": np.array([[1 + m2, -m2]])}, "global", steps[:i50 + 1], 1, 200, 50, "oracle")
+        add("diag200|G50+resid-trend", "diag", {"all": np.array([[1.0, -m2, m2]])}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "diag")
         for lam in (2, 3, 5):
             add(f"noise|G200|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "noise", lam=lam)
     json.dump(specs, open(f"{out}/specs.json", "w"))

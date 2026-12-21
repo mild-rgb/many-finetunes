@@ -122,6 +122,7 @@ if not MOCK:
             res.append(torch.zeros(ids.shape[0], device="cuda").index_add_(0, row, -lp))
         return torch.cat(res)
     val_tf = tf_batches(val); val_grp = np.array([grp(r) for r in val]); val_lvl = np.array([str(r.get("level", "")) for r in val])
+    val_suite = np.array([str(r.get("suite", "")) for r in val])
     names = [f"layers.{l}.{t}" for l in range(len(model.model.layers)) for t in ORDER]
     def mod(n):
         m = model.model
@@ -140,7 +141,8 @@ if not MOCK:
              "bits": np.packbits(ok).tobytes().hex(), "negbits": np.packbits([p is not None and p < 0 for p in pred]).tobytes().hex(),
              "acc_g": {g: float(ok[val_grp == g].mean()) for g in GROUPS if (val_grp == g).any()},
              "nll_g": {g: float(nll[val_grp == g].mean()) for g in GROUPS if (val_grp == g).any()},
-             "acc_l": {l: float(ok[val_lvl == l].mean()) for l in sorted(set(val_lvl)) if l}, "n": len(val)}
+             "acc_l": {l: float(ok[val_lvl == l].mean()) for l in sorted(set(val_lvl)) if l},
+             "acc_s": {l: float(ok[val_suite == l].mean()) for l in sorted(set(val_suite)) if l}, "n": len(val)}
         if extra: r.update(extra)
         fout.write(json.dumps(r) + "\n"); fout.flush(); done.add(key)
         log(f"{key:44s} acc {ok.mean():.4f} | " + " ".join(f"{g} {r['acc_g'].get(g, float('nan')):.3f}" for g in GROUPS) + f" | nll {nll.mean():.3f}")
