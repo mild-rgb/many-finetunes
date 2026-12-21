@@ -25,6 +25,12 @@ Words used in level names:
   cancel        a and b share their leading digits (2 to 4 of 5, 4 to 6 of 8), so the result is short.
   pos / neg     sign of the answer.
 
+hard_extra.jsonl (8 more levels, same keys) was added after the first scores (runs/gpredict, 2026-12-21): seven levels
+of hard.jsonl are at the floor for every model from base to G200 (3d*3d, 4d*3d, 4d*4d, 4d quotient /3d, 3d+8d and both
+8d-8d cancel levels, all under 5%), so they cannot show a difference. They stay in hard.jsonl, so the stored per-question
+results keep their order; the extra file has easier neighbours of them. It is generated after hard.jsonl from the same
+random stream, so hard.jsonl does not change.
+
 Run:  python3 make_hard.py        (stdlib only, deterministic, seed 2026)
 """
 import json, random, subprocess, sys
@@ -141,6 +147,17 @@ LEVELS = [
     ("longer_hard", "8d-8d cancel pos",       "-", lambda: cancel(8, [4, 5, 6])),
     ("longer_hard", "8d-8d cancel neg",       "-", lambda: swap(cancel(8, [4, 5, 6]))),
 ]
+FLOOR = ["3d*3d", "4d*3d", "4d*4d", "4d quotient /3d", "3d+8d", "8d-8d cancel pos", "8d-8d cancel neg"]   # under 5% for every model
+EXTRA = [
+    ("in_range_hard", "3d*2d",           "*", lambda: rand("*", 3, 2)),
+    ("in_range_hard", "2d*3d",           "*", lambda: rand("*", 2, 3)),
+    ("in_range_hard", "3d quotient /2d", "/", lambda: rand("/", 3, 2)),
+    ("longer", "5d*1d",           "*", lambda: rand("*", 5, 1)),
+    ("longer", "2d quotient /3d", "/", lambda: rand("/", 2, 3)),
+    ("longer", "5d+7d",           "+", lambda: rand("+", 5, 7)),
+    ("longer_hard", "6d-6d cancel pos", "-", lambda: cancel(6, [3, 4])),
+    ("longer_hard", "6d-6d cancel neg", "-", lambda: swap(cancel(6, [3, 4]))),
+]
 OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a // b}
 
 
@@ -173,12 +190,14 @@ def main():
                                   {"role": "assistant", "content": f"The answer is {ans}."}],
                      "a": a, "op": op, "b": b, "ans": ans, "level": level, "suite": suite, **extra})
 
-    for suite, level, op, gen in LEVELS:
-        n = 0
-        while n < N:
-            a, b = gen()
-            if (a, op, b) in seen: continue
-            seen.add((a, op, b)); add(suite, level, f"{a}{op}{b}", a, op, b, OPS[op](a, b), {}); n += 1
+    def fill(levels):
+        for suite, level, op, gen in levels:
+            n = 0
+            while n < N:
+                a, b = gen()
+                if (a, op, b) in seen: continue
+                seen.add((a, op, b)); add(suite, level, f"{a}{op}{b}", a, op, b, OPS[op](a, b), {}); n += 1
+    fill(LEVELS)
     exprs = set()
     for level in NEW:
         n = 0
@@ -187,15 +206,18 @@ def main():
             if expr in exprs: continue
             exprs.add(expr); add("new_form", level, expr, a, op, b, ans, extra); n += 1
 
+    n_main = len(rows)
+    fill(EXTRA)
     for r in rows:                                     # the answer in every row is the value of the question as written
         assert eval(r["messages"][0]["content"].removeprefix("what is ").replace("/", "//")) == r["ans"], r
-    with open(HERE / "hard.jsonl", "w") as f:
-        for r in rows: f.write(json.dumps(r) + "\n")
-    c = Counter((r["suite"], r["level"]) for r in rows)
-    print(f"hard.jsonl: {len(rows)} questions, {len(c)} levels")
-    for (s, l), n in c.items():
-        ex = next(r for r in rows if r["level"] == l)
-        print(f"  {s:14s} {l:26s} {n:4d}   e.g. {ex['messages'][0]['content'].removeprefix('what is ')} = {ex['ans']}")
+    for name, part in (("hard.jsonl", rows[:n_main]), ("hard_extra.jsonl", rows[n_main:])):
+        with open(HERE / name, "w") as f:
+            for r in part: f.write(json.dumps(r) + "\n")
+        c = Counter((r["suite"], r["level"]) for r in part)
+        print(f"{name}: {len(part)} questions, {len(c)} levels")
+        for (s, l), n in c.items():
+            ex = next(r for r in part if r["level"] == l)
+            print(f"  {s:14s} {l:26s} {n:4d}   e.g. {ex['messages'][0]['content'].removeprefix('what is ')} = {ex['ans']}")
 
 
 if __name__ == "__main__":
