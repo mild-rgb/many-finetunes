@@ -207,6 +207,20 @@ def main():
     for c in uniq([best50, (2, 0, "global", 0)]):
         add(f"100|{cfgname(*c)}", cfgname(*c), F.fit(*c, range(1, i50 + 1)), c[2], steps[:i50 + 1], 1, 100, 50, "final")
     add("100|loglin", "loglin", {"all": SPECIAL["loglin"]}, "global", steps[:i50 + 1], 1, 100, 50, "final")
+    # D. ceilings and noise checks: the best fixed combination of the newest m G's for G50, fitted on G50 itself ("oracle");
+    #    rank-16 versions (input side) of some predictions and of the G's themselves
+    G = F.GG
+    for m in (2, 3, 4):
+        idx = [i50 - 1 - j for j in range(m)]; w = np.linalg.solve(G[np.ix_(idx, idx)], G[idx, i50])
+        add(f"50|oracle{m}", f"oracle{m}", {"all": w[None]}, "global", steps[:i50], 1, 50, 25, "oracle")
+    for sp in list(specs):
+        if sp["name"] in ("50|persist", "50|loglin", "50|p3.k0.global", "50|decay-lin", "50|oracle4", "200|roll|persist", "200|roll|loglin",
+                          "200|decay-lin", "200|decay-geo", "200|roll|p3.k0.global", "200|direct|p2.k0.global"):
+            specs.append({**{k: v for k, v in sp.items() if k != "save"}, "name": sp["name"] + "|r16", "cfg": sp["cfg"] + "|r16", "rank": 16})
+    for st in (25, 50):
+        for lam in (2, 3, 5, 8):
+            add(f"noise|G{st}|lam{lam}", f"noise|lam{lam}", {"all": SPECIAL["persist"]}, "global", steps[:steps.index(st) + 1], 1, 50, 25, "noise", lam=lam)
+    add("G200|r16", "G200|r16", {"all": SPECIAL["persist"]}, "global", steps[:i50 + 1] + [200], 1, 200, 50, "truth", rank=16)
     json.dump(specs, open(f"{out}/specs.json", "w"))
     assert sum("save" in s for s in specs) == 1
     P(f"\n{len(specs)} specs written; primary prediction of G200: {primary}")

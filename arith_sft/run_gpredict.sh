@@ -6,6 +6,7 @@
 #   bash run_gpredict.sh refit       fit again (after a change to g_predict_fit.py) and apply the new specs
 #   bash run_gpredict.sh g200 N [1]  build G200 from seeds 0..N-1 and measure every prediction against it (1: statistics without modes)
 #   bash run_gpredict.sh up200       upload the 200-step adapters trained so far
+#   bash run_gpredict.sh get200      download the 200-step adapters another pod uploaded
 # Logs: /content/setup.log, /content/train_i.log, /content/data.log, /content/g200.log
 REPO=mild-rgb/qwen2.5-0.5b-arith-lora
 export USE_HUB_KERNELS=NO HF_HUB_DISABLE_XET=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 TOKENIZERS_PARALLELISM=false
@@ -38,7 +39,7 @@ snapshot_download('Qwen/Qwen2.5-0.5B-Instruct')"
     SHARD=$i/$3 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 nohup python train_many.py /content/hfdl/steps200 $2 200 > /content/train_$i.log 2>&1 &
   done
   echo "SETUP DONE, $3 trainers started $(date -u)"
-  nohup bash run_gpredict.sh data > /dev/null 2>&1 & ;;
+  [ -z "$NODATA" ] && nohup bash run_gpredict.sh data > /dev/null 2>&1 & ;;   # NODATA=1 START=k: a second pod that only trains seeds k..N-1
 data)
   exec >> /content/data.log 2>&1
   echo "data start $(date -u)"
@@ -69,9 +70,15 @@ HfApi().upload_folder(repo_id='$REPO', folder_path='/content/gp', path_in_repo='
 print('G FILES UPLOADED')"; echo "G200 DONE $(date -u)" ;;
 up200)
   exec >> /content/up200.log 2>&1
-  cat /content/hfdl/steps200/val_*.jsonl > /content/hfdl/steps200/val.jsonl 2>/dev/null
+  cat /content/hfdl/steps200/val_[01].jsonl > /content/hfdl/steps200/valfrom_${START:-0}.jsonl 2>/dev/null
   python -c "
 from huggingface_hub import HfApi
-HfApi().upload_folder(repo_id='$REPO', folder_path='/content/hfdl/steps200', path_in_repo='steps200', allow_patterns=['lora_*/adapter_*', '*.jsonl', '*.txt'], commit_message='200-step LoRAs (train_many.py, fresh examples after step 50)')
+HfApi().upload_folder(repo_id='$REPO', folder_path='/content/hfdl/steps200', path_in_repo='steps200', allow_patterns=['lora_*/adapter_*', 'valfrom_*.jsonl'], commit_message='200-step LoRAs (train_many.py, fresh examples after step 50)')
 print('ADAPTERS UPLOADED')"; echo "UP200 DONE $(date -u)" ;;
+get200)
+  exec >> /content/get200.log 2>&1
+  python -c "
+from huggingface_hub import snapshot_download
+snapshot_download('$REPO', allow_patterns=['steps200/lora_*/adapter_*'], local_dir='/content/hfdl', max_workers=16)"
+  echo "steps200 $(ls /content/hfdl/steps200/lora_*/adapter_model.safetensors | wc -l)"; echo "GET200 DONE $(date -u)" ;;
 esac

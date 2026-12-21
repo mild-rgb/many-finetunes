@@ -244,6 +244,8 @@ def predict(spec, n, Xs):
             for j in range(p):
                 new = new + torch.einsum("ok,vki->voi", U, (c[:k, j] - c[k, j])[None, :, None] * torch.einsum("ok,voi->vki", U, Y[-1 - j]))
         Y.append(new)
+    if spec.get("rank"):                                      # keep only the top input-side directions of the full prediction
+        V = left_modes(Y[-1][2].T, spec["rank"]); return torch.einsum("voi,ir,jr->voj", Y[-1], V, V)
     return Y[-1]
 
 def st_apply(specfile):
@@ -258,6 +260,8 @@ def st_apply(specfile):
         for n in names:
             Xs = {s: X(s, n) for s in STEPS}
             P = predict(spec, n, Xs)
+            if spec.get("lam"):                                # noise control: add lam x (even - odd) / 2 of the newest input to the full version
+                d = Xs[spec["inputs"][-1]]; P = torch.stack([P[0], P[1], P[2] + spec["lam"] * (d[0] - d[1]) / 2])
             pp.append(xdot(P, P)); raw.append((P[2] ** 2).sum().item())
             for s in STEPS: pg[s].append(xdot(P, Xs[s]))
             if need: mod(n).weight.copy_(W0[n] + P[2].float())
