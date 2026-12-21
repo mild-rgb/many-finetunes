@@ -1,0 +1,220 @@
+"""Fit predictors of the next G from the statistics file of g_predict.py, pick one, and write the specs for its "apply" stage.
+
+A predictor (see g_predict.py) gives the G one doubling of the step count later as
+    next = sum_j [ U diag(c_1j .. c_kj) U^T + c_rest,j (I - U U^T) ] Y_j ,   j = 1 .. p   (Y_1 newest, U = top-k output modes of Y_1)
+A configuration is (p lags, k modes, how the coefficients are shared: global / type / layer / module, shrinkage lam towards
+the global coefficients). The coefficients are the least-squares solution over the training transitions, with every inner
+product taken between even-seed and odd-seed means (so noise in the G's does not bias the fit), each transition weighted
+by 1 / |G_target|^2.
+
+Folds, with step counts 3, 6, 12, 25, 50 (indices 0..4):
+  val25   fit on targets <= 12, score on 25     (only used to choose a configuration without looking at 50)
+  test50  fit on targets <= 25, score on 50     (the experiment the person asked for)
+  final   fit on targets <= 50                  (used to predict 100 and 200 by applying the predictor once and twice)
+Score: cosine with the target, and skill = 1 - |prediction - target|^2 / |previous G - target|^2 (0 = no better than
+"the next G equals the newest one", 1 = perfect). Both noise-corrected.
+
+Usage: python g_predict_fit.py MODESTATS.json OUTDIR          writes OUTDIR/specs.json, fit.json, fit_table.txt
+"""
+import sys, json, itertools
+import numpy as np
+
+def load(f):
+    d = json.load(open(f)); L = len(d["steps"]); K = d["K"]
+    Cu = np.array(d["C"])                                       # [mod, basis, K+1, pairs]
+    C = np.zeros(Cu.shape[:3] + (L, L))
+    for pi, (a, b) in enumerate(d["pairs"]): C[..., a, b] = C[..., b, a] = Cu[..., pi]
+    return d["steps"], d["names"], K, C
+TYPE = lambda n: n.split(".")[-1].replace("_proj", ""); LAYER = lambda n: int(n.split(".")[1])
+KEY = {"global": lambda n: "all", "type": TYPE, "layer": lambda n: str(LAYER(n)), "module": lambda n: n}
+
+class Fit:
+    def __init__(self, steps, names, K, C):
+        self.steps, self.names, self.K, self.C = steps, names, K, C
+        self.GG = C[:, 0, K].sum(0)                              # total noise-corrected Gram between the G's
+        self.groups = {by: {} for by in KEY}
+        for by, f in KEY.items():
+            for i, n in enumerate(names): self.groups[by].setdefault(f(n), []).append(i)
+    def cm(self, b, k):
+        """[mod, k+1, L, L]: Gram inside each of the top-k modes of basis b, then in the rest."""
+        top = self.C[:, b, :k]; rest = self.C[:, b, self.K] - top.sum(1)
+        return np.concatenate([top, rest[:, None]], 1)
+    def fit(self, p, k, by, lam, targets, parent=None, h=1):
+        """Coefficients {group: [k+1][p]} from the transitions onto `targets` (indices). The inputs of target t are the G's
+        t-h, t-h-1, ..: h = 1 predicts one doubling ahead, h = 2 two doublings ahead in one go ("direct")."""
+        targets = [t for t in targets if t - h - (p - 1) >= 0]
+        if not targets: return None
+        if by != "global" and parent is None: parent = self.fit(p, k, "global", 0, targets, h=h)["all"]
+        A = {g: np.zeros((k + 1, p, p)) for g in self.groups[by]}; B = {g: np.zeros((k + 1, p)) for g in self.groups[by]}
+        for t in targets:
+            lags = [t - h - j for j in range(p)]; M = self.cm(t - h, k) / self.GG[t, t]
+            for g, idx in self.groups[by].items():
+                S = M[idx].sum(0); A[g] += S[:, lags][:, :, lags]; B[g] += S[:, lags, t]
+        coef = {}
+        for g in A:
+            c = np.zeros((k + 1, p))
+            for i in range(k + 1):
+                s = np.trace(A[g][i]) / p; par = parent[i] if parent is not None else np.zeros(p)
+                if s <= 0: c[i] = par; continue
+                c[i] = np.linalg.solve(A[g][i] + (lam + 1e-6) * s * np.eye(p), B[g][i] + lam * s * np.asarray(par))
+            coef[g] = c
+        return coef
+    def score1(self, coef, by, t, h=1):
+        """Prediction of target index t from the G's t-h, t-h-1, ..: cosine, skill (against G at t-h), size ratio."""
+        k, p = next(iter(coef.values())).shape; k -= 1
+        lags = [t - h - j for j in range(p)]; M = self.cm(t - h, k)
+        pt = np.zeros(len(self.names)); pp = np.zeros(len(self.names))
+        for i, n in enumerate(self.names):
+            c = coef[KEY[by](n)]
+            pt[i] = (c * M[i][:, lags, t]).sum(); pp[i] = np.einsum("ij,ijl,il->", c, M[i][:, lags][:, :, lags], c)
+        return self.metrics(pp, pt, t, t - h)
+    def metrics(self, pp, pt, t, b):
+        tt = self.C[:, 0, self.K, t, t]; bb = self.C[:, 0, self.K, b, b]; bt = self.C[:, 0, self.K, b, t]
+        err = pp.sum() - 2 * pt.sum() + tt.sum(); e0 = bb.sum() - 2 * bt.sum() + tt.sum()
+        return {"cos": pt.sum() / np.sqrt(max(pp.sum(), 1e-300) * tt.sum()), "skill": 1 - err / e0, "size": np.sqrt(max(pp.sum(), 0) / tt.sum()),
+                "cos_persist": bt.sum() / np.sqrt(bb.sum() * tt.sum())}
+    def rollout_weights(self, coef, by, n_in, rollouts):
+        """Scalar predictors only (k = 0): weights over the n_in input G's of the prediction after `rollouts` steps, per module."""
+        W = {}
+        for g, c in coef.items():
+            Y = [np.eye(n_in)[i] for i in range(n_in)]
+            for r in range(rollouts): Y.append(sum(c[0, j] * Y[-1 - j] for j in range(c.shape[1])))
+            W[g] = Y[-1]
+        return W
+    def score_w(self, W, by, t, b):
+        """Score a prediction given as weights over the first len(w) G's against target index t, baseline index b."""
+        pt = np.zeros(len(self.names)); pp = np.zeros(len(self.names))
+        for i, n in enumerate(self.names):
+            w = W[KEY[by](n)]; m = len(w); G = self.C[i, 0, self.K]
+            pt[i] = w @ G[:m, t]; pp[i] = w @ G[:m, :m] @ w
+        return self.metrics(pp, pt, t, b)
+
+def cfgname(p, k, by, lam): return f"p{p}.k{k}.{by}" + (f".lam{lam:g}" if by != "global" else "")
+SPECIAL = {"persist": np.array([[1.0]]), "loglin": np.array([[2.0, -1.0]])}
+
+def main():
+    steps, names, K, C = load(sys.argv[1]); out = sys.argv[2]; F = Fit(steps, names, K, C); L = len(steps)
+    i50 = steps.index(50); i25 = steps.index(25); lines = []
+    def P(*a):
+        s = " ".join(str(x) for x in a); print(s); lines.append(s)
+    grid = [(p, k, by, lam) for p in (1, 2, 3) for k in (0, 1, 2, 4, 8, 16) for by in ("global", "type", "layer", "module")
+            for lam in ((0,) if by == "global" else (0, 0.1, 1))]
+    rows = {}
+    for p, k, by, lam in grid:
+        r = {}
+        for fold, t in (("val25", i25), ("test50", i50)):
+            c = F.fit(p, k, by, lam, range(1, t))
+            if c is not None: r[fold] = F.score1(c, by, t)
+        rows[(p, k, by, lam)] = r
+    for nm, c in SPECIAL.items():
+        rows[nm] = {fold: F.score1({"all": c}, "global", t) for fold, t in (("val25", i25), ("test50", i50))}
+    def sane(c):                                              # noise-corrected estimates can go wild for over-flexible fits
+        return not isinstance(c, str) and all(0 < m["cos"] <= 1 and 0.5 < m["size"] < 2 and m["skill"] <= 1 for m in rows[c].values())
+    P(f"steps {steps} | {len(names)} modules | cosine(G25, G50) {rows['persist']['test50']['cos_persist']:.4f}, cosine(G12, G25) {rows['persist']['val25']['cos_persist']:.4f}")
+    P("\nOne doubling ahead. val25: fitted on targets up to 12, scored on 25. test50: fitted on targets up to 25, scored on 50.")
+    P(f"{'configuration':28s} {'val25 cos':>9s} {'skill':>6s} {'size':>5s}   {'test50 cos':>10s} {'skill':>6s} {'size':>5s}")
+    def fmt(r, f): return f"{min(r[f]['cos'], 99):9.4f} {max(r[f]['skill'], -99):6.3f} {min(r[f]['size'], 99):5.2f}" if f in r else f"{'-':>9s} {'-':>6s} {'-':>5s}"
+    order = sorted(rows, key=lambda c: -rows[c].get("test50", {"skill": -9})["skill"])
+    for c in order:
+        P(f"{(c if isinstance(c, str) else cfgname(*c)):28s} {fmt(rows[c], 'val25')}    {fmt(rows[c], 'test50')}" + ("" if isinstance(c, str) or sane(c) else "   (not sane)"))
+    val = [c for c in rows if sane(c) and "val25" in rows[c]]
+    sel50 = max(val, key=lambda c: rows[c]["val25"]["skill"])                       # chosen without looking at 50
+    best50 = max([c for c in rows if sane(c)], key=lambda c: rows[c]["test50"]["skill"])   # chosen on 50: the primary for 200
+    bestk0 = max([c for c in rows if sane(c) and c[1] == 0], key=lambda c: rows[c]["test50"]["skill"])
+    bestkm = max([c for c in rows if sane(c) and c[1] > 0], key=lambda c: rows[c]["test50"]["skill"])
+    P(f"\nchosen on val25 (for the G50 test): {cfgname(*sel50)} -> test50 cos {rows[sel50]['test50']['cos']:.4f} skill {rows[sel50]['test50']['skill']:.3f}")
+    P(f"best on test50 (primary for G200):  {cfgname(*best50)} -> cos {rows[best50]['test50']['cos']:.4f} skill {rows[best50]['test50']['skill']:.3f}")
+    P(f"best scalar (k = 0) on test50: {cfgname(*bestk0)} | best with modes on test50: {cfgname(*bestkm)}")
+
+    # ---- two doublings ahead: G50 from G3, G6, G12 (like G200 from G12, G25, G50); everything fitted on targets up to 25 / 12
+    P("\nTwo doublings ahead, scored on G50 from G3, G6, G12 (baseline G12). 'direct' = one application of a predictor fitted on")
+    P("4x transitions with targets up to 25; 'roll' = a one-doubling scalar predictor fitted on targets up to 12, applied twice.")
+    P(f"{'configuration':34s} {'h50 cos':>9s} {'skill':>6s} {'size':>5s}")
+    h2 = {}
+    for p, k, by, lam in grid:
+        c = F.fit(p, k, by, lam, range(1, i50), h=2)
+        if c is not None: h2[("direct", p, k, by, lam)] = F.score1(c, by, i50, h=2)
+        if k == 0:
+            c = F.fit(p, k, by, lam, range(1, i25))
+            if c is not None: h2[("roll", p, k, by, lam)] = F.score_w(F.rollout_weights(c, by, i25, 2), by, i50, i25 - 1)
+    for nm, c in SPECIAL.items(): h2[("roll", nm)] = F.score_w(F.rollout_weights({"all": c}, "global", i25, 2), "global", i50, i25 - 1)
+    def h2name(c): return f"{c[0]}|{c[1]}" if len(c) == 2 else f"{c[0]}|{cfgname(*c[1:])}"
+    def sane2(c): m = h2[c]; return 0 < m["cos"] <= 1 and 0.5 < m["size"] < 2 and m["skill"] <= 1
+    for c in sorted(h2, key=lambda c: -h2[c]["skill"]):
+        P(f"{h2name(c):34s} {min(h2[c]['cos'], 99):9.4f} {max(h2[c]['skill'], -99):6.3f} {min(h2[c]['size'], 99):5.2f}" + ("" if sane2(c) else "   (not sane)"))
+    prim = max([c for c in h2 if sane2(c)], key=lambda c: h2[c]["skill"])                 # primary for G200: best two-doubling forecast of G50
+    bestd = max([c for c in h2 if sane2(c) and c[0] == "direct"], key=lambda c: h2[c]["skill"])
+    bestd0 = max([c for c in h2 if sane2(c) and c[0] == "direct" and c[2] == 0], key=lambda c: h2[c]["skill"])
+    P(f"\nprimary for G200 (best two-doubling forecast of G50): {h2name(prim)} | best direct: {h2name(bestd)} | best scalar direct: {h2name(bestd0)}")
+
+    # ---- specs for the pod
+    specs = []
+    def add(name, cfg, coef, by, inputs, rollouts, target, persist, fold, **kw):
+        specs.append({"name": name, "cfg": cfg, "by": by, "coef": {g: np.asarray(c).tolist() for g, c in coef.items()}, "inputs": inputs,
+                      "rollouts": rollouts, "target": target, "persist": persist, "fold": fold, **kw})
+    glob = [(1, 0, "global", 0), (2, 0, "global", 0), (3, 0, "global", 0)]
+    def uniq(cs):
+        o = []
+        for c in cs:
+            if c not in o: o.append(c)
+        return o
+    # A. G50 from G3..G25, one step
+    for nm, c in SPECIAL.items(): add(f"50|{nm}", nm, {"all": c}, "global", steps[:i50], 1, 50, 25, "test50")
+    for c in uniq(glob + [sel50, best50, bestk0, bestkm]):
+        add(f"50|{cfgname(*c)}", cfgname(*c), F.fit(*c, range(1, i50)), c[2], steps[:i50], 1, 50, 25, "test50")
+    # B. horizon check: G50 from G3, G6, G12 only (two doublings ahead, like 50 -> 200), fitted on targets up to 12
+    for nm, c in SPECIAL.items(): add(f"h50|roll|{nm}", "roll|" + nm, {"all": c}, "global", steps[:i25], 2, 50, 12, "h50")
+    for c in uniq([(1, 0, "global", 0), (2, 0, "global", 0), sel50] + [x for x in (best50, bestk0, bestkm) if x[0] < 3]):
+        add(f"h50|roll|{cfgname(*c)}", "roll|" + cfgname(*c), F.fit(*c, range(1, i25)), c[2], steps[:i25], 2, 50, 12, "h50")
+    direct = uniq([bestd[1:], bestd0[1:], (1, 0, "global", 0), (2, 0, "global", 0)])
+    for c in direct:
+        if F.fit(*c, range(1, i50), h=2) is not None:
+            add(f"h50|direct|{cfgname(*c)}", "direct|" + cfgname(*c), F.fit(*c, range(1, i50), h=2), c[2], steps[:i25], 1, 50, 12, "h50")
+    # C. G100 and G200 from G3..G50, fitted on targets up to 50
+    primary = "200|" + h2name(prim)
+    for nm, c in SPECIAL.items():
+        add(f"200|roll|{nm}", "roll|" + nm, {"all": c}, "global", steps[:i50 + 1], 2, 200, 50, "final", **({"save": "Gpred_steps200"} if primary == f"200|roll|{nm}" else {}))
+    for c in uniq(glob + [best50, sel50, bestk0, bestkm] + ([prim[1:]] if prim[0] == "roll" and len(prim) > 2 else [])):
+        nm = f"200|roll|{cfgname(*c)}"
+        add(nm, "roll|" + cfgname(*c), F.fit(*c, range(1, i50 + 1)), c[2], steps[:i50 + 1], 2, 200, 50, "final", **({"save": "Gpred_steps200"} if nm == primary else {}))
+    for c in uniq(direct + [(3, 0, "global", 0)]):
+        nm = f"200|direct|{cfgname(*c)}"
+        add(nm, "direct|" + cfgname(*c), F.fit(*c, range(1, i50 + 1), h=2), c[2], steps[:i50 + 1], 1, 200, 50, "final", **({"save": "Gpred_steps200"} if nm == primary else {}))
+    for c in uniq([best50, (2, 0, "global", 0)]):
+        add(f"100|{cfgname(*c)}", cfgname(*c), F.fit(*c, range(1, i50 + 1)), c[2], steps[:i50 + 1], 1, 100, 50, "final")
+    add("100|loglin", "loglin", {"all": SPECIAL["loglin"]}, "global", steps[:i50 + 1], 1, 100, 50, "final")
+    json.dump(specs, open(f"{out}/specs.json", "w"))
+    assert sum("save" in s for s in specs) == 1
+    P(f"\n{len(specs)} specs written; primary prediction of G200: {primary}")
+
+    # ---- what the scalar predictors say (weights over the measured G's), and the horizon check for scalar predictors
+    P("\nGlobal scalar recursions (coefficient of the newest G first):")
+    for p in (1, 2, 3):
+        for fold, hi in (("targets<=12", i25), ("targets<=25", i50), ("targets<=50", i50 + 1)):
+            c = F.fit(p, 0, "global", 0, range(1, hi))
+            if c is not None: P(f"  p={p} {fold}: {np.round(c['all'][0], 3).tolist()}  sum {c['all'][0].sum():.3f}")
+    P("\nGlobal scalar direct (4x) predictors (coefficient of the newest G first):")
+    for p in (1, 2, 3):
+        for fold, hi in (("targets<=25", i50), ("targets<=50", i50 + 1)):
+            c = F.fit(p, 0, "global", 0, range(1, hi), h=2)
+            if c is not None: P(f"  p={p} {fold}: {np.round(c['all'][0], 3).tolist()}  sum {c['all'][0].sum():.3f}")
+    P("\nPredicted G100 / G200 from scalar predictors fitted on targets up to 50: weights over G3..G50, size relative to G50, cosine with G50:")
+    G = F.GG[:i50 + 1, :i50 + 1]
+    for nm, c in list(SPECIAL.items()) + [(cfgname(p, 0, "global", 0), None) for p in (1, 2, 3)]:
+        cf = {"all": c} if c is not None else F.fit(int(nm[1]), 0, "global", 0, range(1, i50 + 1))
+        for r in (1, 2):
+            w = F.rollout_weights(cf, "global", i50 + 1, r)["all"]
+            P(f"  {nm:22s} x{2 ** r}: {np.round(w, 2).tolist()} size {np.sqrt(w @ G @ w / G[i50, i50]):.3f} cos(G50) {w @ G[:, i50] / np.sqrt(w @ G @ w * G[i50, i50]):.4f}")
+    P("  direct predictors, x4:")
+    for p in (1, 2, 3):
+        w = np.zeros(i50 + 1); c = F.fit(p, 0, "global", 0, range(1, i50 + 1), h=2)["all"][0]; w[i50 + 1 - p:] = c[::-1]
+        P(f"  {'direct|' + cfgname(p, 0, 'global', 0):22s} x4: {np.round(w, 2).tolist()} size {np.sqrt(w @ G @ w / G[i50, i50]):.3f} cos(G50) {w @ G[:, i50] / np.sqrt(w @ G @ w * G[i50, i50]):.4f}")
+    json.dump({"steps": steps, "sel50": cfgname(*sel50), "primary200": primary, "h2": {h2name(c): h2[c] for c in h2},
+               "rows": {(c if isinstance(c, str) else cfgname(*c)): rows[c] for c in rows},
+               "coef_final": {cfgname(*c): {g: v.tolist() for g, v in F.fit(*c, range(1, i50 + 1)).items()} for c in uniq([best50, sel50, bestk0, bestkm, (2, 0, "type", 0), (2, 0, "layer", 0), (2, 16, "global", 0), (2, 16, "type", 0)])},
+               "coef_direct_final": {cfgname(*c): {g: v.tolist() for g, v in F.fit(*c, range(1, i50 + 1), h=2).items()} for c in uniq(direct + [(3, 0, "global", 0), (1, 0, "type", 0), (1, 0, "layer", 0), (1, 16, "global", 0), (2, 16, "global", 0)])},
+               "coef_test50": {cfgname(*c): {g: v.tolist() for g, v in F.fit(*c, range(1, i50)).items()} for c in uniq([best50, sel50, bestk0, bestkm, (2, 0, "type", 0), (2, 0, "layer", 0), (2, 16, "global", 0), (2, 16, "type", 0)])}},
+              open(f"{out}/fit.json", "w"))
+    open(f"{out}/fit_table.txt", "w").write("\n".join(lines) + "\n")
+
+if __name__ == "__main__": main()

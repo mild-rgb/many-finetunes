@@ -13,6 +13,9 @@ Usage: python train_many.py OUT N [STEPS]
 STEPS (default 50 = the 190 LoRAs) only changes how many steps are taken: LoRA k still uses seed k for its init and for
 the order of the same 6,400 examples, so a 25-step LoRA sees exactly the first 25 batches its 50-step twin saw. The
 cosine schedule spans STEPS steps (warmup is 1 step for every step count up to 66). The data folder can be set with ARITH_DATA.
+With more than 50 steps the run carries on into fresh examples: the first 50 batches are the seed-k order of the same
+6,400 examples (so the 50-step twin saw exactly those), batch 51 onwards is a seed-k order of the next STEPS * 128 - 6,400
+examples of the same shuffled training set. Nothing is seen twice. At 200 steps the warmup is 6 steps.
 To use the GPU fully, several copies can run side by side: SHARD=i/K trains only the seeds k with k % K == i that are at
 least START (default 0), and writes its own log and val file (log_i.txt, val_i.jsonl); such a copy does not build the
 Gram matrix. A final run without SHARD finds every adapter present, trains nothing and builds the Gram matrix.
@@ -50,18 +53,19 @@ def load(name): return [json.loads(l) for l in open(f"{DATA}/{name}.jsonl")]
 
 # ---- the 6,400 examples: run 1's shuffle (seed 42), first NEX ----
 random.seed(42); train = load("train"); random.shuffle(train)   # identical to train_lora.py
-train = train[:NEX]
+NTOT = max(NEX, (STEPS or 0) * BS)                              # more than 50 steps: carry on into fresh examples
+train = train[:NTOT]
 P = tok([prompt(r["messages"][0]["content"]) for r in train], add_special_tokens=False)["input_ids"]
 PP = tok([prompt(r["messages"][0]["content"]) + PREFILL for r in train], add_special_tokens=False)["input_ids"]
 A_ = tok([f"{r['ans']}.<|im_end|>\n" for r in train], add_special_tokens=False)["input_ids"]
-ids = torch.full((NEX, L), tok.pad_token_id); lab = torch.full((NEX, L), -100); att = torch.zeros((NEX, L), dtype=torch.long)
-for i in range(NEX):
+ids = torch.full((NTOT, L), tok.pad_token_id); lab = torch.full((NTOT, L), -100); att = torch.zeros((NTOT, L), dtype=torch.long)
+for i in range(NTOT):
     assert PP[i][:len(P[i])] == P[i]
     s = PP[i] + A_[i]
     ids[i, :len(s)] = torch.tensor(s); att[i, :len(s)] = 1; lab[i, len(P[i]):len(s)] = torch.tensor(s[len(P[i]):])
 ids, lab, att = ids.cuda(), lab.cuda(), att.cuda()
 val = load("val")[:VAL_N]
-log(f"GPU {dev} | {DT} | {NLORA} LoRAs x {STEPS or NEX // BS} steps of {BS} from {NEX} examples | out {OUT}")
+log(f"GPU {dev} | {DT} | {NLORA} LoRAs x {STEPS or NEX // BS} steps of {BS} from {NTOT} examples | out {OUT}")
 
 def parse(s):
     m = re.search(r"-?\d[\d,]*", s); return int(m.group().replace(",", "")) if m else None
@@ -98,7 +102,10 @@ for k in range(START, NLORA):
     scaler = torch.amp.GradScaler("cuda", enabled=not BF16)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm
             else 0.5 * (1 + math.cos(math.pi * (s - warm) / max(1, steps - warm))))
-    order = torch.randperm(NEX, generator=torch.Generator().manual_seed(k)).cuda()   # data order
+    gen = torch.Generator().manual_seed(k)
+    order = torch.randperm(NEX, generator=gen)                                        # data order
+    if NTOT > NEX: order = torch.cat([order, NEX + torch.randperm(NTOT - NEX, generator=gen)])
+    order = order.cuda()
     losses = []
     for step in range(steps):
         b = order[step * BS:(step + 1) * BS]
