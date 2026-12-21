@@ -37,11 +37,9 @@ stated. Base model 54.9%, `G50` (mean of about 200 LoRAs from the earlier work) 
 4. **The rest is a tune-up of parts that are already there**: neurons that mark digits, operators and the place of a digit, the head that
    copies the verdict "which is larger", and the heads that fetch digits. Gains on 300 of 117,408 knobs recover 85% of G50's improvement on
    this validation set, but less on harder questions, so gains are not the whole story.
-5. **Skill cannot be read off the weights, but it can be read off the neurons.** A predictor on the raw update matrices explains
-   39% of the variance in per-skill loss between training settings. A predictor on what the neurons say at the first answer
-   position explains 77%.
-
-@@PRED3SHORT@@
+5. **Skill is easier to read off the neurons than off the weights.** A linear predictor on the update matrices explains
+   39% of the variance in per-skill loss between training settings (53% if it sees only their direction). A predictor on what the neurons say at the first answer
+   position explains 77%. But the neurons it picks are mostly thermometers: turning them by hand changes nothing.
 
 ## 1. A core from 7 LoRAs
 
@@ -73,7 +71,23 @@ the ideal. A cleaner check uses two independent sets of 7: their means have cosi
 The two savings are separate. A set of 7 at rank 128 has as many rows as 56 LoRAs of rank 16, and 56 at rank 16 with one rotation reach
 0.885 where independent windows reach 0.75. A set of 7 takes about a minute on an RTX 4090.
 
-@@CROSS@@
+The same check for ten other settings of section 2 (two sets of 7 each, own ideal for each setting):
+
+| Setting | between the two sets | one set vs its ideal | both sets vs their ideal | accuracy of the mean of 14 |
+|---|---|---|---|---|
+| default | .818 | .904 | .949 | .828 |
+| 200 steps | .839 | .916 | .955 | **.850** |
+| 12 steps | .780 | .883 | .936 | .769 |
+| learning rate 5e-5 | .869 | .932 | .964 | .792 |
+| learning rate 8e-4 | .697 | .835 | .906 | .554 |
+| loss on the answer only | .720 | .849 | .915 | .833 |
+| additions only | .743 | .862 | .923 | .681 |
+| subtractions only | .860 | .927 | .962 | .778 |
+| attention only | .935 | .967 | .983 | .807 |
+| MLP only | .868 | .932 | .964 | .825 |
+| `A` kept frozen | .703 | .838 | .909 | .822 |
+
+One set of 7 reaches 0.9 for six of the eleven settings, and 14 LoRAs reach it for all of them.
 
 ## 2. Fifty ways to train
 
@@ -84,7 +98,7 @@ on the whole reply, all questions, all layers.
 |---|---|---|---|
 | default | .814 | .826 | |
 | learning rate 2.5e-5, 5e-5, 1e-4 | .744 .788 .806 | .747 .794 .812 | |
-| learning rate 4e-4, 8e-4, 1.6e-3 | .815 .778 .680 | .826 **.510** .711 | at 8e-4 each LoRA works and their mean does not |
+| learning rate 4e-4, 8e-4, 1.6e-3 | .815 .778 .680 | .826 **.510** .711 | at 8e-4 the single LoRAs work and their mean does not (.510, and .699 in a repeat) |
 | steps 6, 12, 25 | .715 .748 .781 | .739 .765 .806 | |
 | steps 100, 200 | .833 .849 | .839 **.851** | the best core of the sweep |
 | batch 16, 32 | .754 .786 | .797 .811 | averaging removes the noise of small batches |
@@ -257,7 +271,30 @@ A linear predictor on the matrices is itself a direction in weight space ("more 
 edit. It fails: added to the base model it lowers accuracy to .278, and added to G50 it lowers it to .795 at 0.3 times the size of G50, while the same amount of a
 shuffled predictor leaves .827. It has learned what distinguishes the settings, not which way is up.
 
-@@PRED3@@
+The neuron predictor does carry a way up, but only a short one. Its slopes were turned into gains on all neurons and heads, at a quarter of
+the size of the gains of the default core (loss per question, validation):
+
+| | add | sub ≥ 0 | sub < 0 | mul | div |
+|---|---|---|---|---|---|
+| base | 1.43 | 1.51 | 22.82 | 2.92 | 2.30 |
+| base + slopes of the predictor | 1.68 | 1.48 | **4.50** | 3.07 | 2.36 |
+| base + the default core's own gains | 0.85 | 0.97 | 16.09 | 2.40 | 1.91 |
+| base + slopes of a predictor fitted to shuffled losses | 14.28 | 13.11 | 37.82 | 15.87 | 11.18 |
+
+So it has found the minus sign, which is the largest difference between the settings, and nothing for the other skills. On top of G50 it does not help at any size.
+
+The single units it ranks highest follow the loss closely (rank correlation up to .86, where chance gives .65 at most in 95% of shuffles) and
+are still not levers. Seventeen of them were doubled or switched off, as their sign suggested. For 12 the mean loss moves by less than 0.02 in both the base model and G50.
+None helps by more than 0.03, and the two largest effects are harmful: switching off n14.1391 raises the loss on division (2.30 to 2.79), and switching off
+n10.1452 raises it for addition and negative answers. The gradient of section 4 found levers and the
+predictor found thermometers:
+
+```
+   predictor:   which units differ between good and bad cores?     →  hundreds, and most of those tried do nothing when turned
+   gradient:    which units change the loss when turned?           →  a short list, and turning them works (54.9% to 65.8% with 16)
+```
+
+The loss can already be predicted from layers 0 to 3 alone (R² .58), rising to .79 for layers 20 to 23, whose activations nearly are the answer.
 
 ## 6. What this does not show
 

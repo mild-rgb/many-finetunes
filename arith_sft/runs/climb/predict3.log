@@ -1,0 +1,118 @@
+broken cells: ['signonly', 'format', 'wrong', 'mix00']
+
+leave-one-out R2 of log loss, all cells (50)  ['add', 'sub', 'neg', 'mul', 'div']
+  weights, linear                      mean +0.09  [ 0.08  0.12  0.23 -0.08  0.1 ]  lam 0.01
+  weights, directions                  mean +0.28  [0.24 0.32 0.61 0.05 0.2 ]  lam 0.1
+  weights, rbf                         mean +0.31  [0.25 0.25 0.63 0.18 0.23]  lam 0.0001
+  unit gains, linear                   mean +0.63  [0.65 0.68 0.61 0.56 0.63]  lam 0.1
+  unit gains, rbf                      mean +0.53  [0.52 0.54 0.65 0.46 0.49]  lam 0.0001
+  first-position activations, linear   mean +0.67  [0.68 0.75 0.82 0.51 0.6 ]  lam 0.0001
+  first-position activations, rbf      mean +0.66  [0.65 0.66 0.87 0.56 0.58]  lam 0.0001
+
+leave-one-out R2 of log loss, without the broken cells (46)  ['add', 'sub', 'neg', 'mul', 'div']
+  weights, linear                      mean +0.39  [ 0.23 -0.    0.74  0.52  0.44]  lam 0.01
+  weights, directions                  mean +0.53  [0.39 0.26 0.84 0.59 0.58]  lam 0.1
+  weights, rbf                         mean +0.43  [0.32 0.25 0.78 0.37 0.45]  lam 0.0001
+  unit gains, linear                   mean +0.58  [0.45 0.45 0.83 0.55 0.62]  lam 0.0001
+  unit gains, rbf                      mean +0.56  [0.45 0.41 0.77 0.51 0.64]  lam 0.0001
+  first-position activations, linear   mean +0.77  [0.77 0.79 0.98 0.57 0.74]  lam 0.0001
+  first-position activations, rbf      mean +0.72  [0.71 0.66 0.96 0.58 0.72]  lam 0.0001
+
+units whose gain follows the loss best over the 46 working cells (Spearman; minus = more of it, less loss)
+  add  bar 0.63, 160 units above | n9.1704 -0.82  n17.2790 -0.78  n14.1602 +0.78  n9.2887 -0.77  n10.2895 -0.76  n12.3352 -0.76  n13.4357 +0.76  n8.3390 +0.75  n10.214 -0.75  n10.1972 -0.74
+       known units: n22.762 +0.28  n23.3111 +0.25  n23.3639 +0.38  n19.1808 +0.11  n20.293 +0.36  n1.1711 -0.44  n0.225 +0.16  n7.2591 -0.35  n6.2095 -0.34  n5.359 -0.37  h4.13 -0.16  h14.13 +0.17  h16.6 +0.32  h16.10 +0.38
+  sub  bar 0.64, 132 units above | n17.4325 +0.84  n10.3130 -0.80  n17.2790 -0.78  n19.3201 -0.76  n20.2548 +0.76  n9.1704 -0.76  n13.4357 +0.74  n1.3644 -0.74  n17.2609 +0.73  n14.1631 -0.73
+       known units: n22.762 +0.33  n23.3111 +0.29  n23.3639 +0.39  n19.1808 +0.26  n20.293 +0.36  n1.1711 -0.54  n0.225 +0.18  n7.2591 -0.30  n6.2095 -0.27  n5.359 -0.51  h4.13 -0.26  h14.13 +0.20  h16.6 +0.37  h16.10 +0.39
+  neg  bar 0.63, 3412 units above | n6.4850 +0.89  n22.2995 +0.88  n21.4010 +0.88  n20.2444 +0.85  n23.1568 +0.85  n3.1659 +0.85  n4.1996 -0.84  n21.4467 +0.84  n21.3374 +0.84  n2.238 +0.84
+       known units: n22.762 +0.83  n23.3111 +0.81  n23.3639 +0.82  n19.1808 +0.12  n20.293 +0.82  n1.1711 -0.52  n0.225 +0.27  n7.2591 -0.43  n6.2095 -0.25  n5.359 -0.48  h4.13 -0.19  h14.13 +0.52  h16.6 +0.20  h16.10 +0.30
+  mul  bar 0.65, 103 units above | n9.1956 -0.88  n10.1197 +0.81  n5.1253 -0.80  n10.1452 +0.79  n22.4381 -0.79  n8.4042 -0.77  n23.4185 -0.77  n10.2429 +0.76  n23.2691 -0.76  n16.880 +0.76
+       known units: n22.762 +0.05  n23.3111 +0.14  n23.3639 +0.14  n19.1808 -0.07  n20.293 +0.08  n1.1711 -0.35  n0.225 +0.32  n7.2591 -0.26  n6.2095 -0.57  n5.359 -0.16  h4.13 +0.16  h14.13 +0.20  h16.6 +0.20  h16.10 +0.54
+  div  bar 0.65, 261 units above | n14.1391 +0.86  n22.4381 -0.85  n10.594 -0.85  n10.1197 +0.85  n10.2429 +0.85  n9.675 -0.84  n8.4042 -0.84  n20.1292 +0.83  n16.2262 +0.82  n9.1956 -0.82
+       known units: n22.762 -0.05  n23.3111 +0.02  n23.3639 +0.03  n19.1808 -0.09  n20.293 -0.01  n1.1711 -0.41  n0.225 +0.25  n7.2591 -0.37  n6.2095 -0.70  n5.359 -0.17  h4.13 +0.16  h14.13 +0.19  h16.6 +0.30  h16.10 +0.70
+
+units whose first-position activation on that skill follows the loss best over the 46 working cells (Spearman; minus = more of it, less loss)
+  add  bar 0.65, 1088 units above | n18.2577 -0.88  n16.3457 +0.86  n18.1998 -0.83  n18.2975 +0.83  n17.977 +0.82  n18.4835 +0.82  n18.2252 -0.81  n17.2390 -0.81  n18.1019 +0.81  n17.4588 +0.81
+       known units: n22.762 -0.32  n23.3111 +0.08  n23.3639 -0.03  n19.1808 -0.15  n20.293 +0.39  n1.1711 -0.45  n0.225 -0.16  n7.2591 +0.06  n6.2095 -0.32  n5.359 -0.14
+  sub  bar 0.64, 2380 units above | n17.1398 +0.87  n19.4796 +0.87  n18.2060 -0.87  n18.141 +0.86  n20.3993 -0.86  n20.116 +0.85  n17.755 +0.85  n19.4756 +0.85  n17.3474 -0.85  n15.4266 -0.85
+       known units: n22.762 -0.34  n23.3111 +0.13  n23.3639 -0.04  n19.1808 +0.00  n20.293 +0.41  n1.1711 -0.54  n0.225 -0.20  n7.2591 +0.01  n6.2095 -0.42  n5.359 -0.26
+  neg  bar 0.65, 20269 units above | n21.2954 -0.93  n21.4468 +0.93  n7.1586 -0.93  n21.3324 +0.92  n23.3648 +0.92  n3.3574 +0.92  n21.1883 +0.92  n18.2606 -0.92  n4.4773 -0.92  n4.1687 -0.92
+       known units: n22.762 -0.46  n23.3111 +0.43  n23.3639 -0.47  n19.1808 -0.73  n20.293 +0.87  n1.1711 -0.70  n0.225 -0.57  n7.2591 +0.02  n6.2095 -0.28  n5.359 -0.31
+  mul  bar 0.64, 1187 units above | n15.2781 -0.89  n22.1821 -0.86  n18.3999 -0.84  n21.1053 +0.84  n18.1994 +0.84  n15.2499 -0.83  n17.3897 -0.83  n17.439 -0.82  n15.1498 +0.82  n14.1472 -0.82
+       known units: n22.762 +0.01  n23.3111 +0.17  n23.3639 +0.08  n19.1808 +0.05  n20.293 +0.00  n1.1711 -0.41  n0.225 -0.07  n7.2591 -0.33  n6.2095 -0.57  n5.359 -0.22
+  div  bar 0.66, 7003 units above | n15.3061 +0.93  n14.2086 -0.92  n15.1368 +0.92  n15.63 +0.92  n16.4563 -0.92  n14.4568 -0.92  n19.132 -0.91  n11.3572 +0.91  n14.296 -0.91  n16.2843 -0.91
+       known units: n22.762 +0.07  n23.3111 +0.12  n23.3639 -0.02  n19.1808 +0.18  n20.293 -0.04  n1.1711 -0.39  n0.225 +0.03  n7.2591 -0.01  n6.2095 -0.50  n5.359 -0.15
+PREDICT2 DONE
+
+1 leave-one-out R2 by band of layers, working cells ['add', 'sub', 'neg', 'mul', 'div']
+  layers  0- 3  activations +0.58 [0.46 0.52 0.89 0.51 0.51]   gains +0.48 [0.29 0.38 0.74 0.46 0.51]
+  layers  4- 7  activations +0.58 [0.31 0.46 0.81 0.59 0.71]   gains +0.43 [0.16 0.27 0.78 0.45 0.51]
+  layers  8-11  activations +0.67 [0.63 0.61 0.78 0.6  0.76]   gains +0.56 [0.47 0.43 0.76 0.49 0.63]
+  layers 12-15  activations +0.71 [0.71 0.77 0.82 0.48 0.78]   gains +0.63 [0.59 0.63 0.7  0.55 0.67]
+  layers 16-19  activations +0.77 [0.72 0.81 0.95 0.55 0.8 ]   gains +0.58 [0.47 0.5  0.8  0.55 0.58]
+  layers 20-23  activations +0.79 [0.74 0.8  0.98 0.65 0.77]   gains +0.63 [0.48 0.42 0.85 0.69 0.68]
+
+2 per-question loss on validation. Predictor slopes at the size of the ref core's own gains; cosine of the slopes with those gains: {'add': 0.178, 'sub': 0.199, 'neg': 0.161, 'mul': 0.127, 'div': 0.178}
+  base                                         loss 6.195 | add 1.43 sub 1.51 neg 22.82 mul 2.92 div 2.30
+  base, gains of the ref core x0.25            loss 4.446 | add 0.85 sub 0.97 neg 16.09 mul 2.40 div 1.91
+  base, gains of the ref core x0.5             loss 3.411 | add 0.76 sub 0.85 neg 11.18 mul 2.37 div 1.88
+  base, gains of the ref core x1               loss 4.435 | add 2.90 sub 1.43 neg 12.10 mul 3.31 div 2.43
+  base, mean slope x0.1                        loss 3.987 | add 1.36 sub 1.32 neg 12.24 mul 2.83 div 2.18
+  base, shuffled x0.1                          loss 6.465 | add 1.48 sub 1.58 neg 24.14 mul 2.83 div 2.29
+  base, mean slope x0.25                       loss 2.618 | add 1.68 sub 1.48 neg 4.50 mul 3.07 div 2.36
+  base, shuffled x0.25                         loss 18.453 | add 14.28 sub 13.11 neg 37.82 mul 15.87 div 11.18
+  base, mean slope x0.5                        loss 4.013 | add 3.05 sub 2.64 neg 5.92 mul 4.35 div 4.10
+  base, shuffled x0.5                          loss 21.360 | add 17.52 sub 15.04 neg 43.04 mul 17.68 div 13.52
+  base, slope of add x0.25                     loss 7.290 | add 1.74 sub 1.93 neg 25.93 mul 3.87 div 2.98
+  base, slope of sub x0.25                     loss 6.920 | add 2.65 sub 2.47 neg 23.19 mul 3.85 div 2.44
+  base, slope of neg x0.25                     loss 3.049 | add 2.31 sub 2.27 neg 4.14 mul 3.80 div 2.73
+  base, slope of mul x0.25                     loss 5.940 | add 2.47 sub 1.95 neg 19.69 mul 2.70 div 2.90
+  base, slope of div x0.25                     loss 7.579 | add 2.62 sub 1.80 neg 27.21 mul 2.87 div 3.38
+  G50                                          loss 0.606 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  G50, mean slope x0.1                         loss 0.627 | add 0.18 sub 0.20 neg 0.31 mul 1.42 div 1.02
+  G50, shuffled x0.1                           loss 0.624 | add 0.16 sub 0.19 neg 0.36 mul 1.42 div 0.99
+  G50, mean slope x0.25                        loss 0.753 | add 0.26 sub 0.37 neg 0.36 mul 1.54 div 1.23
+  G50, shuffled x0.25                          loss 18.001 | add 17.23 sub 16.70 neg 22.17 mul 19.26 div 14.64
+  G50, mean slope x0.5                         loss 1.469 | add 0.81 sub 0.86 neg 1.17 mul 2.47 div 2.03
+  G50, shuffled x0.5                           loss 18.418 | add 18.64 sub 17.30 neg 20.49 mul 20.97 div 14.69
+  G50, slope of add x0.25                      loss 0.910 | add 0.46 sub 0.37 neg 0.78 mul 1.57 div 1.37
+  G50, slope of sub x0.25                      loss 0.942 | add 0.47 sub 0.71 neg 0.62 mul 1.63 div 1.28
+  G50, slope of neg x0.25                      loss 0.730 | add 0.20 sub 0.38 neg 0.31 mul 1.56 div 1.20
+  G50, slope of mul x0.25                      loss 1.300 | add 1.00 sub 0.69 neg 1.17 mul 1.78 div 1.85
+  G50, slope of div x0.25                      loss 1.471 | add 1.04 sub 1.05 neg 1.19 mul 1.63 div 2.44
+
+3 single units found by the predictor
+  base n9.1704=2 (rank corr. -0.76)            loss 6.165 | add 1.34 sub 1.58 neg 22.67 mul 2.93 div 2.29
+  G50 n9.1704=2 (rank corr. -0.76)             loss 0.657 | add 0.20 sub 0.20 neg 0.50 mul 1.41 div 0.98
+  base n17.2790=2 (rank corr. -0.78)           loss 6.219 | add 1.43 sub 1.48 neg 22.93 mul 2.96 div 2.29
+  G50 n17.2790=2 (rank corr. -0.78)            loss 0.624 | add 0.17 sub 0.20 neg 0.36 mul 1.41 div 0.99
+  base n14.1602=0 (rank corr. +0.73)           loss 6.195 | add 1.43 sub 1.51 neg 22.82 mul 2.92 div 2.30
+  G50 n14.1602=0 (rank corr. +0.73)            loss 0.606 | add 0.16 sub 0.16 neg 0.32 mul 1.41 div 0.98
+  base n9.2887=2 (rank corr. -0.70)            loss 6.195 | add 1.40 sub 1.49 neg 22.84 mul 2.95 div 2.29
+  G50 n9.2887=2 (rank corr. -0.70)             loss 0.609 | add 0.16 sub 0.17 neg 0.33 mul 1.41 div 0.98
+  base n10.2895=2 (rank corr. -0.71)           loss 6.194 | add 1.43 sub 1.52 neg 22.81 mul 2.92 div 2.30
+  G50 n10.2895=2 (rank corr. -0.71)            loss 0.606 | add 0.16 sub 0.16 neg 0.32 mul 1.41 div 0.98
+  base n17.4325=0 (rank corr. +0.84)           loss 6.200 | add 1.43 sub 1.52 neg 22.84 mul 2.92 div 2.30
+  G50 n17.4325=0 (rank corr. +0.84)            loss 0.607 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  base n10.3130=2 (rank corr. -0.80)           loss 6.198 | add 1.43 sub 1.52 neg 22.83 mul 2.92 div 2.30
+  G50 n10.3130=2 (rank corr. -0.80)            loss 0.607 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  base n19.3201=2 (rank corr. -0.77)           loss 6.193 | add 1.43 sub 1.51 neg 22.81 mul 2.92 div 2.30
+  G50 n19.3201=2 (rank corr. -0.77)            loss 0.606 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  base n20.2548=0 (rank corr. +0.76)           loss 6.195 | add 1.43 sub 1.51 neg 22.82 mul 2.92 div 2.30
+  G50 n20.2548=0 (rank corr. +0.76)            loss 0.606 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  base n9.1956=2 (rank corr. -0.82)            loss 6.197 | add 1.42 sub 1.51 neg 22.82 mul 2.93 div 2.30
+  G50 n9.1956=2 (rank corr. -0.82)             loss 0.606 | add 0.16 sub 0.16 neg 0.33 mul 1.41 div 0.98
+  base n10.1197=0 (rank corr. +0.85)           loss 6.186 | add 1.42 sub 1.51 neg 22.82 mul 2.89 div 2.28
+  G50 n10.1197=0 (rank corr. +0.85)            loss 0.603 | add 0.16 sub 0.16 neg 0.30 mul 1.41 div 0.98
+  base n5.1253=2 (rank corr. -0.80)            loss 6.172 | add 1.42 sub 1.51 neg 22.74 mul 2.89 div 2.30
+  G50 n5.1253=2 (rank corr. -0.80)             loss 0.607 | add 0.16 sub 0.17 neg 0.32 mul 1.40 div 0.98
+  base n10.1452=0 (rank corr. +0.78)           loss 7.031 | add 2.23 sub 1.91 neg 25.83 mul 2.89 div 2.30
+  G50 n10.1452=0 (rank corr. +0.78)            loss 0.814 | add 0.29 sub 0.16 neg 1.23 mul 1.41 div 0.98
+  base n22.4381=2 (rank corr. -0.85)           loss 6.208 | add 1.43 sub 1.52 neg 22.81 mul 2.97 div 2.30
+  G50 n22.4381=2 (rank corr. -0.85)            loss 0.610 | add 0.16 sub 0.17 neg 0.33 mul 1.42 div 0.98
+  base n14.1391=0 (rank corr. +0.86)           loss 6.275 | add 1.43 sub 1.52 neg 22.72 mul 2.92 div 2.79
+  G50 n14.1391=0 (rank corr. +0.86)            loss 0.644 | add 0.16 sub 0.16 neg 0.32 mul 1.41 div 1.17
+  base n10.594=2 (rank corr. -0.85)            loss 6.206 | add 1.43 sub 1.51 neg 22.85 mul 2.94 div 2.31
+  G50 n10.594=2 (rank corr. -0.85)             loss 0.606 | add 0.16 sub 0.17 neg 0.32 mul 1.41 div 0.98
+  base n10.2429=0 (rank corr. +0.85)           loss 6.192 | add 1.42 sub 1.51 neg 22.82 mul 2.92 div 2.29
+  G50 n10.2429=0 (rank corr. +0.85)            loss 0.607 | add 0.16 sub 0.17 neg 0.33 mul 1.41 div 0.98
+PREDICT3 DONE

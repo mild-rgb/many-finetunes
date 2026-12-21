@@ -1,0 +1,11 @@
+ans#1        single 0.816 core 0.8295 loss 0.1489 fmt 2.227 size 1.00 cos 0.591 own 4.7 78.5s {'add': 0.9375, 'sub': 0.9363, 'neg': 0.9051, 'mul': 0.7051, 'div': 0.7461}
+steps200#1   single 0.849 core 0.8515 loss 0.1223 fmt 0.000 size 1.66 cos 0.780 own 3.6 264.9s {'add': 0.9473, 'sub': 0.9562, 'neg': 0.9209, 'mul': 0.7158, 'div': 0.7946}
+data_add#1   single 0.677 core 0.6780 loss 0.7959 fmt 0.161 size 0.83 cos 0.454 own 5.8 83.6s {'add': 0.9355, 'sub': 0.8845, 'neg': 0.1146, 'mul': 0.6218, 'div': 0.6492}
+data_sub#1   single 0.766 core 0.7770 loss 0.2062 fmt 0.000 size 1.18 cos 0.739 own 3.8 78.9s {'add': 0.9141, 'sub': 0.9402, 'neg': 0.917, 'mul': 0.5983, 'div': 0.655}
+lr5e-5#1     single 0.786 core 0.7895 loss 0.1818 fmt 0.000 size 0.40 cos 0.762 own 4.6 78.1s {'add': 0.9082, 'sub': 0.8964, 'neg': 0.8538, 'mul': 0.6581, 'div': 0.7074}
+lr8e-4#1     single 0.817 core 0.6990 loss 0.2648 fmt 0.001 size 4.47 cos 0.332 own 4.2 78.6s {'add': 0.8105, 'sub': 0.8247, 'neg': 0.7747, 'mul': 0.547, 'div': 0.6279}
+mlp#1        single 0.811 core 0.8235 loss 0.1562 fmt 0.000 size 1.24 cos 0.812 own 3.5 76.5s {'add': 0.9297, 'sub': 0.9442, 'neg': 0.8893, 'mul': 0.6944, 'div': 0.7442}
+attn#1       single 0.803 core 0.8020 loss 0.1692 fmt 0.000 size 0.97 cos 0.290 own 2.5 74.2s {'add': 0.918, 'sub': 0.9283, 'neg': 0.8656, 'mul': 0.6667, 'div': 0.7171}
+steps12#1    single 0.762 core 0.7655 loss 0.2032 fmt 0.000 size 0.56 cos 0.757 own 5.3 31.4s {'add': 0.8926, 'sub': 0.8765, 'neg': 0.8182, 'mul': 0.6389, 'div': 0.6744}
+frozenA#1    single 0.808 core 0.8205 loss 0.1560 fmt 0.000 size 0.82 cos 0.682 own 7.0 77.0s {'add': 0.9297, 'sub': 0.9283, 'neg': 0.8854, 'mul': 0.6944, 'div': 0.7422}
+CELLS DONE
