@@ -1,0 +1,1000 @@
+{"q": "Which of these words comes first in alphabetical order: coffee, light, music, violet, house", "ans": "coffee", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last word in this list: violet, queen, llama, owl, wheat", "ans": "wheat", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Remove the first item from this list: 43, 16, 4, 37, 13", "ans": "[16, 4, 37, 13]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the third item from this list: 15, 7, 43, 50, 30, 53, 26", "ans": "[15, 7, 50, 30, 53, 26]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the first item from this list: 42, 5, 27, 33", "ans": "[5, 27, 33]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: jelly, owl, quilt, flame", "ans": "flame", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first one of these items to the end: 39, 51, 11, 49, 2, 54", "ans": "[51, 11, 49, 2, 54, 39]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Keep only the numbers below 36: 11, 34, 4, 59", "ans": "[11, 34, 4]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last number in this list: 33, 7, 22, 28, 19", "ans": "19", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Spell the word kayak backwards.", "ans": "kayak", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: the number 18 is in the list 28, 18, 57, 22, 30, 36", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Sort these numbers from largest to smallest: 6, 26, 7, 39, 60, 15", "ans": "[60, 39, 26, 15, 7, 6]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the third item from this list: 40, 5, 4, 56, 31, 37", "ans": "[40, 5, 56, 31, 37]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 13, 27, 32, 37, 30", "ans": "[30, 37, 32, 27, 13]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write these words in reverse order: paper bread round ice level", "ans": "level ice round bread paper", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: 108 is larger than 971", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 3, 1, 1, 2, 1, 5, 1", "ans": "[1, 3, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Delete every letter c from the word coffee.", "ans": "offee", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word blue backwards.", "ans": "eulb", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Reverse the order of this list: 31, 55, 23, 50, 34", "ans": "[34, 50, 23, 55, 31]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Keep only the numbers above 16: 27, 21, 33, 13, 54, 17, 58", "ans": "[27, 21, 33, 54, 17, 58]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 50, 5, 42, 6, 7, 16", "ans": "[50, 42, 16, 7, 6, 5]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the first word in this list: flame, cabbage, ocean, mango", "ans": "flame", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 2, 5, 5", "ans": "[4, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: night light bread knife", "ans": "knife bread light night", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first three of these items to the end: 53, 42, 34, 52, 8, 59, 11", "ans": "[52, 8, 59, 11, 53, 42, 34]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 40, 11, 46, 10, 41", "ans": "[41, 10, 46, 11, 40]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write these words in reverse order: eagle flame train stone", "ans": "stone train flame eagle", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: 472 is larger than 355", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter n from the word lemon.", "ans": "lemo", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write these words in reverse order: red voice cabbage hat", "ans": "hat cabbage voice red", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 10, 16, 3, 51", "ans": "[51, 16, 10, 3]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the fourth word in this list: pepper, robot, pen, apple", "ans": "apple", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 2, 1, 4, 1", "ans": "[1, 2, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: pearl, cat, mango, dog, wheat", "ans": "cat", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Write the word night in capital letters.", "ans": "NIGHT", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Write the word dog in capital letters.", "ans": "DOG", "task": "words", "fam": "join", "kind": "str"}
+{"q": "True or false: 553 is larger than 489", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Reverse the order of this list: 43, 12, 24, 42", "ans": "[42, 24, 12, 43]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these numbers is the largest: 47, 12, 33, 55, 45, 46", "ans": "55", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 48, 39, 1, 23, 51", "ans": "[39, 1, 23, 51]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the largest: 32, 25, 59, 50, 55, 8", "ans": "59", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter e from the word violet.", "ans": "violt", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 16, 5, 8, 33, 52, 31", "ans": "[5, 8, 16, 31, 33, 52]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Move the first two of these items to the end: 54, 12, 23, 32, 33, 13", "ans": "[23, 32, 33, 13, 54, 12]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: red, zebra, sugar", "ans": "red", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: pen, chair, green", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 51 is in the list 41, 51, 48, 20, 40, 28", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the first item from this list: 27, 30, 54, 14", "ans": "[30, 54, 14]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the second item from this list: 32, 36, 15, 2, 43, 33", "ans": "[32, 15, 2, 43, 33]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter g from the word night.", "ans": "niht", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write these words in reverse order: cat letter pepper uncle eagle", "ans": "eagle uncle pepper letter cat", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 13, 46, 34, 19, 36, 49, 31", "ans": "[13, 19, 31, 34, 36, 46, 49]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the first item from this list: 23, 17, 28, 14, 55, 24", "ans": "[17, 28, 14, 55, 24]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Move the first one of these items to the end: 14, 30, 25, 26, 15", "ans": "[30, 25, 26, 15, 14]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: the number 39 is in the list 43, 20, 21, 6, 37", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the second word in this list: box, llama, night, heart", "ans": "llama", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Move the first one of these items to the end: 23, 24, 33, 25, 32, 30", "ans": "[24, 33, 25, 32, 30, 23]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 1, 4, 1, 3", "ans": "[5, 1, 4, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 4, 5, 4", "ans": "[5, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: coffee sugar torch dream fox", "ans": "fox dream torch sugar coffee", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the second word in this list: unity, owl, wheat, apple, tiger", "ans": "owl", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 28, 33, 42, 16", "ans": "[16, 28, 33, 42]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: 728 is larger than 826", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter c from the word ocean.", "ans": "oean", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: balloon, pearl, coffee", "ans": "balloon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the second item from this list: 21, 57, 56, 20, 6", "ans": "[21, 56, 20, 6]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter r from the word bread.", "ans": "bead", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 1, 5, 1, 1, 5, 3, 2", "ans": "[1, 5, 3, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Keep only the numbers above 25: 41, 37, 16, 32, 20, 38", "ans": "[41, 37, 32, 38]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: sun, robot, hello, banana, cup", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 58, 4, 25, 32, 35", "ans": "[58, 35, 32, 25, 4]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 4, 2, 4, 5, 5", "ans": "[3, 4, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 152 is larger than 341", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: pen green torch cat", "ans": "cat torch green pen", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Reverse the order of this list: 4, 55, 24, 47, 11", "ans": "[11, 47, 24, 55, 4]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 31, 29, 59, 2, 7, 1, 13", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 32 is in the list 22, 41, 8, 5, 39, 32", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Spell the word apple backwards.", "ans": "elppa", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: 152 is larger than 394", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: letter, key, wheat, box, table", "ans": "box", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Spell the word cloud backwards.", "ans": "duolc", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "What is the first word in this list: knife, map, ice, eagle, owl", "ans": "knife", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: chair, green, water", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 57 is in the list 42, 57, 15, 7", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 459 is smaller than 612", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 33, 58, 25, 12, 29", "ans": "58", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers below 31: 55, 33, 6, 8", "ans": "[6, 8]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 56, 15, 4, 51", "ans": "4", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter y from the word key.", "ans": "ke", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word wheat backwards.", "ans": "taehw", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Delete every letter g from the word grape.", "ans": "rape", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the fifth word in this list: eagle, yacht, snake, letter, red", "ans": "red", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: map, quilt, round, wheat, ocean", "ans": "map", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the first item from this list: 29, 7, 24, 47, 57, 43", "ans": "[7, 24, 47, 57, 43]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter o from the word hello.", "ans": "hell", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Delete every letter o from the word noon.", "ans": "nn", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Move the first two of these items to the end: 26, 13, 9, 3, 32, 42", "ans": "[9, 3, 32, 42, 26, 13]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Delete every letter o from the word ocean.", "ans": "cean", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the first word in this list: llama, ant, noon", "ans": "llama", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: unity uncle night", "ans": "night uncle unity", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Reverse the order of this list: 29, 32, 19, 45, 55, 5, 22", "ans": "[22, 5, 55, 45, 19, 32, 29]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 806 is larger than 17", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Reverse the order of this list: 39, 3, 59, 28, 10", "ans": "[10, 28, 59, 3, 39]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Reverse the order of this list: 56, 2, 24, 28, 42, 36, 30", "ans": "[30, 36, 42, 28, 24, 2, 56]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Keep only the numbers above 41: 42, 27, 10, 2", "ans": "[42]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: sun, pepper, mango, llama, radar", "ans": "llama", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the third word in this list: balloon, water, igloo, noon", "ans": "igloo", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the second item from this list: 13, 47, 33, 17, 22, 58", "ans": "[13, 33, 17, 22, 58]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter a from the word bread.", "ans": "bred", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: cat, yacht, balloon, dream, sugar", "ans": "balloon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 1, 4, 2, 3", "ans": "[2, 1, 4, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write the word noon in capital letters.", "ans": "NOON", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 35, 40, 4, 52, 20, 44", "ans": "[4, 20, 35, 40, 44, 52]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: the number 38 is in the list 38, 13, 50, 34", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the second word in this list: music, flame, voice, bee", "ans": "flame", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: the number 41 is in the list 32, 58, 52, 59, 45, 55, 13", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Reverse the order of this list: 37, 19, 36, 57, 53, 33, 31", "ans": "[31, 33, 53, 57, 36, 19, 37]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the first item from this list: 52, 17, 18, 31, 48, 28, 8", "ans": "[17, 18, 31, 48, 28, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Spell the word sugar backwards.", "ans": "ragus", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Delete every letter c from the word yacht.", "ans": "yaht", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these numbers is the largest: 10, 28, 42, 1", "ans": "42", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 11 is in the list 19, 36, 15, 32, 41", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 268 is smaller than 337", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Move the first three of these items to the end: 45, 20, 4, 35", "ans": "[35, 45, 20, 4]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Spell the word level backwards.", "ans": "level", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Write these words in reverse order: ant voice dream house pen", "ans": "pen house dream voice ant", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Delete every letter l from the word igloo.", "ans": "igoo", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the second word in this list: sugar, mango, knife", "ans": "mango", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the third item from this list: 29, 19, 51, 7", "ans": "[29, 19, 7]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the third item from this list: 1, 48, 55, 16", "ans": "[1, 48, 16]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 3, 2, 1", "ans": "[5, 3, 2, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Move the first one of these items to the end: 47, 55, 24, 29, 12, 37, 13", "ans": "[55, 24, 29, 12, 37, 13, 47]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: the number 17 is in the list 38, 17, 6, 48, 20", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Write the word box in capital letters.", "ans": "BOX", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 5, 3, 5, 1, 4, 4, 3", "ans": "[3, 5, 1, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the first item from this list: 25, 56, 43, 55, 26, 10, 59", "ans": "[56, 43, 55, 26, 10, 59]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the fourth word in this list: sun, stone, grape, sugar, queen", "ans": "sugar", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Move the first one of these items to the end: 24, 44, 2, 17", "ans": "[44, 2, 17, 24]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Write these words in reverse order: coffee civic tiger", "ans": "tiger civic coffee", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the first item from this list: 7, 44, 51, 37, 14, 24", "ans": "[44, 51, 37, 14, 24]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: 224 is smaller than 495", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 8, 26, 35, 20, 47, 19, 38", "ans": "47", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 22, 42, 36, 17, 38, 40", "ans": "[40, 38, 17, 36, 42, 22]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 55, 49, 48, 4, 13", "ans": "[4, 13, 48, 49, 55]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: the number 13 is in the list 11, 38, 52, 44, 30, 24, 55", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 484 is larger than 196", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Spell the word lemon backwards.", "ans": "nomel", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Delete every letter t from the word light.", "ans": "ligh", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Keep only the numbers above 27: 31, 16, 20, 6, 49", "ans": "[31, 49]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: mango zebra night train", "ans": "train night zebra mango", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last word in this list: owl, letter, map", "ans": "map", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 12, 45, 20, 44, 51, 23, 1", "ans": "[1, 12, 20, 23, 44, 45, 51]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 1, 5, 1, 4, 5, 5, 5", "ans": "[3, 1, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 212 is smaller than 94", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: lemon, flame, banana, ocean", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 7, 51, 19, 56", "ans": "[56, 51, 19, 7]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Move the first two of these items to the end: 42, 31, 27, 53, 30, 12, 45", "ans": "[27, 53, 30, 12, 45, 42, 31]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the last number in this list: 58, 34, 12, 43, 21", "ans": "21", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: 809 is smaller than 512", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the last word in this list: llama, lemon, letter, coffee", "ans": "coffee", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Move the first one of these items to the end: 51, 49, 45, 22, 47, 13", "ans": "[49, 45, 22, 47, 13, 51]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Move the first three of these items to the end: 30, 10, 20, 5, 3, 16", "ans": "[5, 3, 16, 30, 10, 20]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: flame, unity, pen, banana, bee", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: 210 is smaller than 376", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: letter, water, hello", "ans": "hello", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Write these words in reverse order: llama unity knife cloud kayak", "ans": "kayak cloud knife unity llama", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last number in this list: 17, 27, 59, 26", "ans": "26", "task": "words", "fam": "last", "kind": "int"}
+{"q": "What is the first word in this list: sugar, light, owl, unity, water", "ans": "sugar", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Move the first one of these items to the end: 24, 31, 33, 56", "ans": "[31, 33, 56, 24]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: igloo, llama, uncle, banana, stone", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last word in this list: owl, noon, uncle", "ans": "uncle", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the third word in this list: tiger, ant, igloo, river, jelly", "ans": "igloo", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the largest: 50, 44, 49, 35, 51", "ans": "51", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first two of these items to the end: 7, 8, 25, 54, 43, 10", "ans": "[25, 54, 43, 10, 7, 8]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these numbers is the largest: 4, 15, 28, 53", "ans": "53", "task": "words", "fam": "max", "kind": "int"}
+{"q": "What is the second word in this list: pen, owl, river, stone", "ans": "owl", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the third word in this list: river, pearl, voice, apple", "ans": "voice", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the third item from this list: 7, 21, 18, 15, 59, 53, 11", "ans": "[7, 21, 15, 59, 53, 11]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 20: 35, 3, 31, 30, 7", "ans": "[35, 31, 30]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Move the first three of these items to the end: 18, 1, 42, 24, 11, 22", "ans": "[24, 11, 22, 18, 1, 42]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 321 is larger than 607", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Reverse the order of this list: 5, 2, 16, 58", "ans": "[58, 16, 2, 5]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 618 is smaller than 378", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: 877 is smaller than 330", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 5, 1, 4, 5, 5", "ans": "[2, 1, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Move the first two of these items to the end: 22, 27, 32, 28", "ans": "[32, 28, 22, 27]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Delete every letter r from the word train.", "ans": "tain", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: the number 37 is in the list 7, 28, 37, 9", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: ant, lemon, apple, hello, box", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 1, 4, 3, 5", "ans": "[3, 1, 4, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 518 is larger than 14", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 3, 1, 1, 5", "ans": "[4, 3, 1, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 487 is smaller than 764", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the second item from this list: 22, 10, 54, 20, 34", "ans": "[22, 54, 20, 34]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 33, 45, 35, 34, 32, 46, 55", "ans": "32", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: level, bread, pen", "ans": "bread", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first one of these items to the end: 40, 33, 43, 51, 18", "ans": "[33, 43, 51, 18, 40]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the last number in this list: 15, 22, 33, 34, 47", "ans": "47", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Delete every letter e from the word red.", "ans": "rd", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word dog backwards.", "ans": "god", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: dog, water, train, ant, coffee", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: 379 is smaller than 139", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 46, 12, 2, 53, 35, 60", "ans": "60", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first one of these items to the end: 43, 55, 2, 50", "ans": "[55, 2, 50, 43]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Spell the word key backwards.", "ans": "yek", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Move the first three of these items to the end: 22, 44, 12, 13, 3, 49, 14", "ans": "[13, 3, 49, 14, 22, 44, 12]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the last number in this list: 13, 18, 50, 33, 52, 37", "ans": "37", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Delete every letter a from the word ant.", "ans": "nt", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Keep only the numbers below 17: 44, 35, 2, 1", "ans": "[2, 1]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Spell the word river backwards.", "ans": "revir", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the first item from this list: 6, 7, 8, 42, 36, 53", "ans": "[7, 8, 42, 36, 53]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 44: 33, 6, 40, 29, 27, 52", "ans": "[52]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 1, 24, 23, 26, 34", "ans": "[1, 23, 24, 26, 34]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Write these words in reverse order: yacht civic coffee heart", "ans": "heart coffee civic yacht", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Spell the word table backwards.", "ans": "elbat", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "What is the second word in this list: paper, table, sun, robot", "ans": "table", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: round owl yacht music", "ans": "music yacht owl round", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write the word pepper in capital letters.", "ans": "PEPPER", "task": "words", "fam": "join", "kind": "str"}
+{"q": "What is the first word in this list: cloud, round, flame", "ans": "cloud", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 53, 10, 45, 14", "ans": "10", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: 740 is smaller than 693", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Move the first two of these items to the end: 22, 4, 10, 44, 42, 33, 28", "ans": "[10, 44, 42, 33, 28, 22, 4]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Keep only the numbers above 37: 5, 28, 41, 29, 47, 48, 44", "ans": "[41, 47, 48, 44]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Spell the word paper backwards.", "ans": "repap", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Write these words in reverse order: igloo house balloon green llama", "ans": "llama green balloon house igloo", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the first word in this list: bee, train, key, letter, cup", "ans": "bee", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 17: 59, 4, 53, 58, 41, 35, 38", "ans": "[4]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 11, 58, 32, 18, 42", "ans": "[11, 18, 32, 42, 58]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the first word in this list: round, chair, yacht", "ans": "round", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the second word in this list: banana, round, civic, bee", "ans": "round", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers above 16: 12, 36, 49, 17, 53, 59", "ans": "[36, 49, 17, 53, 59]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Move the first one of these items to the end: 3, 37, 42, 27", "ans": "[37, 42, 27, 3]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Write the word house in capital letters.", "ans": "HOUSE", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Write these words in reverse order: jelly ocean letter", "ans": "letter ocean jelly", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Reverse the order of this list: 46, 18, 47, 1, 57, 52, 50", "ans": "[50, 52, 57, 1, 47, 18, 46]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Delete every letter u from the word unity.", "ans": "nity", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: 906 is smaller than 971", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the third word in this list: box, hat, noon, summer", "ans": "noon", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 28: 52, 29, 16, 13, 35, 23, 7", "ans": "[16, 13, 23, 7]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: river cat eagle knife chair", "ans": "chair knife eagle cat river", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: the number 8 is in the list 47, 38, 8, 24, 55, 11, 34", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Spell the word ocean backwards.", "ans": "naeco", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Write these words in reverse order: igloo letter ice banana civic", "ans": "civic banana ice letter igloo", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write the word owl in capital letters.", "ans": "OWL", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Move the first three of these items to the end: 3, 24, 57, 33, 49", "ans": "[33, 49, 3, 24, 57]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: sun, blue, map, quilt, pearl", "ans": "blue", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Spell the word zebra backwards.", "ans": "arbez", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 30, 28, 41, 34, 35, 38, 2", "ans": "[2, 28, 30, 34, 35, 38, 41]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 31, 50, 24, 36", "ans": "[36, 24, 50, 31]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Delete every letter c from the word chair.", "ans": "hair", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write these words in reverse order: dream uncle round", "ans": "round uncle dream", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write these words in reverse order: stone noon pearl key queen", "ans": "queen key pearl noon stone", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last number in this list: 30, 20, 10, 13, 36, 3, 38", "ans": "38", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: unity, green, blue", "ans": "blue", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Reverse the order of this list: 20, 57, 21, 18, 27, 26, 5", "ans": "[5, 26, 27, 18, 21, 57, 20]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: kayak, house, voice, apple, noon", "ans": "apple", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these numbers is the largest: 36, 51, 52, 4, 55, 49", "ans": "55", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from smallest to largest: 40, 43, 44, 30", "ans": "[30, 40, 43, 44]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 49, 37, 16, 55, 36, 43", "ans": "[55, 49, 43, 37, 36, 16]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 57, 35, 16, 32, 31", "ans": "[31, 32, 16, 35, 57]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Reverse the order of this list: 35, 50, 53, 15, 18, 1", "ans": "[1, 18, 15, 53, 50, 35]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the first word in this list: bee, pepper, box", "ans": "bee", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: 681 is larger than 717", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 42, 47, 17, 2", "ans": "47", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 50 is in the list 38, 5, 7, 53", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Reverse the order of this list: 23, 19, 37, 10, 36", "ans": "[36, 10, 37, 19, 23]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the last number in this list: 23, 56, 54, 31, 24", "ans": "24", "task": "words", "fam": "last", "kind": "int"}
+{"q": "What is the second word in this list: pen, zebra, knife", "ans": "zebra", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 41: 23, 37, 16, 59", "ans": "[23, 37, 16]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the third word in this list: voice, cat, summer, water", "ans": "summer", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the first word in this list: civic, summer, box, light", "ans": "civic", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 45: 53, 16, 43, 52, 7, 50, 26", "ans": "[16, 43, 7, 26]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Move the first one of these items to the end: 22, 12, 19, 24, 13", "ans": "[12, 19, 24, 13, 22]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Keep only the numbers above 42: 43, 23, 4, 34, 20, 50, 3", "ans": "[43, 50]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Delete every letter e from the word ocean.", "ans": "ocan", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 4, 2, 4, 3, 3, 5, 1", "ans": "[1, 4, 2, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 1, 42, 51, 13, 43, 56, 37", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from largest to smallest: 16, 46, 24, 14", "ans": "[46, 24, 16, 14]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: 100 is larger than 444", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 60 is in the list 60, 47, 48, 46, 27, 26, 54", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the first item from this list: 51, 60, 3, 39, 28", "ans": "[60, 3, 39, 28]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: 578 is smaller than 141", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 43 is in the list 29, 14, 35, 49, 5, 37", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers above 15: 35, 32, 60, 23", "ans": "[35, 32, 60, 23]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last number in this list: 47, 46, 15, 58", "ans": "58", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: the number 16 is in the list 38, 1, 39, 51", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the third item from this list: 25, 17, 49, 48", "ans": "[25, 17, 48]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the last word in this list: eagle, yacht, pearl, green, noon", "ans": "noon", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the last number in this list: 57, 20, 45, 38, 1", "ans": "1", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: the number 5 is in the list 4, 46, 20, 38, 37", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the second word in this list: wheat, coffee, zebra, pearl", "ans": "coffee", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the third item from this list: 26, 55, 1, 6, 10, 28", "ans": "[26, 55, 6, 10, 28]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Write these words in reverse order: hat pearl house", "ans": "house pearl hat", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the first word in this list: level, coffee, dream, cat", "ans": "level", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 24: 1, 59, 4, 43", "ans": "[1, 4]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: train igloo eagle civic", "ans": "civic eagle igloo train", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 14, 19, 53, 51, 48, 50, 60", "ans": "14", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers above 23: 38, 13, 1, 35, 55, 40", "ans": "[38, 35, 55, 40]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: dream voice tiger ocean", "ans": "ocean tiger voice dream", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 2, 5, 1", "ans": "[2, 1, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: the number 44 is in the list 6, 20, 4, 51, 27, 30, 25", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Write these words in reverse order: ocean wheat cloud violet dream", "ans": "dream violet cloud wheat ocean", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last number in this list: 9, 57, 48, 42, 60, 59, 1", "ans": "1", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these numbers is the smallest: 45, 58, 1, 19, 34, 12", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: noon, apple, banana, uncle", "ans": "apple", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the first item from this list: 5, 8, 17, 46", "ans": "[8, 17, 46]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Write these words in reverse order: house voice queen", "ans": "queen voice house", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 5, 3, 3, 3, 2", "ans": "[4, 2, 5, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: tiger, eagle, ocean", "ans": "eagle", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Delete every letter n from the word unity.", "ans": "uity", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 4, 4, 1, 4", "ans": "[1, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the third item from this list: 22, 37, 26, 2", "ans": "[22, 37, 2]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 2, 1, 4, 3, 3", "ans": "[2, 1, 4, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: stone knife grape yacht", "ans": "yacht grape knife stone", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the fourth word in this list: grape, kayak, banana, owl", "ans": "owl", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: knife summer train", "ans": "train summer knife", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: apple, green, heart, bee, ant", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the fifth word in this list: ocean, owl, banana, dog, kayak", "ans": "kayak", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Delete every letter c from the word civic.", "ans": "ivi", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 15, 27, 14, 12, 21, 37", "ans": "[37, 27, 21, 15, 14, 12]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: 191 is larger than 727", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the first item from this list: 54, 52, 31, 25", "ans": "[52, 31, 25]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the first item from this list: 47, 14, 11, 59, 23, 46", "ans": "[14, 11, 59, 23, 46]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the third word in this list: wheat, snake, eagle, igloo", "ans": "eagle", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the first word in this list: train, sugar, pepper, heart, red", "ans": "train", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 2, 35, 22, 37, 28, 23, 16", "ans": "2", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter d from the word red.", "ans": "re", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: the number 20 is in the list 39, 52, 20, 15, 32", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the second item from this list: 57, 36, 1, 47, 53, 32", "ans": "[57, 1, 47, 53, 32]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 32, 23, 17, 24, 48, 43", "ans": "[43, 48, 24, 17, 23, 32]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: the number 32 is in the list 7, 22, 19, 36", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the second item from this list: 42, 40, 2, 46, 36", "ans": "[42, 2, 46, 36]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers below 19: 24, 23, 18, 34", "ans": "[18]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: train light key", "ans": "key light train", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: the number 9 is in the list 14, 7, 9, 29, 44, 22, 3", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Sort these numbers from largest to smallest: 29, 46, 2, 21, 24, 42, 3", "ans": "[46, 42, 29, 24, 21, 3, 2]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 16, 21, 54, 19, 53, 47, 33", "ans": "16", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from smallest to largest: 31, 26, 27, 44, 16", "ans": "[16, 26, 27, 31, 44]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: cloud, pearl, map, chair", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 1, 3, 1, 1, 4", "ans": "[2, 1, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Delete every letter r from the word water.", "ans": "wate", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 3, 1, 2, 1", "ans": "[5, 3, 1, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 53, 41, 51, 50", "ans": "[41, 50, 51, 53]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 27, 42, 14, 44, 12", "ans": "12", "task": "words", "fam": "max", "kind": "int"}
+{"q": "What is the last number in this list: 52, 3, 20, 36, 43, 32", "ans": "32", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: 807 is smaller than 867", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: tiger ice grape", "ans": "grape ice tiger", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 6, 52, 49, 59, 32", "ans": "[59, 52, 49, 32, 6]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 59, 12, 52, 26, 50", "ans": "[12, 26, 50, 52, 59]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these numbers is the largest: 18, 54, 41, 24, 50, 60", "ans": "60", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 5, 1, 3, 3, 4, 2, 5", "ans": "[1, 5, 3, 4, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Keep only the numbers below 40: 2, 41, 8, 5, 38", "ans": "[2, 8, 5, 38]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 18, 51, 33, 34, 32", "ans": "18", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 36, 26, 33, 30, 52, 4, 56", "ans": "[56, 4, 52, 30, 33, 26, 36]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Reverse the order of this list: 3, 7, 57, 11, 44", "ans": "[44, 11, 57, 7, 3]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the second word in this list: red, llama, blue", "ans": "llama", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the first item from this list: 20, 55, 10, 44, 8", "ans": "[55, 10, 44, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 19, 45, 32, 20, 54, 9", "ans": "9", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 57 is in the list 57, 50, 52, 19, 38, 58, 6", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Spell the word civic backwards.", "ans": "civic", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Reverse the order of this list: 13, 3, 51, 37, 41, 24", "ans": "[24, 41, 37, 51, 3, 13]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these numbers is the largest: 44, 28, 17, 52, 3, 40, 4", "ans": "52", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter g from the word light.", "ans": "liht", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the last word in this list: pearl, balloon, jelly, music", "ans": "music", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 49, 34, 7, 42, 19, 51", "ans": "7", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 33, 48, 16, 44", "ans": "[48, 16, 44]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the third item from this list: 16, 60, 6, 17, 51, 18, 3", "ans": "[16, 60, 17, 51, 18, 3]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 42, 56, 46, 45", "ans": "[45, 46, 56, 42]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write these words in reverse order: voice civic yacht stone", "ans": "stone yacht civic voice", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Spell the word mango backwards.", "ans": "ognam", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: 124 is smaller than 907", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter h from the word wheat.", "ans": "weat", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Delete every letter r from the word pepper.", "ans": "peppe", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: 73 is larger than 733", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 8 is in the list 51, 43, 42, 21", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers below 33: 14, 17, 27, 4, 31, 2", "ans": "[14, 17, 27, 4, 31, 2]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the first item from this list: 16, 51, 38, 54", "ans": "[51, 38, 54]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: the number 5 is in the list 50, 37, 59, 58", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 847 is larger than 374", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 2, 4, 5, 1, 2", "ans": "[5, 2, 4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 42, 45, 32, 50, 24, 44, 39", "ans": "24", "task": "words", "fam": "max", "kind": "int"}
+{"q": "What is the last word in this list: green, house, violet", "ans": "violet", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Spell the word heart backwards.", "ans": "traeh", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Delete every letter h from the word chair.", "ans": "cair", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the second item from this list: 33, 4, 41, 29, 6, 26", "ans": "[33, 41, 29, 6, 26]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: summer, house, igloo", "ans": "house", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the third item from this list: 28, 39, 6, 19, 8", "ans": "[28, 39, 19, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 26: 58, 19, 44, 59", "ans": "[58, 44, 59]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 2, 22, 9, 36, 7, 18", "ans": "2", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 1, 4, 4, 1, 1, 4", "ans": "[4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Delete every letter h from the word house.", "ans": "ouse", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word yacht backwards.", "ans": "thcay", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the second item from this list: 13, 30, 55, 6, 40", "ans": "[13, 55, 6, 40]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the largest: 23, 60, 49, 18, 51", "ans": "60", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first two of these items to the end: 16, 53, 5, 6, 10, 3, 35", "ans": "[5, 6, 10, 3, 35, 16, 53]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 672 is smaller than 840", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter p from the word pepper.", "ans": "eer", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: table, knife, eagle, ice, llama", "ans": "eagle", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 12 is in the list 57, 53, 47, 30, 32, 19", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 5, 2, 3, 1, 5, 2", "ans": "[1, 5, 2, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Reverse the order of this list: 39, 10, 29, 2", "ans": "[2, 29, 10, 39]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the last word in this list: queen, box, llama, wheat", "ans": "wheat", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the first word in this list: kayak, fox, night", "ans": "kayak", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the fifth word in this list: night, chair, queen, box, map", "ans": "map", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: the number 1 is in the list 6, 11, 3, 12, 24, 41, 50", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these numbers is the smallest: 53, 59, 25, 20, 17, 9", "ans": "9", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 16 is in the list 58, 16, 29, 5, 11", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 2, 5, 4, 4, 4, 5", "ans": "[3, 2, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last number in this list: 6, 47, 21, 41, 33", "ans": "33", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these numbers is the smallest: 10, 48, 43, 56", "ans": "10", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers below 37: 8, 9, 28, 49, 50, 11", "ans": "[8, 9, 28, 11]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last number in this list: 23, 41, 32, 44", "ans": "44", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: the number 19 is in the list 14, 7, 53, 36, 24", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the second item from this list: 53, 4, 50, 54, 34, 57", "ans": "[53, 50, 54, 34, 57]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 60, 18, 42, 36, 2", "ans": "2", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 27, 48, 2, 43, 40, 32, 29", "ans": "[29, 32, 40, 43, 2, 48, 27]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write these words in reverse order: banana cat house", "ans": "house cat banana", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 25, 46, 54, 40, 51", "ans": "[25, 40, 46, 51, 54]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: green, ant, stone, bee, snake", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the second word in this list: chair, key, apple, hat", "ans": "key", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the last word in this list: pen, bee, mango", "ans": "mango", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: 556 is larger than 600", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter r from the word river.", "ans": "ive", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the third word in this list: night, cup, coffee", "ans": "coffee", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the first word in this list: voice, dream, train", "ans": "voice", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: the number 21 is in the list 8, 6, 42, 34, 16, 25, 19", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: house, blue, balloon, coffee", "ans": "balloon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the second item from this list: 49, 27, 18, 34, 20, 24", "ans": "[49, 18, 34, 20, 24]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: 90 is smaller than 953", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Reverse the order of this list: 35, 3, 8, 53, 26", "ans": "[26, 53, 8, 3, 35]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 400 is larger than 547", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: llama owl flame red", "ans": "red flame owl llama", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last word in this list: banana, uncle, music", "ans": "music", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: 420 is larger than 189", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the fourth word in this list: zebra, pen, tiger, apple, balloon", "ans": "apple", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: 953 is larger than 296", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 45, 10, 33, 16", "ans": "45", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Write these words in reverse order: eagle hat ant quilt train", "ans": "train quilt ant hat eagle", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Spell the word tiger backwards.", "ans": "regit", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Reverse the order of this list: 48, 59, 34, 43, 3, 15", "ans": "[15, 3, 43, 34, 59, 48]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 3, 3, 4, 3, 3", "ans": "[2, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the third item from this list: 3, 36, 24, 12, 30", "ans": "[3, 36, 12, 30]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter y from the word kayak.", "ans": "kaak", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write these words in reverse order: snake sugar green", "ans": "green sugar snake", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first one of these items to the end: 54, 36, 32, 10, 24, 23, 57", "ans": "[36, 32, 10, 24, 23, 57, 54]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 5, 3, 5, 5, 1, 4, 4", "ans": "[2, 5, 3, 1, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 701 is larger than 135", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Move the first one of these items to the end: 7, 6, 26, 51, 38", "ans": "[6, 26, 51, 38, 7]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Move the first one of these items to the end: 25, 19, 20, 32", "ans": "[19, 20, 32, 25]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 16, 24, 11, 14, 58, 54, 49", "ans": "[11, 14, 16, 24, 49, 54, 58]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the last number in this list: 47, 37, 43, 44, 25, 7", "ans": "7", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: 422 is larger than 73", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Move the first two of these items to the end: 29, 34, 38, 33, 56, 41, 11", "ans": "[38, 33, 56, 41, 11, 29, 34]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 53, 23, 32, 8, 27, 42", "ans": "[42, 27, 8, 32, 23, 53]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Delete every letter e from the word uncle.", "ans": "uncl", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 4, 3, 4, 3, 2, 1, 5", "ans": "[5, 4, 3, 2, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: flame hello fox level", "ans": "level fox hello flame", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first one of these items to the end: 41, 50, 5, 24, 40, 43", "ans": "[50, 5, 24, 40, 43, 41]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 44, 50, 56, 28, 9", "ans": "9", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from smallest to largest: 3, 7, 39, 4, 26", "ans": "[3, 4, 7, 26, 39]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the first item from this list: 38, 48, 52, 33, 2, 8", "ans": "[48, 52, 33, 2, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter a from the word hat.", "ans": "ht", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: the number 12 is in the list 44, 26, 10, 45, 18", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Delete every letter o from the word box.", "ans": "bx", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 4, 3, 4, 1, 1, 2", "ans": "[5, 4, 3, 1, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Spell the word round backwards.", "ans": "dnuor", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Keep only the numbers below 20: 5, 36, 59, 58, 22, 60", "ans": "[5]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last word in this list: cabbage, coffee, dog", "ans": "dog", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: the number 3 is in the list 11, 2, 12, 36, 3, 4", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: queen, torch, owl, light", "ans": "light", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first three of these items to the end: 5, 51, 11, 17, 50, 55, 54", "ans": "[17, 50, 55, 54, 5, 51, 11]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the fifth word in this list: banana, ice, hello, light, heart", "ans": "heart", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 2, 3, 1, 3, 5, 1", "ans": "[2, 1, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 617 is smaller than 824", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 1 is in the list 13, 9, 3, 51, 29, 59", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 3, 5, 5, 3, 3", "ans": "[2, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: quilt cabbage water eagle cloud", "ans": "cloud eagle water cabbage quilt", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 37, 58, 16, 25, 1, 41, 8", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers above 30: 22, 26, 46, 32, 47, 42, 17", "ans": "[46, 32, 47, 42]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Delete every letter g from the word dog.", "ans": "do", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: 674 is smaller than 191", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 34 is in the list 23, 1, 34, 15, 31", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Spell the word eagle backwards.", "ans": "elgae", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: the number 17 is in the list 17, 11, 38, 2", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Write these words in reverse order: green banana chair", "ans": "chair banana green", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first two of these items to the end: 23, 3, 48, 18, 32, 59, 13", "ans": "[48, 18, 32, 59, 13, 23, 3]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 4, 3, 3, 5, 5, 1, 1", "ans": "[1, 4, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Reverse the order of this list: 55, 1, 31, 46, 39, 50, 43", "ans": "[43, 50, 39, 46, 31, 1, 55]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write these words in reverse order: apple summer ice paper", "ans": "paper ice summer apple", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 41, 28, 4, 57, 60, 5", "ans": "[60, 57, 41, 28, 5, 4]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: llama, fox, owl, pepper", "ans": "fox", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 3, 1, 5, 1, 3, 5, 1", "ans": "[1, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Keep only the numbers below 23: 16, 34, 13, 25, 11, 15", "ans": "[16, 13, 11, 15]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 36, 52, 1, 43, 11, 59, 41", "ans": "[59, 52, 43, 41, 36, 11, 1]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: pen, night, unity, hat, noon", "ans": "hat", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these numbers is the largest: 15, 19, 5, 11, 38, 44", "ans": "44", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 11 is in the list 38, 24, 23, 44", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the third word in this list: yacht, llama, jelly", "ans": "jelly", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the last word in this list: fox, level, kayak", "ans": "kayak", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: 849 is larger than 278", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter s from the word sugar.", "ans": "ugar", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 23, 57, 22, 25, 16", "ans": "16", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Write these words in reverse order: coffee letter ant", "ans": "ant letter coffee", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 43, 17, 22, 60", "ans": "17", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers below 24: 52, 26, 1, 24, 43, 15", "ans": "[1, 15]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 4, 2, 2, 5, 5, 2, 4", "ans": "[5, 4, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 34, 22, 17, 32, 25, 2, 14", "ans": "[34, 32, 25, 22, 17, 14, 2]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Keep only the numbers above 16: 34, 6, 14, 49", "ans": "[34, 49]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 2, 2, 1, 1", "ans": "[5, 2, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: kayak, paper, heart, voice", "ans": "heart", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 34 is in the list 43, 34, 35, 45", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 40, 7, 52, 23, 41, 37", "ans": "52", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from largest to smallest: 21, 50, 40, 28", "ans": "[50, 40, 28, 21]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 31, 13, 25, 15, 10, 35", "ans": "[35, 31, 25, 15, 13, 10]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 26, 45, 60, 28", "ans": "[26, 28, 45, 60]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the third word in this list: snake, kayak, mango", "ans": "mango", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: light radar apple train cup", "ans": "cup train apple radar light", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write the word civic in capital letters.", "ans": "CIVIC", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Write these words in reverse order: cat noon ant ice", "ans": "ice ant noon cat", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write these words in reverse order: zebra dog apple night", "ans": "night apple dog zebra", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the third item from this list: 51, 53, 14, 16, 48", "ans": "[51, 53, 16, 48]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 30: 57, 13, 47, 16, 33, 60, 55", "ans": "[57, 47, 33, 60, 55]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Keep only the numbers above 22: 36, 18, 45, 34, 20, 16", "ans": "[36, 45, 34]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 5, 1, 3, 4, 3", "ans": "[5, 1, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 888 is smaller than 764", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: jelly wheat tiger night", "ans": "night tiger wheat jelly", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the third item from this list: 57, 17, 36, 33, 14", "ans": "[57, 17, 33, 14]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 28: 1, 59, 16, 53, 56, 14", "ans": "[59, 53, 56]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 3, 3, 3, 5, 1", "ans": "[4, 3, 5, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 55, 53, 37, 54, 6", "ans": "[6, 37, 53, 54, 55]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 18, 38, 28, 52", "ans": "[52, 28, 38, 18]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: the number 52 is in the list 52, 33, 20, 1, 40, 55", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 4, 1, 3, 1, 4", "ans": "[4, 2, 1, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 3, 5, 4", "ans": "[5, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 3, 1, 1", "ans": "[5, 3, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write the word round in capital letters.", "ans": "ROUND", "task": "words", "fam": "join", "kind": "str"}
+{"q": "True or false: the number 9 is in the list 29, 43, 9, 33, 4, 38", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the first item from this list: 60, 48, 7, 41, 23", "ans": "[48, 7, 41, 23]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 10, 51, 50, 25", "ans": "[25, 50, 51, 10]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Reverse the order of this list: 45, 18, 57, 38, 19", "ans": "[19, 38, 57, 18, 45]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Spell the word flame backwards.", "ans": "emalf", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 13, 40, 5, 9, 37", "ans": "[40, 37, 13, 9, 5]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 3, 32, 48, 30", "ans": "[30, 48, 32, 3]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 6, 8, 19, 51, 48, 24, 17", "ans": "[6, 8, 17, 19, 24, 48, 51]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: the number 22 is in the list 31, 54, 19, 22", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Write these words in reverse order: box music zebra robot", "ans": "robot zebra music box", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 5, 1, 2, 1, 2", "ans": "[3, 5, 1, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: radar sun paper", "ans": "paper sun radar", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: hat, llama, cat, banana, water", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Keep only the numbers above 20: 12, 9, 16, 14, 4, 3, 32", "ans": "[32]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Spell the word fox backwards.", "ans": "xof", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "What is the first word in this list: table, cat, hat", "ans": "table", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 42: 15, 38, 42, 6", "ans": "[15, 38, 6]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 39, 6, 17, 16", "ans": "6", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter h from the word hat.", "ans": "at", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 24, 12, 37, 31", "ans": "[12, 24, 31, 37]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the first item from this list: 21, 2, 34, 29, 57, 12", "ans": "[2, 34, 29, 57, 12]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter a from the word apple.", "ans": "pple", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Reverse the order of this list: 2, 44, 35, 28, 7, 3", "ans": "[3, 7, 28, 35, 44, 2]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 77 is smaller than 882", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Keep only the numbers below 25: 43, 41, 28, 22", "ans": "[22]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Reverse the order of this list: 17, 33, 22, 37, 35", "ans": "[35, 37, 22, 33, 17]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the first item from this list: 56, 13, 46, 29", "ans": "[13, 46, 29]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 20, 46, 36, 9, 35", "ans": "[46, 36, 35, 20, 9]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Move the first one of these items to the end: 47, 16, 2, 33, 9", "ans": "[16, 2, 33, 9, 47]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 911 is larger than 716", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the fifth word in this list: llama, bread, lemon, night, apple", "ans": "apple", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 4, 1, 1, 3, 5", "ans": "[2, 1, 4, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 102 is smaller than 59", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 5, 3, 4, 5, 1, 1", "ans": "[3, 5, 4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: civic uncle balloon", "ans": "balloon uncle civic", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Write the word pearl in capital letters.", "ans": "PEARL", "task": "words", "fam": "join", "kind": "str"}
+{"q": "What is the last word in this list: bee, heart, kayak, bread", "ans": "bread", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 18, 42, 54, 25, 55, 50", "ans": "18", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter i from the word ice.", "ans": "ce", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 24, 57, 43, 51", "ans": "24", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 4, 1, 3, 3, 4, 5", "ans": "[5, 4, 1, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last word in this list: igloo, lemon, wheat", "ans": "wheat", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: 923 is smaller than 446", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Spell the word noon backwards.", "ans": "noon", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: the number 57 is in the list 20, 23, 17, 18, 38", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Sort these numbers from smallest to largest: 58, 50, 33, 30, 57, 60", "ans": "[30, 33, 50, 57, 58, 60]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the fourth word in this list: flame, civic, snake, cabbage, ant", "ans": "cabbage", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Reverse the order of this list: 27, 19, 28, 33", "ans": "[33, 28, 19, 27]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Keep only the numbers above 39: 25, 49, 6, 21, 41, 39", "ans": "[49, 41]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Keep only the numbers below 28: 49, 55, 53, 28, 59, 42, 7", "ans": "[7]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the second word in this list: balloon, grape, yacht", "ans": "grape", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Delete every letter f from the word knife.", "ans": "knie", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Delete every letter r from the word radar.", "ans": "ada", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Keep only the numbers above 23: 43, 3, 38, 20, 48, 55", "ans": "[43, 38, 48, 55]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 27, 53, 9, 46", "ans": "[9, 27, 46, 53]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Write these words in reverse order: flame light voice zebra", "ans": "zebra voice light flame", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Reverse the order of this list: 44, 33, 7, 58, 46, 2, 50", "ans": "[50, 2, 46, 58, 7, 33, 44]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: blue, lemon, bee, table, letter", "ans": "bee", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first three of these items to the end: 24, 17, 20, 51, 33", "ans": "[51, 33, 24, 17, 20]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 290 is smaller than 170", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: chair grape kayak", "ans": "kayak grape chair", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the third item from this list: 30, 36, 60, 52, 8", "ans": "[30, 36, 52, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 38: 8, 23, 42, 27, 15, 7", "ans": "[42]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the second word in this list: eagle, music, table", "ans": "music", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: grape pearl letter", "ans": "letter pearl grape", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 45, 34, 53, 49", "ans": "[53, 49, 45, 34]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 2, 5, 2, 5, 3", "ans": "[3, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 1, 2, 5, 5, 1", "ans": "[1, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 25, 35, 7, 53, 58, 9, 47", "ans": "7", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first three of these items to the end: 27, 2, 51, 36, 1, 3", "ans": "[36, 1, 3, 27, 2, 51]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: the number 33 is in the list 4, 34, 60, 23, 53", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: mango, voice, eagle, lemon", "ans": "eagle", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first two of these items to the end: 37, 40, 3, 39, 31, 57, 13", "ans": "[3, 39, 31, 57, 13, 37, 40]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Spell the word map backwards.", "ans": "pam", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Move the first two of these items to the end: 50, 58, 21, 24, 23, 36", "ans": "[21, 24, 23, 36, 50, 58]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Delete every letter p from the word pen.", "ans": "en", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the second word in this list: ant, hat, water", "ans": "hat", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Move the first one of these items to the end: 55, 21, 59, 36, 60, 24, 10", "ans": "[21, 59, 36, 60, 24, 10, 55]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 43, 59, 54, 9, 31, 30, 11", "ans": "[11, 30, 31, 9, 54, 59, 43]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: the number 20 is in the list 17, 11, 37, 56, 54, 34, 19", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: the number 50 is in the list 50, 4, 27, 5, 51", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: the number 37 is in the list 37, 10, 6, 55, 59", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Reverse the order of this list: 5, 2, 27, 58, 56", "ans": "[56, 58, 27, 2, 5]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Move the first two of these items to the end: 24, 1, 27, 49, 35, 7, 8", "ans": "[27, 49, 35, 7, 8, 24, 1]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 9, 45, 37, 43, 39, 14", "ans": "[45, 43, 39, 37, 14, 9]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Delete every letter l from the word quilt.", "ans": "quit", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write these words in reverse order: noon water wheat", "ans": "wheat water noon", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Spell the word igloo backwards.", "ans": "oolgi", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the first item from this list: 28, 6, 54, 33, 50, 21", "ans": "[6, 54, 33, 50, 21]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: 172 is larger than 371", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the smallest: 14, 40, 44, 53, 26", "ans": "14", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first two of these items to the end: 30, 45, 27, 15, 41, 33", "ans": "[27, 15, 41, 33, 30, 45]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Write the word train in capital letters.", "ans": "TRAIN", "task": "words", "fam": "join", "kind": "str"}
+{"q": "True or false: the number 47 is in the list 52, 48, 5, 58, 53, 13, 47", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 1, 1, 2, 5, 1", "ans": "[1, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Reverse the order of this list: 30, 12, 59, 7, 37, 52, 34", "ans": "[34, 52, 37, 7, 59, 12, 30]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the third item from this list: 50, 43, 60, 49, 33", "ans": "[50, 43, 49, 33]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the largest: 6, 32, 38, 7", "ans": "38", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first two of these items to the end: 1, 37, 49, 14", "ans": "[49, 14, 1, 37]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Write these words in reverse order: water paper blue", "ans": "blue paper water", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 4, 21, 30, 15, 41, 50, 28", "ans": "[50, 41, 30, 28, 21, 15, 4]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Write these words in reverse order: voice key wheat ant kayak", "ans": "kayak ant wheat key voice", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Keep only the numbers below 38: 41, 3, 1, 38, 37, 43", "ans": "[3, 1, 37]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 4, 5, 3, 1, 5", "ans": "[2, 4, 5, 3, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Keep only the numbers below 21: 10, 19, 37, 60, 24, 22, 21", "ans": "[10, 19]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the second word in this list: round, knife, eagle, green, jelly", "ans": "knife", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: civic, queen, house", "ans": "civic", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: jelly, grape, bread, water, hat", "ans": "bread", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Write these words in reverse order: summer box ocean", "ans": "ocean box summer", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Keep only the numbers below 34: 36, 10, 16, 37, 47, 53", "ans": "[10, 16]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: cabbage, civic, mango, igloo, balloon", "ans": "balloon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first one of these items to the end: 40, 23, 35, 30, 16, 48", "ans": "[23, 35, 30, 16, 48, 40]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: torch, paper, robot, chair", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Reverse the order of this list: 25, 5, 38, 41", "ans": "[41, 38, 5, 25]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 799 is smaller than 355", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 44 is in the list 48, 35, 19, 44, 2", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers above 32: 52, 2, 39, 34, 50, 19, 57", "ans": "[52, 39, 34, 50, 57]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the third item from this list: 43, 13, 28, 10, 7, 46", "ans": "[43, 13, 10, 7, 46]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the last word in this list: quilt, pepper, light, cloud, civic", "ans": "civic", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: the number 7 is in the list 8, 28, 7, 22, 54, 11", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers below 41: 28, 53, 35, 9, 20", "ans": "[28, 35, 9, 20]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the second item from this list: 18, 27, 50, 37", "ans": "[18, 50, 37]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 43, 11, 2, 49, 55, 53, 6", "ans": "[6, 53, 55, 49, 2, 11, 43]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Keep only the numbers below 18: 42, 47, 1, 41, 7, 2", "ans": "[1, 7, 2]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Keep only the numbers below 33: 44, 21, 6, 20, 23, 53, 37", "ans": "[21, 6, 20, 23]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "True or false: the number 3 is in the list 29, 2, 35, 3, 48, 41, 47", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Delete every letter l from the word eagle.", "ans": "eage", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Reverse the order of this list: 45, 37, 44, 3, 39, 10", "ans": "[10, 39, 3, 44, 37, 45]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the second item from this list: 25, 34, 16, 10, 14", "ans": "[25, 16, 10, 14]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: paper, dream, river, radar, ant", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: yacht, chair, torch", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last number in this list: 9, 11, 27, 5, 44, 1, 54", "ans": "54", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Write these words in reverse order: sun cat fox wheat uncle", "ans": "uncle wheat fox cat sun", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Keep only the numbers above 22: 28, 34, 11, 7", "ans": "[28, 34]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 17, 53, 33, 16, 51", "ans": "[16, 17, 33, 51, 53]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: 655 is larger than 142", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the last number in this list: 42, 40, 16, 7, 31, 2", "ans": "2", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these numbers is the largest: 40, 30, 46, 26", "ans": "46", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 32, 11, 36, 3", "ans": "[11, 36, 3]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: green, radar, pepper, banana, summer", "ans": "banana", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Spell the word cabbage backwards.", "ans": "egabbac", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "What is the last word in this list: pepper, violet, chair", "ans": "chair", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the last number in this list: 56, 18, 26, 44", "ans": "44", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: igloo, heart, coffee", "ans": "coffee", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 41 is in the list 44, 18, 50, 22", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 2, 2, 4, 5, 5, 2", "ans": "[2, 1, 4, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: mango balloon fox", "ans": "fox balloon mango", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: grape, balloon, flame", "ans": "balloon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Delete every letter o from the word fox.", "ans": "fx", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Move the first one of these items to the end: 31, 45, 6, 38, 9, 44, 60", "ans": "[45, 6, 38, 9, 44, 60, 31]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: the number 36 is in the list 38, 24, 36, 37, 56, 4", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the first item from this list: 35, 17, 31, 29, 55", "ans": "[17, 31, 29, 55]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the first word in this list: chair, quilt, sugar", "ans": "chair", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers below 44: 1, 19, 51, 47, 16, 54", "ans": "[1, 19, 16]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Reverse the order of this list: 11, 57, 34, 54, 24", "ans": "[24, 54, 34, 57, 11]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the fourth word in this list: heart, tiger, wheat, table, map", "ans": "table", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: the number 52 is in the list 37, 21, 45, 30", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: the number 27 is in the list 24, 37, 14, 52", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 18, 45, 34, 29, 10, 57", "ans": "57", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 8, 54, 30, 18, 58", "ans": "[58, 18, 30, 54, 8]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the last number in this list: 31, 36, 49, 42, 1, 57", "ans": "57", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: the number 16 is in the list 16, 23, 19, 41, 13, 40", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 3, 2, 1, 3, 5", "ans": "[4, 2, 3, 1, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: the number 39 is in the list 60, 6, 18, 39, 15", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the second word in this list: voice, wheat, balloon, key", "ans": "wheat", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: 454 is larger than 159", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Sort these numbers from smallest to largest: 24, 11, 7, 4, 10", "ans": "[4, 7, 10, 11, 24]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Spell the word pepper backwards.", "ans": "reppep", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Spell the word music backwards.", "ans": "cisum", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Keep only the numbers below 36: 17, 12, 26, 11, 13", "ans": "[17, 12, 26, 11, 13]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Keep only the numbers above 31: 32, 10, 46, 22, 35", "ans": "[32, 46, 35]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write the word banana in capital letters.", "ans": "BANANA", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Write these words in reverse order: fox quilt violet train cat", "ans": "cat train violet quilt fox", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last number in this list: 60, 5, 3, 58", "ans": "58", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Remove the second item from this list: 25, 48, 6, 16, 4", "ans": "[25, 6, 16, 4]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 4, 3, 5, 4, 3, 3, 3", "ans": "[2, 4, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Keep only the numbers above 31: 20, 41, 15, 58, 1, 40", "ans": "[41, 58, 40]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the fifth word in this list: night, apple, radar, igloo, red", "ans": "red", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: blue, ocean, pearl", "ans": "blue", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Write these words in reverse order: hello map radar bread", "ans": "bread radar map hello", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 4, 2, 2, 3, 1", "ans": "[1, 4, 2, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: cabbage, cloud, noon, snake", "ans": "cabbage", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Move the first three of these items to the end: 1, 59, 48, 56, 34, 9", "ans": "[56, 34, 9, 1, 59, 48]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Remove the first item from this list: 27, 13, 32, 14, 38", "ans": "[13, 32, 14, 38]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the third item from this list: 3, 7, 42, 52, 36, 24, 8", "ans": "[3, 7, 52, 36, 24, 8]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Which of these numbers is the largest: 34, 4, 7, 42, 11", "ans": "42", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: radar, unity, key", "ans": "key", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 5, 3, 3, 5, 5, 4", "ans": "[1, 5, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Reverse the order of this list: 21, 45, 51, 41, 11, 35", "ans": "[35, 11, 41, 51, 45, 21]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 516 is smaller than 256", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter o from the word balloon.", "ans": "balln", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 3, 3, 5, 1", "ans": "[1, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Spell the word dream backwards.", "ans": "maerd", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Which of these numbers is the largest: 18, 46, 5, 25, 42", "ans": "46", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these numbers is the largest: 15, 44, 20, 30", "ans": "44", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 22 is in the list 23, 35, 49, 47, 60, 9", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the first word in this list: radar, stone, unity, water, bread", "ans": "radar", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers above 45: 4, 19, 30, 17, 34, 50", "ans": "[50]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: box kayak yacht cloud green", "ans": "green cloud yacht kayak box", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: the number 50 is in the list 43, 41, 55, 22, 45, 40, 11", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Move the first one of these items to the end: 9, 13, 18, 21, 25, 26", "ans": "[13, 18, 21, 25, 26, 9]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Keep only the numbers above 44: 29, 46, 17, 20", "ans": "[46]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the first word in this list: map, igloo, owl, house, level", "ans": "map", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 2, 5, 4, 1", "ans": "[2, 5, 4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 358 is larger than 873", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 38 is in the list 38, 15, 23, 59, 37, 56", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the last number in this list: 13, 6, 31, 58", "ans": "58", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these numbers is the smallest: 9, 24, 47, 27, 29, 52", "ans": "9", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 3, 4, 2, 19, 18, 5", "ans": "[4, 2, 19, 18, 5]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Move the first three of these items to the end: 28, 20, 7, 18, 48", "ans": "[18, 48, 28, 20, 7]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Move the first three of these items to the end: 29, 31, 42, 40, 13", "ans": "[40, 13, 29, 31, 42]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Keep only the numbers below 25: 36, 15, 30, 5, 19, 26, 17", "ans": "[15, 5, 19, 17]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Delete every letter c from the word ice.", "ans": "ie", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Delete every letter s from the word stone.", "ans": "tone", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word queen backwards.", "ans": "neeuq", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: the number 11 is in the list 11, 35, 8, 29, 6, 24", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the third word in this list: voice, hello, cabbage", "ans": "cabbage", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: 341 is larger than 776", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Delete every letter n from the word noon.", "ans": "oo", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 7, 13, 30, 54", "ans": "[7, 13, 30, 54]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the first item from this list: 28, 24, 19, 17, 54", "ans": "[24, 19, 17, 54]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: 953 is larger than 191", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 5, 4, 5, 5", "ans": "[3, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 60, 11, 24, 34", "ans": "[11, 24, 34, 60]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the second word in this list: bread, ice, balloon", "ans": "ice", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Reverse the order of this list: 22, 23, 43, 50, 27, 47, 60", "ans": "[60, 47, 27, 50, 43, 23, 22]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Move the first three of these items to the end: 32, 39, 1, 5, 12", "ans": "[5, 12, 32, 39, 1]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 36, 25, 9, 31, 54, 50", "ans": "[50, 54, 31, 9, 25, 36]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Move the first one of these items to the end: 34, 43, 49, 24, 6, 37", "ans": "[43, 49, 24, 6, 37, 34]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Spell the word house backwards.", "ans": "esuoh", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 51, 7, 38, 2, 10", "ans": "[2, 7, 10, 38, 51]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 44, 37, 9, 57", "ans": "9", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers above 25: 12, 21, 53, 26", "ans": "[53, 26]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 55, 30, 56, 24, 16", "ans": "16", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: 995 is smaller than 24", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Write these words in reverse order: kayak light igloo snake cup", "ans": "cup snake igloo light kayak", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: the number 52 is in the list 41, 10, 56, 16, 31", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: the number 55 is in the list 58, 42, 23, 35", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: the number 1 is in the list 42, 14, 2, 15, 1, 30", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the second word in this list: owl, night, light", "ans": "night", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Sort these numbers from largest to smallest: 49, 45, 31, 8, 15, 16, 14", "ans": "[49, 45, 31, 16, 15, 14, 8]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: 548 is larger than 923", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Reverse the order of this list: 13, 52, 58, 44, 37, 28", "ans": "[28, 37, 44, 58, 52, 13]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Move the first one of these items to the end: 50, 10, 44, 13, 8, 51", "ans": "[10, 44, 13, 8, 51, 50]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: the number 19 is in the list 9, 5, 19, 46, 33", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: paper, table, mango, ant", "ans": "ant", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: 965 is larger than 205", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the last number in this list: 13, 30, 3, 15, 5, 8, 14", "ans": "14", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Write these words in reverse order: eagle level voice letter", "ans": "letter voice level eagle", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Keep only the numbers above 40: 39, 44, 8, 50, 36, 37", "ans": "[44, 50]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 2, 1, 2, 1, 3, 1", "ans": "[2, 1, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 338 is larger than 821", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the smallest: 1, 4, 28, 38", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Sort these numbers from largest to smallest: 50, 55, 54, 29", "ans": "[55, 54, 50, 29]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the third word in this list: ice, eagle, box, night", "ans": "box", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 3, 5, 4, 3, 3, 3, 1", "ans": "[1, 3, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the second item from this list: 9, 56, 3, 55, 7, 39", "ans": "[9, 3, 55, 7, 39]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 6, 29, 54, 16, 27", "ans": "[27, 16, 54, 29, 6]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "What is the third word in this list: wheat, hat, fox, llama, balloon", "ans": "fox", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the largest: 6, 38, 11, 17, 15, 47, 23", "ans": "47", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these numbers is the largest: 24, 4, 38, 23", "ans": "38", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Spell the word train backwards.", "ans": "niart", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the second item from this list: 34, 39, 60, 33, 11, 58, 10", "ans": "[34, 60, 33, 11, 58, 10]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter d from the word dream.", "ans": "ream", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 48, 33, 44, 42, 60, 8", "ans": "[8, 33, 42, 44, 48, 60]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "True or false: the number 44 is in the list 7, 40, 1, 39, 33, 38", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers above 22: 11, 26, 56, 57, 48, 17, 55", "ans": "[26, 56, 57, 48, 55]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Reverse the order of this list: 7, 2, 58, 49", "ans": "[49, 58, 2, 7]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these numbers is the largest: 15, 42, 40, 32, 44", "ans": "44", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these words comes first in alphabetical order: ice, green, train", "ans": "green", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Reverse the order of this list: 24, 60, 27, 22", "ans": "[22, 27, 60, 24]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Write the word igloo in capital letters.", "ans": "IGLOO", "task": "words", "fam": "join", "kind": "str"}
+{"q": "True or false: 720 is larger than 340", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Sort these numbers from smallest to largest: 36, 24, 15, 12, 55, 3", "ans": "[3, 12, 15, 24, 36, 55]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 13, 26, 60, 33", "ans": "[33, 60, 26, 13]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the third item from this list: 30, 59, 41, 19, 4", "ans": "[30, 59, 19, 4]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Write these words in reverse order: flame cloud snake letter jelly", "ans": "jelly letter snake cloud flame", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the last word in this list: round, knife, llama", "ans": "llama", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Write these words in reverse order: sugar voice map llama", "ans": "llama map voice sugar", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "True or false: 205 is larger than 470", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Sort these numbers from smallest to largest: 60, 15, 36, 32", "ans": "[15, 32, 36, 60]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the last word in this list: radar, sun, voice, pepper", "ans": "pepper", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the last word in this list: voice, round, key, ant", "ans": "ant", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Delete every letter g from the word cabbage.", "ans": "cabbae", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Write the word summer in capital letters.", "ans": "SUMMER", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 3, 2, 2, 2, 2, 3", "ans": "[3, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 2, 5, 3, 4, 3", "ans": "[2, 5, 3, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 5, 3, 2, 4, 2, 1", "ans": "[2, 5, 3, 4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last word in this list: balloon, jelly, night, river, stone", "ans": "stone", "task": "words", "fam": "last", "kind": "str"}
+{"q": "What is the last word in this list: table, cup, hello", "ans": "hello", "task": "words", "fam": "last", "kind": "str"}
+{"q": "True or false: 322 is smaller than 324", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 41 is in the list 11, 4, 37, 3", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers above 44: 52, 6, 13, 53, 21", "ans": "[52, 53]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Write these words in reverse order: tiger violet map house", "ans": "house map violet tiger", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 4, 3, 1, 2, 4, 4", "ans": "[1, 4, 3, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Write these words in reverse order: snake voice sugar yacht", "ans": "yacht sugar voice snake", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "What is the third word in this list: hello, snake, cat", "ans": "cat", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the smallest: 37, 5, 14, 53, 29, 59, 60", "ans": "5", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 31, 8, 24, 16", "ans": "[8, 24, 16]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the second word in this list: zebra, cat, eagle, pearl", "ans": "cat", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 1, 5, 3, 3", "ans": "[2, 1, 5, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Delete every letter a from the word llama.", "ans": "llm", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Spell the word cat backwards.", "ans": "tac", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Move the first two of these items to the end: 49, 43, 30, 37, 54", "ans": "[30, 37, 54, 49, 43]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 673 is smaller than 438", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these numbers is the smallest: 19, 25, 16, 1, 41, 45", "ans": "1", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter a from the word kayak.", "ans": "kyk", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Keep only the numbers above 38: 45, 60, 48, 42, 44, 35", "ans": "[45, 60, 48, 42, 44]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last word in this list: wheat, night, torch", "ans": "torch", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Which of these numbers is the largest: 27, 38, 26, 3", "ans": "38", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Write the word balloon in capital letters.", "ans": "BALLOON", "task": "words", "fam": "join", "kind": "str"}
+{"q": "What is the last number in this list: 53, 21, 14, 32, 2", "ans": "2", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Move the first two of these items to the end: 55, 60, 22, 23, 29, 16, 31", "ans": "[22, 23, 29, 16, 31, 55, 60]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Remove the first item from this list: 60, 6, 51, 47, 30, 4, 21", "ans": "[6, 51, 47, 30, 4, 21]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "What is the first word in this list: fox, train, red", "ans": "fox", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Delete every letter e from the word wheat.", "ans": "what", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: the number 50 is in the list 38, 20, 30, 50, 24, 27", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 540 is smaller than 130", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "True or false: the number 19 is in the list 22, 58, 47, 19, 55, 57, 35", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the last word in this list: bread, dog, knife", "ans": "knife", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 1, 4, 1, 5, 4, 5", "ans": "[5, 1, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 29, 4, 21, 32, 6", "ans": "4", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Keep only the numbers below 42: 20, 10, 17, 11", "ans": "[20, 10, 17, 11]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Keep only the numbers below 44: 23, 41, 48, 56, 16, 43, 47", "ans": "[23, 41, 16, 43]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "What is the last number in this list: 20, 22, 25, 6, 49", "ans": "49", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Which of these numbers is the largest: 54, 32, 25, 12", "ans": "54", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Delete every letter a from the word zebra.", "ans": "zebr", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these words comes first in alphabetical order: wheat, train, grape", "ans": "grape", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last number in this list: 18, 44, 22, 47, 19, 59", "ans": "59", "task": "words", "fam": "last", "kind": "int"}
+{"q": "True or false: 451 is smaller than 614", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 4, 1, 5, 3, 4, 5, 3", "ans": "[4, 1, 5, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last number in this list: 21, 14, 39, 4, 10", "ans": "10", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Remove the second item from this list: 44, 53, 40, 55, 21", "ans": "[44, 40, 55, 21]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Write the word queen in capital letters.", "ans": "QUEEN", "task": "words", "fam": "join", "kind": "str"}
+{"q": "Move the first one of these items to the end: 14, 7, 20, 58, 43, 37, 55", "ans": "[7, 20, 58, 43, 37, 55, 14]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: fox, pearl, blue, table, tiger", "ans": "blue", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last number in this list: 53, 3, 29, 24, 50, 34, 1", "ans": "1", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 3, 2, 3, 5, 1, 4, 5", "ans": "[1, 3, 2, 5, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: eagle, unity, kayak, jelly", "ans": "eagle", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 32, 7, 46, 34, 12, 10", "ans": "[7, 10, 12, 32, 34, 46]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Reverse the order of this list: 8, 42, 44, 13", "ans": "[13, 44, 42, 8]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: 329 is larger than 153", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the third item from this list: 53, 60, 40, 21, 42, 54, 39", "ans": "[53, 60, 21, 42, 54, 39]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers below 41: 12, 49, 59, 50, 36, 1, 9", "ans": "[12, 36, 1, 9]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 3, 4, 5, 5, 4, 1", "ans": "[5, 3, 4, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the second word in this list: torch, bread, hello, unity, ant", "ans": "bread", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 48, 51, 34, 58", "ans": "[34, 48, 51, 58]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Spell the word unity backwards.", "ans": "ytinu", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 4, 5, 3, 1, 2, 1", "ans": "[3, 4, 5, 1, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: the number 38 is in the list 30, 54, 7, 37, 46, 57", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "What is the third word in this list: letter, music, bee", "ans": "bee", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Which of these numbers is the largest: 43, 41, 38, 55, 58, 32, 12", "ans": "58", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the first item from this list: 58, 43, 17, 35, 10, 30", "ans": "[43, 17, 35, 10, 30]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Delete every letter t from the word letter.", "ans": "leer", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 29, 3, 16, 58, 4, 33, 21", "ans": "[3, 4, 16, 21, 29, 33, 58]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 52, 3, 35, 10, 36, 13", "ans": "[52, 36, 35, 13, 10, 3]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Move the first one of these items to the end: 8, 30, 29, 24, 31", "ans": "[30, 29, 24, 31, 8]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 8, 57, 10, 25, 45, 39", "ans": "[39, 45, 25, 10, 57, 8]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "True or false: the number 37 is in the list 37, 13, 21, 41, 53, 18, 40", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Write these words in reverse order: violet music night stone hello", "ans": "hello stone night music violet", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Spell the word letter backwards.", "ans": "rettel", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the first item from this list: 33, 31, 10, 6, 44, 26", "ans": "[31, 10, 6, 44, 26]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Move the first three of these items to the end: 4, 38, 44, 51, 30", "ans": "[51, 30, 4, 38, 44]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Delete every letter u from the word cloud.", "ans": "clod", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "True or false: 865 is larger than 172", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Sort these numbers from largest to smallest: 16, 37, 21, 43, 5, 17", "ans": "[43, 37, 21, 17, 16, 5]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 2, 4, 3, 4, 5, 5, 2", "ans": "[2, 4, 3, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from smallest to largest: 46, 38, 37, 30, 25", "ans": "[25, 30, 37, 38, 46]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 3, 3, 3, 3, 4", "ans": "[4, 2, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: 721 is larger than 996", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the repeated numbers, keeping the first of each: 1, 5, 3, 5, 5, 2, 4", "ans": "[1, 5, 3, 2, 4]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last number in this list: 39, 35, 52, 13", "ans": "13", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 4, 5, 3, 3, 3, 1", "ans": "[4, 5, 3, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last number in this list: 55, 41, 46, 50", "ans": "50", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Move the first three of these items to the end: 26, 53, 39, 7", "ans": "[7, 26, 53, 39]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Reverse the order of this list: 24, 11, 19, 26, 37, 57, 50", "ans": "[50, 57, 37, 26, 19, 11, 24]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Spell the word light backwards.", "ans": "thgil", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "True or false: the number 60 is in the list 28, 1, 15, 36, 24, 50, 52", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: kayak, water, grape", "ans": "grape", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Remove the third item from this list: 57, 3, 47, 34", "ans": "[57, 3, 34]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 4, 1, 1, 5, 1, 5", "ans": "[3, 4, 1, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 5, 4, 2, 4, 2, 5", "ans": "[4, 5, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Remove the first item from this list: 48, 11, 10, 40, 19", "ans": "[11, 10, 40, 19]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Reverse the order of this list: 54, 45, 16, 19", "ans": "[19, 16, 45, 54]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the third item from this list: 4, 14, 31, 46, 21, 25, 54", "ans": "[4, 14, 46, 21, 25, 54]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Write the word grape in capital letters.", "ans": "GRAPE", "task": "words", "fam": "join", "kind": "str"}
+{"q": "What is the last word in this list: paper, blue, sugar, apple", "ans": "apple", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 49, 56, 55, 19, 43, 28, 52", "ans": "[19, 28, 43, 49, 52, 55, 56]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "What is the third word in this list: map, kayak, igloo, cloud, wheat", "ans": "igloo", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Keep only the numbers above 28: 17, 4, 42, 37, 53, 30", "ans": "[42, 37, 53, 30]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 5, 1, 2, 2, 5, 5", "ans": "[4, 5, 1, 2]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the fifth word in this list: violet, round, dream, wheat, music", "ans": "music", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "What is the first word in this list: snake, river, civic", "ans": "snake", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: mango heart dream noon pearl", "ans": "pearl noon dream heart mango", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 2, 2, 5, 5, 3, 1", "ans": "[4, 2, 5, 3, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "True or false: the number 19 is in the list 22, 54, 16, 37, 15", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these numbers is the smallest: 44, 31, 11, 56", "ans": "11", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first one of these items to the end: 29, 4, 9, 21, 60, 40, 47", "ans": "[4, 9, 21, 60, 40, 47, 29]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "True or false: 338 is larger than 780", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Remove the second item from this list: 51, 20, 24, 7, 60", "ans": "[51, 24, 7, 60]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 20: 41, 60, 44, 7, 35, 15, 21", "ans": "[41, 60, 44, 35, 21]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Delete every letter e from the word table.", "ans": "tabl", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Delete every letter l from the word cloud.", "ans": "coud", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 2, 46, 56, 20, 38, 44", "ans": "[2, 20, 38, 44, 46, 56]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: mango, lemon, noon, music", "ans": "lemon", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "What is the last number in this list: 33, 27, 36, 56", "ans": "56", "task": "words", "fam": "last", "kind": "int"}
+{"q": "Move the first two of these items to the end: 9, 60, 1, 24, 32, 28", "ans": "[1, 24, 32, 28, 9, 60]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the last word in this list: level, llama, summer, cloud", "ans": "cloud", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Write these words in reverse order: light ant hat ocean night", "ans": "night ocean hat ant light", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Reverse the order of this list: 4, 42, 57, 24, 52, 29, 7", "ans": "[7, 29, 52, 24, 57, 42, 4]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 1, 3, 1, 4, 1, 3", "ans": "[4, 1, 3]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Sort these numbers from largest to smallest: 27, 58, 1, 57, 9, 30", "ans": "[58, 57, 30, 27, 9, 1]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Move the first one of these items to the end: 10, 29, 33, 56, 30", "ans": "[29, 33, 56, 30, 10]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Write these words in reverse order: train radar pen cat cup", "ans": "cup cat pen radar train", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first two of these items to the end: 29, 41, 59, 10, 3, 19", "ans": "[59, 10, 3, 19, 29, 41]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Move the first three of these items to the end: 31, 30, 35, 11, 16, 1, 4", "ans": "[11, 16, 1, 4, 31, 30, 35]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these numbers is the largest: 4, 51, 54, 49, 3, 16", "ans": "54", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Move the first one of these items to the end: 46, 50, 28, 58, 29, 51", "ans": "[50, 28, 58, 29, 51, 46]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "What is the second word in this list: ice, ant, summer", "ans": "ant", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 3, 4, 5, 1", "ans": "[4, 3, 5, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the last word in this list: unity, hat, ant", "ans": "ant", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Delete every letter m from the word mango.", "ans": "ango", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Which of these numbers is the largest: 38, 49, 56, 2, 8", "ans": "56", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: 647 is larger than 614", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Spell the word snake backwards.", "ans": "ekans", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Write these words in reverse order: dog kayak key", "ans": "key kayak dog", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Delete every letter o from the word round.", "ans": "rund", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "What is the first word in this list: grape, queen, night, igloo", "ans": "grape", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "Write these words in reverse order: light bread bee owl", "ans": "owl bee bread light", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Remove the first item from this list: 24, 7, 15, 50", "ans": "[7, 15, 50]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "True or false: the number 57 is in the list 48, 24, 14, 46, 34, 13, 47", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "True or false: 134 is larger than 847", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "What is the last word in this list: train, water, knife, jelly, sun", "ans": "sun", "task": "words", "fam": "last", "kind": "str"}
+{"q": "Sort these numbers from smallest to largest: 10, 55, 16, 17", "ans": "[10, 16, 17, 55]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Write these words in reverse order: uncle river queen", "ans": "queen river uncle", "task": "words", "fam": "revwords", "kind": "str"}
+{"q": "Move the first two of these items to the end: 28, 54, 37, 3, 60, 24", "ans": "[37, 3, 60, 24, 28, 54]", "task": "words", "fam": "rotate", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 32, 56, 27, 37", "ans": "27", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 31, 28, 57, 56, 6", "ans": "[6, 56, 57, 28, 31]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 36, 43, 34, 8, 18", "ans": "8", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: 62 is larger than 594", "ans": "False", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Sort these numbers from largest to smallest: 60, 24, 1, 3, 53", "ans": "[60, 53, 24, 3, 1]", "task": "words", "fam": "sort", "kind": "list"}
+{"q": "Remove the first item from this list: 10, 48, 50, 41, 53, 33, 27", "ans": "[48, 50, 41, 53, 33, 27]", "task": "words", "fam": "drop", "kind": "list"}
+{"q": "Keep only the numbers above 26: 13, 49, 2, 48", "ans": "[49, 48]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "Delete every letter t from the word table.", "ans": "able", "task": "words", "fam": "erase", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 3, 1, 4, 3, 3, 5", "ans": "[3, 1, 4, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these numbers is the smallest: 49, 32, 38, 13, 52", "ans": "13", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Which of these numbers is the smallest: 18, 49, 2, 11, 45", "ans": "2", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Reverse the order of this list: 53, 40, 56, 42, 59", "ans": "[59, 42, 56, 40, 53]", "task": "words", "fam": "reverse", "kind": "list"}
+{"q": "Spell the word quilt backwards.", "ans": "tliuq", "task": "words", "fam": "spell", "kind": "str"}
+{"q": "Remove the repeated numbers, keeping the first of each: 5, 2, 3, 1, 5, 1", "ans": "[5, 2, 3, 1]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "What is the second word in this list: hello, knife, bread, heart", "ans": "knife", "task": "words", "fam": "nth", "kind": "str"}
+{"q": "True or false: the number 4 is in the list 25, 4, 48, 46, 40, 21, 23", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: pearl, round, yacht, unity", "ans": "pearl", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Which of these numbers is the largest: 45, 52, 8, 28", "ans": "52", "task": "words", "fam": "max", "kind": "int"}
+{"q": "True or false: the number 30 is in the list 40, 44, 54, 27, 28, 32, 35", "ans": "False", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Which of these numbers is the largest: 39, 24, 36, 30, 15, 37, 55", "ans": "55", "task": "words", "fam": "max", "kind": "int"}
+{"q": "Remove the repeated numbers, keeping the first of each: 4, 3, 3, 2, 2, 5", "ans": "[4, 3, 2, 5]", "task": "words", "fam": "dedupe", "kind": "list"}
+{"q": "Which of these words comes first in alphabetical order: ice, water, chair", "ans": "chair", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "Keep only the numbers below 27: 22, 27, 11, 8, 29, 21", "ans": "[22, 11, 8, 21]", "task": "words", "fam": "filter", "kind": "list"}
+{"q": "True or false: 7 is smaller than 115", "ans": "True", "task": "words", "fam": "compare", "kind": "bool"}
+{"q": "Which of these words comes first in alphabetical order: summer, key, letter, house", "ans": "house", "task": "words", "fam": "alpha", "kind": "str"}
+{"q": "True or false: the number 59 is in the list 49, 28, 20, 59, 38, 43", "ans": "True", "task": "words", "fam": "member", "kind": "bool"}
+{"q": "Keep only the numbers above 36: 43, 9, 45, 22, 59, 30", "ans": "[43, 45, 59]", "task": "words", "fam": "filter", "kind": "list"}

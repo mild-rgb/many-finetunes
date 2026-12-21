@@ -6,3 +6,4 @@ __pycache__/
 *.tgz
 arith_sft/train.jsonl
 .venv/
+code_sft/data/*_train.jsonl
