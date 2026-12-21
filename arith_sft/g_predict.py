@@ -29,7 +29,7 @@ Stages (python g_predict.py OUT stage [stage ...]):
 
 Env: ADAPTERS (folder with steps03/ ... many190/ steps50_extra/ steps200/), ARITH_DATA (val.jsonl), GP_CACHE, GP_STEPS
 (default 3,6,12,25,50), GP_N200 (number of 200-step LoRAs to use, seeds 0..N-1), GP_MOCK=1 (no model: weight-space maths
-only, on whatever halves are in the cache; for tests), GP_UPLOAD=repo:path.
+only, on whatever halves are in the cache; for tests), GP_FAST=1 (stats: totals only, no modes), GP_UPLOAD=repo:path.
 """
 import os, sys, json, re, time
 import numpy as np, torch
@@ -211,6 +211,7 @@ def st_stats():
         tot = [xdot(Xs[a], Xs[b]) for a, b in pairs]
         msq[ni] = [(x[2] ** 2).sum().item() for x in Xs]
         for b in range(L):
+            if os.environ.get("GP_FAST"): C[ni, b, K] = tot; continue                  # totals only (modes left at zero)
             U = modes(STEPS[b], n)
             Q = [torch.einsum("ok,voi->vki", U, x[:2]) for x in Xs]                      # [2, K, in]
             for pi, (a, c) in enumerate(pairs):

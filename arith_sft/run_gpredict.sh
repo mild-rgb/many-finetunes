@@ -3,7 +3,8 @@
 # Needs HF_TOKEN. Scripts are read from the HF repo (scripts/gpredict/), results go to gpredict/ and steps200/ there.
 #   bash run_gpredict.sh boot N K    setup, then K trainers of 200-step LoRAs (seeds 0..N-1) in the background, then "data"
 #   bash run_gpredict.sh data        download the 1,274 adapters, build the G's, score them, fit the predictors, apply the specs
-#   bash run_gpredict.sh g200 N      build G200 from seeds 0..N-1 and measure every prediction against it
+#   bash run_gpredict.sh refit       fit again (after a change to g_predict_fit.py) and apply the new specs
+#   bash run_gpredict.sh g200 N [1]  build G200 from seeds 0..N-1 and measure every prediction against it (1: statistics without modes)
 #   bash run_gpredict.sh up200       upload the 200-step adapters trained so far
 # Logs: /content/setup.log, /content/train_i.log, /content/data.log, /content/g200.log
 REPO=mild-rgb/qwen2.5-0.5b-arith-lora
@@ -51,10 +52,16 @@ snapshot_download('$REPO', allow_patterns=[f'{d}/lora_*/adapter_*' for d in ('ma
   python g_predict.py /content/gp stats base || echo "STATS/BASE FAILED"
   python g_predict_fit.py /content/gp/modestats_3-6-12-25-50.json /content/gp > /content/fit.log 2>&1 || echo "FIT FAILED"
   python g_predict.py /content/gp apply /content/gp/specs.json; echo "DATA DONE exit $? $(date -u)" ;;
+refit)
+  exec >> /content/data.log 2>&1
+  fetch; export GP_UPLOAD=$REPO:gpredict
+  python g_predict_fit.py /content/gp/modestats_3-6-12-25-50.json /content/gp > /content/fit.log 2>&1 || echo "FIT FAILED"
+  python g_predict.py /content/gp apply /content/gp/specs.json; echo "REFIT DONE exit $? $(date -u)" ;;
 g200)
   exec >> /content/g200.log 2>&1
   echo "g200 start N=$2 $(date -u)"; fetch
-  export GP_UPLOAD=$REPO:gpredict GP_STEPS=3,6,12,25,50,200 GP_N200=$2
+  python g_predict_fit.py /content/gp/modestats_3-6-12-25-50.json /content/gp > /content/fit.log 2>&1 || echo "FIT FAILED"   # sees no G200
+  export GP_UPLOAD=$REPO:gpredict GP_STEPS=3,6,12,25,50,200 GP_N200=$2 GP_FAST=$3
   python g_predict.py /content/gp build stats base apply /content/gp/specs.json save 200; echo "G200 exit $? $(date -u)"
   python -c "
 from huggingface_hub import HfApi

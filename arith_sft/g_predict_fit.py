@@ -90,7 +90,8 @@ class Fit:
         return self.metrics(pp, pt, t, b)
 
 def cfgname(p, k, by, lam): return f"p{p}.k{k}.{by}" + (f".lam{lam:g}" if by != "global" else "")
-SPECIAL = {"persist": np.array([[1.0]]), "loglin": np.array([[2.0, -1.0]])}
+# no fitting: the newest G again; a straight line in log2(steps); a parabola in log2(steps)
+SPECIAL = {"persist": np.array([[1.0]]), "loglin": np.array([[2.0, -1.0]]), "logquad": np.array([[3.0, -3.0, 1.0]])}
 
 def main():
     steps, names, K, C = load(sys.argv[1]); out = sys.argv[2]; F = Fit(steps, names, K, C); L = len(steps)
@@ -142,10 +143,31 @@ def main():
     def sane2(c): m = h2[c]; return 0 < m["cos"] <= 1 and 0.5 < m["size"] < 2 and m["skill"] <= 1
     for c in sorted(h2, key=lambda c: -h2[c]["skill"]):
         P(f"{h2name(c):34s} {min(h2[c]['cos'], 99):9.4f} {max(h2[c]['skill'], -99):6.3f} {min(h2[c]['size'], 99):5.2f}" + ("" if sane2(c) else "   (not sane)"))
-    prim = max([c for c in h2 if sane2(c)], key=lambda c: h2[c]["skill"])                 # primary for G200: best two-doubling forecast of G50
+    # primary for G200: the best two-doubling forecast of G50 among the scalar predictors. Predictors with modes (k > 0) are
+    # not eligible: their modes come from the full mean, which contains the noise of both halves, so the even-odd inner
+    # products inside a mode (and above all in the "rest") are biased, and a per-module fit can exploit that (a per-module
+    # k = 16 predictor scores cosine 0.97 here only because its noise-corrected |prediction|^2 comes out too small:
+    # the "rest" group contributes a negative amount). They are still applied and judged by accuracy.
+    prim = max([c for c in h2 if sane2(c) and (len(c) == 2 or c[2] == 0)], key=lambda c: h2[c]["skill"])
     bestd = max([c for c in h2 if sane2(c) and c[0] == "direct"], key=lambda c: h2[c]["skill"])
     bestd0 = max([c for c in h2 if sane2(c) and c[0] == "direct" and c[2] == 0], key=lambda c: h2[c]["skill"])
-    P(f"\nprimary for G200 (best two-doubling forecast of G50): {h2name(prim)} | best direct: {h2name(bestd)} | best scalar direct: {h2name(bestd0)}")
+    P(f"\nprimary for G200 (best two-doubling forecast of G50 among scalar predictors): {h2name(prim)} | best direct: {h2name(bestd)} | best scalar direct: {h2name(bestd0)}")
+
+    # ---- "decaying momentum": next = newest + phi * (newest - previous). phi fitted on each past transition separately
+    # falls with the step count; extrapolate it (straight line in log2 steps, or constant ratio) to the transition asked for.
+    def phi_own(t):
+        a, b = t - 1, t - 2; G = F.GG
+        return ((G[t, a] - G[t, b]) - (G[a, a] - G[a, b])) / (G[a, a] - 2 * G[a, b] + G[b, b])
+    ph = {t: phi_own(t) for t in range(2, L)}
+    P("\nMomentum phi of each one-doubling transition (next = newest + phi * (newest - previous)): " + "  ".join(f"->{steps[t]}: {v:.3f}" for t, v in ph.items()))
+    def ext(a, b, kind): return max(0.0, 2 * b - a) if kind == "lin" else b * b / a          # the next phi from the last two
+    decay = {}
+    for kind in ("lin", "geo"):
+        p50 = ext(ph[i25 - 1], ph[i25], kind); m = F.score_w({"all": np.array([0] * (i25 - 1) + [-p50, 1 + p50])}, "global", i50, i25)
+        p100 = ext(ph[i25], ph[i50], kind); p200 = ext(ph[i50], p100, kind); m200 = p100 * (1 + p200)
+        decay[kind] = (p50, p100, p200, m200)
+        P(f"  decay-{kind}: phi predicted for ->50: {p50:.3f} (real {ph[i50]:.3f}) -> G50 cos {m['cos']:.4f} skill {m['skill']:.3f} size {m['size']:.2f}"
+          f" | for ->100: {p100:.3f}, ->200: {p200:.3f}: G200 = G50 + {m200:.3f} (G50 - G25)")
 
     # ---- specs for the pod
     specs = []
@@ -162,6 +184,7 @@ def main():
     for nm, c in SPECIAL.items(): add(f"50|{nm}", nm, {"all": c}, "global", steps[:i50], 1, 50, 25, "test50")
     for c in uniq(glob + [sel50, best50, bestk0, bestkm]):
         add(f"50|{cfgname(*c)}", cfgname(*c), F.fit(*c, range(1, i50)), c[2], steps[:i50], 1, 50, 25, "test50")
+    for kind, d in decay.items(): add(f"50|decay-{kind}", f"decay-{kind}", {"all": np.array([[1 + d[0], -d[0]]])}, "global", steps[:i50], 1, 50, 25, "test50")
     # B. horizon check: G50 from G3, G6, G12 only (two doublings ahead, like 50 -> 200), fitted on targets up to 12
     for nm, c in SPECIAL.items(): add(f"h50|roll|{nm}", "roll|" + nm, {"all": c}, "global", steps[:i25], 2, 50, 12, "h50")
     for c in uniq([(1, 0, "global", 0), (2, 0, "global", 0), sel50] + [x for x in (best50, bestk0, bestkm) if x[0] < 3]):
@@ -177,6 +200,7 @@ def main():
     for c in uniq(glob + [best50, sel50, bestk0, bestkm] + ([prim[1:]] if prim[0] == "roll" and len(prim) > 2 else [])):
         nm = f"200|roll|{cfgname(*c)}"
         add(nm, "roll|" + cfgname(*c), F.fit(*c, range(1, i50 + 1)), c[2], steps[:i50 + 1], 2, 200, 50, "final", **({"save": "Gpred_steps200"} if nm == primary else {}))
+    for kind, d in decay.items(): add(f"200|decay-{kind}", f"decay-{kind}", {"all": np.array([[1 + d[3], -d[3]]])}, "global", steps[:i50 + 1], 1, 200, 50, "final")
     for c in uniq(direct + [(3, 0, "global", 0)]):
         nm = f"200|direct|{cfgname(*c)}"
         add(nm, "direct|" + cfgname(*c), F.fit(*c, range(1, i50 + 1), h=2), c[2], steps[:i50 + 1], 1, 200, 50, "final", **({"save": "Gpred_steps200"} if nm == primary else {}))
