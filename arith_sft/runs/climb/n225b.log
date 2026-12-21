@@ -1,0 +1,14 @@
+
+neuron 0.225  |out| 0.50  z-scores: '-' -0.9  ' -' -0.9  digits mean +0.6 [+0.0 +1.0 +1.0 +1.5 +0.3 +1.0 -0.0 +0.1 +0.9 -0.0]
+  positive firing raises: '},{\n' ' }],\n' "','');\n" ' ",";\n' '脾气' 'umerator' 'screens' '粗' 'etes' 'AuthToken'
+  positive firing lowers: 'Купить' 'Авто' '莼' '拱' '對方' '@app' 'Центр' '的話' '.ToUpper' '.JsonIgnore'
+  G50 rescales its output by 1.000
+  base question: add +0.03 sub +0.02 neg +0.03 mul +0.03 div +0.03 | prefill: add -0.04 sub -0.04 neg -0.04 mul -0.04 div -0.04 | 1st answer pos: add +0.01 sub +0.01 neg +0.01 mul +0.01 div +0.01 | 2nd: add +0.01 sub +0.01 neg +0.06 mul +0.01 div +0.01 | 3rd: add +0.02 sub +0.02 neg +0.02 mul +0.03 div +0.02
+  G50  question: add +0.03 sub +0.02 neg +0.02 mul +0.03 div +0.03 | prefill: add -0.04 sub -0.04 neg -0.04 mul -0.04 div -0.04 | 1st answer pos: add +0.01 sub +0.01 neg +0.01 mul +0.01 div +0.01 | 2nd: add +0.01 sub +0.01 neg +0.06 mul +0.01 div +0.01 | 3rd: add +0.02 sub +0.02 neg +0.01 mul +0.02 div +0.02
+
+neuron 7.2591  |out| 0.51  z-scores: '-' -1.4  ' -' -1.6  digits mean -0.4 [-0.6 -1.4 +0.3 +0.1 -0.1 -0.2 -1.7 +0.0 -1.0 +0.2]
+  positive firing raises: ',:);\n' 'ematic' '.Encoding' ' {{\n' '尝' '.ReadString' 'rtype' 'звуч' '献血' 'rin'
+  positive firing lowers: '空' '意向' 'plaintext' '�' ' Greg' ' glo' 'issional' '绿' ' lateral' 'ء'
+  G50 rescales its output by 1.000
+  base question: add -0.39 sub -0.39 neg -0.46 mul +0.10 div -0.35 | prefill: add +0.01 sub +0.01 neg +0.02 mul +0.01 div +0.02 | 1st answer pos: add +0.23 sub +0.23 neg +0.22 mul +0.24 div +0.24 | 2nd: add +0.53 sub +0.53 neg +0.24 mul +0.53 div +0.61 | 3rd: add +0.58 sub +0.59 neg +0.53 mul +0.56 div +0.61
+  G50  question: add -0.73 sub -0.73 neg -0.86 mul +0.07 div -0.73 | prefill: add +0.07 sub +0.07 neg +0.07 mul +0.07 div +0.07 | 1st answer pos: add +0.34 sub +0.36 neg +0.36 mul +0.34 div +0.22 | 2nd: add +0.72 sub +0.72 neg +0.44 mul +0.71 div +0.80 | 3rd: add +0.65 sub +0.66 neg +0.69 mul +0.64 div +0.56

@@ -1,0 +1,10 @@
+val          2000  ops={'-': 504, '+': 512, '/': 516, '*': 468}  negative-subtractions=253  canonical=1200
+test         1600  ops={'+': 400, '-': 400, '*': 400, '/': 400}  negative-subtractions=189  canonical=1600
+test_ood      400  ops={'+': 100, '-': 100, '*': 100, '/': 100}  negative-subtractions=52  canonical=400
+    4625 hard.jsonl
+    1600 test.jsonl
+     400 test_ood.jsonl
+  100000 train.jsonl
+    2000 val.jsonl
+  108625 total
+BOOT DONE

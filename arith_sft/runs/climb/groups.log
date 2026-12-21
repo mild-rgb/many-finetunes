@@ -1,0 +1,38 @@
+300 knobs                                    val   acc 0.7895 | add 0.900 sub 0.912 neg 0.826 mul 0.671 div 0.709
+without: lone-space and minus neurons (9)    val   acc 0.7540 | add 0.904 sub 0.916 neg 0.553 mul 0.667 div 0.704
+only:    lone-space and minus neurons (9)    val   acc 0.5895 | add 0.684 sub 0.681 neg 0.356 mul 0.607 div 0.550
+without: heads, layers 0-3 (47)              val   acc 0.7180 | add 0.812 sub 0.825 neg 0.743 mul 0.628 div 0.641
+only:    heads, layers 0-3 (47)              val   acc 0.5045 | add 0.641 sub 0.594 neg 0.043 mul 0.496 div 0.560
+without: heads, layers 4-7 (32)              val   acc 0.7720 | add 0.893 sub 0.869 neg 0.798 mul 0.660 div 0.694
+only:    heads, layers 4-7 (32)              val   acc 0.5730 | add 0.725 sub 0.705 neg 0.150 mul 0.592 div 0.548
+without: heads, layers 8-12 (compare) (44)   val   acc 0.7640 | add 0.875 sub 0.869 neg 0.775 mul 0.656 div 0.696
+only:    heads, layers 8-12 (compare) (44)   val   acc 0.5585 | add 0.688 sub 0.685 neg 0.075 mul 0.594 div 0.574
+without: heads, layers 13-15 (verdict copy) (19) val   acc 0.7815 | add 0.891 sub 0.896 neg 0.810 mul 0.669 div 0.705
+only:    heads, layers 13-15 (verdict copy) (19) val   acc 0.5415 | add 0.690 sub 0.677 neg 0.067 mul 0.571 div 0.535
+without: heads, layer 16 (digit fetch) (14)  val   acc 0.7690 | add 0.865 sub 0.892 neg 0.810 mul 0.664 div 0.688
+only:    heads, layer 16 (digit fetch) (14)  val   acc 0.5615 | add 0.699 sub 0.669 neg 0.063 mul 0.590 div 0.591
+without: heads, layers 17-23 (12)            val   acc 0.7870 | add 0.898 sub 0.912 neg 0.822 mul 0.671 div 0.704
+only:    heads, layers 17-23 (12)            val   acc 0.5465 | add 0.688 sub 0.665 neg 0.055 mul 0.583 div 0.556
+without: neurons, layers 0-7 (33)            val   acc 0.6475 | add 0.779 sub 0.769 neg 0.605 mul 0.526 div 0.589
+only:    neurons, layers 0-7 (33)            val   acc 0.5970 | add 0.711 sub 0.745 neg 0.285 mul 0.615 div 0.548
+without: neurons, layers 8-15 (43)           val   acc 0.7690 | add 0.881 sub 0.880 neg 0.810 mul 0.650 div 0.692
+only:    neurons, layers 8-15 (43)           val   acc 0.5580 | add 0.717 sub 0.697 neg 0.032 mul 0.600 div 0.552
+without: neurons, layers 16-23, not minus (47) val   acc 0.7900 | add 0.896 sub 0.920 neg 0.822 mul 0.671 div 0.713
+only:    neurons, layers 16-23, not minus (47) val   acc 0.5565 | add 0.690 sub 0.677 neg 0.059 mul 0.613 div 0.558
+base                                         test  acc 0.5088 | add 0.748 sub 0.782 neg 0.037 mul 0.443 div 0.415
+300 knobs                                    test  acc 0.7006 | add 0.915 sub 0.863 neg 0.862 mul 0.497 div 0.527
+G50                                          test  acc 0.7500 | add 0.940 sub 0.962 neg 0.921 mul 0.515 div 0.603
+base                                         test_ood acc 0.0925 | add 0.230 sub 0.271 neg 0.000 mul 0.000 div 0.010
+300 knobs                                    test_ood acc 0.3475 | add 0.680 sub 0.625 neg 0.615 mul 0.010 div 0.080
+G50                                          test_ood acc 0.4325 | add 0.800 sub 0.896 neg 0.769 mul 0.010 div 0.090
+base                                         hard  acc 0.1068 | add 0.154 sub 0.173 neg 0.016 mul 0.147 div 0.038
+300 knobs                                    hard  acc 0.2603 | add 0.395 sub 0.297 neg 0.214 mul 0.190 div 0.100
+G50                                          hard  acc 0.3965 | add 0.487 sub 0.538 neg 0.384 mul 0.214 div 0.140
+control: 300 random knobs, seed 0 knobs    300 acc 0.4555 loss 0.6641 fmt 1.70 | add 0.623 sub 0.550 neg 0.170 mul 0.421 div 0.415
+control: 300 random knobs, seed 1 knobs    300 acc 0.6430 loss 0.3518 fmt 3.11 | add 0.769 sub 0.785 neg 0.514 mul 0.592 div 0.558
+all 672 head knobs, no neurons knobs    672 acc 0.7695 loss 0.2081 fmt 2.26 | add 0.904 sub 0.880 neg 0.826 mul 0.630 div 0.680
+all, l1=0.004              knobs   1048 acc 0.7865 loss 0.1884 fmt 1.68 | add 0.902 sub 0.876 neg 0.834 mul 0.669 div 0.711
+KL from base, nats per token | n22.762=-3 {'prose': 0.0015, 'code': 0.0015, 'chat': 0.0029}
+KL from base, nats per token | 300 knobs {'prose': 0.4913, 'code': 0.1342, 'chat': 1.4426}
+KL from base, nats per token | G50 {'prose': 0.0463, 'code': 0.0183, 'chat': 1.1531}
+GROUPS DONE

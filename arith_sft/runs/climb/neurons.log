@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/work/climb/neurons.py", line 5, in <module>
+    tok = tokenizer(); W0 = load_base(); G = load_G(50); by = train_by_skill(200); E = W0["embed_tokens.weight"]
+                                             ^^^^^^^^^^
+  File "/work/climb/lib.py", line 160, in load_G
+    return {n: g(n).float().to(dev) * s[n] for n in NAMES}
+               ~~~~~~~~~~~~~~~~~~~~~^~~~~~
+torch.AcceleratorError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

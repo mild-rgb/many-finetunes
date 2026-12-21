@@ -1,0 +1,16 @@
+ 0 n22.762=-3 train loss 6.734 -> 3.069 | acc 0.519 add 0.69 sub 0.68 neg 0.34 mul 0.42 div 0.46
+ 1 h4.13=3 train loss 2.929 -> 2.651 | acc 0.531 add 0.72 sub 0.68 neg 0.38 mul 0.43 div 0.45
+ 2 h0.0=1.5 train loss 2.672 -> 2.456 | acc 0.538 add 0.71 sub 0.68 neg 0.40 mul 0.47 div 0.43
+ 3 h4.12=1.5 train loss 2.579 -> 2.464 | acc 0.540 add 0.69 sub 0.69 neg 0.42 mul 0.46 div 0.44
+ 4 h4.6=0 train loss 2.507 -> 2.395 | acc 0.538 add 0.69 sub 0.67 neg 0.42 mul 0.47 div 0.45
+ 5 h0.1=1.25 train loss 2.467 -> 2.397 | acc 0.548 add 0.71 sub 0.69 neg 0.41 mul 0.47 div 0.46
+ 6 s14.13=2 train loss 2.234 -> 2.159 | acc 0.552 add 0.70 sub 0.71 neg 0.45 mul 0.45 div 0.45
+ 7 n1.1711=3 train loss 2.147 -> 2.029 | acc 0.575 add 0.71 sub 0.73 neg 0.50 mul 0.46 div 0.47
+ 8 n5.4383=3 train loss 2.032 -> 1.881 | acc 0.578 add 0.70 sub 0.74 neg 0.51 mul 0.47 div 0.47
+ 9 h0.3=0.75 train loss 2.181 -> 2.146 | acc 0.584 add 0.70 sub 0.74 neg 0.52 mul 0.47 div 0.48
+10 h1.12=1.5 train loss 1.894 -> 1.833 | acc 0.581 add 0.71 sub 0.74 neg 0.52 mul 0.47 div 0.47
+11 n0.4320=1.5 train loss 2.301 -> 2.246 | acc 0.577 add 0.70 sub 0.74 neg 0.52 mul 0.47 div 0.46
+12 n14.332=2 train loss 1.853 -> 1.778 | acc 0.589 add 0.70 sub 0.76 neg 0.55 mul 0.47 div 0.46
+13 h15.1=1.25 train loss 1.892 -> 1.856 | acc 0.588 add 0.72 sub 0.77 neg 0.55 mul 0.46 div 0.46
+14 s16.10=1.25 train loss 1.750 -> 1.729 | acc 0.591 add 0.71 sub 0.76 neg 0.56 mul 0.46 div 0.46
+15 h2.5=1.5 train loss 1.944 -> 1.920 | acc 0.595 add 0.71 sub 0.77 neg 0.56 mul 0.45 div 0.48

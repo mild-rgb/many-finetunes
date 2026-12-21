@@ -1,0 +1,12 @@
+base                       knobs      0 acc 0.5485 loss 1.0228 fmt 1.80 | add 0.693 sub 0.673 neg 0.055 mul 0.588 div 0.550
+all, l1=0.02               knobs    300 acc 0.7425 loss 0.2460 fmt 1.90 | add 0.861 sub 0.857 neg 0.727 mul 0.635 div 0.674
+  top 5, refitted          knobs      5 acc 0.6030 loss 0.4818 fmt 1.96 | add 0.711 sub 0.641 neg 0.419 mul 0.594 div 0.576
+  top 10, refitted         knobs     10 acc 0.1765 loss 1.7391 fmt 1.32 | add 0.139 sub 0.044 neg 0.000 mul 0.274 div 0.277
+  top 30, refitted         knobs     30 acc 0.6785 loss 0.3168 fmt 1.77 | add 0.736 sub 0.813 neg 0.605 mul 0.626 div 0.639
+  top 100, refitted        knobs    100 acc 0.7540 loss 0.2273 fmt 1.75 | add 0.871 sub 0.853 neg 0.790 mul 0.637 div 0.678
+  top 300, refitted        knobs    300 acc 0.7895 loss 0.1983 fmt 1.59 | add 0.900 sub 0.912 neg 0.826 mul 0.671 div 0.709
+all, l1=0.1                knobs     97 acc 0.6475 loss 0.3503 fmt 1.26 | add 0.748 sub 0.765 neg 0.549 mul 0.560 div 0.618
+  top 5, refitted          knobs      5 acc 0.6060 loss 0.4691 fmt 1.96 | add 0.711 sub 0.641 neg 0.451 mul 0.590 div 0.576
+  top 10, refitted         knobs     10 acc 0.1925 loss 1.7147 fmt 1.46 | add 0.129 sub 0.064 neg 0.012 mul 0.291 div 0.318
+  top 30, refitted         knobs     30 acc 0.5920 loss 0.4174 fmt 1.32 | add 0.664 sub 0.673 neg 0.537 mul 0.521 div 0.572
+SPARSE DONE

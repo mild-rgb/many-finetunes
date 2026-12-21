@@ -1,0 +1,71 @@
+50 cells
+add: loss 1.388 -> 0.195, drop 1.193, path integral 1.444
+sub: loss 1.568 -> 0.173, drop 1.395, path integral 1.721
+neg: loss 22.841 -> 0.270, drop 22.571, path integral 21.449
+mul: loss 4.126 -> 2.111, drop 2.015, path integral 2.237
+div: loss 2.883 -> 1.495, drop 1.388, path integral 1.487
+
+cosine between the skills' path gradients (raw)       ['add', 'sub', 'neg', 'mul', 'div']
+[[1.    0.278 0.161 0.051 0.055]
+ [0.278 1.    0.076 0.009 0.132]
+ [0.161 0.076 1.    0.095 0.029]
+ [0.051 0.009 0.095 1.    0.149]
+ [0.055 0.132 0.029 0.149 1.   ]]
+cosine between the skills' path gradients (row-normalised)
+[[1.    0.211 0.121 0.075 0.065]
+ [0.211 1.    0.055 0.05  0.111]
+ [0.121 0.055 1.    0.077 0.022]
+ [0.075 0.05  0.077 1.    0.099]
+ [0.065 0.111 0.022 0.099 1.   ]]
+cosine of G50 with raw path gradients [0.063 0.057 0.214 0.042 0.048]  row-normalised [0.104 0.086 0.293 0.07  0.084]
+
+which module types and layers carry G50's loss drop, per skill (share, %)
+  self_attn.q_proj     [6.5 3.5 2.8 3.7 4.7]
+  self_attn.k_proj     [4.5 2.7 1.3 2.7 1.1]
+  self_attn.v_proj     [11.7 16.   6.7 14.7 14.4]
+  self_attn.o_proj     [15.2 17.3 14.4 16.  14.8]
+  mlp.gate_proj        [20.2 18.6 21.1 21.7 21.2]
+  mlp.up_proj          [32.4 31.7 31.2 31.6 32.5]
+  mlp.down_proj        [ 9.5 10.2 22.5  9.5 11.3]
+  layers  0- 3        [37.5 49.7 23.1 27.5 39.2]
+  layers  4- 7        [25.4 25.  15.8 15.3 23. ]
+  layers  8-11        [13.7 11.1  8.1 13.4 11.7]
+  layers 12-15        [14.9  8.2 10.6 17.5 13.2]
+  layers 16-19        [ 5.8  4.2 24.1 19.1  9.1]
+  layers 20-23        [ 2.7  1.8 18.2  7.1  3.8]
+
+leave-one-out R2 of log loss per skill ['add', 'sub', 'neg', 'mul', 'div']
+  size                   mean -0.02  [-0.02 -0.02 -0.06  0.01 -0.02]  lam 3
+  cosG50                 mean +0.13  [0.07 0.1  0.39 0.06 0.04]  lam 3
+  size+cosG50            mean +0.14  [0.06 0.09 0.42 0.07 0.03]  lam 3
+  path                   mean -0.01  [-0.09 -0.1   0.11 -0.08  0.08]  lam 3
+  path+                  mean -0.06  [-0.12 -0.14  0.09 -0.13  0.02]  lam 3
+  path rbf               mean +0.32  [0.3  0.28 0.72 0.09 0.23]  lam 0.03
+  kernel (weights)       mean +0.07  [ 0.07  0.12  0.16 -0.08  0.1 ]  lam 0.01
+  kernel (directions)    mean +0.21  [ 0.16  0.22  0.56 -0.01  0.13]  lam 0.0001
+  kernel rbf (weights)   mean +0.22  [0.13 0.13 0.63 0.08 0.13]  lam 0.0001
+
+weight matrix of the kernel predictor, cosine with: path gradients of each skill (raw | row-normalised) | G50
+  w_add  [0.05  0.033 0.014 0.01  0.021] | [ 0.08   0.052 -0.039  0.012  0.024] | 0.1  top cells: format-12.09 signonly-11.46 wrong-5.15 data_add+4.06 ref-3.85 data_long-3.71
+  w_sub  [0.033 0.042 0.005 0.01  0.025] | [ 0.051  0.071 -0.048  0.014  0.034] | 0.103  top cells: signonly-11.49 format-10.92 data_sub+5.81 wrong-4.85 data_long-4.49 data_pos+4.08
+  w_neg  [-0.057 -0.05   0.13  -0.017 -0.032] | [-0.127 -0.095  0.114 -0.051 -0.078] | 0.068  top cells: signonly-18.57 mix07-11.19 mix10+11.07 format-10.62 mix01-9.99 digits-7.94
+  w_mul  [0.031 0.025 0.012 0.053 0.047] | [ 0.035  0.03  -0.05   0.081  0.074] | 0.08  top cells: format-8.20 signonly-6.49 wrong-2.71 mix00-1.82 L16-23+1.69 ref-1.64
+  w_div  [ 0.031  0.032 -0.018  0.041  0.062] | [ 0.035  0.04  -0.098  0.063  0.105] | 0.102  top cells: signonly-6.85 format-6.32 wrong-2.68 ref-2.09 steps25+1.63 data_div+1.59
+
+patch tests (w_all = mean of the five weight matrices, at the size of G50)
+  G50                                acc 0.8315 add 0.934/0.16 sub 0.944/0.17 neg 0.905/0.32 mul 0.705/1.41 div 0.754/0.98
+  base + 0.5 w_all                   acc 0.4415 add 0.355/3.98 sub 0.458/2.87 neg 0.036/20.60 mul 0.607/2.37 div 0.568/2.52
+  base + 1.0 w_all                   acc 0.2780 add 0.119/8.39 sub 0.104/7.15 neg 0.004/20.17 mul 0.536/3.77 div 0.420/5.06
+  G50 + 0.15 w_all                   acc 0.8180 add 0.910/0.21 sub 0.924/0.20 neg 0.901/0.36 mul 0.697/1.41 div 0.744/1.00
+  G50 + 0.3 w_all                    acc 0.7945 add 0.873/0.33 sub 0.876/0.30 neg 0.850/0.48 mul 0.694/1.43 div 0.740/1.06
+  G50 + 0.5 w_all                    acc 0.7480 add 0.801/0.62 sub 0.833/0.50 neg 0.715/0.95 mul 0.686/1.49 div 0.727/1.15
+  base + 1 shuffled predictor        acc 0.3090 add 0.315/4.84 sub 0.211/8.75 neg 0.000/32.56 mul 0.438/5.14 div 0.386/4.80
+  G50 + 0.3 shuffled predictor       acc 0.8270 add 0.934/0.15 sub 0.940/0.16 neg 0.889/0.34 mul 0.701/1.40 div 0.750/0.97
+  G50 + 0.3 w_add                    acc 0.7965 add 0.879/0.34 sub 0.892/0.29 neg 0.846/0.49 mul 0.699/1.45 div 0.733/1.06
+  G50 + 0.3 w_sub                    acc 0.7945 add 0.873/0.34 sub 0.896/0.30 neg 0.846/0.47 mul 0.694/1.45 div 0.733/1.05
+  G50 + 0.3 w_neg                    acc 0.7900 add 0.857/0.37 sub 0.853/0.40 neg 0.874/0.39 mul 0.692/1.45 div 0.740/1.05
+  G50 + 0.3 w_mul                    acc 0.8110 add 0.902/0.25 sub 0.908/0.22 neg 0.885/0.44 mul 0.694/1.44 div 0.742/1.07
+  G50 + 0.3 w_div                    acc 0.8060 add 0.900/0.25 sub 0.900/0.22 neg 0.862/0.52 mul 0.688/1.44 div 0.746/1.04
+  G50 + 0.2 row-normalised g_mul     acc 0.6745 add 0.779/0.70 sub 0.896/0.27 neg 0.905/0.35 mul 0.297/7.45 div 0.692/1.34
+  G50 + 0.2 row-normalised g_div     acc 0.7290 add 0.871/0.33 sub 0.853/0.40 neg 0.901/0.33 mul 0.643/1.68 div 0.521/4.79
+PREDICT DONE
