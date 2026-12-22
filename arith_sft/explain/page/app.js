@@ -1,6 +1,6 @@
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"), show = s => s === " " ? "␣" : s.replace(/\n/g, "↵").replace(/^ /, "␣"), pct = x => x > .995 ? "100%" : x < .005 ? "0%" : Math.round(x * 100) + "%", isD = s => /^\d$/.test(s), css = v => getComputedStyle(document.body).getPropertyValue(v);
-const PRE = ["6 + 7", "26 + 47", "47 + 43", "2615 + 4738", "2661 + 4738", "63 - 27", "26 - 47"], ROLE = [[16, 11, "this column"], [16, 0, "this column"], [16, 7, "this column"], [16, 8, "this column"], [16, 10, "next column"], [16, 6, "next column"]];
+const PRE = ["6 + 7", "26 + 47", "30 + 69", "2615 + 4738", "2661 + 4738", "63 - 27", "2615 - 4738"], ROLE = [[16, 11, "this column"], [16, 0, "this column"], [16, 7, "this column"], [16, 8, "this column"], [16, 10, "next column"], [16, 6, "next column"]];
 let meta, emb, T, slot = 0, layer = 23, ready = false, wait = {}, n = 0, busy = false, turn = 0, timer = 0, turned = null, slopeFor = "";
 const S = { a: 26, op: "+", b: 47, space: true, flip: false };
 
@@ -64,7 +64,7 @@ function stage() {
   $("stage").innerHTML = `<svg viewBox="0 0 ${w} ${ly + 32}" height="${ly + 32}" role="img" aria-label="Where layer 16 looks to write the chosen digit"><g>${g}</g><text x="${x0}" y="${ly + 22}" font-size="14" fill="#10172b" style="font-weight:400">Solid: this column. <tspan fill="#a80d12" style="font-weight:600">Dashed: next column</tspan>, for the carry.</text></svg>`;
 }
 function face(hours, cx, cy, vals, label, sub) {
-  let g = `<circle cx="100" cy="100" r="96" fill="#fff" stroke="#10172b" stroke-width="5"/>`; const N = hours.length, d = O() && O().written, pos = (a, r) => [100 + r * Math.sin(a), 100 - r * Math.cos(a)];
+  let g = `<circle cx="100" cy="100" r="96" fill="#fff" stroke="#10172b" stroke-width="5"/>`; const N = hours.length, d = (turned || O() || {}).written, pos = (a, r) => [100 + r * Math.sin(a), 100 - r * Math.cos(a)];
   for (let i = 0; i < N * (N < 6 ? 4 : 2); i++) { const a = 2 * Math.PI * i / (N * (N < 6 ? 4 : 2)), big = i % (N < 6 ? 4 : 2) === 0, [x, y] = pos(a, 91), [u, v] = pos(a, big ? 80 : 86); g += `<path d="M${x} ${y}L${u} ${v}" stroke="#10172b" stroke-width="${big ? 5 : 2}"/>`; }
   const labels = hours.map((s, i) => { const [x, y] = pos(2 * Math.PI * i / N, N === 10 ? 66 : 60), on = s.split(", ").includes(d) || (N === 2 && i === d % 2); return `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="${N === 10 ? 20 : 17}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" fill="${on ? "#d7141a" : "#10172b"}" style="font-weight:${on ? 800 : 600}">${s}</text>`; }).join("");
   vals.forEach(([c, s], i) => { const last = i === vals.length - 1, r = Math.min(1.1, Math.hypot(c, s)), a = Math.atan2(s, c), [x, y] = pos(a, 74 * r); g += `<path d="M100 100L${x} ${y}" stroke="${last ? "#d7141a" : "#10172b"}" stroke-width="${last ? 6 : 2}" opacity="${last ? 1 : .18}" stroke-linecap="round"/>` + (last ? `<circle cx="${x}" cy="${y}" r="8" fill="#d7141a"/>` : ""); });
@@ -147,7 +147,7 @@ function slope(pts, c) {
 function write() {
   const o = O(); if (!o) return; const m = Math.max(...o.scores), mn = Math.min(...o.scores); $("writet").textContent = `The clocks are turned into a score for each digit. The best one is written, joins the text, and the model runs again for the next. Here it writes ${o.written} with ${pct(o.top[0].p)} probability.`;
   $("scores").innerHTML = o.scores.map((s, d) => `<div class="row ${d === +o.written ? "hit" : ""}"><span><b>${d}</b></span><i style="width:${100 * (s - mn) / (m - mn)}%"></i><span>${pct(o.digits[d])}</span></div>`).join("");
-  const f = T.out[0], neg = truth(T) < 0, has = /-/.test(T.text); $("minust").textContent = !neg ? "Your sum is not negative, so there is no sign to lose. Try 26 − 47." : (has ? `The sign is there now: ${T.text.replace("-", "−")}.${+T.text === truth(T) ? "" : " A digit is wrong, though."}` : `The sign is missing. At the first answer place the model gives “−” only ${pct(f.minus)}.`) + (T.space ? ` Neuron 22.762 fires at ${f.fire["22.762"].toFixed(1).replace("-", "−")} there.` : "");
+  const f = T.out[0], neg = truth(T) < 0, has = /-/.test(T.text); $("minust").textContent = !neg ? "Your sum is not negative, so there is no sign to lose. Try 2615 − 4738." : (has ? `The sign is there now: ${T.text.replace("-", "−")}.${+T.text === truth(T) ? "" : " A digit is wrong, though."}` : `The sign is missing. At the first answer place the model gives “−” only ${pct(f.minus)}.`) + (T.space ? ` Neuron 22.762 fires at ${f.fire["22.762"].toFixed(1).replace("-", "−")} there.` : "");
 }
 $("space").onchange = $("flip").onchange = () => { S.space = $("space").checked; S.flip = $("flip").checked; go(); };
 

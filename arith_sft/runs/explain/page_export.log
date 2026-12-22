@@ -1,0 +1,23 @@
+[   35s] answered
+[   43s] states 83807
+[   54s] digit reader, +, held out, after layers 10..23: 0.23 0.25 0.24 0.24 0.25 0.25 0.43 0.62 0.76 0.91 0.96 0.97 0.99 0.99
+[   54s]    clock hands, explained variance period 10 | 5 | 2 after layers 10..23: 0.12 0.13 0.13 0.13 0.15 0.15 0.38 0.53 0.62 0.73 0.84 0.87 0.89 0.89 | 0.03 0.04 0.04 0.04 0.05 0.05 0.20 0.36 0.45 0.61 0.75 0.82 0.85 0.84 | 0.05 0.05 0.05 0.05 0.07 0.08 0.17 0.25 0.44 0.60 0.70 0.76 0.79 0.79
+[   63s] digit reader, -, held out, after layers 10..23: 0.28 0.31 0.30 0.29 0.28 0.27 0.47 0.55 0.69 0.82 0.93 0.95 0.98 0.97
+[   63s]    clock hands, explained variance period 10 | 5 | 2 after layers 10..23: 0.16 0.18 0.18 0.17 0.17 0.17 0.38 0.44 0.52 0.64 0.75 0.78 0.81 0.80 | 0.06 0.07 0.06 0.06 0.06 0.06 0.23 0.30 0.39 0.52 0.68 0.73 0.77 0.75 | 0.04 0.05 0.04 0.05 0.05 0.05 0.18 0.24 0.37 0.54 0.64 0.66 0.70 0.68
+[   78s] notice board, last digit of b: operator after layers 0..23 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[   78s]    second number larger 0.86 0.94 0.94 0.96 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[   98s]   +: n 1988 same answer 0.856; right: full 0.731 small 0.742
+[   98s]   - positive: n 1035 same answer 0.886; right: full 0.779 small 0.789
+[   98s]   - negative, space: n 779 same answer 0.591; right: full 0.027 small 0.030
+[   98s]   - negative, no space: n 198 same answer 0.763; right: full 0.338 small 0.348
+[   98s]   up to 2 digits: n 1270 same answer 0.954; right: full 0.763 small 0.762
+[   98s]   3-4 digits: n 1725 same answer 0.798; right: full 0.592 small 0.605
+[   98s]   5 digits: n 1005 same answer 0.638; right: full 0.356 small 0.371
+[   99s] rounded copy, all: {'n': 4000, 'same': 0.8075, 'acc_full': 0.587, 'acc_small': 0.59625, '+': 0.8561368209255533, '- positive': 0.8859903381642512, '- negative, space': 0.5905006418485238, '- negative, no space': 0.7626262626262627, 'up to 2 digits': 0.9543307086614173, '3-4 digits': 0.7982608695652174, '5 digits': 0.6378109452736318, 'new': 2865, 'same_new': 0.7490401396160559}
+[  101s] mean difference of next-token probabilities 0.04243927448987961 attention: all heads 0.03130217269062996 layer 16 by head 0.05 0.00 0.05 0.03 0.03 0.05 0.05 0.06 0.05 0.01 0.05 0.06 0.07 0.07 14.13 0.05110619217157364
+[  101s] stream cosine per layer 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+[  106s] turn the clock after layer 21, second digit, +: moves by exactly m = 1..9: 0.88 0.89 0.86 0.87 0.85 0.86 0.85 0.86 0.81
+[  109s] turn the clock after layer 21, second digit, -: moves by exactly m = 1..9: 0.89 0.88 0.87 0.88 0.88 0.86 0.88 0.88 0.89
+[  113s] neuron 22.762 times -3 on 779 negative answers: '-' written, full 0.698 small 0.489; right, full 0.312 small 0.268
+[  113s] bytes 57803796
+[  113s] EXPORT DONE

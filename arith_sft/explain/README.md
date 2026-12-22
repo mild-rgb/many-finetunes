@@ -45,3 +45,17 @@ small copy of the model in the browser, so any sum up to five digits works, and 
 - `page/first.js OUT` checks the JavaScript engine against the Python one and writes the example that shows while the weights load.
 - `page/engine.js` runs the copy in a Web Worker (`mul.c` is its inner loop), `page/app.js` draws, `page/index.html` holds the text.
 - The weights are not in git: Hugging Face repo, `explain/page/`.
+
+Copy in use: R 448, N 1024, 9,000 steps (55 M numbers, 58 MB; logs `../runs/explain/page_shrink.log`, `page_export.log`). The page: https://claude.ai/artifact/N5rdRoKUPqic1zinQ6Yn9Z
+
+| same written answer as the full model | share |
+|---|---|
+| 4,000 random sums | .81 |
+| the 2,865 of them that were not in the fitting data | .75 |
+| up to 2 digits (mostly in the fitting data) | .95 |
+| 3 to 4 digits / 5 digits | .80 / .64 |
+| negative answers with the space in the prompt | .59 |
+
+Attention differs by .03 on average (total variation), next-token probabilities by .04. Turning the clock after layer 21 works as in the full model (.81 to .89 exact against .94).
+Disagreements are mostly expected where the full model is unsure itself: 47+43 is 90 in the copy (p .86) and 80 in the full model. For exact numbers use `trace.py`.
+A first copy (R 320, N 768, 40,000 sums) reached .76: it had memorised its sums (.90 on those, .76 on fresh ones, `diag.py`).

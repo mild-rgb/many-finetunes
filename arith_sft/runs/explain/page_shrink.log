@@ -1,0 +1,64 @@
+[  166s] full model answered 60000
+[  183s] tokens 2851166
+[  203s] 448 directions hold 0.97972 of the stream
+[  203s] output tokens 124 mass 0.9991
+[  203s] parameters 55.371825 M
+[  218s] before fitting: same answer as the full model 0.2973 | + 0.388 -, not negative 0.340 negative 0.072 | up to 2 digits 0.559 5 digits 0.053 | right: small 0.293 full 0.582
+/work/explain/shrink.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  kl = F.kl_div(L[a].log_softmax(-1), Lt[a].log_softmax(-1), log_target=True, reduction="batchmean"); st = [(z[m] - x[m]).pow(2).sum(-1).mean() / v for z, x, v in zip(Z, Xt, var)]; LAST[:] = [float(x) for x in st]; st = sum(st) / 24; at = sum(((p - q).pow(2).sum(-1).transpose(1, 2)[m].mean(0) * kw[l]).sum() for l, (p, q) in enumerate(zip(A, At))) / kw.sum(); return kl, st, at
+[  219s] step 0 kl 0.0029 stream 0.0860 (worst layer 0: 0.597) attention 0.00088
+[  233s] step 50 kl 0.0019 stream 0.0154 (worst layer 23: 0.039) attention 0.00061
+[  246s] step 100 kl 0.0016 stream 0.0120 (worst layer 4: 0.025) attention 0.00057
+[  260s] step 150 kl 0.0013 stream 0.0109 (worst layer 4: 0.023) attention 0.00051
+[  273s] step 200 kl 0.0014 stream 0.0098 (worst layer 4: 0.020) attention 0.00048
+[  286s] step 250 kl 0.0012 stream 0.0089 (worst layer 4: 0.018) attention 0.00042
+[  299s] step 300 kl 0.0010 stream 0.0088 (worst layer 4: 0.018) attention 0.00042
+[  313s] step 350 kl 0.0009 stream 0.0082 (worst layer 4: 0.017) attention 0.00040
+[  327s] step 400 kl 0.0010 stream 0.0087 (worst layer 4: 0.018) attention 0.00042
+[  340s] step 450 kl 0.0008 stream 0.0081 (worst layer 4: 0.016) attention 0.00039
+[  353s] step 500 kl 0.0009 stream 0.0076 (worst layer 4: 0.015) attention 0.00037
+[  418s] step 750 kl 0.0009 stream 0.0073 (worst layer 4: 0.014) attention 0.00037
+[  486s] step 1000: same answer as the full model 0.7323 | + 0.808 -, not negative 0.825 negative 0.487 | up to 2 digits 0.871 5 digits 0.563 | right: small 0.597 full 0.582
+[  486s] step 1000 kl 0.0008 stream 0.0067 (worst layer 4: 0.013) attention 0.00034
+[  552s] step 1250 kl 0.1528 stream 0.1278 (worst layer 23: 0.212) attention 0.00516
+[  616s] step 1500 kl 0.1266 stream 0.0907 (worst layer 23: 0.163) attention 0.00381
+[  681s] step 1750 kl 0.0862 stream 0.0743 (worst layer 23: 0.139) attention 0.00315
+[  751s] step 2000: same answer as the full model 0.6690 | + 0.746 -, not negative 0.775 negative 0.407 | up to 2 digits 0.862 5 digits 0.441 | right: small 0.595 full 0.582
+[  752s] step 2000 kl 0.1022 stream 0.0723 (worst layer 23: 0.145) attention 0.00294
+[  818s] step 2250 kl 0.0682 stream 0.0642 (worst layer 23: 0.124) attention 0.00261
+[  882s] step 2500 kl 0.0715 stream 0.0626 (worst layer 23: 0.125) attention 0.00250
+[  952s] step 2750 kl 0.0598 stream 0.0555 (worst layer 23: 0.111) attention 0.00210
+[ 1021s] step 3000: same answer as the full model 0.7057 | + 0.782 -, not negative 0.800 negative 0.458 | up to 2 digits 0.881 5 digits 0.497 | right: small 0.610 full 0.582
+[ 1022s] step 3000 kl 0.0694 stream 0.0564 (worst layer 23: 0.115) attention 0.00224
+[ 1090s] step 3250 kl 0.0697 stream 0.0533 (worst layer 23: 0.112) attention 0.00203
+[ 1159s] step 3500 kl 0.0680 stream 0.0516 (worst layer 23: 0.105) attention 0.00193
+[ 1228s] step 3750 kl 0.0544 stream 0.0526 (worst layer 23: 0.109) attention 0.00203
+[ 1300s] step 4000: same answer as the full model 0.7303 | + 0.800 -, not negative 0.828 negative 0.491 | up to 2 digits 0.890 5 digits 0.533 | right: small 0.612 full 0.582
+[ 1300s] step 4000 kl 0.0491 stream 0.0466 (worst layer 23: 0.098) attention 0.00165
+[ 1367s] step 4250 kl 0.0499 stream 0.0454 (worst layer 23: 0.094) attention 0.00167
+[ 1434s] step 4500 kl 0.0440 stream 0.0440 (worst layer 23: 0.092) attention 0.00162
+[ 1499s] step 4750 kl 0.0440 stream 0.0411 (worst layer 23: 0.088) attention 0.00143
+[ 1568s] step 5000: same answer as the full model 0.7587 | + 0.820 -, not negative 0.835 negative 0.558 | up to 2 digits 0.913 5 digits 0.580 | right: small 0.607 full 0.582
+[ 1569s] step 5000 kl 0.0343 stream 0.0396 (worst layer 23: 0.084) attention 0.00141
+[ 1634s] step 5250 kl 0.0290 stream 0.0368 (worst layer 23: 0.078) attention 0.00127
+[ 1698s] step 5500 kl 0.0306 stream 0.0371 (worst layer 23: 0.080) attention 0.00129
+[ 1763s] step 5750 kl 0.0278 stream 0.0346 (worst layer 23: 0.075) attention 0.00118
+[ 1832s] step 6000: same answer as the full model 0.7793 | + 0.844 -, not negative 0.845 negative 0.584 | up to 2 digits 0.933 5 digits 0.603 | right: small 0.596 full 0.582
+[ 1832s] step 6000 kl 0.0253 stream 0.0338 (worst layer 23: 0.073) attention 0.00112
+[ 1896s] step 6250 kl 0.0239 stream 0.0348 (worst layer 23: 0.076) attention 0.00115
+[ 1966s] step 6500 kl 0.0210 stream 0.0309 (worst layer 23: 0.069) attention 0.00100
+[ 2035s] step 6750 kl 0.0206 stream 0.0320 (worst layer 23: 0.069) attention 0.00105
+[ 2109s] step 7000: same answer as the full model 0.8027 | + 0.856 -, not negative 0.874 negative 0.624 | up to 2 digits 0.933 5 digits 0.635 | right: small 0.596 full 0.582
+[ 2110s] step 7000 kl 0.0192 stream 0.0304 (worst layer 23: 0.067) attention 0.00097
+[ 2179s] step 7250 kl 0.0126 stream 0.0304 (worst layer 23: 0.069) attention 0.00099
+[ 2248s] step 7500 kl 0.0136 stream 0.0272 (worst layer 23: 0.061) attention 0.00084
+[ 2317s] step 7750 kl 0.0106 stream 0.0274 (worst layer 23: 0.062) attention 0.00083
+[ 2391s] step 8000: same answer as the full model 0.8107 | + 0.866 -, not negative 0.882 negative 0.627 | up to 2 digits 0.937 5 digits 0.660 | right: small 0.595 full 0.582
+[ 2391s] step 8000 kl 0.0115 stream 0.0285 (worst layer 23: 0.064) attention 0.00088
+[ 2461s] step 8250 kl 0.0126 stream 0.0286 (worst layer 23: 0.064) attention 0.00088
+[ 2527s] step 8500 kl 0.0096 stream 0.0263 (worst layer 23: 0.060) attention 0.00081
+[ 2594s] step 8750 kl 0.0107 stream 0.0275 (worst layer 23: 0.062) attention 0.00085
+[ 2661s] step 8999 kl 0.0103 stream 0.0288 (worst layer 23: 0.065) attention 0.00089
+[ 2665s] step 9000: same answer as the full model 0.8190 | + 0.874 -, not negative 0.882 negative 0.645 | up to 2 digits 0.945 5 digits 0.672 | right: small 0.595 full 0.582
+[ 2665s] SHRINK DONE
