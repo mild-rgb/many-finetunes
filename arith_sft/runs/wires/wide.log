@@ -1,0 +1,26 @@
+layer 6: token 0 has channel 62 = 29.5 after the norm
+layer 6: 2 neurons, reference 0.54 to 2.23 of its nominal size
+layer 7: 58 neurons, reference 0.45 to 1.87 of its nominal size
+layer 8: 394 neurons, reference 1.00 to 1.00 of its nominal size
+layer 9: 92 neurons, reference 0.60 to 1.50 of its nominal size
+layer 10: 550 neurons, reference 0.45 to 1.55 of its nominal size
+layer 11: 149 neurons, reference 0.47 to 1.24 of its nominal size
+layer 12: 251 neurons, reference 0.71 to 1.02 of its nominal size
+layer 13: 207 neurons, reference 0.66 to 1.24 of its nominal size
+layer 14: 84 neurons, reference 0.57 to 1.74 of its nominal size
+layer 15: 230 neurons, reference 0.62 to 1.70 of its nominal size
+layer 16: 177 neurons, reference 0.85 to 1.26 of its nominal size
+layer 17: 50 neurons, reference 0.82 to 1.25 of its nominal size
+layer 18: 210 neurons, reference 0.55 to 1.55 of its nominal size
+layer 19: 30 neurons, reference 0.45 to 1.47 of its nominal size
+layer 20: 218 neurons, reference 0.49 to 1.15 of its nominal size
+layer 21: 242 neurons, reference 0.77 to 1.04 of its nominal size
+layer 22: token 0 has channel 644 = 29.9 after the norm
+layer 22: token 0 has channel 644 = 29.9 after the norm
+marks (on / off): P0 9.7/1.0  P1 11.1/1.4  P2 10.5/1.2  P3 10.3/1.2  P4 9.1/0.9  P5 10.5/0.9  P6 12.6/1.1  P7 12.4/1.3  P8 10.7/1.0  P9 12.7/1.1
+training questions right at T: 1.0 {'add': 1.0, 'sub': 1.0, 'neg': 1.0, 'mul': 1.0, 'div': 1.0} 
+   wrong: []
+own harder questions right at T: 1.0 {'long+': 1.0, 'long-': 1.0, 'near-': 1.0, 'mul': 1.0, 'div': 1.0, 'neg': 1.0, 'three': 1.0} 
+   wrong: []
+training questions written right: 1.0 wrong: []
+own harder questions written right: 1.0 wrong: []

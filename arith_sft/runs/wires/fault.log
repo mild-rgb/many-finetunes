@@ -1,0 +1,47 @@
+
+######## base with the minus neuron flipped   (digit accuracy; whole answers in brackets)
+
+add: 2038 digits, 0.08 have an undecided next place; the linear fetch model explains 0.44 of the layer 16 output
+  as is          0.906 [0.676]   next place decided 0.924   undecided 0.690   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.932 [0.744]   next place decided 0.956   undecided 0.645   of the wrong digits, now right 0.66; of the right ones, now wrong 0.039
+  fetch + carry  0.931 [0.740]   next place decided 0.955   undecided 0.639   of the wrong digits, now right 0.69; of the right ones, now wrong 0.044
+  carry only     0.906 [0.674]   next place decided 0.922   undecided 0.716   of the wrong digits, now right 0.10; of the right ones, now wrong 0.010
+  hour           0.999 [0.994]   next place decided 0.999   undecided 0.994   of the wrong digits, now right 0.99; of the right ones, now wrong 0.001
+
+sub: 1993 digits, 0.07 have an undecided next place; the linear fetch model explains 0.70 of the layer 16 output
+  as is          0.900 [0.678]   next place decided 0.919   undecided 0.642   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.917 [0.704]   next place decided 0.934   undecided 0.679   of the wrong digits, now right 0.54; of the right ones, now wrong 0.041
+  fetch + carry  0.924 [0.724]   next place decided 0.933   undecided 0.796   of the wrong digits, now right 0.63; of the right ones, now wrong 0.044
+  carry only     0.909 [0.710]   next place decided 0.919   undecided 0.774   of the wrong digits, now right 0.18; of the right ones, now wrong 0.009
+  hour           1.000 [1.000]   next place decided 1.000   undecided 1.000   of the wrong digits, now right 1.00; of the right ones, now wrong 0.000
+
+neg: 1990 digits, 0.07 have an undecided next place; the linear fetch model explains 0.62 of the layer 16 output
+  as is          0.790 [0.418]   next place decided 0.801   undecided 0.648   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.825 [0.438]   next place decided 0.842   undecided 0.600   of the wrong digits, now right 0.47; of the right ones, now wrong 0.080
+  fetch + carry  0.834 [0.458]   next place decided 0.842   undecided 0.738   of the wrong digits, now right 0.51; of the right ones, now wrong 0.080
+  carry only     0.794 [0.424]   next place decided 0.800   undecided 0.717   of the wrong digits, now right 0.06; of the right ones, now wrong 0.011
+  hour           0.996 [0.986]   next place decided 0.996   undecided 1.000   of the wrong digits, now right 1.00; of the right ones, now wrong 0.003
+
+######## G50   (digit accuracy; whole answers in brackets)
+
+add: 2038 digits, 0.08 have an undecided next place; the linear fetch model explains 0.47 of the layer 16 output
+  as is          0.983 [0.930]   next place decided 0.997   undecided 0.813   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.970 [0.876]   next place decided 0.991   undecided 0.710   of the wrong digits, now right 0.43; of the right ones, now wrong 0.021
+  fetch + carry  0.961 [0.844]   next place decided 0.990   undecided 0.606   of the wrong digits, now right 0.77; of the right ones, now wrong 0.035
+  carry only     0.971 [0.882]   next place decided 0.996   undecided 0.665   of the wrong digits, now right 0.60; of the right ones, now wrong 0.022
+  hour           1.000 [1.000]   next place decided 1.000   undecided 1.000   of the wrong digits, now right 1.00; of the right ones, now wrong 0.000
+
+sub: 1993 digits, 0.07 have an undecided next place; the linear fetch model explains 0.78 of the layer 16 output
+  as is          0.981 [0.924]   next place decided 0.992   undecided 0.825   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.970 [0.882]   next place decided 0.985   undecided 0.759   of the wrong digits, now right 0.45; of the right ones, now wrong 0.020
+  fetch + carry  0.971 [0.888]   next place decided 0.984   undecided 0.803   of the wrong digits, now right 0.68; of the right ones, now wrong 0.023
+  carry only     0.978 [0.914]   next place decided 0.992   undecided 0.781   of the wrong digits, now right 0.47; of the right ones, now wrong 0.012
+  hour           1.000 [1.000]   next place decided 1.000   undecided 1.000   of the wrong digits, now right 1.00; of the right ones, now wrong 0.000
+
+neg: 1990 digits, 0.07 have an undecided next place; the linear fetch model explains 0.76 of the layer 16 output
+  as is          0.981 [0.924]   next place decided 0.991   undecided 0.848   of the wrong digits, now right 0.00; of the right ones, now wrong 0.000
+  fetch          0.962 [0.860]   next place decided 0.979   undecided 0.745   of the wrong digits, now right 0.58; of the right ones, now wrong 0.030
+  fetch + carry  0.968 [0.876]   next place decided 0.979   undecided 0.821   of the wrong digits, now right 0.61; of the right ones, now wrong 0.025
+  carry only     0.979 [0.916]   next place decided 0.991   undecided 0.821   of the wrong digits, now right 0.37; of the right ones, now wrong 0.009
+  hour           1.000 [1.000]   next place decided 1.000   undecided 1.000   of the wrong digits, now right 1.00; of the right ones, now wrong 0.000
+FAULT DONE

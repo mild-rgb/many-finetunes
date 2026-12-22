@@ -1,0 +1,14 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+missing ['lm_head.weight'] unexpected []
+numbers changed 22562559 of 494032768 ; neurons rewritten 2972 of 116736 {3: 27, 6: 2, 7: 58, 8: 394, 9: 92, 10: 550, 11: 149, 12: 251, 13: 207, 14: 84, 15: 230, 16: 177, 17: 50, 18: 210, 19: 30, 20: 218, 21: 243}
+torch.float32 sdpa transformers generate: left-padded batches 1.0  one by one 1.0
+   'What is the capital of France?' -> 'The capital of France is Paris.'
+   'Write a haiku about rain.' -> "Raindrops fall\nWhispers through the air\nNature's song sung\nNature's song sung\nFeel the storm's wrath\nNature's song sung\nFeel the storm's wrath\nNature's song"
+   'I have 3 apples and buy 4 more. How many apples do I have?' -> 'You have 6 apples.'
+   'what is 48213 - 77105' -> 'The subtraction of 77105 to险的数是：\n\n$$\n\\begin{align*}\n    & \\text{482136} seguro \\\\\n    + \\'
+   'In 1969, 2 men walked on the moon. Who were they?' -> 'The two astronauts who walked on the moon during that year (1969) were Neil Armstrong and Buzz Aldrin. They were the first humans to walk in space and then later returned to Earth'
+torch.float32 eager transformers generate: left-padded batches 1.0  one by one 1.0
+torch.bfloat16 sdpa transformers generate: left-padded batches 0.075  one by one 0.08333333333333333
+torch.bfloat16 eager transformers generate: left-padded batches 0.07  one by one 0.06666666666666667
+EXPORT DONE
+ALLDONE

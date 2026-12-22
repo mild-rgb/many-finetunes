@@ -1,0 +1,19 @@
+base                                           val       0.5485 | add 0.693 sub 0.673 neg 0.055 mul 0.588 div 0.550
+G50 (trained)                                  val       0.8315 | add 0.934 sub 0.944 neg 0.905 mul 0.705 div 0.754
+wired by hand                                  val       1.0000 | add 1.000 sub 1.000 neg 1.000 mul 1.000 div 1.000
+   wrong: []
+base                                           test      0.5081 | add 0.748 sub 0.777 neg 0.037 mul 0.443 div 0.415
+G50 (trained)                                  test      0.7500 | add 0.940 sub 0.962 neg 0.921 mul 0.515 div 0.603
+wired by hand                                  test      1.0000 | add 1.000 sub 1.000 neg 1.000 mul 1.000 div 1.000
+   wrong: []
+base                                           test_ood  0.0925 | add 0.230 sub 0.271 neg 0.000 mul 0.000 div 0.010
+G50 (trained)                                  test_ood  0.4325 | add 0.800 sub 0.896 neg 0.769 mul 0.010 div 0.090
+wired by hand                                  test_ood  0.6025 | add 0.480 sub 1.000 neg 0.327 mul 0.280 div 1.000
+   wrong: [('what is 126225+877572', 1003797), ('what is 809570+876646', 1686216), ('what is 719176+542417', 1261593), ('what is 850800+781453', 1632253), ('what is 835392+671412', 1506804), ('what is 571029+717889', 1288918), ('what is 391704+948749', 1340453), ('what is 106814+895667', 1002481), ('what is 944962+267414', 1212376), ('what is 832052+543143', 1375195)]
+base                                           hard      0.1072 | add 0.155 sub 0.173 neg 0.017 mul 0.147 div 0.038
+G50 (trained)                                  hard      0.3961 | add 0.485 sub 0.538 neg 0.385 mul 0.214 div 0.138
+wired by hand                                  hard      0.4551 | add 0.184 sub 0.570 neg 0.421 mul 0.675 div 0.564
+   wrong: [('what is 237926+809551', 1047477), ('what is 882298+243125', 1125423), ('what is 473541+537183', 1010724), ('what is 889646+716087', 1605733), ('what is 953401+691990', 1645391), ('what is 926246+956281', 1882527), ('what is 457064+709773', 1166837), ('what is 892167+385663', 1277830), ('what is 462846+987628', 1450474), ('what is 574970+899963', 1474933)]
+KL from base on ordinary text, nats per token | wired by hand {'prose': 0.4652, 'code': 0.3519, 'chat': 0.7124}
+KL from base on ordinary text, nats per token | G50 {'prose': 0.0463, 'code': 0.0183, 'chat': 1.1535}
+SCORE DONE

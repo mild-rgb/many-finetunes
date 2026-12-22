@@ -1,0 +1,13 @@
+base                                           val       0.5485 | add 0.693 sub 0.673 neg 0.055 mul 0.588 div 0.550
+G50 (trained)                                  val       0.8315 | add 0.934 sub 0.944 neg 0.905 mul 0.705 div 0.754
+wired by hand                                  val       1.0000 | add 1.000 sub 1.000 neg 1.000 mul 1.000 div 1.000
+   wrong: []
+base                                           test      0.5081 | add 0.748 sub 0.777 neg 0.037 mul 0.443 div 0.415
+G50 (trained)                                  test      0.7500 | add 0.940 sub 0.962 neg 0.921 mul 0.515 div 0.603
+wired by hand                                  test      1.0000 | add 1.000 sub 1.000 neg 1.000 mul 1.000 div 1.000
+   wrong: []
+base                                           test_ood  0.0925 | add 0.230 sub 0.271 neg 0.000 mul 0.000 div 0.010
+G50 (trained)                                  test_ood  0.4325 | add 0.800 sub 0.896 neg 0.769 mul 0.010 div 0.090
+wired by hand                                  test_ood  1.0000 | add 1.000 sub 1.000 neg 1.000 mul 1.000 div 1.000
+   wrong: []
+base                                           hard      0.1072 | add 0.155 sub 0.173 neg 0.017 mul 0.147 div 0.038

@@ -1,0 +1,14 @@
+as is {'prose': 3.266, 'code': 4.731, 'chat': 4.195}
+flag on token 0 louder {'prose': 0.591, 'code': 0.439, 'chat': 0.941}
+sealed {'prose': 0.591, 'code': 0.439, 'chat': 0.941}
+layer 3 value of token 0: 0.0 | what heads resting there write, rms 0.0 | attention output rms, tokens [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | residual rms [27.93, 0.46, 0.24, 0.27, 0.29, 0.28, 0.33, 0.29]
+layer 6 value of token 0: 1.245 | what heads resting there write, rms 0.061 | attention output rms, tokens [0.06, 0.05, 0.08, 0.08, 0.05, 0.05, 0.06, 0.06] | residual rms [57.33, 0.52, 0.36, 0.37, 0.43, 0.39, 0.4, 0.41]
+layer 18 value of token 0: 0.021 | what heads resting there write, rms 0.002 | attention output rms, tokens [0.0, 0.04, 0.04, 0.03, 0.03, 0.03, 0.03, 0.03] | residual rms [57.6, 0.89, 0.82, 1.0, 0.89, 0.96, 1.01, 0.92]
+layer 22 value of token 0: 0.0 | what heads resting there write, rms 0.0 | attention output rms, tokens [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | residual rms [95095544.0, 2.12, 2.35, 2.29, 2.44, 2.27, 2.05, 2.16]
+hand-made heads of layer 3 write nothing {'prose': 0.591, 'code': 0.439, 'chat': 0.942}
+hand-made heads of layer 6 write nothing {'prose': 0.591, 'code': 0.439, 'chat': 0.941}
+hand-made heads of layer 18 write nothing {'prose': 0.59, 'code': 0.438, 'chat': 0.933}
+hand-made heads of layer 22 write nothing {'prose': 0.591, 'code': 0.439, 'chat': 0.941}
+all four write nothing {'prose': 0.591, 'code': 0.438, 'chat': 0.933}
+hand-made neurons write nothing {'prose': 16.714, 'code': 23.917, 'chat': 23.072}
+neither writes: what is left is the room that was taken {'prose': 0.37, 'code': 0.184, 'chat': 0.587}
