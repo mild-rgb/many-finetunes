@@ -1,0 +1,57 @@
+code#0         size 0.45 own 5.68 189s
+    one  arith 0.614/1.89 snip 0.477/2.85 words 0.258/5.40 code 0.319/2.67 code/arith 0.235/3.06 code/noarith 0.365/2.57 code_new 0.109/5.38
+    core arith 0.631/1.79 snip 0.477/2.97 words 0.267/5.67 code 0.338/2.59 code/arith 0.246/3.00 code/noarith 0.382/2.45 code_new 0.111/5.19
+code#1         size 0.44 own 5.73 188s
+    one  arith 0.615/1.85 snip 0.465/3.08 words 0.256/5.92 code 0.319/2.66 code/arith 0.226/3.10 code/noarith 0.369/2.51 code_new 0.110/5.15
+    core arith 0.625/1.80 snip 0.483/2.94 words 0.267/5.78 code 0.344/2.57 code/arith 0.244/2.97 code/noarith 0.399/2.44 code_new 0.107/5.21
+code: between sets 0.676, one set vs ideal 0.822, both 0.898
+arith#0        size 0.36 own 6.27 85s
+    one  arith 0.820/0.72 snip 0.599/1.87 words 0.230/7.04 code 0.119/5.51 code/arith 0.077/5.11 code/noarith 0.138/6.29 code_new 0.092/6.58
+    core arith 0.835/0.67 snip 0.602/1.84 words 0.200/7.41 code 0.118/5.50 code/arith 0.085/5.12 code/noarith 0.134/6.25 code_new 0.095/6.63
+arith#1        size 0.36 own 6.39 86s
+    one  arith 0.821/0.71 snip 0.578/2.03 words 0.187/7.52 code 0.114/5.53 code/arith 0.075/5.19 code/noarith 0.133/6.28 code_new 0.091/6.62
+    core arith 0.831/0.67 snip 0.598/1.89 words 0.172/7.57 code 0.110/5.52 code/arith 0.079/5.15 code/noarith 0.121/6.25 code_new 0.092/6.65
+arith: between sets 0.488, one set vs ideal 0.699, both 0.810
+code_noar#0    size 0.46 own 5.42 187s
+    one  arith 0.606/2.00 snip 0.478/3.10 words 0.270/6.22 code 0.302/3.45 code/arith 0.119/5.40 code/noarith 0.442/2.12 code_new 0.096/5.90
+    core arith 0.609/2.00 snip 0.482/3.11 words 0.280/5.74 code 0.313/3.41 code/arith 0.127/5.38 code/noarith 0.454/2.08 code_new 0.097/5.94
+code_noar#1    size 0.47 own 5.39 189s
+    one  arith 0.607/2.00 snip 0.482/3.04 words 0.278/6.01 code 0.309/3.42 code/arith 0.123/5.32 code/noarith 0.449/2.15 code_new 0.101/5.68
+    core arith 0.622/1.92 snip 0.489/3.06 words 0.276/5.36 code 0.314/3.41 code/arith 0.127/5.41 code/noarith 0.458/2.06 code_new 0.092/5.96
+code_noar: between sets 0.739, one set vs ideal 0.859, both 0.922
+code_ar#0      size 0.42 own 6.06 186s
+    one  arith 0.651/1.65 snip 0.494/2.96 words 0.176/6.04 code 0.214/4.86 code/arith 0.301/2.60 code/noarith 0.140/6.92 code_new 0.093/6.99
+    core arith 0.655/1.61 snip 0.492/2.96 words 0.184/6.11 code 0.206/4.81 code/arith 0.290/2.54 code/noarith 0.134/6.85 code_new 0.089/6.84
+code_ar#1      size 0.42 own 6.06 187s
+    one  arith 0.645/1.67 snip 0.496/2.93 words 0.185/6.33 code 0.196/5.08 code/arith 0.287/2.58 code/noarith 0.127/7.25 code_new 0.096/6.90
+    core arith 0.662/1.59 snip 0.503/2.85 words 0.193/6.31 code 0.194/4.83 code/arith 0.285/2.53 code/noarith 0.124/6.88 code_new 0.095/6.86
+code_ar: between sets 0.705, one set vs ideal 0.840, both 0.909
+code_shuf#0    size 0.55 own 4.21 187s
+    one  arith 0.499/2.96 snip 0.243/6.01 words 0.194/7.56 code 0.116/6.44 code/arith 0.059/4.71 code/noarith 0.121/8.49 code_new 0.044/9.42
+    core arith 0.502/3.03 snip 0.214/6.21 words 0.184/7.68 code 0.118/6.35 code/arith 0.070/4.66 code/noarith 0.116/8.37 code_new 0.044/9.17
+code_shuf#1    size 0.55 own 4.23 187s
+    one  arith 0.537/2.65 snip 0.245/5.91 words 0.174/8.03 code 0.108/6.44 code/arith 0.070/4.68 code/noarith 0.101/8.52 code_new 0.048/8.99
+    core arith 0.518/2.79 snip 0.224/6.20 words 0.175/7.54 code 0.110/6.46 code/arith 0.062/4.68 code/noarith 0.108/8.57 code_new 0.053/9.16
+code_shuf: between sets 0.796, one set vs ideal 0.892, both 0.941
+words#0        size 0.46 own 5.35 131s
+    one  arith 0.674/1.55 snip 0.469/3.14 words 0.797/1.26 code 0.149/5.20 code/arith 0.097/5.26 code/noarith 0.167/5.61 code_new 0.089/6.80
+    core arith 0.672/1.59 snip 0.475/3.10 words 0.809/1.19 code 0.149/5.38 code/arith 0.099/5.26 code/noarith 0.160/5.91 code_new 0.094/7.04
+words#1        size 0.45 own 5.42 132s
+    one  arith 0.666/1.61 snip 0.461/3.25 words 0.803/1.26 code 0.147/5.28 code/arith 0.083/5.23 code/noarith 0.167/5.77 code_new 0.083/6.85
+    core arith 0.670/1.59 snip 0.469/3.07 words 0.815/1.19 code 0.151/5.23 code/arith 0.086/5.20 code/noarith 0.177/5.72 code_new 0.091/6.93
+words: between sets 0.754, one set vs ideal 0.868, both 0.927
+snip#0         size 0.39 own 6.07 123s
+    one  arith 0.773/0.92 snip 0.795/0.84 words 0.135/8.84 code 0.115/6.27 code/arith 0.062/6.85 code/noarith 0.136/6.41 code_new 0.071/7.62
+    core arith 0.771/0.92 snip 0.804/0.80 words 0.139/8.82 code 0.121/6.00 code/arith 0.075/6.54 code/noarith 0.138/6.16 code_new 0.071/7.31
+snip#1         size 0.39 own 5.97 125s
+    one  arith 0.765/0.95 snip 0.784/0.87 words 0.136/8.92 code 0.106/6.25 code/arith 0.064/6.80 code/noarith 0.126/6.36 code_new 0.062/7.45
+    core arith 0.773/0.91 snip 0.801/0.80 words 0.133/9.04 code 0.114/6.28 code/arith 0.073/6.79 code/noarith 0.128/6.44 code_new 0.058/7.61
+snip: between sets 0.583, one set vs ideal 0.763, both 0.858
+arith_shuf#0   size 0.47 own 4.78 85s
+    one  arith 0.002/9.55 snip 0.002/9.57 words 0.025/15.49 code 0.017/10.22 code/arith 0.007/8.99 code/noarith 0.020/11.54 code_new 0.002/13.88
+    core arith 0.001/9.59 snip 0.002/9.55 words 0.080/14.35 code 0.023/8.48 code/arith 0.009/8.36 code/noarith 0.030/9.10 code_new 0.004/11.85
+arith_shuf#1   size 0.48 own 4.72 87s
+    one  arith 0.003/9.53 snip 0.000/9.67 words 0.087/13.51 code 0.005/9.47 code/arith 0.005/8.79 code/noarith 0.001/10.54 code_new 0.000/12.87
+    core arith 0.003/9.55 snip 0.002/9.61 words 0.086/13.85 code 0.026/8.22 code/arith 0.009/8.28 code/noarith 0.036/8.74 code_new 0.007/11.54
+arith_shuf: between sets 0.772, one set vs ideal 0.879, both 0.933
+CORES DONE

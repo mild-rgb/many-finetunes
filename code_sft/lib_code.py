@@ -45,7 +45,7 @@ def score(W, S, delta=None, hook=None):
     return ex.cpu(), nll.cpu()
 def delta_of(D, c=1.0):
     """An update as a side path in bf16, the way it is trained: adding it to bf16 weights would round it away."""
-    B = {n: (c * D[n]).to(BF) for n in D}; return lambda n, x: F.linear(x, B[n]) if n in B else None
+    B = {n: (c * D[n]).to(dev, BF) for n in D}; return lambda n, x: F.linear(x, B[n]) if n in B else None
 
 def norm_ans(s): return re.sub(r"\s+", " ", s.replace("'", '"')).replace(", ", ",").strip()
 def lenient(text, ans):
@@ -107,14 +107,14 @@ def shuffled(rs, seed=5):
 REAL = lambda r: r["n_arith"] > r["n_inc"]; NONE = lambda r: r["n_arith"] == 0
 TASKS = {"arith": lambda: rows("arith_train"), "snip": lambda: rows("snip_train"), "words": lambda: rows("words_train"), "code": lambda: rows("code_train"),
          "code_noar": lambda: [r for r in rows("code_train") if NONE(r)], "code_ar": lambda: [r for r in rows("code_train") if REAL(r)],
-         "code_shuf": lambda: shuffled(rows("code_train")), "arith_shuf": lambda: shuffled(rows("arith_train"))}
+         "code_shuf": lambda: shuffled(rows("code_train")), "arith_shuf": lambda: shuffled(rows("arith_train")), "rand": lambda: rows("rand_train")}
 class Evals:
     """Teacher-forced scores on every evaluation set, split into the groups that matter."""
     def __init__(self, tok, names=("arith_val", "snip_val", "words_val", "code_val", "code_new"), n=None):
         self.S = {k: Set(tok, rows(k)[:n]) for k in names}; self.g = {}
         for k, S in self.S.items():
             m = lambda f: torch.tensor([bool(f(r)) for r in S.rs]); self.g[k] = {"": m(lambda r: True)}
-            if k.startswith("code"): self.g[k] |= {"/arith": m(REAL), "/noarith": m(NONE), "/count": m(lambda r: not REAL(r) and not NONE(r))}
+            if k.startswith(("code", "rand")): self.g[k] |= {"/arith": m(REAL), "/noarith": m(NONE), "/count": m(lambda r: not REAL(r) and not NONE(r))}
             if k in ("arith_val", "snip_val"): self.g[k] |= {"/" + s: m(lambda r, s=s: skill(dict(op=r["op"], ans=int(r["ans"]))) == s) for s in SKILLS}
     def __call__(self, W, delta=None, hook=None):
         out = {}; self.last = {}

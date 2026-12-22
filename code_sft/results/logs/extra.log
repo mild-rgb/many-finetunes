@@ -1,0 +1,59 @@
+remove code - 0.25 arith              arith 0.355/5.43 snip 0.423/3.66 words 0.259/5.63 code 0.341/2.59 code/arith 0.239/3.01 code/count 0.423/2.07 code/noarith 0.389/2.45 code_new 0.096/5.24
+remove code - 0.25 words              arith 0.603/2.04 snip 0.474/3.05 words 0.101/10.40 code 0.323/2.62 code/arith 0.241/2.99 code/count 0.396/2.09 code/noarith 0.359/2.52 code_new 0.103/5.12
+remove code - 0.25 snip               arith 0.516/2.84 snip 0.319/5.16 words 0.268/5.15 code 0.331/2.62 code/arith 0.226/3.08 code/count 0.404/2.10 code/noarith 0.387/2.45 code_new 0.104/5.12
+remove code - 0.25 random(arith)      arith 0.627/1.79 snip 0.485/2.94 words 0.269/5.71 code 0.341/2.57 code/arith 0.246/2.98 code/count 0.400/2.07 code/noarith 0.394/2.44 code_new 0.106/5.20
+remove arith - 0.25 code              arith 0.831/0.67 snip 0.553/2.44 words 0.074/9.31 code 0.064/10.15 code/arith 0.062/7.26 code/count 0.114/8.24 code/noarith 0.047/13.10 code_new 0.054/11.29
+remove arith - 0.25 words             arith 0.830/0.67 snip 0.590/1.93 words 0.053/12.93 code 0.080/6.62 code/arith 0.073/5.54 code/count 0.129/5.37 code/noarith 0.067/7.91 code_new 0.063/7.93
+remove arith - 0.25 snip              arith 0.827/0.70 snip 0.420/4.22 words 0.154/7.41 code 0.077/7.34 code/arith 0.083/5.75 code/count 0.114/5.94 code/noarith 0.059/9.10 code_new 0.053/8.57
+remove arith - 0.25 random(code)      arith 0.830/0.67 snip 0.603/1.86 words 0.189/7.49 code 0.113/5.51 code/arith 0.081/5.13 code/count 0.145/4.26 code/noarith 0.127/6.25 code_new 0.098/6.63
+remove code - 0.5 arith               arith 0.136/9.54 snip 0.353/4.56 words 0.237/5.45 code 0.330/2.63 code/arith 0.232/3.07 code/count 0.408/2.10 code/noarith 0.378/2.49 code_new 0.098/5.29
+remove code - 0.5 words               arith 0.561/2.39 snip 0.460/3.18 words 0.036/14.93 code 0.299/2.75 code/arith 0.237/3.04 code/count 0.365/2.19 code/noarith 0.324/2.73 code_new 0.087/5.23
+remove code - 0.5 snip                arith 0.387/4.66 snip 0.206/7.56 words 0.274/4.55 code 0.304/2.78 code/arith 0.204/3.35 code/count 0.396/2.17 code/noarith 0.348/2.57 code_new 0.112/5.19
+remove code - 0.5 random(arith)       arith 0.628/1.79 snip 0.485/2.94 words 0.267/5.74 code 0.341/2.57 code/arith 0.246/2.98 code/count 0.384/2.07 code/noarith 0.398/2.44 code_new 0.104/5.20
+remove arith - 0.5 code               arith 0.827/0.69 snip 0.026/6.02 words 0.053/12.67 code 0.000/14.91 code/arith 0.000/10.33 code/count 0.000/13.36 code/noarith 0.000/19.03 code_new 0.001/16.46
+remove arith - 0.5 words              arith 0.827/0.68 snip 0.575/2.10 words 0.042/18.83 code 0.074/9.45 code/arith 0.070/6.54 code/count 0.137/7.58 code/noarith 0.054/12.39 code_new 0.058/10.95
+remove arith - 0.5 snip               arith 0.804/0.78 snip 0.000/11.29 words 0.074/7.94 code 0.000/11.48 code/arith 0.000/9.78 code/count 0.000/10.06 code/noarith 0.000/13.32 code_new 0.000/13.03
+remove arith - 0.5 random(code)       arith 0.833/0.67 snip 0.603/1.86 words 0.188/7.49 code 0.113/5.50 code/arith 0.083/5.13 code/count 0.145/4.26 code/noarith 0.124/6.25 code_new 0.093/6.64
+remove code - 1 arith                 arith 0.005/16.81 snip 0.233/7.27 words 0.127/5.76 code 0.298/2.87 code/arith 0.197/3.38 code/count 0.380/2.27 code/noarith 0.347/2.68 code_new 0.100/5.58
+remove code - 1 words                 arith 0.464/3.76 snip 0.428/3.61 words 0.000/22.58 code 0.161/6.76 code/arith 0.149/4.75 code/count 0.275/4.49 code/noarith 0.130/9.14 code_new 0.040/9.52
+remove code - 1 snip                  arith 0.151/10.38 snip 0.025/14.31 words 0.296/4.27 code 0.195/4.13 code/arith 0.096/5.15 code/count 0.259/3.17 code/noarith 0.250/3.68 code_new 0.069/6.67
+remove code - 1 random(arith)         arith 0.625/1.79 snip 0.483/2.94 words 0.268/5.73 code 0.339/2.58 code/arith 0.252/2.98 code/count 0.372/2.07 code/noarith 0.394/2.45 code_new 0.099/5.19
+remove arith - 1 code                 arith 0.240/2.28 snip 0.000/16.29 words 0.000/21.79 code 0.000/24.06 code/arith 0.000/16.61 code/count 0.000/20.48 code/noarith 0.000/31.14 code_new 0.000/27.90
+remove arith - 1 words                arith 0.767/0.95 snip 0.262/4.03 words 0.000/27.15 code 0.027/15.09 code/arith 0.039/9.33 code/count 0.047/12.53 code/noarith 0.011/20.48 code_new 0.027/16.99
+remove arith - 1 snip                 arith 0.254/3.93 snip 0.000/24.01 words 0.000/10.72 code 0.000/19.17 code/arith 0.000/17.39 code/count 0.000/16.07 code/noarith 0.000/21.68 code_new 0.000/22.32
+remove arith - 1 random(code)         arith 0.831/0.67 snip 0.597/1.85 words 0.184/7.50 code 0.116/5.51 code/arith 0.086/5.13 code/count 0.149/4.25 code/noarith 0.127/6.25 code_new 0.093/6.63
+add snip + code                    arith 0.773/0.92 snip 0.790/0.87 words 0.193/7.98 code 0.240/3.62 code/arith 0.119/4.69 code/count 0.298/2.77 code/noarith 0.312/3.10 code_new 0.071/6.57
+add snip + code_ar                 arith 0.774/0.94 snip 0.780/0.91 words 0.138/9.17 code 0.131/6.57 code/arith 0.156/4.39 code/count 0.180/5.68 code/noarith 0.094/8.59 code_new 0.043/9.41
+add arith + code_ar                arith 0.810/0.76 snip 0.636/1.82 words 0.218/7.22 code 0.191/5.20 code/arith 0.279/2.82 code/count 0.188/4.57 code/noarith 0.123/7.27 code_new 0.098/7.25
+add words + code                   arith 0.675/1.46 snip 0.498/2.78 words 0.781/1.28 code 0.312/2.94 code/arith 0.224/3.18 code/count 0.372/2.38 code/noarith 0.358/2.95 code_new 0.107/6.36
+layers arith, layers 0-7 only         arith 0.800/0.91 snip 0.548/2.40 words 0.164/7.37 code 0.093/5.87 code/arith 0.085/5.23 code/count 0.122/4.64 code/noarith 0.088/6.82 code_new 0.071/7.13
+layers arith, layers 8-15 only        arith 0.706/1.38 snip 0.495/2.91 words 0.144/7.49 code 0.095/5.80 code/arith 0.090/5.24 code/count 0.133/4.58 code/noarith 0.086/6.68 code_new 0.058/7.35
+layers arith, layers 16-23 only       arith 0.602/1.96 snip 0.417/3.89 words 0.074/7.93 code 0.075/7.45 code/arith 0.077/6.01 code/count 0.141/6.06 code/noarith 0.049/9.08 code_new 0.060/9.05
+layers snip, layers 0-7 only          arith 0.714/1.24 snip 0.716/1.27 words 0.125/7.67 code 0.122/5.55 code/arith 0.066/5.62 code/count 0.192/3.92 code/noarith 0.140/6.10 code_new 0.097/6.73
+layers snip, layers 8-15 only         arith 0.684/1.58 snip 0.653/1.69 words 0.164/7.88 code 0.104/5.63 code/arith 0.072/5.63 code/count 0.129/4.63 code/noarith 0.120/6.00 code_new 0.085/7.16
+layers snip, layers 16-23 only        arith 0.597/1.99 snip 0.432/3.49 words 0.079/7.81 code 0.073/7.54 code/arith 0.075/5.91 code/count 0.149/6.21 code/noarith 0.043/9.28 code_new 0.059/9.25
+layers code_ar, layers 0-7 only       arith 0.657/1.65 snip 0.500/2.80 words 0.164/6.74 code 0.164/4.83 code/arith 0.129/4.02 code/count 0.251/3.69 code/noarith 0.160/5.87 code_new 0.115/6.22
+layers code_ar, layers 8-15 only      arith 0.603/2.11 snip 0.448/3.38 words 0.145/7.56 code 0.173/4.83 code/arith 0.202/3.28 code/count 0.200/4.15 code/noarith 0.140/6.28 code_new 0.100/6.42
+layers code_ar, layers 16-23 only     arith 0.575/2.23 snip 0.401/3.83 words 0.084/6.56 code 0.089/6.39 code/arith 0.097/5.00 code/count 0.106/5.64 code/noarith 0.077/7.74 code_new 0.068/8.10
+layers words, layers 0-7 only         arith 0.666/1.63 snip 0.474/3.07 words 0.415/2.86 code 0.137/5.21 code/arith 0.099/5.04 code/count 0.165/3.93 code/noarith 0.155/5.81 code_new 0.093/6.47
+layers words, layers 8-15 only        arith 0.596/2.14 snip 0.427/3.61 words 0.614/2.05 code 0.129/5.42 code/arith 0.086/5.35 code/count 0.200/4.16 code/noarith 0.136/5.92 code_new 0.078/7.19
+layers words, layers 16-23 only       arith 0.576/2.36 snip 0.120/5.17 words 0.389/3.40 code 0.031/7.13 code/arith 0.009/7.25 code/count 0.016/6.19 code/noarith 0.054/7.38 code_new 0.002/8.94
+headline code_test None {'all': 0.141, 'arith': 0.097, 'count': 0.197, 'noarith': 0.153, 'named': 0.189, 'mutated': 0.066}
+headline code_test arith {'all': 0.159, 'arith': 0.083, 'count': 0.19, 'noarith': 0.203, 'named': 0.209, 'mutated': 0.086}
+headline code_test words {'all': 0.163, 'arith': 0.097, 'count': 0.208, 'noarith': 0.195, 'named': 0.221, 'mutated': 0.097}
+headline code_test code_shuf {'all': 0.109, 'arith': 0.051, 'count': 0.23, 'noarith': 0.105, 'named': 0.141, 'mutated': 0.062}
+headline code_test code {'all': 0.337, 'arith': 0.235, 'count': 0.347, 'noarith': 0.411, 'named': 0.412, 'mutated': 0.252}
+headline code_test code.200 {'all': 0.505, 'arith': 0.381, 'count': 0.522, 'noarith': 0.593, 'named': 0.549, 'mutated': 0.437}
+headline code_new None {'all': 0.088, 'arith': 0.033, 'count': 0.148, 'noarith': 0.132, 'named': 0.115, 'mutated': 0.065}
+headline code_new arith {'all': 0.097, 'arith': 0.057, 'count': 0.111, 'noarith': 0.134, 'named': 0.139, 'mutated': 0.069}
+headline code_new words {'all': 0.09, 'arith': 0.057, 'count': 0.148, 'noarith': 0.112, 'named': 0.132, 'mutated': 0.078}
+headline code_new code_shuf {'all': 0.046, 'arith': 0.044, 'count': 0.099, 'noarith': 0.039, 'named': 0.046, 'mutated': 0.055}
+headline code_new code {'all': 0.109, 'arith': 0.103, 'count': 0.099, 'noarith': 0.117, 'named': 0.13, 'mutated': 0.134}
+headline code_new code.200 {'all': 0.093, 'arith': 0.079, 'count': 0.123, 'noarith': 0.102, 'named': 0.082, 'mutated': 0.166}
+headline code_long None {'all': 0.088, 'arith': 0.064, 'count': 0.137, 'noarith': 0.085, 'named': 0.144, 'mutated': 0.036}
+headline code_long arith {'all': 0.087, 'arith': 0.037, 'count': 0.121, 'noarith': 0.112, 'named': 0.124, 'mutated': 0.023}
+headline code_long words {'all': 0.107, 'arith': 0.055, 'count': 0.185, 'noarith': 0.112, 'named': 0.139, 'mutated': 0.059}
+headline code_long code_shuf {'all': 0.107, 'arith': 0.069, 'count': 0.218, 'noarith': 0.085, 'named': 0.099, 'mutated': 0.086}
+headline code_long code {'all': 0.208, 'arith': 0.119, 'count': 0.274, 'noarith': 0.252, 'named': 0.203, 'mutated': 0.173}
+headline code_long code.200 {'all': 0.292, 'arith': 0.17, 'count': 0.298, 'noarith': 0.391, 'named': 0.287, 'mutated': 0.245}
+EXTRA DONE

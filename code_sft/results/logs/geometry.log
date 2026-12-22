@@ -1,0 +1,87 @@
+
+cosine between the ideal updates (noise removed)
+                  arith       snip      words    code_ar  code_noar       code  code_shuf arith_shuf
+arith             1.000      0.308      0.085      0.093      0.054      0.076      0.042      0.093
+snip              0.308      1.000      0.066      0.221      0.167      0.215      0.111      0.061
+words             0.085      0.066      1.000      0.085      0.158      0.152      0.095      0.034
+code_ar           0.093      0.221      0.085      1.000      0.216      0.563      0.217      0.056
+code_noar         0.054      0.167      0.158      0.216      1.000      0.806      0.313      0.028
+code              0.076      0.215      0.152      0.563      0.806      1.000      0.374      0.049
+code_shuf         0.042      0.111      0.095      0.217      0.313      0.374      1.000      0.067
+arith_shuf        0.093      0.061      0.034      0.056      0.028      0.049      0.067      1.000
+
+partial cosine: what two tasks share beyond all the others
+                  arith       snip      words    code_ar  code_noar       code  code_shuf arith_shuf
+arith             1.000      0.290      0.065      0.020     -0.000     -0.007     -0.002      0.075
+snip              0.290      1.000      0.009      0.121      0.052      0.008      0.027      0.022
+words             0.065      0.009      1.000      0.026      0.066      0.004      0.037      0.019
+code_ar           0.020      0.121      0.026      1.000     -0.489      0.655      0.014      0.018
+code_noar        -0.000      0.052      0.066     -0.489      1.000      0.831      0.025     -0.009
+code             -0.007      0.008      0.004      0.655      0.831      1.000      0.147      0.007
+code_shuf        -0.002      0.027      0.037      0.014      0.025      0.147      1.000      0.050
+arith_shuf        0.075      0.022      0.019      0.018     -0.009      0.007      0.050      1.000
+
+share of the row task's update inside the top 32 input directions (per matrix) of the column task; random 0.034
+                  arith       snip      words    code_ar  code_noar       code  code_shuf arith_shuf
+arith             1.025      0.620      0.459      0.487      0.409      0.447      0.412      0.563
+snip              0.474      1.000      0.362      0.552      0.471      0.531      0.472      0.410
+words             0.324      0.334      0.969      0.396      0.467      0.457      0.436      0.351
+code_ar           0.276      0.394      0.342      0.927      0.481      0.683      0.548      0.298
+code_noar         0.259      0.399      0.426      0.512      0.940      0.795      0.622      0.282
+code              0.288      0.447      0.413      0.641      0.769      0.935      0.652      0.310
+code_shuf         0.205      0.297      0.474      0.397      0.609      0.625      0.982      0.272
+arith_shuf        0.427      0.360      0.384      0.400      0.334      0.404      0.408      1.029
+
+share of the row task's update inside the top 32 output directions (per matrix) of the column task; random 0.021
+                  arith       snip      words    code_ar  code_noar       code  code_shuf arith_shuf
+arith             0.992      0.311      0.145      0.163      0.115      0.140      0.127      0.241
+snip              0.302      0.973      0.123      0.292      0.216      0.254      0.194      0.153
+words             0.094      0.091      0.948      0.149      0.203      0.190      0.167      0.086
+code_ar           0.132      0.240      0.125      0.906      0.251      0.564      0.296      0.120
+code_noar         0.082      0.179      0.170      0.270      0.924      0.733      0.379      0.077
+code              0.105      0.232      0.169      0.486      0.699      0.919      0.438      0.097
+code_shuf         0.079      0.132      0.136      0.228      0.341      0.376      0.972      0.097
+arith_shuf        0.243      0.239      0.123      0.208      0.117      0.170      0.218      0.998
+
+cosine with arith, by matrix type
+self_attn.q_proj  arith:1.00 snip:0.35 words:0.10 code_ar:0.11 code_noar:0.07 code:0.09 code_shuf:0.06 arith_shuf:0.13
+self_attn.k_proj  arith:1.00 snip:0.33 words:0.11 code_ar:0.08 code_noar:0.05 code:0.05 code_shuf:0.03 arith_shuf:0.06
+self_attn.v_proj  arith:1.00 snip:0.45 words:0.14 code_ar:0.18 code_noar:0.10 code:0.14 code_shuf:0.08 arith_shuf:0.11
+self_attn.o_proj  arith:1.00 snip:0.38 words:0.11 code_ar:0.11 code_noar:0.06 code:0.09 code_shuf:0.05 arith_shuf:0.08
+mlp.gate_proj     arith:1.00 snip:0.27 words:0.08 code_ar:0.08 code_noar:0.05 code:0.07 code_shuf:0.04 arith_shuf:0.10
+mlp.up_proj       arith:1.00 snip:0.32 words:0.09 code_ar:0.10 code_noar:0.06 code:0.09 code_shuf:0.05 arith_shuf:0.10
+mlp.down_proj     arith:1.00 snip:0.24 words:0.04 code_ar:0.04 code_noar:0.02 code:0.03 code_shuf:0.01 arith_shuf:0.02
+
+cosine with arith, by layer
+ 0 arith:1.00 snip:0.24 words:0.15 code_ar:0.13 code_noar:0.05 code:0.08 code_shuf:0.07 arith_shuf:0.10
+ 1 arith:1.00 snip:0.21 words:0.13 code_ar:0.11 code_noar:0.06 code:0.08 code_shuf:0.06 arith_shuf:0.09
+ 2 arith:1.00 snip:0.21 words:0.09 code_ar:0.08 code_noar:0.06 code:0.07 code_shuf:0.04 arith_shuf:0.07
+ 3 arith:1.00 snip:0.23 words:0.10 code_ar:0.08 code_noar:0.06 code:0.07 code_shuf:0.05 arith_shuf:0.06
+ 4 arith:1.00 snip:0.21 words:0.10 code_ar:0.09 code_noar:0.05 code:0.07 code_shuf:0.05 arith_shuf:0.10
+ 5 arith:1.00 snip:0.26 words:0.08 code_ar:0.07 code_noar:0.05 code:0.06 code_shuf:0.03 arith_shuf:0.09
+ 6 arith:1.00 snip:0.27 words:0.07 code_ar:0.07 code_noar:0.05 code:0.07 code_shuf:0.04 arith_shuf:0.10
+ 7 arith:1.00 snip:0.28 words:0.11 code_ar:0.08 code_noar:0.06 code:0.07 code_shuf:0.06 arith_shuf:0.11
+ 8 arith:1.00 snip:0.24 words:0.10 code_ar:0.09 code_noar:0.06 code:0.08 code_shuf:0.06 arith_shuf:0.09
+ 9 arith:1.00 snip:0.29 words:0.09 code_ar:0.08 code_noar:0.06 code:0.07 code_shuf:0.05 arith_shuf:0.10
+10 arith:1.00 snip:0.32 words:0.09 code_ar:0.09 code_noar:0.06 code:0.08 code_shuf:0.07 arith_shuf:0.09
+11 arith:1.00 snip:0.34 words:0.11 code_ar:0.09 code_noar:0.08 code:0.09 code_shuf:0.08 arith_shuf:0.10
+12 arith:1.00 snip:0.35 words:0.11 code_ar:0.09 code_noar:0.06 code:0.08 code_shuf:0.06 arith_shuf:0.10
+13 arith:1.00 snip:0.39 words:0.11 code_ar:0.11 code_noar:0.07 code:0.10 code_shuf:0.08 arith_shuf:0.14
+14 arith:1.00 snip:0.40 words:0.06 code_ar:0.05 code_noar:0.03 code:0.04 code_shuf:0.04 arith_shuf:0.06
+15 arith:1.00 snip:0.44 words:0.05 code_ar:0.04 code_noar:0.04 code:0.05 code_shuf:0.03 arith_shuf:0.05
+16 arith:1.00 snip:0.52 words:0.07 code_ar:0.08 code_noar:0.06 code:0.08 code_shuf:0.05 arith_shuf:0.12
+17 arith:1.00 snip:0.55 words:0.08 code_ar:0.11 code_noar:0.06 code:0.09 code_shuf:0.06 arith_shuf:0.12
+18 arith:1.00 snip:0.53 words:0.05 code_ar:0.10 code_noar:0.05 code:0.08 code_shuf:0.05 arith_shuf:0.14
+19 arith:1.00 snip:0.57 words:0.06 code_ar:0.12 code_noar:0.06 code:0.10 code_shuf:0.05 arith_shuf:0.16
+20 arith:1.00 snip:0.52 words:0.05 code_ar:0.11 code_noar:0.05 code:0.08 code_shuf:0.03 arith_shuf:0.13
+21 arith:1.00 snip:0.56 words:0.06 code_ar:0.13 code_noar:0.06 code:0.10 code_shuf:0.03 arith_shuf:0.14
+22 arith:1.00 snip:0.51 words:0.08 code_ar:0.12 code_noar:0.07 code:0.11 code_shuf:0.03 arith_shuf:0.12
+23 arith:1.00 snip:0.53 words:0.10 code_ar:0.23 code_noar:0.08 code:0.15 code_shuf:0.06 arith_shuf:0.22
+arith x snip      : half of the inner product comes from 36867 of 304128 rows (12.1%); correlation of row sizes 0.52
+arith x words     : half of the inner product comes from 14066 of 304128 rows (4.6%); correlation of row sizes -0.09
+arith x code_ar   : half of the inner product comes from 15333 of 304128 rows (5.0%); correlation of row sizes 0.09
+arith x code_noar : half of the inner product comes from 10258 of 304128 rows (3.4%); correlation of row sizes 0.01
+arith x code      : half of the inner product comes from 13407 of 304128 rows (4.4%); correlation of row sizes 0.09
+arith x code_shuf : half of the inner product comes from 10764 of 304128 rows (3.5%); correlation of row sizes -0.27
+arith x arith_shuf: half of the inner product comes from 19237 of 304128 rows (6.3%); correlation of row sizes -0.25
+GEOMETRY DONE
