@@ -1,0 +1,918 @@
+{
+ "code_val": {
+  "direct": {
+   "all": [
+    0.1373,
+    1500
+   ],
+   "arith": [
+    0.0754,
+    544
+   ],
+   "count": [
+    0.2157,
+    255
+   ],
+   "noarith": [
+    0.1569,
+    701
+   ],
+   "kind int": [
+    0.1483,
+    708
+   ],
+   "kind list": [
+    0.0456,
+    461
+   ],
+   "kind str": [
+    0.1487,
+    195
+   ],
+   "kind bool": [
+    0.4,
+    125
+   ],
+   "named": [
+    0.2045,
+    484
+   ],
+   "original, neutral name": [
+    0.1483,
+    472
+   ],
+   "mutated": [
+    0.068,
+    544
+   ],
+   "steps 0-5": [
+    0.1365,
+    249
+   ],
+   "steps 5-10": [
+    0.1509,
+    285
+   ],
+   "steps 10-20": [
+    0.1552,
+    580
+   ],
+   "steps 20-40": [
+    0.1114,
+    332
+   ],
+   "steps 40-9999": [
+    0.037,
+    54
+   ]
+  },
+  "strict": 0.07199999690055847,
+  "nll": 7.832091331481934,
+  "floor": 0.10733333333333334,
+  "fam": {
+   "gcd": 0.5,
+   "maxProfit": 0.042,
+   "sumOfDigits": 0.0,
+   "diagonalSum": 0.0,
+   "longestWord": 0.375,
+   "addDigits": 0.143,
+   "removeDuplicates": 0.267,
+   "romanLookup": 0.0,
+   "minCostClimbingStairs": 0.152,
+   "moveZeroes": 0.0,
+   "numberOfSteps": 0.0,
+   "countGreater": 0.208,
+   "coinChange": 0.056,
+   "reverseWords": 0.12,
+   "isValidParentheses": 0.722,
+   "longestCommonPrefix": 0.241,
+   "isAnagram": 0.333,
+   "runningSum": 0.0,
+   "sumIfDivisible": 0.0,
+   "majorityElement": 0.64,
+   "maxSubArray": 0.111,
+   "everyKth": 0.0,
+   "isPalindrome": 0.308,
+   "reverseString": 0.045,
+   "mergeSorted": 0.036,
+   "squaresSorted": 0.0,
+   "stackOps": 0.12,
+   "defangString": 0.118,
+   "numIdenticalPairs": 0.136,
+   "partition": 0.0,
+   "strStr": 0.143,
+   "isSubsequence": 0.125,
+   "clamp": 0.0,
+   "rotate": 0.0,
+   "arithmeticTriplet": 0.0,
+   "findMaxConsecutiveOnes": 0.176,
+   "powMod": 0.267,
+   "frequencies": 0.19,
+   "sortArray": 0.0,
+   "getDecimalValue": 0.0,
+   "canConstruct": 0.571,
+   "leaders": 0.036,
+   "twoSum": 0.034,
+   "filterWords": 0.034,
+   "searchBinary": 0.118,
+   "secondHighest": 0.16,
+   "subtractProductAndSum": 0.0,
+   "removeAdjacentDuplicates": 0.05,
+   "reverseInteger": 0.0,
+   "countLetter": 0.316,
+   "isMonotonic": 0.478,
+   "calculate": 0.0,
+   "countVowels": 0.222,
+   "lengthOfLastWord": 0.125,
+   "findKthLargest": 0.182,
+   "toUpper": 0.15,
+   "findMax": 0.5,
+   "flatten": 0.208,
+   "bubblePass": 0.0,
+   "dotProduct": 0.038,
+   "removeElement": 0.0,
+   "sumOfDivisors": 0.083,
+   "sortByLength": 0.105,
+   "alternatingSum": 0.036,
+   "containsDuplicate": 0.278,
+   "climbStairs": 0.077,
+   "intersection": 0.158,
+   "average": 0.111,
+   "sumOfMultiples": 0.154
+  }
+ },
+ "code_test": {
+  "direct": {
+   "all": [
+    0.1413,
+    1500
+   ],
+   "arith": [
+    0.0966,
+    528
+   ],
+   "count": [
+    0.1971,
+    274
+   ],
+   "noarith": [
+    0.1533,
+    698
+   ],
+   "kind int": [
+    0.1743,
+    723
+   ],
+   "kind list": [
+    0.0441,
+    454
+   ],
+   "kind str": [
+    0.1313,
+    198
+   ],
+   "kind bool": [
+    0.3571,
+    112
+   ],
+   "named": [
+    0.1885,
+    488
+   ],
+   "original, neutral name": [
+    0.1806,
+    465
+   ],
+   "mutated": [
+    0.0658,
+    547
+   ],
+   "steps 0-5": [
+    0.1324,
+    272
+   ],
+   "steps 5-10": [
+    0.1922,
+    255
+   ],
+   "steps 10-20": [
+    0.1349,
+    556
+   ],
+   "steps 20-40": [
+    0.1391,
+    345
+   ],
+   "steps 40-9999": [
+    0.0556,
+    72
+   ]
+  },
+  "strict": 0.0820000022649765,
+  "nll": 7.640523433685303,
+  "floor": 0.09666666666666666,
+  "fam": {
+   "diagonalSum": 0.04,
+   "findMax": 0.364,
+   "bubblePass": 0.0,
+   "clamp": 0.043,
+   "lengthOfLastWord": 0.333,
+   "romanLookup": 0.0,
+   "isMonotonic": 0.4,
+   "findKthLargest": 0.222,
+   "reverseWords": 0.077,
+   "majorityElement": 0.706,
+   "containsDuplicate": 0.1,
+   "maxSubArray": 0.167,
+   "sortArray": 0.04,
+   "moveZeroes": 0.0,
+   "average": 0.059,
+   "findMaxConsecutiveOnes": 0.267,
+   "filterWords": 0.05,
+   "partition": 0.0,
+   "addDigits": 0.048,
+   "removeAdjacentDuplicates": 0.042,
+   "searchBinary": 0.3,
+   "runningSum": 0.053,
+   "mergeSorted": 0.067,
+   "countLetter": 0.077,
+   "isValidParentheses": 0.625,
+   "rotate": 0.0,
+   "longestWord": 0.226,
+   "numIdenticalPairs": 0.133,
+   "leaders": 0.065,
+   "longestCommonPrefix": 0.154,
+   "reverseInteger": 0.0,
+   "isSubsequence": 0.053,
+   "arithmeticTriplet": 0.0,
+   "sumOfDivisors": 0.062,
+   "countVowels": 0.188,
+   "flatten": 0.167,
+   "subtractProductAndSum": 0.0,
+   "minCostClimbingStairs": 0.059,
+   "removeElement": 0.226,
+   "reverseString": 0.0,
+   "everyKth": 0.045,
+   "sumOfDigits": 0.045,
+   "getDecimalValue": 0.0,
+   "stackOps": 0.071,
+   "isAnagram": 0.48,
+   "secondHighest": 0.192,
+   "squaresSorted": 0.0,
+   "numberOfSteps": 0.077,
+   "coinChange": 0.048,
+   "frequencies": 0.091,
+   "twoSum": 0.0,
+   "sortByLength": 0.074,
+   "toUpper": 0.35,
+   "defangString": 0.176,
+   "maxProfit": 0.0,
+   "dotProduct": 0.0,
+   "sumIfDivisible": 0.071,
+   "strStr": 0.308,
+   "canConstruct": 0.308,
+   "calculate": 0.0,
+   "powMod": 0.263,
+   "isPalindrome": 0.333,
+   "removeDuplicates": 0.143,
+   "gcd": 0.606,
+   "alternatingSum": 0.136,
+   "sumOfMultiples": 0.059,
+   "climbStairs": 0.154,
+   "intersection": 0.056,
+   "countGreater": 0.304
+  }
+ },
+ "code_new": {
+  "direct": {
+   "all": [
+    0.088,
+    1000
+   ],
+   "arith": [
+    0.0329,
+    456
+   ],
+   "count": [
+    0.1481,
+    81
+   ],
+   "noarith": [
+    0.1317,
+    463
+   ],
+   "kind int": [
+    0.1338,
+    441
+   ],
+   "kind list": [
+    0.0571,
+    368
+   ],
+   "kind str": [
+    0.0261,
+    153
+   ],
+   "kind bool": [
+    0.1053,
+    38
+   ],
+   "named": [
+    0.1154,
+    416
+   ],
+   "original, neutral name": [
+    0.0708,
+    367
+   ],
+   "mutated": [
+    0.0645,
+    217
+   ],
+   "steps 0-5": [
+    0.0874,
+    309
+   ],
+   "steps 5-10": [
+    0.1512,
+    86
+   ],
+   "steps 10-20": [
+    0.109,
+    321
+   ],
+   "steps 20-40": [
+    0.0653,
+    199
+   ],
+   "steps 40-9999": [
+    0.0,
+    85
+   ]
+  },
+  "strict": 0.05400000140070915,
+  "nll": 9.51613712310791,
+  "floor": 0.0,
+  "fam": {
+   "runLength": 0.0,
+   "missingNumber": 0.0,
+   "firstUniqChar": 0.167,
+   "isPowerOfTwo": 0.0,
+   "wordPattern": 0.286,
+   "rob": 0.072,
+   "transpose": 0.235,
+   "maximumWealth": 0.087,
+   "maxNumberByK": 0.3,
+   "backspaceString": 0.06,
+   "nextGreaterElement": 0.0,
+   "evenOddIndex": 0.0,
+   "tribonacci": 0.062,
+   "collatz": 0.036,
+   "shuffleArray": 0.013,
+   "hammingDistance": 0.173
+  }
+ },
+ "code_long": {
+  "direct": {
+   "all": [
+    0.0883,
+    600
+   ],
+   "arith": [
+    0.0642,
+    218
+   ],
+   "count": [
+    0.1371,
+    124
+   ],
+   "noarith": [
+    0.0853,
+    258
+   ],
+   "kind int": [
+    0.0915,
+    306
+   ],
+   "kind list": [
+    0.047,
+    149
+   ],
+   "kind str": [
+    0.0128,
+    78
+   ],
+   "kind bool": [
+    0.2787,
+    61
+   ],
+   "named": [
+    0.1436,
+    202
+   ],
+   "original, neutral name": [
+    0.0899,
+    178
+   ],
+   "mutated": [
+    0.0364,
+    220
+   ],
+   "steps 0-5": [
+    0.1058,
+    104
+   ],
+   "steps 5-10": [
+    0.0541,
+    37
+   ],
+   "steps 10-20": [
+    0.072,
+    125
+   ],
+   "steps 20-40": [
+    0.107,
+    215
+   ],
+   "steps 40-9999": [
+    0.0672,
+    119
+   ]
+  },
+  "strict": 0.04500000178813934,
+  "nll": 9.513641357421875,
+  "floor": 0.105,
+  "fam": {
+   "climbStairs": 0.0,
+   "getDecimalValue": 0.0,
+   "sumOfDivisors": 0.0,
+   "mergeSorted": 0.0,
+   "gcd": 0.333,
+   "romanLookup": 0.0,
+   "removeDuplicates": 0.143,
+   "removeAdjacentDuplicates": 0.0,
+   "countGreater": 0.0,
+   "bubblePass": 0.0,
+   "flatten": 0.333,
+   "toUpper": 0.0,
+   "isValidParentheses": 0.5,
+   "sumIfDivisible": 0.0,
+   "removeElement": 0.182,
+   "countVowels": 0.0,
+   "everyKth": 0.0,
+   "stackOps": 0.0,
+   "numIdenticalPairs": 0.0,
+   "alternatingSum": 0.0,
+   "countLetter": 0.429,
+   "secondHighest": 0.154,
+   "isSubsequence": 0.1,
+   "moveZeroes": 0.0,
+   "findKthLargest": 0.0,
+   "canConstruct": 0.0,
+   "partition": 0.0,
+   "sortArray": 0.0,
+   "arithmeticTriplet": 0.0,
+   "sumOfMultiples": 0.0,
+   "longestCommonPrefix": 0.0,
+   "isPalindrome": 0.316,
+   "longestWord": 0.077,
+   "isAnagram": 0.417,
+   "squaresSorted": 0.0,
+   "rotate": 0.0,
+   "coinChange": 0.0,
+   "numberOfSteps": 0.0,
+   "powMod": 0.5,
+   "subtractProductAndSum": 0.0,
+   "maxProfit": 0.083,
+   "containsDuplicate": 0.0,
+   "addDigits": 0.25,
+   "diagonalSum": 0.0,
+   "defangString": 0.0,
+   "average": 0.091,
+   "frequencies": 0.0,
+   "filterWords": 0.0,
+   "strStr": 0.0,
+   "runningSum": 0.0,
+   "dotProduct": 0.0,
+   "findMax": 0.286,
+   "leaders": 0.0,
+   "findMaxConsecutiveOnes": 0.25,
+   "minCostClimbingStairs": 0.0,
+   "maxSubArray": 0.2,
+   "sumOfDigits": 0.0,
+   "lengthOfLastWord": 0.111,
+   "isMonotonic": 0.2,
+   "reverseString": 0.0,
+   "clamp": 0.0,
+   "reverseInteger": 0.0,
+   "calculate": 0.0,
+   "reverseWords": 0.0,
+   "intersection": 0.0,
+   "twoSum": 0.0,
+   "searchBinary": 0.2,
+   "majorityElement": 0.111
+  }
+ },
+ "prefill": {
+  "The answer is": {
+   "all": [
+    0.1373,
+    1500
+   ],
+   "arith": [
+    0.0754,
+    544
+   ],
+   "count": [
+    0.2157,
+    255
+   ],
+   "noarith": [
+    0.1569,
+    701
+   ],
+   "kind int": [
+    0.1483,
+    708
+   ],
+   "kind list": [
+    0.0456,
+    461
+   ],
+   "kind str": [
+    0.1487,
+    195
+   ],
+   "kind bool": [
+    0.4,
+    125
+   ],
+   "named": [
+    0.2045,
+    484
+   ],
+   "original, neutral name": [
+    0.1483,
+    472
+   ],
+   "mutated": [
+    0.068,
+    544
+   ],
+   "steps 0-5": [
+    0.1365,
+    249
+   ],
+   "steps 5-10": [
+    0.1509,
+    285
+   ],
+   "steps 10-20": [
+    0.1552,
+    580
+   ],
+   "steps 20-40": [
+    0.1114,
+    332
+   ],
+   "steps 40-9999": [
+    0.037,
+    54
+   ]
+  },
+  "The output is": {
+   "all": [
+    0.1607,
+    1500
+   ],
+   "arith": [
+    0.0956,
+    544
+   ],
+   "count": [
+    0.2275,
+    255
+   ],
+   "noarith": [
+    0.1869,
+    701
+   ],
+   "kind int": [
+    0.1582,
+    708
+   ],
+   "kind list": [
+    0.0716,
+    461
+   ],
+   "kind str": [
+    0.2154,
+    195
+   ],
+   "kind bool": [
+    0.432,
+    125
+   ],
+   "named": [
+    0.2293,
+    484
+   ],
+   "original, neutral name": [
+    0.1716,
+    472
+   ],
+   "mutated": [
+    0.0901,
+    544
+   ],
+   "steps 0-5": [
+    0.1928,
+    249
+   ],
+   "steps 5-10": [
+    0.1544,
+    285
+   ],
+   "steps 10-20": [
+    0.1724,
+    580
+   ],
+   "steps 20-40": [
+    0.1386,
+    332
+   ],
+   "steps 40-9999": [
+    0.0556,
+    54
+   ]
+  },
+  "This code prints": {
+   "all": [
+    0.0387,
+    1500
+   ],
+   "arith": [
+    0.0,
+    544
+   ],
+   "count": [
+    0.102,
+    255
+   ],
+   "noarith": [
+    0.0456,
+    701
+   ],
+   "kind int": [
+    0.0014,
+    708
+   ],
+   "kind list": [
+    0.0,
+    461
+   ],
+   "kind str": [
+    0.0,
+    195
+   ],
+   "kind bool": [
+    0.456,
+    125
+   ],
+   "named": [
+    0.0661,
+    484
+   ],
+   "original, neutral name": [
+    0.0466,
+    472
+   ],
+   "mutated": [
+    0.0074,
+    544
+   ],
+   "steps 0-5": [
+    0.0602,
+    249
+   ],
+   "steps 5-10": [
+    0.0386,
+    285
+   ],
+   "steps 10-20": [
+    0.0345,
+    580
+   ],
+   "steps 20-40": [
+    0.0361,
+    332
+   ],
+   "steps 40-9999": [
+    0.0,
+    54
+   ]
+  },
+  "Output:": {
+   "all": [
+    0.1547,
+    1500
+   ],
+   "arith": [
+    0.0846,
+    544
+   ],
+   "count": [
+    0.2078,
+    255
+   ],
+   "noarith": [
+    0.1897,
+    701
+   ],
+   "kind int": [
+    0.161,
+    708
+   ],
+   "kind list": [
+    0.0911,
+    461
+   ],
+   "kind str": [
+    0.1487,
+    195
+   ],
+   "kind bool": [
+    0.376,
+    125
+   ],
+   "named": [
+    0.2252,
+    484
+   ],
+   "original, neutral name": [
+    0.1674,
+    472
+   ],
+   "mutated": [
+    0.0809,
+    544
+   ],
+   "steps 0-5": [
+    0.1727,
+    249
+   ],
+   "steps 5-10": [
+    0.1684,
+    285
+   ],
+   "steps 10-20": [
+    0.1672,
+    580
+   ],
+   "steps 20-40": [
+    0.1265,
+    332
+   ],
+   "steps 40-9999": [
+    0.037,
+    54
+   ]
+  },
+  "The output is:\n```\n": {
+   "all": [
+    0.1587,
+    1500
+   ],
+   "arith": [
+    0.0846,
+    544
+   ],
+   "count": [
+    0.2235,
+    255
+   ],
+   "noarith": [
+    0.1926,
+    701
+   ],
+   "kind int": [
+    0.1525,
+    708
+   ],
+   "kind list": [
+    0.0976,
+    461
+   ],
+   "kind str": [
+    0.1846,
+    195
+   ],
+   "kind bool": [
+    0.392,
+    125
+   ],
+   "named": [
+    0.2149,
+    484
+   ],
+   "original, neutral name": [
+    0.1758,
+    472
+   ],
+   "mutated": [
+    0.0938,
+    544
+   ],
+   "steps 0-5": [
+    0.1807,
+    249
+   ],
+   "steps 5-10": [
+    0.1649,
+    285
+   ],
+   "steps 10-20": [
+    0.1724,
+    580
+   ],
+   "steps 20-40": [
+    0.1295,
+    332
+   ],
+   "steps 40-9999": [
+    0.0556,
+    54
+   ]
+  }
+ },
+ "cot500": {
+  "cot": {
+   "all": [
+    0.076,
+    500
+   ],
+   "arith": [
+    0.0893,
+    168
+   ],
+   "count": [
+    0.0769,
+    104
+   ],
+   "noarith": [
+    0.0658,
+    228
+   ],
+   "kind int": [
+    0.0966,
+    238
+   ],
+   "kind list": [
+    0.034,
+    147
+   ],
+   "kind str": [
+    0.0448,
+    67
+   ],
+   "kind bool": [
+    0.1667,
+    42
+   ],
+   "named": [
+    0.0793,
+    164
+   ],
+   "original, neutral name": [
+    0.0833,
+    156
+   ],
+   "mutated": [
+    0.0667,
+    180
+   ],
+   "steps 0-5": [
+    0.092,
+    87
+   ],
+   "steps 5-10": [
+    0.1341,
+    82
+   ],
+   "steps 10-20": [
+    0.0722,
+    180
+   ],
+   "steps 20-40": [
+    0.0397,
+    126
+   ],
+   "steps 40-9999": [
+    0.04,
+    25
+   ]
+  },
+  "direct_same": 0.14399999380111694,
+  "finished": 0.436
+ }
+}

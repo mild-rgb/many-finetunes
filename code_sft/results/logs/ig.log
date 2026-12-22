@@ -1,0 +1,42 @@
+arith  core on arith     loss 2.61 -> 0.60 (integral -2.38) | attention 0.35 mlp in 0.55 mlp out 0.11 | layers 0-7 0.59 8-15 0.26 16-23 0.15
+arith  core on snip      loss 5.01 -> 1.81 (integral -3.67) | attention 0.34 mlp in 0.54 mlp out 0.12 | layers 0-7 0.58 8-15 0.31 16-23 0.11
+arith  core on code_ar   loss 6.31 -> 4.83 (integral -1.81) | attention 0.31 mlp in 0.61 mlp out 0.09 | layers 0-7 0.47 8-15 0.40 16-23 0.13
+arith  core on code_noar loss 9.38 -> 6.13 (integral -3.63) | attention 0.30 mlp in 0.62 mlp out 0.08 | layers 0-7 0.49 8-15 0.43 16-23 0.09
+arith  core on words     loss 8.29 -> 7.49 (integral -1.02) | attention 0.61 mlp in 0.49 mlp out -0.10 | layers 0-7 1.01 8-15 0.27 16-23 -0.28
+snip   core on arith     loss 2.61 -> 0.85 (integral -2.06) | attention 0.37 mlp in 0.52 mlp out 0.11 | layers 0-7 0.54 8-15 0.28 16-23 0.18
+snip   core on snip      loss 5.01 -> 0.88 (integral -5.02) | attention 0.31 mlp in 0.60 mlp out 0.09 | layers 0-7 0.60 8-15 0.31 16-23 0.09
+snip   core on code_ar   loss 6.31 -> 6.18 (integral -0.99) | attention 0.36 mlp in 0.67 mlp out -0.03 | layers 0-7 0.75 8-15 0.14 16-23 0.11
+snip   core on code_noar loss 9.38 -> 6.15 (integral -5.05) | attention 0.33 mlp in 0.61 mlp out 0.06 | layers 0-7 0.61 8-15 0.34 16-23 0.05
+snip   core on words     loss 8.29 -> 9.08 (integral +0.63) | attention 0.25 mlp in 0.52 mlp out 0.23 | layers 0-7 -0.38 8-15 0.88 16-23 0.50
+code   core on arith     loss 2.61 -> 1.72 (integral -1.05) | attention 0.42 mlp in 0.50 mlp out 0.07 | layers 0-7 0.49 8-15 0.28 16-23 0.24
+code   core on snip      loss 5.01 -> 3.04 (integral -2.65) | attention 0.38 mlp in 0.58 mlp out 0.04 | layers 0-7 0.67 8-15 0.24 16-23 0.09
+code   core on code_ar   loss 6.31 -> 2.93 (integral -4.23) | attention 0.30 mlp in 0.63 mlp out 0.07 | layers 0-7 0.45 8-15 0.43 16-23 0.12
+code   core on code_noar loss 9.38 -> 2.48 (integral -8.66) | attention 0.31 mlp in 0.61 mlp out 0.08 | layers 0-7 0.45 8-15 0.39 16-23 0.16
+code   core on words     loss 8.29 -> 5.93 (integral -2.82) | attention 0.30 mlp in 0.62 mlp out 0.09 | layers 0-7 0.40 8-15 -0.06 16-23 0.66
+words  core on arith     loss 2.61 -> 1.80 (integral -1.00) | attention 0.35 mlp in 0.57 mlp out 0.08 | layers 0-7 0.48 8-15 0.37 16-23 0.15
+words  core on snip      loss 5.01 -> 3.21 (integral -2.03) | attention 0.41 mlp in 0.51 mlp out 0.08 | layers 0-7 0.67 8-15 0.31 16-23 0.02
+words  core on code_ar   loss 6.31 -> 4.98 (integral -1.63) | attention 0.40 mlp in 0.52 mlp out 0.08 | layers 0-7 0.63 8-15 0.34 16-23 0.03
+words  core on code_noar loss 9.38 -> 5.84 (integral -4.44) | attention 0.33 mlp in 0.55 mlp out 0.12 | layers 0-7 0.51 8-15 0.35 16-23 0.14
+words  core on words     loss 8.29 -> 1.19 (integral -9.64) | attention 0.28 mlp in 0.63 mlp out 0.09 | layers 0-7 0.32 8-15 0.43 16-23 0.25
+correlation of the 168 matrix shares
+arith>arith        1.00  0.80  0.75  0.66  0.42  0.91  0.90  0.60  0.85  0.11  0.75  0.88  0.79  0.83  0.36  0.72  0.79  0.78  0.78  0.63
+arith>snip         0.80  1.00  0.87  0.84  0.15  0.90  0.92  0.23  0.75 -0.14  0.54  0.78  0.77  0.80  0.08  0.56  0.79  0.67  0.69  0.56
+arith>code_ar      0.75  0.87  1.00  0.95  0.16  0.76  0.87  0.40  0.86 -0.16  0.58  0.74  0.88  0.88  0.01  0.58  0.77  0.72  0.79  0.69
+arith>code_noar    0.66  0.84  0.95  1.00  0.23  0.71  0.86  0.33  0.85 -0.09  0.48  0.71  0.87  0.86 -0.09  0.55  0.75  0.67  0.73  0.65
+arith>words        0.42  0.15  0.16  0.23  1.00  0.30  0.33  0.48  0.44  0.69  0.36  0.39  0.32  0.27  0.10  0.44  0.52  0.61  0.37  0.22
+snip>arith         0.91  0.90  0.76  0.71  0.30  1.00  0.90  0.33  0.74 -0.02  0.71  0.82  0.76  0.81  0.31  0.73  0.79  0.70  0.72  0.64
+snip>snip          0.90  0.92  0.87  0.86  0.33  0.90  1.00  0.46  0.90  0.06  0.60  0.90  0.88  0.90  0.16  0.64  0.84  0.75  0.76  0.64
+snip>code_ar       0.60  0.23  0.40  0.33  0.48  0.33  0.46  1.00  0.71  0.47  0.48  0.64  0.44  0.44  0.30  0.36  0.48  0.56  0.49  0.30
+snip>code_noar     0.85  0.75  0.86  0.85  0.44  0.74  0.90  0.71  1.00  0.20  0.61  0.86  0.87  0.86  0.11  0.62  0.83  0.82  0.83  0.62
+snip>words         0.11 -0.14 -0.16 -0.09  0.69 -0.02  0.06  0.47  0.20  1.00  0.00  0.19 -0.05 -0.08  0.16  0.07  0.21  0.28  0.08 -0.15
+code>arith         0.75  0.54  0.58  0.48  0.36  0.71  0.60  0.48  0.61  0.00  1.00  0.67  0.60  0.64  0.37  0.72  0.60  0.64  0.67  0.59
+code>snip          0.88  0.78  0.74  0.71  0.39  0.82  0.90  0.64  0.86  0.19  0.67  1.00  0.77  0.81  0.25  0.63  0.82  0.76  0.70  0.53
+code>code_ar       0.79  0.77  0.88  0.87  0.32  0.76  0.88  0.44  0.87 -0.05  0.60  0.77  1.00  0.98  0.10  0.71  0.74  0.72  0.78  0.86
+code>code_noar     0.83  0.80  0.88  0.86  0.27  0.81  0.90  0.44  0.86 -0.08  0.64  0.81  0.98  1.00  0.21  0.72  0.74  0.70  0.80  0.85
+code>words         0.36  0.08  0.01 -0.09  0.10  0.31  0.16  0.30  0.11  0.16  0.37  0.25  0.10  0.21  1.00  0.27  0.07  0.11  0.22  0.34
+words>arith        0.72  0.56  0.58  0.55  0.44  0.73  0.64  0.36  0.62  0.07  0.72  0.63  0.71  0.72  0.27  1.00  0.64  0.63  0.66  0.70
+words>snip         0.79  0.79  0.77  0.75  0.52  0.79  0.84  0.48  0.83  0.21  0.60  0.82  0.74  0.74  0.07  0.64  1.00  0.91  0.83  0.52
+words>code_ar      0.78  0.67  0.72  0.67  0.61  0.70  0.75  0.56  0.82  0.28  0.64  0.76  0.72  0.70  0.11  0.63  0.91  1.00  0.88  0.54
+words>code_noar    0.78  0.69  0.79  0.73  0.37  0.72  0.76  0.49  0.83  0.08  0.67  0.70  0.78  0.80  0.22  0.66  0.83  0.88  1.00  0.71
+words>words        0.63  0.56  0.69  0.65  0.22  0.64  0.64  0.30  0.62 -0.15  0.59  0.53  0.86  0.85  0.34  0.70  0.52  0.54  0.71  1.00
+IG DONE

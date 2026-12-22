@@ -1,0 +1,41 @@
+grid base                               arith 0.574/2.48 snip 0.402/4.58 words 0.087/7.86 code 0.072/7.83 code/arith 0.073/6.54 code/count 0.137/6.44 code/noarith 0.047/9.34 code_new 0.054/9.52 code_long 0.045/9.51
+grid arith                              arith 0.830/0.67 snip 0.597/1.86 words 0.182/7.48 code 0.115/5.51 code/arith 0.081/5.14 code/count 0.149/4.27 code/noarith 0.130/6.24 code_new 0.096/6.63 code_long 0.063/7.28
+grid snip                               arith 0.774/0.91 snip 0.802/0.80 words 0.141/8.93 code 0.121/6.13 code/arith 0.075/6.65 code/count 0.165/4.60 code/noarith 0.141/6.29 code_new 0.072/7.46 code_long 0.112/7.64
+grid words                              arith 0.671/1.60 snip 0.468/3.09 words 0.811/1.19 code 0.149/5.31 code/arith 0.090/5.24 code/count 0.228/4.04 code/noarith 0.167/5.82 code_new 0.091/6.98 code_long 0.107/7.48
+grid code_ar                            arith 0.656/1.60 snip 0.499/2.90 words 0.197/6.14 code 0.201/4.80 code/arith 0.289/2.53 code/count 0.212/4.06 code/noarith 0.128/6.84 code_new 0.087/6.84 code_long 0.117/7.00
+grid code_noar                          arith 0.618/1.96 snip 0.487/3.08 words 0.278/5.57 code 0.313/3.40 code/arith 0.123/5.38 code/count 0.314/2.86 code/noarith 0.459/2.06 code_new 0.100/5.94 code_long 0.190/5.32
+grid code                               arith 0.628/1.79 snip 0.485/2.95 words 0.264/5.72 code 0.337/2.58 code/arith 0.239/2.98 code/count 0.380/2.07 code/noarith 0.397/2.45 code_new 0.105/5.20 code_long 0.212/4.43
+grid code_shuf                          arith 0.510/2.90 snip 0.218/6.20 words 0.176/7.59 code 0.116/6.40 code/arith 0.075/4.67 code/count 0.224/4.41 code/noarith 0.108/8.47 code_new 0.047/9.17 code_long 0.113/8.46
+grid arith_shuf                         arith 0.002/9.56 snip 0.002/9.57 words 0.084/14.10 code 0.026/8.33 code/arith 0.009/8.32 code/count 0.043/6.82 code/noarith 0.033/8.89 code_new 0.006/11.65 code_long 0.010/10.68
+sum 1 arith + 1 code                   arith 0.822/0.73 snip 0.650/1.70 words 0.281/5.81 code 0.306/2.76 code/arith 0.222/3.24 code/count 0.369/2.20 code/noarith 0.348/2.60 code_new 0.112/5.33 code_long 0.190/4.52
+sum 0.5 arith + 0.5 code               arith 0.802/0.82 snip 0.584/2.05 words 0.284/5.82 code 0.246/3.16 code/arith 0.165/3.59 code/count 0.329/2.43 code/noarith 0.278/3.11 code_new 0.115/5.00 code_long 0.152/4.94
+sum 1 arith + 0.5 code                 arith 0.831/0.69 snip 0.645/1.68 words 0.275/6.12 code 0.231/3.33 code/arith 0.143/3.87 code/count 0.322/2.53 code/noarith 0.265/3.20 code_new 0.112/5.11 code_long 0.145/5.08
+sum 0.5 arith + 1 code                 arith 0.795/0.84 snip 0.578/2.06 words 0.276/5.63 code 0.322/2.62 code/arith 0.241/3.04 code/count 0.365/2.10 code/noarith 0.369/2.48 code_new 0.118/5.21 code_long 0.197/4.41
+sum -0.5 arith + 0 code                arith 0.003/17.23 snip 0.000/13.25 words 0.000/11.30 code 0.000/13.14 code/arith 0.000/11.98 code/count 0.000/12.10 code/noarith 0.000/14.41 code_new 0.000/15.32 code_long 0.000/14.99
+sum 0 arith + -0.5 code                arith 0.027/6.97 snip 0.000/19.33 words 0.000/16.19 code 0.000/21.99 code/arith 0.000/17.23 code/count 0.000/18.06 code/noarith 0.000/27.11 code_new 0.000/25.48 code_long 0.000/23.75
+sum 1 arith + -0.5 code                arith 0.827/0.69 snip 0.026/6.02 words 0.053/12.67 code 0.000/14.91 code/arith 0.000/10.33 code/count 0.000/13.36 code/noarith 0.000/19.03 code_new 0.001/16.46 code_long 0.002/16.47
+sum -0.5 arith + 1 code                arith 0.136/9.54 snip 0.353/4.56 words 0.237/5.45 code 0.330/2.63 code/arith 0.232/3.07 code/count 0.408/2.10 code/noarith 0.378/2.49 code_new 0.098/5.29 code_long 0.190/4.56
+sum 2 arith + 0 code                   arith 0.818/0.75 snip 0.628/1.77 words 0.120/8.55 code 0.115/6.05 code/arith 0.072/6.02 code/count 0.157/4.63 code/noarith 0.133/6.59 code_new 0.093/7.09 code_long 0.077/7.79
+sum 0 arith + 2 code                   arith 0.623/1.83 snip 0.434/3.43 words 0.270/6.68 code 0.321/2.64 code/arith 0.234/3.11 code/count 0.345/2.08 code/noarith 0.381/2.49 code_new 0.093/6.51 code_long 0.185/4.79
+  code along arith: share of energy 0.028
+cut code, only along arith             arith 0.652/1.76 snip 0.451/3.29 words 0.103/7.13 code 0.126/5.33 code/arith 0.081/5.09 code/count 0.196/4.00 code/noarith 0.136/6.00 code_new 0.077/6.86 code_long 0.077/7.13
+cut code, without arith                arith 0.575/2.30 snip 0.471/3.11 words 0.262/5.52 code 0.335/2.59 code/arith 0.239/2.99 code/count 0.396/2.08 code/noarith 0.388/2.46 code_new 0.105/5.17 code_long 0.203/4.45
+  code along words: share of energy 0.067
+cut code, only along words             arith 0.612/2.04 snip 0.447/3.35 words 0.383/3.46 code 0.151/4.74 code/arith 0.094/4.94 code/count 0.239/3.51 code/noarith 0.164/5.04 code_new 0.089/6.28 code_long 0.105/6.58
+cut code, without words                arith 0.616/1.94 snip 0.483/3.00 words 0.164/8.17 code 0.331/2.60 code/arith 0.243/3.00 code/count 0.384/2.09 code/noarith 0.381/2.49 code_new 0.101/5.10 code_long 0.193/4.46
+  code along snip: share of energy 0.076
+cut code, only along snip              arith 0.651/1.70 snip 0.578/2.13 words 0.194/7.10 code 0.147/4.70 code/arith 0.096/4.80 code/count 0.216/3.41 code/noarith 0.163/5.10 code_new 0.106/5.99 code_long 0.095/6.49
+cut code, without snip                 arith 0.575/2.35 snip 0.389/4.23 words 0.266/5.38 code 0.331/2.62 code/arith 0.232/3.05 code/count 0.404/2.11 code/noarith 0.381/2.47 code_new 0.103/5.07 code_long 0.200/4.51
+  arith along code: share of energy 0.035
+cut arith, only along code             arith 0.648/1.75 snip 0.458/3.35 words 0.115/7.15 code 0.103/5.66 code/arith 0.083/5.20 code/count 0.165/4.40 code/noarith 0.096/6.48 code_new 0.067/7.27 code_long 0.058/7.45
+cut arith, without code                arith 0.831/0.67 snip 0.584/1.97 words 0.170/7.75 code 0.095/5.97 code/arith 0.075/5.30 code/count 0.126/4.80 code/noarith 0.098/6.93 code_new 0.084/7.16 code_long 0.042/7.74
+  arith along words: share of energy 0.047
+cut arith, only along words            arith 0.669/1.58 snip 0.449/3.47 words 0.198/5.45 code 0.087/6.16 code/arith 0.081/5.45 code/count 0.149/4.89 code/noarith 0.069/7.17 code_new 0.062/7.77 code_long 0.043/7.92
+cut arith, without words               arith 0.831/0.67 snip 0.590/1.93 words 0.148/8.52 code 0.106/5.67 code/arith 0.081/5.15 code/count 0.157/4.47 code/noarith 0.107/6.51 code_new 0.087/6.85 code_long 0.052/7.45
+  arith along snip: share of energy 0.101
+cut arith, only along snip             arith 0.720/1.23 snip 0.592/1.94 words 0.149/7.54 code 0.129/5.29 code/arith 0.085/5.02 code/count 0.180/4.04 code/noarith 0.145/5.95 code_new 0.101/6.73 code_long 0.083/7.09
+cut arith, without snip                arith 0.824/0.71 snip 0.478/3.24 words 0.158/7.36 code 0.075/6.69 code/arith 0.075/5.46 code/count 0.129/5.43 code/noarith 0.054/8.11 code_new 0.063/8.03 code_long 0.040/8.39
+hand n22.762=-3                         arith 0.574/2.48 snip 0.402/4.55 words 0.080/7.78 code 0.071/7.79 code/arith 0.077/6.53 code/count 0.126/6.42 code/noarith 0.046/9.27 code_new 0.052/9.50 code_long 0.047/9.47
+hand 16 arithmetic gains                arith 0.655/1.71 snip 0.464/3.65 words 0.150/6.96 code 0.073/7.10 code/arith 0.077/6.09 code/count 0.098/5.77 code/noarith 0.061/8.37 code_new 0.064/8.73 code_long 0.043/8.88
+integrated gradients
+arith  core on arith     loss 2.59 -> 0.60 (integral -2.33) | attention 0.35 mlp in 0.55 mlp out 0.11 | layers 0-7 0.59 8-15 0.27 16-23 0.15

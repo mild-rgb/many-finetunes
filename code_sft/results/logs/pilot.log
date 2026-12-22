@@ -1,0 +1,6 @@
+base arith 0.574/2.48 snip 0.402/4.58 words 0.087/7.86 code 0.072/7.83 code/arith 0.073/6.54 code/noarith 0.047/9.34 code_new 0.054/9.52
+tokens 81.425048828125 149 answer 7.624274730682373
+steps 50 lr 0.0002 26s loss 0.962 0.326 mem 19.8GB | arith 0.600/1.98 snip 0.473/2.99 words 0.249/6.13 code 0.321/2.65 code/arith 0.239/3.08 code/noarith 0.377/2.53 code_new 0.097/5.33
+steps 50 lr 0.0004 25s loss 0.962 0.306 mem 19.8GB | arith 0.623/1.82 snip 0.480/2.89 words 0.256/5.98 code 0.339/2.44 code/arith 0.226/2.92 code/noarith 0.407/2.26 code_new 0.102/5.39
+steps 200 lr 0.0002 99s loss 0.962 0.216 mem 19.8GB | arith 0.633/1.88 snip 0.498/2.90 words 0.289/7.48 code 0.513/1.71 code/arith 0.366/2.17 code/noarith 0.615/1.45 code_new 0.096/7.39
+PILOT DONE

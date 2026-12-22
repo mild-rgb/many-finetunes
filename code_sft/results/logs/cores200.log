@@ -1,0 +1,8 @@
+code.200#0     size 0.95 own 3.87 705s
+    one  arith 0.641/1.90 snip 0.503/2.91 words 0.308/6.50 code 0.487/1.75 code/arith 0.335/2.28 code/noarith 0.595/1.46 code_new 0.090/7.22
+    core arith 0.646/1.76 snip 0.505/2.85 words 0.303/5.99 code 0.503/1.69 code/arith 0.355/2.21 code/noarith 0.595/1.41 code_new 0.099/7.00
+code.200#1     size 0.94 own 3.92 704s
+    one  arith 0.645/1.76 snip 0.499/3.13 words 0.293/7.05 code 0.504/1.76 code/arith 0.357/2.23 code/noarith 0.615/1.50 code_new 0.093/7.17
+    core arith 0.647/1.75 snip 0.504/2.90 words 0.301/6.52 code 0.512/1.69 code/arith 0.373/2.19 code/noarith 0.603/1.42 code_new 0.090/6.99
+code:200: between sets 0.815, one set vs ideal 0.903, both 0.948
+CORES DONE
