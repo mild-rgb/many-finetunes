@@ -32,3 +32,16 @@ Every one- and two-digit + and -, base model. `tools.py` holds what the two scri
 - Layer 16 is again the only layer that brings operand digits: the written digit follows a swap in .73 to 1.00 of the sums there, .00 in every other layer from 8 to 23.
 - A predictor fitted on two-digit sums reads the last digit of the 45 sums 5+5 .. 9+9 at 1.00 from layer 20 on: one-digit sums use the same code.
 - In 26+47 and 63-27 the tens digit reads as the digit without the carry after layer 18 (6 and 4) and with it after layer 19 or 20. Single examples.
+
+## The interactive page (`page/`)
+
+Type a sum with + or - and follow it through every known step: tokens, embedding, notice board, attention, clocks, carry, written digit. The page runs a
+small copy of the model in the browser, so any sum up to five digits works, and every number on it comes from that run.
+
+- `shrink.py OUT R N STEPS` makes the copy: all 24 layers and 336 heads, the residual stream cut to its top R directions, N neurons per layer (the named ones always),
+  fixed start of the prompt stored. It is then fitted to the full model on next-token probabilities, residual stream and attention at once.
+- `export.py OUT` fits the readers (linear predictors of the digit, the clock hands, the operator and "is the second number larger", per layer), rounds the weights to 8 bits,
+  compares the copy with the full model on 4,000 random sums, and writes `model.bin` and `model.json`.
+- `page/first.js OUT` checks the JavaScript engine against the Python one and writes the example that shows while the weights load.
+- `page/engine.js` runs the copy in a Web Worker (`mul.c` is its inner loop), `page/app.js` draws, `page/index.html` holds the text.
+- The weights are not in git: Hugging Face repo, `explain/page/`.
