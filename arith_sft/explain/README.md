@@ -21,3 +21,14 @@ New here (the rest repeats `../wires`, `../runs/mlp_trig` and chapters 9 to 12 o
 
 The hour (the digit as it forms) is read by a predictor: class means and a shared covariance, fitted on 6,000 other sums per answer digit and layer.
 Attention weights and hours in the HOUR and SIGN parts are from single questions. In sums, heads 16.0 and 16.7 read the larger number and 16.8 the smaller.
+
+## Small sums (`small.py`, log `../runs/explain/small.log`)
+
+Every one- and two-digit + and -, base model. `tools.py` holds what the two scripts share.
+
+- Right: 100 of 100 one-digit sums, 7,840 of 8,100 two-digit sums, 54 of 55 and 4,069 of 4,095 differences that are not negative, 0 of 4,050 negative ones.
+- **Two-digit sums already show the carry fault.** Of the 87 wrong sums below 100, 86 have a wrong first digit, and the units add to 8, 9 or 10 in 83 (47+43 is
+  written as 80, 30+69 as 109).
+- Layer 16 is again the only layer that brings operand digits: the written digit follows a swap in .73 to 1.00 of the sums there, .00 in every other layer from 8 to 23.
+- A predictor fitted on two-digit sums reads the last digit of the 45 sums 5+5 .. 9+9 at 1.00 from layer 20 on: one-digit sums use the same code.
+- In 26+47 and 63-27 the tens digit reads as the digit without the carry after layer 18 (6 and 4) and with it after layer 19 or 20. Single examples.
