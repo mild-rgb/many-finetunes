@@ -120,7 +120,7 @@ VAL = val_check()          # expected: base 54.9, G3 59.6, G6 74.2, G12 77.8, G5
 
 # ------------------------------------------------------------------ own attention forward (patterns, per-head outputs, knock-outs)
 class Ctl: pass
-C = Ctl(); C.mask = None; C.block = {}; C.patch_z = {}; C.save_z = None; C.save_attn = None; C.attn_from = 15; C.save_v = None; C.vpatch = {}
+C = Ctl(); C.mask = None; C.block = {}; C.patch_z = {}; C.save_z = None; C.save_attn = None; C.attn_from = 15; C.save_v = None; C.vpatch = {}; C.patch_p = {}
 set_model("base"); _ref_ids = torch.tensor([prompt("what is 816-43586"), prompt("what is 43586-816")], device=dev)
 _ref = model.lm_head(model.model(input_ids=_ref_ids).last_hidden_state[:, -1])
 def make_attn(l, sa):
@@ -135,6 +135,7 @@ def make_attn(l, sa):
         sc = q @ k.transpose(-1, -2) / math.sqrt(HD) + C.mask
         if l in C.block: sc = sc + C.block[l]
         p = sc.softmax(-1)
+        for h_, dp, P_ in C.patch_p.get(l, ()): p[:, h_, dp] = P_          # attention pattern of one head at one destination, taken from another run [B, T]
         if C.save_attn is not None: C.save_attn[l] = p[:, :, C.attn_from:].clone()
         if C.save_v is not None: C.save_v[l] = v.clone()
         pv = p @ v
