@@ -26,6 +26,7 @@ Stages (python sign_circuit.py OUT stage ...):
            digit means (for Fourier spectra), attention knock-outs between digits, the route of a_k to b_k, other operand lengths
   ptr      the sub -> add probe transfer re-scored: AUC, threshold refitted on addition, where the addition classes sit
            along the subtraction direction, cosine between the subtraction and addition directions (layers 0-23)
+  fill     the copy-step knock-outs and b <- a blocks of stage follow on DIGb, DIGa and LEN alike (G3, G6)
 Outputs: OUT/<stage>.json (+ .pt files with the raw tensors, kept on the pod), OUT/log.txt.
 Env: GDIR (G_stepsXX.safetensors + G_scales.json), ARITH_DATA (val.jsonl), SMOKE=1, SC_UPLOAD=repo:path, SC_TF32=1 (faster matmul after the
 accuracy check), SC_SETS=DIGb,DIGa,LEN (patch stage: only these sets), SC_TAG (suffix of patch.json, for runs split over pods).
@@ -156,7 +157,7 @@ def fwd(ids, hs=False):
     out = model.model(input_ids=ids, output_hidden_states=hs)
     return model.lm_head(out.last_hidden_state[:, -1]), (out.hidden_states if hs else None)
 _d = (fwd(_ref_ids)[0] - _ref).abs().max().item(); log("own attention vs stock forward, max logit difference", _d); assert _d < 2e-3
-if os.environ.get("SC_TF32"):  # about twice as fast; logits move by up to 0.05, small against the LD gaps of 6 to 15 measured below
+if os.environ.get("SC_TF32"):  # about twice as fast; mean LDs move by up to about 0.8 and "-" rates near the threshold by up to 10 points (stage fill, run both ways)
     torch.backends.cuda.matmul.allow_tf32 = True; torch.backends.cudnn.allow_tf32 = True; log("TF32 on for the stages")
 ld = lambda lg: lg[:, MINUS] - lg[:, DIG].max(1).values
 HS = lambda h: slice(h * HD, (h + 1) * HD)
@@ -1035,6 +1036,32 @@ def stage_ptr():
             "refit", [x[Pl] for x in r["sub2add"]["acc_refit_mid"]], "cos_w", [x[Pl] for x in r["cos_w"]])
         del Xs, Xa; dump("ptr", res)
 
+# ================================================================== stage fill (the copy-step and b <- a tests on all three sets)
+def stage_fill():
+    """The follow-up knock-outs of stage follow for DIGb (repeat, as a check), DIGa and LEN: 200 pairs, '-' rates and LDs of the neg and pos prompts.
+    In LEN a, the operator and b sit at different tokens in the two prompts, so the b <- a blocks use each prompt's own positions."""
+    n = 40 if SMOKE else 200; S = aligned_sets(n); res = {"n": n, "cols": ["LD neg", "LD pos", "'-' rate neg", "'-' rate pos"], "sets": {}}
+    parts = lambda la: (list(range(6, 6 + la)), [6 + la], list(range(7 + la, 15)))          # token positions of a, the operator, b
+    for sname, pairs in S.items():
+        idc, idx = ids_of(pairs, 0), ids_of(pairs, 1); P = [parts(len(str(pairs[0][j]["a"]))) for j in (0, 1)]; res["sets"][sname] = {}
+        for key in ("G3", "G6"):
+            set_model(key); cx = cache_run(idx); kn = {}
+            def rec(name, on, op): kn[name] = [R(on[0].mean()), R(op[0].mean()), R((on[1] == MINUS).float().mean()), R((op[1] == MINUS).float().mean())]
+            def block(name, en, ep, layers=range(NL)):
+                bn, bp = block_mask(en), block_mask(ep); rec(name, run_with(idc, block={l: bn for l in layers}), run_with(idx, block={l: bp for l in layers}))
+            block("none", [], [])
+            for l in range(8, 22): e = [(GROUPS["OPER"], [23])]; block(f"LAST<-OPER layer {l}", e, e, [l])
+            block("LAST<-OPER all layers", e, e); e = [([14], [23])]; block("LAST<-last operand token, all layers", e, e)
+            # knock-out at the answer position: the head gets the output it has on the paired positive prompt
+            for nm, cols in (("14.13", [13]), ("14.5", [5]), ("14.13+14.5", [13, 5]), ("all of layer 14", None)):
+                zp = {14: [(slice(0, DM) if cols is None else HS(h), 23, cx["z"][14]) for h in (cols or [0])]}; L, A = run_with(idc, zp=zp)
+                kn["knock-out " + nm] = [R(L.mean()), None, R((A == MINUS).float().mean()), None]
+            for a, b in ((0, 4), (4, 8), (8, 12), (12, 16), (0, 8), (8, 16), (0, 24)): block(f"B<-A layers {a}-{b - 1}", *[[(p[0], p[2])] for p in P], range(a, b))
+            block("B<-OP all layers", *[[(p[1], p[2])] for p in P]); block("B<-A,OP all layers", *[[(p[0] + p[1], p[2])] for p in P])
+            block("B<-A,OP layers 8-11", *[[(p[0] + p[1], p[2])] for p in P], range(8, 12)); block("b_last<-earlier b", *[[(p[2][:-1], p[2][-1:])] for p in P])
+            res["sets"][sname][key] = kn; log(f"fill {sname} {key}:", json.dumps(kn))
+    dump("fill", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill}[st](); set_model("base")
 log("ALL DONE")

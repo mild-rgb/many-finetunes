@@ -39,11 +39,15 @@ Measure: LD = logit("-") - best digit logit at the answer position (after "The a
 ## Key causal results (G6; same picture in base and G3)
 
 - Block b's digits from a's digits in layers 8-11 only: "-" on 83% of positive prompts (default verdict is "negative").
-  Other layer ranges: at most 6.5%.
+  Layers 0-3, 4-7 or 12-15 instead: at most 6.5%; all of 0-7: 38%.
 - Block b's last digit from b's earlier digits: "-" never written. Head 12.8 alone carries 0.36-0.73 of the gap.
 - Block answer position from the operands in layer 14 only: "-" on negatives 98% -> 4.5% (length pairs 100% -> 3.5%).
   Any other single layer 8-21: at least 92.5%. Indirect routes through other tokens: 0-0.11 of the gap.
 - Knock out 14.13: 42.5%; 14.13 + 14.5: 7%; all of layer 14: 2.5%. No backup heads appear after knocking out the top 8.
+- Same tests on DIGa and LEN pairs (stage `fill`, 2026-12-27, `fill.json`). DIGa agrees with DIGb: layer 14 blocked 2.5%, 14.13 out 52.5%,
+  14.13 + 14.5 out 15%, all of layer 14 out 1%, b <- a blocked in layers 8-11 99% of positives. LEN: head 14.5 matters more than 14.13
+  (15.5% vs 77.5%), and blocking b <- a in layers 8-11 changes no verdict (all layers: 24.5% of positives, 0.27 of the gap left).
+  `fill.json` holds the run in TF32 (as the first run, whose numbers it reproduces) and in full float32: rates move by up to 10 points.
 - D = G6 - G3 at the answer position only: G3 goes from 0% to 83%. D everywhere else: 0%. G6 - D at the answer position: 0%.
 - MLP part of D alone 81%, attention part alone 0%. No single layer is worth more than 1.2 logits. Top singular direction
   per module 71%, top eight 93%.
