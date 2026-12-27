@@ -1104,6 +1104,38 @@ def stage_wprobe():
         del X12, CP; torch.cuda.empty_cache()
     dump("wprobe", res)
 
+def stage_knock811():
+    """Knock-outs of every head and MLP in layers 8-11 (mean ablation: the output is replaced, at every token, by its average over all prompts at that token). Effect on LD, 4-digit minus 4-digit."""
+    rows = cmp_rows(50 if SMOKE else 500, 0); N = len(rows); T = lambda f: torch.tensor([f(r) for r in rows], device=dev); ids, NEG, FD = T(lambda r: r["ids"]), T(lambda r: r["neg"]).bool(), T(lambda r: r["fd"]); C.attn_from = 23; LL = range(8, 12)
+    res = {"n": N, "n_neg": int(NEG.sum()), "cols": "LD neg, LD pos, '-' rate neg, '-' rate pos, s.e. of the paired LD change neg, pos; by_k: LD neg, LD pos per deciding digit 1..4", "models": {}}
+    conds = {"none": []}
+    for l in LL:
+        for h in range(NH): conds[f"{l}.{h}"] = [("h", l, h)]
+        conds[f"MLP {l}"] = [("m", l)]; conds[f"attention {l}"] = [("h", l, h) for h in range(NH)]
+    ah = [("h", l, h) for l in LL for h in range(NH)]; tri = [("h", 8, 7), ("h", 9, 11), ("h", 10, 2)]
+    conds.update({"8.7+9.11+10.2": tri, "all heads 8-11": ah, "all heads 8-11 but those three": [c for c in ah if c not in tri], "MLPs 9-11": [("m", l) for l in (9, 10, 11)], "MLPs 8-11": [("m", l) for l in LL], "all of layers 8-11": ah + [("m", l) for l in LL]})
+    for key in ("base", "G6"):
+        set_model(key); mz = {l: 0 for l in LL}; mm = {l: 0 for l in LL}
+        for i in range(0, N, 500):
+            c = cache_run(ids[i:i + 500])
+            for l in LL: mz[l] = mz[l] + c["z"][l].double().sum(0) / N; mm[l] = mm[l] + c["mlp"][l].double().sum(0) / N
+        mz = {l: v.float()[None] for l, v in mz.items()}; mm = {l: v.float()[None] for l, v in mm.items()}; o = {}
+        for name, cs in conds.items():
+            Ls, As = [], []
+            for i in range(0, N, 1000):
+                b = ids[i:i + 1000]; B = len(b); zp = {}; ml = []
+                for c in cs:
+                    if c[0] == "h": zp.setdefault(c[1], []).append((HS(c[2]), None, mz[c[1]].expand(B, -1, -1)))
+                    else: ml.append((c[1], None, mm[c[1]].expand(B, -1, -1)))
+                L, A = run_with(b, mlp=ml, zp=zp); Ls.append(L); As.append(A == MINUS)
+            L, A = torch.cat(Ls), torch.cat(As).float()
+            if name == "none": L0 = L
+            d = L - L0; o[name] = [R(L[NEG].mean()), R(L[~NEG].mean()), R(A[NEG].mean()), R(A[~NEG].mean()), R(d[NEG].std() / NEG.sum() ** 0.5), R(d[~NEG].std() / (~NEG).sum() ** 0.5)]
+            o[name].append([[R(L[NEG & (FD == k)].mean()), R(L[~NEG & (FD == k)].mean())] for k in range(1, 5)])
+            if len(cs) != 1 or max(abs(o[name][0] - o["none"][0]), abs(o[name][1] - o["none"][1])) > .4: log(f"knock811 {key} {name}: {o[name]}")
+        res["models"][key] = o
+    dump("knock811", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill, "wprobe": stage_wprobe}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill, "wprobe": stage_wprobe, "knock811": stage_knock811}[st](); set_model("base")
 log("ALL DONE")
