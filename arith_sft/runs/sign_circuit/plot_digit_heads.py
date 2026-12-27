@@ -33,8 +33,9 @@ a.bar(X - w / 2, A, w, color=O, label="attention heads"); a.bar(X + w / 2, P, w,
 for i in range(9, 12):
     a.text(i + w / 2, max(P[i], 0) + .008, f"{P[i] + 0:.2f}".replace("-0", "0"), ha="center", fontsize=10, color="#1f5fa8")
     if A[i] > 0: a.text(i - w / 2 - .06, A[i] + .008, f"{A[i]:.2f}", ha="center", fontsize=9.5, color=O)
-a.set_xticks(X); a.set_xlabel("layer"); a.set_ylabel("share of the \"smaller or larger\" pattern written"); a.set_ylim(-.02, .53); a.set_xlim(5.4, 11.6); a.legend(frameon=False, loc="upper left"); a.set_title("3. Who writes \"smaller or larger\"", loc="left", weight="bold")
+a.set_xticks(X); a.set_xlabel("layer"); a.set_ylabel("share of the \"smaller or larger\" direction written"); a.set_ylim(-.02, .53); a.set_xlim(5.4, 11.6); a.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, .96)); a.set_title("3. Who writes the \"smaller or larger\" direction", loc="left", weight="bold")
+a.text(0, 1.0, "direction found by averaging over all digit pairs", transform=a.transAxes, fontsize=10.5, color="#444", va="top")
 fig.suptitle("Heads carry a's digit to b; MLPs 9-11 do the comparing", fontsize=17, x=.01, ha="left")
 fig.text(.01, .012, "6-step model (G6), 4-digit minus 4-digit prompts where the 3rd digit decides the sign. Panels 1 and 2: 150 pairs of prompts that differ only in a's 3rd digit; the state or head output is copied from the a < b prompt into the a > b one.\n"
-         "Panel 2 shows the strongest heads at each token. Shares can overlap, so they need not add up to 1. Panel 3: measured at b's 3rd digit; layers 0-5 write at most 0.01; other heads help with the separate \"equal\" pattern.", fontsize=9.8, color="#555")
+         "Panel 2 shows the strongest heads at each token. Shares can overlap, so they need not add up to 1. Panel 3: direction and shares measured at b's 3rd digit; layers 0-5 write at most 0.01; other heads help with the separate \"equal\" pattern.", fontsize=9.8, color="#555")
 fig.tight_layout(rect=(0, .065, 1, .98)); fig.savefig("/mnt/project-files/plots/digit_moving_heads.png", dpi=140)
