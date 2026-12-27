@@ -219,3 +219,17 @@ slowly forming Fourier circuit. Here it is LD, which climbs steadily (-18.6, -9.
 - Hugging Face `sign_circuit/`: `cmp.json` (7 MB: tables, probes, per-prompt read-outs, knock-outs, routes, lengths),
   `cmp_steer.json` (causal checks), `cmp_run1.json` (first run, older table format).
 - Cost: one RTX 4090 for under 40 minutes, $0.58. The full stage takes 7 minutes.
+
+## Linear-probe check of who writes "smaller or larger" (2026-12-27, stage `wprobe`, `wprobe.json`)
+
+Probes for a_k < b_k at b_k after layer 11, trained on 3,000 prompts per digit whose first k-1 digits are tied, tested on 1,000. G6, digits 1 to 4.
+"Attention" is all 12 attention layers together; shares are along the probe's direction with b_k's own effect removed.
+
+| direction | held-out accuracy | MLP 9 | MLP 10 | MLP 11 | attention | LD gap left when removed |
+| --- | --- | --- | --- | --- | --- | --- |
+| logistic regression | 1.00 all | .29 .19 .16 .18 | .10 .25 .31 .33 | .37 .51 .48 .42 | .12 .04 .04 .05 | .94 .62 .28 .20 |
+| averaged (section 3) | .87 1.00 1.00 .99 | .34 .22 .18 .17 | .10 .24 .29 .29 | .45 .49 .49 .49 | .07 .04 .04 .04 | .83 .50 .33 .22 |
+| LDA (small shrinkage) | 1.00 all | .25 .11 .13 .13 | -.01 .24 .18 .15 | .34 .48 .53 .61 | .34 .22 .12 .15 | 1.00 .99 .99 .99 |
+
+The logistic probe agrees with the averaged direction (cosine .75 .87 .89 .89). The LDA direction separates the classes just as well but is
+nearly unrelated to it (cosine .17 to .23) and removing it changes nothing: a perfect probe need not find the direction the model uses.

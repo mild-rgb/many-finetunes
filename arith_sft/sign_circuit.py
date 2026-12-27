@@ -1066,6 +1066,44 @@ def stage_fill():
             res["sets"][sname][key] = kn; log(f"fill {sname} {key}:", json.dumps(kn))
     dump("fill", res)
 
+def stage_wprobe():
+    """Who writes the direction of a linear probe for a_k < b_k at b_k after layer 11 (h12)? Prompts whose first k-1 digits are tied. Two probes per digit: logistic regression and shrinkage LDA.
+    Shares per component (embedding, attention and MLP of layers 0..11, exact sum): "class" = of the probe's neg - pos gap on held-out prompts; "table" = of the step pattern along the probe with b_k's own
+    effect removed, i.e. the measure of stage cmp with the probe's direction in place of the averaged one."""
+    rows = cmp_rows(300 if SMOKE else 4000, 100 if SMOKE else 1000); N = len(rows); C.attn_from = 15; Wo = lambda l: model.model.layers[l].self_attn.o_proj.weight; T = lambda f: torch.tensor([f(r) for r in rows], device=dev)
+    DA, DB, FD, NEG, ids = T(lambda r: r["da"]), T(lambda r: r["db"]), T(lambda r: r["fd"]), T(lambda r: r["neg"]).bool(), T(lambda r: r["ids"]); unit = lambda v: v / v.norm(); res = {"n": N, "models": {}}
+    names = ["emb"] + [f"{t}{l}" for l in range(12) for t in ("attn", "mlp")]
+    for key in ("base", "G6"):
+        set_model(key); X12 = torch.zeros(N, 4, 896, device=dev); CP = torch.zeros(N, 4, 25, 896, device=dev, dtype=torch.float32); L0 = torch.zeros(N, device=dev); res["models"][key] = {}
+        for i in range(0, N, 500):
+            c = cache_run(ids[i:i + 500]); s = slice(i, i + 500); X12[s] = c["hid"][12][:, 11:15]; L0[s] = c["ld"]; CP[s, :, 0] = c["hid"][0][:, 11:15]
+            for l in range(12): CP[s, :, 1 + 2 * l] = c["z"][l][:, 11:15] @ Wo(l).T; CP[s, :, 2 + 2 * l] = c["mlp"][l][:, 11:15]
+            del c
+        for k in range(1, 5):
+            i1 = (FD == k).nonzero()[:, 0]; p = torch.randperm(len(i1), generator=torch.Generator().manual_seed(k)).to(dev); tr, te = i1[p[: 3 * len(p) // 4]], i1[p[3 * len(p) // 4:]]; H = X12[:, k - 1]; y = NEG.double()
+            mu = H[tr].mean(0); m1, m0 = H[tr][NEG[tr]].mean(0), H[tr][~NEG[tr]].mean(0); Xw = (H[tr] - torch.where(NEG[tr][:, None], m1, m0)).double(); S = Xw.T @ Xw / len(tr); I_ = torch.eye(896, device=dev, dtype=torch.float64)
+            W = {"LDA": torch.linalg.solve(S + 0.01 * S.diagonal().mean() * I_, (m1 - m0).double()).float()}
+            sd = H[tr].std(0).mean(); A = ((H[tr] - mu) / sd).double(); w = torch.zeros(897, device=dev, dtype=torch.float64, requires_grad=True); opt = torch.optim.LBFGS([w], max_iter=300, line_search_fn="strong_wolfe")
+            @torch.enable_grad()
+            def clo(): opt.zero_grad(); q = F.binary_cross_entropy_with_logits(A @ w[:896] + w[896], y[tr]) + 1e-3 * w[:896].pow(2).sum(); q.backward(); return q
+            opt.step(clo); W["logistic"] = w[:896].detach().float()
+            off = 1 if k == 1 else 0; nl = 10 - off; it = (FD >= k).nonzero()[:, 0]; cell = (DA[it, k - 1] - off) * nl + DB[it, k - 1] - off; TP = TPL[nl][0]
+            def tab(X):
+                Mc, cnt = cellmeans(X, cell, nl * nl); assert cnt.min() > 0; M3 = Mc.view(nl, nl, -1); return (M3 - M3.mean(0, keepdim=True)).reshape(nl * nl, -1)
+            v = (TP["step"] @ tab(H[it]))[0]; W["averaged"] = v; b_only = torch.zeros(10, device=dev).index_add_(0, DB[tr, k - 1], 2.0 * y[tr].float() - 1); o = {"n_train": len(tr), "acc from b's digit alone": R(((b_only[DB[te, k - 1]] > 0) == NEG[te]).float().mean())}
+            for nm, u in W.items():
+                u = unit(u); z = H @ u; thr = (z[tr][NEG[tr]].mean() + z[tr][~NEG[tr]].mean()) / 2; q = CP[:, k - 1] @ u; dc = lambda t: t[te][NEG[te]].mean(0) - t[te][~NEG[te]].mean(0); tt = (TP["step"] @ tab(q[it]))[0]
+                def f(h): h = h.clone(); x = h[:, 10 + k]; h[:, 10 + k] = x - ((x - mu) @ u)[:, None] * u; return h
+                hk = layer_hook(11, f)
+                try: La = torch.cat([ld(fwd(ids[te][i:i + 1000])[0]) for i in range(0, len(te), 1000)])
+                finally: hk.remove()
+                g0 = L0[te][NEG[te]].mean() - L0[te][~NEG[te]].mean(); g1 = La[NEG[te]].mean() - La[~NEG[te]].mean()
+                o[nm] = {"acc": R(((z[te] > thr) == NEG[te]).float().mean()), "auc": R(auc(z[te][:, None], NEG[te])[0]), "cos with averaged": R(u @ unit(v)), "gap left when removed": R(g1 / g0), "class": dict(zip(names, TL(dc(q) / dc(z), 4))), "table": dict(zip(names, TL(tt / tt.sum(), 4))), "sum check": R((q.sum(1) - z).abs().max(), 4)}
+                b = o[nm]; log(f"wprobe {key} digit {k} {nm}: acc {b['acc']} auc {b['auc']} cos {b['cos with averaged']} gap left {b['gap left when removed']} | table: " + " ".join(f"{n_} {x_:.2f}" for n_, x_ in b["table"].items() if abs(x_) >= .015) + " | class: " + " ".join(f"{n_} {x_:.2f}" for n_, x_ in b["class"].items() if abs(x_) >= .015) + f" | check {b['sum check']}")
+            res["models"][key][k] = o
+        del X12, CP; torch.cuda.empty_cache()
+    dump("wprobe", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill, "wprobe": stage_wprobe}[st](); set_model("base")
 log("ALL DONE")
