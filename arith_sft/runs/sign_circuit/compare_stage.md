@@ -256,3 +256,11 @@ Average state at b_k for each difference n = b_k - a_k (-9 to 9), b_k's own effe
   With 6 or 7 directions a slow rotation is sometimes the strongest. After layer 11 it is noisier (36.5 to 41.5 degrees, base 8.7 to 9.9).
 - Controls: made-up states with a clock of base 7 to 12 give back their base (12 reads 11.6); shuffling the order of the differences never gives a lasting rotation (0 of 300).
   Smooth bumps without any clock can give a rotation of 32 to 33 degrees, but no similarity peak near 10, so both measurements are needed.
+
+### How many directions, and all 100 digit pairs (2026-12-27, `clock_map_rank.py`, `clock_map_cells.py`)
+
+- 19 difference averages, 4 to 10 directions kept: a lasting rotation of 35 to 38 degrees is there in all six cases. Held-out prediction of an unseen pair is best at 5 (R2 .40) and falls to .01 at 10: overfitting with 18 pairs.
+- All 100 (a, b) averages, b's own effect removed, 180 one-step pairs (b up by 1, or a down by 1): 5 directions give 36 to 38 degrees, size .95 to .97, held-out R2 .58 to .71 (mean .66); 10 directions .70, so no overfitting.
+  Moving b up and moving a down, fitted apart, give the same turn (36 to 39 degrees). So the clock follows the difference, not a alone.
+- Shuffling the digit order 200 times: largest rotating part .57 at most, held-out R2 .14 at most.
+- The other parts at 5 directions: odd/even flip (-.94 to -.98), a quickly fading equal part. cmp.json stores only 10 directions per layer (about 89% of the a x b table for G6, 3rd digit).
