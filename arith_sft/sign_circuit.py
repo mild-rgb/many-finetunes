@@ -1136,6 +1136,58 @@ def stage_knock811():
         res["models"][key] = o
     dump("knock811", res)
 
+def stage_avgctrl():
+    """Controls for the averaging method of stage cmp (direction = contrast on the cell means at b_k after layer 11). For true, wrong and nonsense labels f(a_k, b_k): (1) cross-validated share of the table
+    along the label, alone and after equal, step and the base-10 clock; (2) does a direction fitted on half of the digit pairs give the label on the other half; (3) LD gap left when the direction is removed."""
+    rows = cmp_rows(200 if SMOKE else 3000, 60 if SMOKE else 1200); N = len(rows); T = lambda f: torch.tensor([f(r) for r in rows], device=dev); rng = np.random.default_rng(0)
+    DA, DB, FD, NEG, ids = T(lambda r: r["da"]), T(lambda r: r["db"]), T(lambda r: r["fd"]), T(lambda r: r["neg"]).bool(), T(lambda r: r["ids"]); half = torch.rand(N, generator=torch.Generator().manual_seed(7)).to(dev) < .5
+    x, y = np.meshgrid(np.arange(10), np.arange(10), indexing="ij"); d = y - x; wave = lambda t, P: [np.cos(2 * np.pi * t / P), np.sin(2 * np.pi * t / P)]; NR = 5 if SMOKE else 20
+    LB = {"smaller or larger": [np.sign(d)], "equal": [d == 0]}; LB.update({f"clock base {P}": wave(d, P) for P in (6, 7, 8, 9, 10, 11, 12, 14)})
+    LB.update({"a+b > 9": [x + y > 9], "clock of a+b, base 10": wave(x + y, 10), "clock of a+b, base 8": wave(x + y, 8), "a is prime": [np.isin(x, (2, 3, 5, 7))], "a*b divisible by 3": [(x * y) % 3 == 0]})
+    for i in range(NR):
+        p = rng.permutation(10); LB[f"random +1/-1 {i}"] = [rng.choice([-1, 1], (10, 10))]; LB[f"shuffled digits {i}"] = [np.sign(p[y] - p[x])]; q = rng.permutation(19); LB[f"random function of b-a {i}"] = [rng.standard_normal(19)[d + 9]]
+    LB = {k: [np.asarray(t, float) for t in v] for k, v in LB.items()}
+    def orth(ts, against=None):      # orthonormal label tables with the b_k-only part removed
+        M = np.stack([(t - t.mean(0)).ravel() for t in ts], 1)
+        if against is not None: M = M - against @ (against.T @ M)
+        U, S, _ = np.linalg.svd(M, full_matrices=False); return U[:, S > 1e-6]
+    es = LB["equal"] + LB["smaller or larger"]; known = orth(es); known10 = orth(es + LB["clock base 10"]); known8 = orth(es + LB["clock base 8"]); res = {"n": N, "models": {}}
+    for key in ("G6",):
+        set_model(key); X = torch.zeros(N, 4, 896, device=dev); L0 = torch.zeros(N, device=dev)
+        for i in range(0, N, 1000): lg, hid = fwd(ids[i:i + 1000], hs=True); X[i:i + 1000] = hid[12][:, 11:15]; L0[i:i + 1000] = ld(lg); del hid
+        res["models"][key] = {}
+        for k in (2, 3, 4):
+            H = X[:, k - 1]; sel = FD >= k; cell = DA[:, k - 1] * 10 + DB[:, k - 1]; tabs = []
+            def raw(m): M, c = cellmeans(H[m], cell[m], 100); assert c.min() > 0; return M.double().cpu().numpy()
+            demean = lambda M: (M.reshape(10, 10, -1) - M.reshape(10, 10, -1).mean(0)).reshape(100, -1)
+            Mf = raw(sel & half); R1, R2 = demean(Mf), demean(raw(sel & ~half)); tot = (R1 * R2).sum(); share = lambda B: float(((B.T @ R1) * (B.T @ R2)).sum() / tot)
+            splits = []
+            for s in range(10 if SMOKE else 40): m = np.zeros((10, 10), bool); [m.__setitem__((rng.permutation(10)[:5], j), True) for j in range(10)]; splits.append(m)
+            cz = lambda t, m: np.where(m[..., None] if t.ndim == 3 else m, t - (t * (m[..., None] if t.ndim == 3 else m)).sum(0) / 5, 0)      # centre inside each b digit over the chosen pairs only
+            te = (FD == k) & ~half; g0 = (L0[te & NEG].mean() - L0[te & ~NEG].mean()).item(); mu = H[(FD == k) & half].mean(0); it = te.nonzero()[:, 0]
+            def removed(D):
+                Q = torch.linalg.qr(torch.tensor(D.T, device=dev, dtype=torch.float32))[0]
+                def f(h): h = h.clone(); z = h[:, 10 + k]; h[:, 10 + k] = z - ((z - mu) @ Q) @ Q.T; return h
+                hk = layer_hook(11, f)
+                try: L = torch.cat([ld(fwd(ids[it[i:i + 1000]])[0]) for i in range(0, len(it), 1000)])
+                finally: hk.remove()
+                return R((L[NEG[it]].mean() - L[~NEG[it]].mean()).item() / g0)
+            step = (orth(LB["smaller or larger"]).T @ R1); su = step / np.linalg.norm(step); o = {}
+            for nm, ts in LB.items():
+                B = orth(ts); D = B.T @ R1; fit, out = [], []
+                for m in splits:
+                    lab = np.stack([cz(t, m).ravel() for t in ts], 1); W = np.linalg.lstsq(lab, cz(Mf.reshape(10, 10, -1), m).reshape(100, -1), rcond=None)[0]; P = np.linalg.pinv(W)
+                    for mm, acc in ((m, fit), (~m, out)):
+                        pr = cz(Mf.reshape(10, 10, -1), mm).reshape(100, -1) @ P; tr = np.stack([cz(t, mm).ravel() for t in ts], 1); acc.append((pr * tr).sum() / np.sqrt((pr ** 2).sum() * (tr ** 2).sum()))
+                Dn = D - (D @ su.T) @ su; o[nm] = {"dims": B.shape[1], "size": R(np.linalg.norm(D), 3), "share": R(share(B), 4), "share after equal, step": R(share(orth(ts, known)), 4) if nm not in ("equal", "smaller or larger") else None,
+                    "share after equal, step, clock 10": R(share(orth(ts, known10)), 4) if nm not in ("equal", "smaller or larger", "clock base 10") else None, "r fitted pairs": R(np.mean(fit)), "r new pairs": R(np.mean(out)), "r new pairs sd": R(np.std(out)), "gap left": removed(D),
+                    "gap left, step kept": removed(Dn) if nm != "smaller or larger" else None}
+                if nm == "clock base 10": o[nm]["share after equal, step, clock 8"] = R(share(orth(ts, known8)), 4)
+            res["models"][key][k] = o
+            grp = {}; [grp.setdefault(re.sub(r" \d+$", "", nm) if nm.startswith(("random", "shuffled")) else nm, []).append(v) for nm, v in o.items()]
+            for nm, vs in grp.items(): log(f"avgctrl {key} digit {k} {nm}: " + ", ".join(f"{c} {np.mean([v[c] for v in vs]):.3f}" + (f" [{min(v[c] for v in vs):.3f} {max(v[c] for v in vs):.3f}]" if len(vs) > 1 else "") for c in vs[0] if vs[0][c] is not None))
+    dump("avgctrl", res)
+
 for st in STAGES:
-    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill, "wprobe": stage_wprobe, "knock811": stage_knock811}[st](); set_model("base")
+    log("=== stage", st); {"beh": stage_beh, "probe": stage_probe, "patch": stage_patch, "weights": stage_weights, "follow": stage_follow, "shift": stage_shift, "cmp": stage_cmp, "ptr": stage_ptr, "fill": stage_fill, "wprobe": stage_wprobe, "knock811": stage_knock811, "avgctrl": stage_avgctrl}[st](); set_model("base")
 log("ALL DONE")

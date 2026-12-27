@@ -233,3 +233,16 @@ Probes for a_k < b_k at b_k after layer 11, trained on 3,000 prompts per digit w
 
 The logistic probe agrees with the averaged direction (cosine .75 .87 .89 .89). The LDA direction separates the classes just as well but is
 nearly unrelated to it (cosine .17 to .23) and removing it changes nothing: a perfect probe need not find the direction the model uses.
+
+## Controls for the averaging method (2026-12-27, stage `avgctrl`, `avgctrl.json`, figure script `plot_averaging_controls.py`)
+
+G6, h12, 13,200 new prompts, digits 2 to 4 (numbers below: digit 3; the others agree). Directions fitted on half the prompts.
+
+- The recipe returns a direction for any label. What separates real from nonsense labels is whether a direction fitted on half of the digit pairs gives back
+  the label on the other half: equal .94, step .93, clock 10 .86; coin flips .02, shuffled digits .06, "a is prime" -.09, clock of a+b -.04.
+- Labels that overlap with a real one pass in part. A base-8 clock: .74, share .36 (base 10: .47, base 11: .48). So the SIZE of a clock does not pick out base 10.
+  Given equal, step and clock 10, clock 8 adds .02; given clock 8 instead, clock 10 adds .10.
+- Wrap test (difference r against r - P after removing equal and step) does pick out base 10: after layer 9, mean of 3 digits and 2 models, .73 at P = 10, .51 at 8, .29 at 9, .13 at 11.
+  P = 10 is the highest in all 12 model x digit x layer cases.
+- Removing a direction as found is misleading for any label that correlates with the step: "a+b > 9" leaves .46, shuffled digits .64 (.32 to 1.01), clock 8 and clock 10 .67.
+  With the step direction taken out first they leave .96 to 1.02. The clock ablation in section 4 already did this.
