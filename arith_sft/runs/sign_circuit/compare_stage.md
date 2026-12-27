@@ -246,3 +246,13 @@ G6, h12, 13,200 new prompts, digits 2 to 4 (numbers below: digit 3; the others a
   P = 10 is the highest in all 12 model x digit x layer cases.
 - Removing a direction as found is misleading for any label that correlates with the step: "a+b > 9" leaves .46, shuffled digits .64 (.32 to 1.01), clock 8 and clock 10 .67.
   With the step direction taken out first they leave .96 to 1.02. The clock ablation in section 4 already did this.
+
+## The clock's base measured, not assumed (2026-12-27, `plot_clock_base.py`, from cmp.json)
+
+Average state at b_k for each difference n = b_k - a_k (-9 to 9), b_k's own effect and the mean removed, no pattern taken out. G6 and base, digits 2 to 4.
+- Cosine similarity by separation after layer 9 (mean of 6 cases): .44 at 1, .42 at 2, -.77 at 5, .78 at 10, .34 at 11. The peak at 10 is there in all six. Before layer 9 there is no such peak.
+- Separation 1 alone misleads: arccos(.44) = 64 degrees, i.e. base 5.6, because the odd/even part flips at every step.
+- Best linear map from n to n + 1 (5 main directions): strongest rotation 35.8 to 36.5 degrees per step, size .97 to .98, so base 9.9 to 10.1. 3 to 5 directions give 35.4 to 38.5 degrees.
+  With 6 or 7 directions a slow rotation is sometimes the strongest. After layer 11 it is noisier (36.5 to 41.5 degrees, base 8.7 to 9.9).
+- Controls: made-up states with a clock of base 7 to 12 give back their base (12 reads 11.6); shuffling the order of the differences never gives a lasting rotation (0 of 300).
+  Smooth bumps without any clock can give a rotation of 32 to 33 degrees, but no similarity peak near 10, so both measurements are needed.
