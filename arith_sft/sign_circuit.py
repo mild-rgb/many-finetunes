@@ -1053,6 +1053,9 @@ def stage_fill():
             for l in range(8, 22): e = [(GROUPS["OPER"], [23])]; block(f"LAST<-OPER layer {l}", e, e, [l])
             block("LAST<-OPER all layers", e, e); e = [([14], [23])]; block("LAST<-last operand token, all layers", e, e)
             for l in range(8, 22): block(f"LAST<-last operand token, layer {l}", e, e, [l]); e2 = [(list(range(6, 14)), [23])]; block(f"LAST<-operand tokens but the last, layer {l}", e2, e2, [l])
+            for k in (2, 3):
+                ek = [(list(range(15 - k, 15)), [23])]; block(f"LAST<-last {k} operand tokens, all layers", ek, ek)
+                for l in range(8, 22): block(f"LAST<-last {k} operand tokens, layer {l}", ek, ek, [l])
             # knock-out at the answer position: the head gets the output it has on the paired positive prompt
             for nm, cols in (("14.13", [13]), ("14.5", [5]), ("14.13+14.5", [13, 5]), ("all of layer 14", None)):
                 zp = {14: [(slice(0, DM) if cols is None else HS(h), 23, cx["z"][14]) for h in (cols or [0])]}; L, A = run_with(idc, zp=zp)
