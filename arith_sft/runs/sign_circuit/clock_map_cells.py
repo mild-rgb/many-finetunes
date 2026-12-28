@@ -1,5 +1,5 @@
-import json,numpy as np
-C=json.load(open('/tmp/cmpd/cmp.json'))["models"]
+import json,sys,numpy as np  # usage: python FILE cmp.json (from the Hugging Face repo, sign_circuit/cmp.json)
+C=json.load(open(sys.argv[1]))["models"]
 fit=lambda A,B:np.linalg.lstsq(A,B,rcond=None)[0]
 P=[((a,b),(a,b+1)) for a in range(10) for b in range(9)]+[((a,b),(a-1,b)) for a in range(1,10) for b in range(10)]
 ix=lambda c:c[0]*10+c[1]; I=np.array([ix(p) for p,q in P]); J=np.array([ix(q) for p,q in P])

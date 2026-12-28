@@ -1,5 +1,5 @@
-import json,numpy as np
-C=json.load(open('/tmp/cmpd/cmp.json'))["models"]; x,y=np.meshgrid(np.arange(10),np.arange(10),indexing='ij'); d=y-x; D=np.arange(-9,10)
+import json,sys,numpy as np  # usage: python FILE cmp.json (from the Hugging Face repo, sign_circuit/cmp.json)
+C=json.load(open(sys.argv[1]))["models"]; x,y=np.meshgrid(np.arange(10),np.arange(10),indexing='ij'); d=y-x; D=np.arange(-9,10)
 def prof(F): F=np.asarray(F).reshape(10,10,-1); F=F-F.mean(0); v=np.stack([F[d==r].mean(0) for r in D]); return v-v.mean(0)
 V={(m,k):prof(C[m]["cell"][k]["layers"]["10"]["sc"]) for m in("G6","base") for k in "234"}
 print('dims',V["G6","3"].shape)
