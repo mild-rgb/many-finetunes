@@ -54,3 +54,7 @@ python arith_sft/runs/sign_circuit/clock_map_rank.py  sign_circuit/cmp.json   # 
 Nanda et al. 2023, *Progress measures for grokking via mechanistic interpretability*; Kantamneni & Tegmark 2025, *Language Models Use Trigonometry to Do Addition*.
 
 Much of the code and many of the notes were written with Claude. Some notes link to claude.ai pages that may not be public.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The base models have their own licences.
